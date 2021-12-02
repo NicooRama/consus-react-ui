@@ -1,28 +1,54 @@
-import React, {CSSProperties} from 'react';
+import React, {ReactElement} from 'react';
 import PropTypes from 'prop-types';
+import {ConsusTheme} from "../../styles/theme.interface";
 
-export interface ButtonProps {
-    label: string,
-    backgroundColor?: string,
-    onClick?: () => void,
-}
+/** @jsxImportSource @emotion/react */
 
-export const Button = ({ label, backgroundColor, onClick }: ButtonProps) => {
-    return (
-        <button onClick={onClick}
-                style={(backgroundColor && { backgroundColor }) as CSSProperties | undefined}>
-            {label}
-        </button>
-    );
-}
+const styles = (theme: ConsusTheme) => {
+    const {colors, font} = theme;
+    const hoverOrActive = {backgroundColor: colors.strong};
+    const focus = {boxShadow: `0 0 0 0.2rem ${colors.secondary}`};
 
-Button.propTypes = {
-    backgroundColor: PropTypes.string,
-    label: PropTypes.string.isRequired,
-    onClick: PropTypes.func,
+    return {
+        backgroundColor: colors.primary,
+        color: colors.textButton,
+        outline: "none",
+        border: 0,
+        borderRadius: theme.borderRadius,
+        padding: '8px 12px',
+        lineHeight: '24px',
+        fontSize: font.size.sm,
+        cursor: 'pointer',
+
+        '&:hover': hoverOrActive,
+        '&.active': hoverOrActive,
+        '&:focus': focus,
+        '&.focus': focus,
+    }
 };
 
-Button.defaultProps = {
-    backgroundColor: null,
-    onClick: undefined,
+export interface ButtonProps {
+    onClick: () => void;
+    children: ReactElement | string | boolean;
+    active?: boolean,
+    className?: string,
+}
+
+export const Button = ({
+                           onClick,
+                           children,
+                           active = false,
+                           className = "",
+                           ...props
+                       }: ButtonProps) => {
+    return (
+        <button css={styles} className={`${className} ${active ? 'active': ''}`} onClick={onClick} {...props}>{children}</button>
+    )
+};
+
+Button.propTypes = {
+    active: PropTypes.bool,
+    onClick: PropTypes.func.isRequired,
+    children: PropTypes.node.isRequired,
+    className: PropTypes.string,
 };
