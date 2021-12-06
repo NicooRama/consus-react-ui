@@ -13,13 +13,12 @@ export default {
 
 const Template: ComponentStory<typeof ButtonWrapper> = (args: ButtonProps) => (
     <ButtonWrapper {...parseArgs(args)}>
-        <div>
-            I'm a div inside a Button wrapper
-        </div>
+        {args.children}
     </ButtonWrapper>
 )
 
 export const Primary = Template.bind({});
 
 Primary.args = {
+    children: "I'm a text inside the button",
 };

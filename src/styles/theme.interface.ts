@@ -28,6 +28,26 @@ export interface ConsusColors {
 
 export interface ConsusTheme {
     colors: ConsusColors,
+    typographic: {
+        body: {
+            xs: number;
+            sm: number;
+            md: number;
+            lg: number;
+        },
+        subtitle: {
+            xs: number;
+            sm: number;
+            md: number;
+            lg: number;
+        },
+        title: {
+            xs: number;
+            sm: number;
+            md: number;
+            lg: number;
+        }
+    },
     font: {
         size: {
             sm: number,
@@ -35,12 +55,16 @@ export interface ConsusTheme {
             lg: number,
         }
     },
+    inputs: {
+        borderRadius: number;
+    },
     boxShadow: string,
     transitionDuration: string,
     border: string,
     borderRadius: number,
     spacing: {
         xs: number,
+        xxs: number,
         sm: number,
         md: number,
         lg: number,

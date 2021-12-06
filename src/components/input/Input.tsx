@@ -4,31 +4,36 @@ import {ConsusTheme} from "../../styles/theme.interface";
 /** @jsxImportSource @emotion/react */
 
 const styles = (theme: ConsusTheme) => ({
-    width: `calc(100% - ${theme.spacing.sm*2}px)`,
+    width: `calc(100% - ${theme.spacing.sm * 2}px)`,
     padding: theme.spacing.sm,
     border: theme.border,
+    borderRadius: theme.inputs.borderRadius,
     lineHeight: 0,
 });
 
-export interface InputProps{
+export interface InputProps {
     className?: string;
     onFocus?: () => void;
     onChange?: (event: Event) => void;
-    onTextChange: (value: string) => void;
+    onTextChange?: (value: string) => void;
     selectOnFocus?: boolean,
+
+    [props: string]: any
 }
 
 export const Input = ({
                           className = "",
-                          onFocus = () => {},
-                          onChange = () => {},
+                          onFocus = () => {
+                          },
+                          onChange = () => {
+                          },
                           onTextChange,
                           selectOnFocus = true,
                           ...props
-}: InputProps) => {
+                      }: InputProps) => {
     const handleFocus = (e: any) => {
         const target = e.target as HTMLInputElement;
-        if(selectOnFocus) {
+        if (selectOnFocus) {
             target.select()
         }
         onFocus();
@@ -36,7 +41,7 @@ export const Input = ({
 
     const handleChange = (e: any): void => {
         const target = e.target as HTMLInputElement;
-        if(onTextChange){
+        if (onTextChange) {
             onTextChange(target.value);
             return;
         }

@@ -29,7 +29,7 @@ const styles = (theme: ConsusTheme) => {
 
 export interface ButtonProps {
     onClick: () => void;
-    children: ReactElement | string | boolean;
+    children: ReactElement | string | boolean | ReactElement[];
     active?: boolean,
     className?: string,
 }

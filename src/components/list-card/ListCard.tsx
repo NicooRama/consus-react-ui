@@ -1,13 +1,14 @@
 import React, {ReactElement} from 'react';
 import PropTypes from 'prop-types';
-/** @jsx jsx */
-import {jsx} from '@emotion/react';
 import {ActiveIndicator} from "../active-indicator/ActiveIndicator";
 import {ConsusTheme} from "../../styles/theme.interface";
 import {card} from "../../styles/common";
+import {ButtonWrapper} from "../button-wrapper/ButtonWrapper";
+import {Card} from "../card/Card";
 
+/** @jsxImportSource @emotion/react */
 export const styles = (theme: ConsusTheme) => ({
-    ...card(theme.colors),
+    padding: 0,
     display: 'flex',
 
     '.card-content': {
@@ -15,7 +16,7 @@ export const styles = (theme: ConsusTheme) => ({
         width: '98%'
     },
 
-    '.clickeable': {
+    '&.clickeable': {
         cursor: 'pointer',
     }
 });
@@ -24,27 +25,34 @@ export interface ListCardProps {
     children: ReactElement | string;
     clickeable?: boolean;
     onClick?: () => void;
-    active: boolean;
+    active?: boolean;
     className?: string;
 }
 
 export const ListCard = ({
                              children,
-                             clickeable = true,
-                             onClick = () => {},
+                             onClick,
                              active,
                              className = ""
                          }: ListCardProps) => {
-    return (<div css={styles} className={`${className} ${clickeable ? 'clickeable' : ''}`} onClick={onClick}>
+    const handleClick = onClick || (() => {
+    });
+
+    return (<Card css={styles}
+                  className={`${className} ${!!onClick ? 'clickeable' : ''}`}>
         <ActiveIndicator active={active}/>
-        <div className={'card-content'}>
-            {children}
-        </div>
-    </div>)
+        <ButtonWrapper onClick={handleClick}
+                       className={'card-content'}
+                       inherit>
+            <div>
+                {children}
+            </div>
+        </ButtonWrapper>
+    </Card>)
 };
 
 ListCard.propTypes = {
-    active: PropTypes.bool.isRequired,
+    active: PropTypes.bool,
     onClick: PropTypes.func,
     className: PropTypes.string,
     children: PropTypes.node.isRequired,

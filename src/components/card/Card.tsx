@@ -14,18 +14,19 @@ const styles = (theme: ConsusTheme): any => {
         display: "inline-block",
         border: theme.border,
         borderRadius: theme.borderRadius,
-        padding: theme.spacing.sm,
+        padding: theme.spacing.md,
     }
 };
 
 export interface CardProps {
-    children: ReactElement | string,
+    children: ReactElement | ReactElement[] | string,
     className?: string,
 }
 
 //TODO: ¿Agregar title?
 export const Card = ({children, className = ""}: CardProps) => {
-    return (<div css={styles} className={className}>
+    return (<div css={styles} className={className}
+                 data-testid={'card'}>
         {children}
     </div>)
 };

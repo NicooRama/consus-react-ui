@@ -13,3 +13,25 @@ export const parseArgs = (args: any) => {
     delete parsed.undecoratedStoryFn
     return parsed;
 }
+
+function range(start: number, end: number) {
+    return Array(end - start + 1).fill("").map((_, idx) => start + idx)
+}
+
+export const makeControlForObjectArray = (
+    items: any[],
+    key: string,
+    type = 'select'
+) => {
+    return {
+        options: range(0, items.length -1),
+        mapping: items,
+        control: {
+            type,
+            labels: items.reduce((acumm, value, index) => {
+                acumm[index] = value[key];
+                return acumm;
+            }, {})
+        },
+    }
+}

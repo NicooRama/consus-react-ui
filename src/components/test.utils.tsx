@@ -1,5 +1,5 @@
 import {ThemeProvider} from "@emotion/react";
-import { render } from '@testing-library/react';
+import {render} from '@testing-library/react';
 import {ConsusTheme} from "../styles/theme.interface";
 import React, {Component, ReactElement} from 'react';
 
@@ -23,13 +23,16 @@ export const testTheme: ConsusTheme = {
         inputs: {
             placeholder: '#BDBDBD',
             border: '#BDBDBD',
-            disabled: '#F2F2F2'
+            disabled: '#F2F2F2',
         },
 
         scrollbar: '#828282',
         disabled: '#BDBDBD',
         border: '#E0E0E0',
         boxShadow: '#ced4da'
+    },
+    inputs: {
+        borderRadius: 4,
     },
     font: {
         size: {
@@ -38,20 +41,41 @@ export const testTheme: ConsusTheme = {
             lg: 24,
         }
     },
+    typographic: {
+        body: {
+            xs: 8,
+            sm: 12,
+            md: 14,
+            lg: 16
+        },
+        subtitle: {
+            xs: 16,
+            sm: 18,
+            md: 20,
+            lg: 24
+        },
+        title: {
+            xs: 20,
+            sm: 24,
+            md: 36,
+            lg: 48
+        }
+    },
     boxShadow: `0px 2px 5px #ced4da`,
     transitionDuration: '1s',
     border: `1px solid #E0E0E0`,
     borderRadius: 4,
     spacing: {
-        xs: 4,
-        sm: 8,
+        xxs: 4,
+        xs: 8,
+        sm: 12,
         md: 16,
         lg: 20,
     }
 }
 
 
-const TestThemeProvider = ({children}: {children: ReactElement}): ReactElement =>
+const TestThemeProvider = ({children}: { children: ReactElement }): ReactElement =>
     <ThemeProvider theme={testTheme}>
         {children}
     </ThemeProvider>
