@@ -18,10 +18,19 @@ function range(start: number, end: number) {
     return Array(end - start + 1).fill("").map((_, idx) => start + idx)
 }
 
+export const makeControlForRender = (item: any, key: string) => (
+    {
+        options: Object.keys(item),
+        defaultValue: key,
+        control: { type: 'select' },
+    }
+)
+
 export const makeControlForObjectArray = (
     items: any[],
     key: string,
-    type = 'select'
+    type = 'select',
+    defaultValue: any = null,
 ) => {
     return {
         options: range(0, items.length -1),
@@ -31,7 +40,8 @@ export const makeControlForObjectArray = (
             labels: items.reduce((acumm, value, index) => {
                 acumm[index] = value[key];
                 return acumm;
-            }, {})
+            }, {}),
         },
+        defaultValue,
     }
 }

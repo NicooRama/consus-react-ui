@@ -10,6 +10,8 @@ export const testTheme: ConsusTheme = {
         secondary: "#ffa200",
         error: '#ec2900',
         warn: '#ff8d00',
+        success: '#51a351',
+        info: '#2f96b4',
         text: "#000",
         textButton: "#000",
         secondaryTextButton: "#000",
@@ -36,6 +38,8 @@ export const testTheme: ConsusTheme = {
     },
     font: {
         size: {
+            xxs: 12,
+            xs: 14,
             sm: 16,
             md: 20,
             lg: 24,
@@ -66,6 +70,7 @@ export const testTheme: ConsusTheme = {
     border: `1px solid #E0E0E0`,
     borderRadius: 4,
     spacing: {
+        xxxs: 2,
         xxs: 4,
         xs: 8,
         sm: 12,

@@ -21,12 +21,13 @@ const styles = (theme: ConsusTheme): any => {
 export interface CardProps {
     children: ReactElement | ReactElement[] | string,
     className?: string,
+    [props: string]: any
 }
 
 //TODO: ¿Agregar title?
-export const Card = ({children, className = ""}: CardProps) => {
+export const Card = ({children, className = "", ...props}: CardProps) => {
     return (<div css={styles} className={className}
-                 data-testid={'card'}>
+                 data-testid={'card'} {...props}>
         {children}
     </div>)
 };

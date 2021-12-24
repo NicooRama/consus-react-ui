@@ -61,7 +61,7 @@ export const CheckOptionsSelector = ({
             options.map((option, i) => (
                 <Checkbox key={i}
                           className={'checkbox'}
-                          checked={innerSelecteds.some(selelected => selelected === option)}
+                          checked={innerSelecteds.some(selected => selected === option)}
                           handleLabelClick={true}
                           onChange={(selected: any) => handleChange(selected, i)}
                           data-testid={`checkbox`}

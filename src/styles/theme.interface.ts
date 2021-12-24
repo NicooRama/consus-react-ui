@@ -1,9 +1,24 @@
+export type ThemeColorIndex =
+    'strong'              |
+    'primary'             |
+    'secondary'           |
+    'error'               |
+    'warn'                |
+    'success'             |
+    'info'                |
+    'text'                |
+    'textButton'          |
+    'secondaryTextButton' |
+    'calendarText'
+
 export interface ConsusColors {
     strong: string,
     primary: string,
     secondary: string,
     error: string,
     warn: string,
+    success: string,
+    info: string,
     text: string,
     textButton: string,
     secondaryTextButton: string,
@@ -50,6 +65,8 @@ export interface ConsusTheme {
     },
     font: {
         size: {
+            xxs: number,
+            xs: number,
             sm: number,
             md: number,
             lg: number,
@@ -63,8 +80,9 @@ export interface ConsusTheme {
     border: string,
     borderRadius: number,
     spacing: {
-        xs: number,
+        xxxs: number,
         xxs: number,
+        xs: number,
         sm: number,
         md: number,
         lg: number,

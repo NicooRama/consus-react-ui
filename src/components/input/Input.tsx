@@ -1,11 +1,12 @@
 import PropTypes from 'prop-types';
 import {ConsusTheme} from "../../styles/theme.interface";
+import {Spacing, Spacings} from "../../types";
 
 /** @jsxImportSource @emotion/react */
 
-const styles = (theme: ConsusTheme) => ({
-    width: `calc(100% - ${theme.spacing.sm * 2}px)`,
-    padding: theme.spacing.sm,
+const styles = (size: Spacing) => (theme: ConsusTheme) => ({
+    width: `calc(100% - ${theme.spacing[size] * 2}px)`,
+    padding: theme.spacing[size],
     border: theme.border,
     borderRadius: theme.inputs.borderRadius,
     lineHeight: 0,
@@ -17,7 +18,7 @@ export interface InputProps {
     onChange?: (event: Event) => void;
     onTextChange?: (value: string) => void;
     selectOnFocus?: boolean,
-
+    size?: Spacing,
     [props: string]: any
 }
 
@@ -29,6 +30,7 @@ export const Input = ({
                           },
                           onTextChange,
                           selectOnFocus = true,
+                          size = 'sm',
                           ...props
                       }: InputProps) => {
     const handleFocus = (e: any) => {
@@ -48,7 +50,7 @@ export const Input = ({
         onChange(e);
     }
 
-    return (<input css={styles}
+    return (<input css={styles(size)}
                    onFocus={handleFocus}
                    onChange={handleChange}
                    className={className} {...props}/>)
@@ -56,6 +58,7 @@ export const Input = ({
 
 Input.propTypes = {
     selectOnFocus: PropTypes.bool,
+    size: PropTypes.oneOf(Spacings),
     onFocus: PropTypes.func,
     onChange: PropTypes.func,
     onTextChange: PropTypes.func,

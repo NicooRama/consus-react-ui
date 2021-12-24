@@ -1,0 +1,103 @@
+import PropTypes from 'prop-types';
+import {Popover} from "./Popover";
+import {useState} from "react";
+import {Body} from '../typographic/body/Body';
+import {ConsusTheme} from "../../styles/theme.interface";
+import {Button} from "../button/Button";
+import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
+import {SubstractButton} from "../icon-button/SubstractButton";
+
+/** @jsxImportSource @emotion/react */
+
+const styles = (theme: ConsusTheme) => ({
+    display: 'grid',
+    gridGap: theme.spacing.xs,
+    '.buttons-panel': {
+        display: 'grid',
+        gridTemplateColumns: '1fr 1fr',
+        gridGap: theme.spacing.xs,
+
+        button: {
+            width: '100%',
+            color: 'white',
+        }
+    }
+})
+
+export interface ConfirmationPopoverButtonProps {
+    header?: string,
+    message: string,
+    onAccept: () => void,
+    onCancel?: () => void,
+    positions?: string[],
+    initialIsOpen?: boolean,
+    onClick: () => void,
+    className?: string,
+}
+
+export const ConfirmationPopoverButton = ({
+                                              header = 'Confirmación',
+                                              message,
+                                              initialIsOpen = false,
+                                              className = "",
+                                              onAccept,
+                                              onCancel = () => {},
+                                              positions = ['top', 'bottom', 'left', 'right'],
+                                              ...props
+                                          }: ConfirmationPopoverButtonProps) => {
+    const [isOpen, setIsOpen] = useState(initialIsOpen);
+    const [isAccepting, setIsAccepting] = useState(false);
+    const [isCanceling, setIsCanceling] = useState(false);
+
+    const closeModal = () => setIsOpen(false);
+
+    const handleAccept = async () => {
+        setIsAccepting(true);
+        await onAccept();
+        setIsAccepting(false);
+        closeModal();
+    }
+
+    const handleCancel = async () => {
+        setIsCanceling(true);
+        await onCancel();
+        closeModal();
+        setIsCanceling(false);
+    }
+
+    const popoverContent = (
+        <div className={className} css={styles}>
+            <Body>{message}</Body>
+            <div className={'buttons-panel'}>
+                <LoaderWrapper loading={isAccepting} size={28} center>
+                    <Button color={'success'} onClick={handleAccept}>Sí</Button>
+                </LoaderWrapper>
+                <LoaderWrapper loading={isCanceling} size={28} center>
+                    <Button color={'error'} onClick={handleCancel}>No</Button>
+                </LoaderWrapper>
+            </div>
+        </div>
+    )
+
+    return (<Popover isOpen={isOpen}
+                     header={header}
+                     content={popoverContent}
+                     positions={positions}
+                     {...props}>
+        <div className={className}>
+            <SubstractButton onClick={() => setIsOpen(!isOpen)}
+                             circle
+                             mini
+            />
+        </div>
+    </Popover>)
+};
+
+ConfirmationPopoverButton.propTypes = {
+    className: PropTypes.string,
+    onAccept: PropTypes.func.isRequired,
+    onCancel: PropTypes.func,
+    message: PropTypes.string.isRequired,
+    header: PropTypes.node.isRequired,
+    initialOpen: PropTypes.bool,
+};

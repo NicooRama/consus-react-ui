@@ -1,22 +1,23 @@
 import React, {ReactElement} from 'react';
 import PropTypes from 'prop-types';
-import {ConsusTheme} from "../../styles/theme.interface";
+import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
+import {lighten, darken, saturate, desaturate, adjustHue} from "polished";
 
 /** @jsxImportSource @emotion/react */
 
-const styles = (theme: ConsusTheme) => {
+const styles = (color: ThemeColorIndex) => (theme: ConsusTheme) => {
     const {colors, font} = theme;
-    const hoverOrActive = {backgroundColor: colors.strong};
-    const focus = {boxShadow: `0 0 0 0.2rem ${colors.secondary}`};
+    const hoverOrActive = {backgroundColor: adjustHue(347, colors[color])};
+    const focus = {boxShadow: `0 0 0 0.2rem ${lighten(0.2, colors[color])}`};
 
     return {
-        backgroundColor: colors.primary,
+        backgroundColor: colors[color],
         color: colors.textButton,
         outline: "none",
         border: 0,
         borderRadius: theme.borderRadius,
-        padding: '8px 12px',
-        lineHeight: '24px',
+        padding: `${theme.spacing.xs}px ${theme.spacing.sm}px`,
+        lineHeight: `${theme.spacing.sm * 2}px`,
         fontSize: font.size.sm,
         cursor: 'pointer',
 
@@ -24,7 +25,7 @@ const styles = (theme: ConsusTheme) => {
         '&.active': hoverOrActive,
         '&:focus': focus,
         '&.focus': focus,
-    }
+    };
 };
 
 export interface ButtonProps {
@@ -32,6 +33,7 @@ export interface ButtonProps {
     children: ReactElement | string | boolean | ReactElement[];
     active?: boolean,
     className?: string,
+    color?: ThemeColorIndex,
 }
 
 export const Button = ({
@@ -39,10 +41,13 @@ export const Button = ({
                            children,
                            active = false,
                            className = "",
+                           color = 'primary',
                            ...props
                        }: ButtonProps) => {
     return (
-        <button css={styles} className={`${className} ${active ? 'active': ''}`} onClick={onClick} {...props}>{children}</button>
+        <button css={styles(color)}
+                className={`${className} ${active ? 'active': ''}`}
+                onClick={onClick} {...props}>{children}</button>
     )
 };
 

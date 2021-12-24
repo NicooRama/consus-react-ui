@@ -78,7 +78,7 @@ export const List = ({
 
 List.propTypes = {
     items: PropTypes.array.isRequired,
-    onClick: PropTypes.func,
+    onClick: PropTypes.func.isRequired,
     activeItem: PropTypes.any,
     render: PropTypes.oneOfType([PropTypes.func, PropTypes.string]),
     emptyMessage: PropTypes.oneOfType([PropTypes.func, PropTypes.string]),
