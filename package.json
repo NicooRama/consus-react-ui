@@ -1,6 +1,6 @@
 {
   "name": "@consus/react-ui-v2",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "main": "lib/index.js",
   "module": "lib/index.js",
   "license": "ISC",
