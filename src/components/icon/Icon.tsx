@@ -29,13 +29,12 @@ export const Icon = ({
                          color,
                          ...props
                      }: IconProps) => {
-    return (<svg
-        css={styles(color)}
-        className={className}
-        width={width}
-        height={height}
-        viewBox={icon.viewBox}
-        {...props}
+    return (<svg css={styles(color)}
+                 className={className}
+                 width={width}
+                 height={height}
+                 viewBox={icon.viewBox}
+                 {...props}
     >
         <path fillRule="evenodd" clipRule="evenodd" d={icon.path}/>
         <title>{title}</title>

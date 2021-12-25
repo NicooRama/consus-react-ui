@@ -34,7 +34,7 @@ export const Input = ({
                           ...props
                       }: InputProps) => {
     const handleFocus = (e: any) => {
-        const target = e.target as HTMLInputElement;
+        const target = e.target as any;
         if (selectOnFocus) {
             target.select()
         }
@@ -42,7 +42,7 @@ export const Input = ({
     }
 
     const handleChange = (e: any): void => {
-        const target = e.target as HTMLInputElement;
+        const target = e.target as any;
         if (onTextChange) {
             onTextChange(target.value);
             return;
