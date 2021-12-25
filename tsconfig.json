@@ -28,7 +28,7 @@
     "noFallthroughCasesInSwitch": false,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "noEmit": true
+    "noEmit": false
   },
   "include": [
     "./src/**/*.tsx",
@@ -37,5 +37,10 @@
   ],
   "exclude": [
     "node_modules",
+    "./**/*.stories.tsx",
+    "./**/*.test.tsx",
+    "./**/*.test.ts",
+    "./src/components/test.utils.tsx",
+    "./src/components/storybook.utils.ts",
   ]
 }
