@@ -13,6 +13,7 @@ import {faTrashAlt} from "@fortawesome/free-regular-svg-icons";
 import { IconButton } from '../icon-button/IconButton';
 
 const styles = (theme: ConsusTheme) => ({
+    backgroundColor: 'white',
     display: 'grid',
     gridGap: theme.spacing.xs,
     '.buttons-panel': {
@@ -96,7 +97,6 @@ export const ConfirmationPopoverButton = ({
             {
                 !!children ? children({onClick}) :
                     <IconButton
-                        className={'entity-delete-button'}
                         circle
                         color="error"
                         icon={faTrashAlt}

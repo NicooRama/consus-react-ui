@@ -34,6 +34,7 @@ export const Input = ({
                           selectOnFocus = true,
                           size = 'sm',
                           tag: Tag = 'input',
+                          inputRef,
                           ...props
                       }: InputProps) => {
     const handleFocus = (e: any) => {
@@ -56,6 +57,7 @@ export const Input = ({
     //testear textarea
 
     return (<Tag css={styles(size)}
+                 ref={inputRef}
                    onFocus={handleFocus}
                    onChange={handleChange}
                    className={className} {...props}/>)
