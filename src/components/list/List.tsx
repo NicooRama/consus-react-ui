@@ -6,10 +6,7 @@ import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
 import {ListPaginationBar, ListPaginationBarProps} from "../pagination/ListPaginationBar";
 import {useState} from "react";
 
-/** @jsxRuntime classic */
-/** @jsx jsx */
-import {jsx} from "@emotion/react";
-
+/** @jsxImportSource @emotion/react */
 
 const styles = (theme: ConsusTheme) => {
     const generatedStyles: any = {

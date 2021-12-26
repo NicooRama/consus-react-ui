@@ -14,7 +14,7 @@
     "removeComments": true,
     "declaration": false,
     "moduleResolution": "node",
-    "esModuleInterop": true,
+    "esModuleInterop": false,
     "sourceMap": true,
     "jsx": "react-jsx",
     "types": [
