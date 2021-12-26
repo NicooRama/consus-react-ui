@@ -1,9 +1,7 @@
 import React, {ReactElement} from 'react';
 import PropTypes from 'prop-types';
 import {ConsusTheme} from "../../styles/theme.interface";
-/** @jsxRuntime classic */
-/** @jsx jsx */
-import {jsx} from "@emotion/react"
+/** @jsxImportSource @emotion/react */
 const styles = (theme: ConsusTheme): any => {
     const boxShadow = `0px 0px 3px 0px ${theme.colors.boxShadow}`;
 
