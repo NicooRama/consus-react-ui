@@ -20,6 +20,7 @@ export interface InputProps {
     onTextChange?: (value: string) => void;
     selectOnFocus?: boolean,
     size?: Spacing,
+    tag?: 'input' | 'textarea',
     [props: string]: any
 }
 
@@ -32,6 +33,7 @@ export const Input = ({
                           onTextChange,
                           selectOnFocus = true,
                           size = 'sm',
+                          tag: Tag = 'input',
                           ...props
                       }: InputProps) => {
     const handleFocus = (e: any) => {
@@ -51,7 +53,7 @@ export const Input = ({
         onChange(e);
     }
 
-    return (<input css={styles(size)}
+    return (<Tag css={styles(size)}
                    onFocus={handleFocus}
                    onChange={handleChange}
                    className={className} {...props}/>)
