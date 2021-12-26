@@ -37,7 +37,7 @@
     "start": "react-scripts start",
     "unsafe:publish": "git add . && git commit -m \"publishing new version\" && npm version patch && git push origin master && npm publish",
     "prepare": "npm run build",
-    "build": "npm run build:cjs",
+    "build": "npm run build:esm",
     "build:esm": "npm run clean && tsc",
     "build:cjs": "npm run clean && tsc --module commonjs --outDir lib",
     "test": "react-scripts test",
