@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 /** @jsx jsx */
-import {jsx} from "@emotion/react"import {Card} from "../../card/Card";
+import {jsx} from "@emotion/react"
+import {Card} from "../../card/Card";
 import {ReactElement} from "react";
 import {ConsusTheme} from "../../../styles/theme.interface";
 
