@@ -35,7 +35,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "unsafe:publish": "git add . && git commit -m \"publishing new version\" && git push origin master && npm publish",
+    "unsafe:publish": "git add . && git commit -m \"publishing new version\" && npm version patch && git push origin master && npm publish",
     "prepare": "npm run build",
     "build": "npm run clean && tsc",
     "build:esm": "tsc",
