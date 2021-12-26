@@ -6,8 +6,8 @@ import {card} from "../../styles/common";
 import {ButtonWrapper} from "../button-wrapper/ButtonWrapper";
 import {Card} from "../card/Card";
 
-/** @jsxImportSource @emotion/react */
-export const styles = (theme: ConsusTheme) => ({
+/** @jsx jsx */
+import {jsx} from "@emotion/react"export const styles = (theme: ConsusTheme) => ({
     padding: 0,
     display: 'flex',
 

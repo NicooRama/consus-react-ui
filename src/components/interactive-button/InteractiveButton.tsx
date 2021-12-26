@@ -3,8 +3,8 @@ import {ConsusTheme, ThemeColorIndex} from '../../styles/theme.interface';
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {ButtonWrapper} from "../button-wrapper/ButtonWrapper";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
     zIndex: 1,
     background: "white",

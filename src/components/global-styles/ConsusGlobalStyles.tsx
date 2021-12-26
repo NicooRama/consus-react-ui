@@ -3,8 +3,8 @@ import {Global} from "@emotion/react";
 import {toastGlobals} from "../toast/toast.styles";
 import {scrollbarStyles} from "../scrollbar/scrollbar.styles";
 import {datePickerGlobalStyles} from "../datepicker/datePickerGlobalStyles";
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 export const ConsusGlobalStyles = () => {
     return (<div>
         <Global styles={toastGlobals}/>

@@ -1,5 +1,5 @@
-/** @jsxImportSource @emotion/react */
-import PropTypes from 'prop-types';
+/** @jsx jsx */
+import {jsx} from "@emotion/react"import PropTypes from 'prop-types';
 import {useState, useEffect} from 'react';
 import {normalizeDisplay} from "@consus/js-utils";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";

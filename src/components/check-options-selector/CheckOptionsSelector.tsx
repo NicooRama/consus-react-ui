@@ -5,8 +5,8 @@ import {normalizeDisplay} from "@consus/js-utils";
 import {ConsusTheme} from "../../styles/theme.interface";
 import {ConsusRender} from "../../types";
 
-/** @jsxImportSource @emotion/react */
-const styles = (theme: ConsusTheme) => ({
+/** @jsx jsx */
+import {jsx} from "@emotion/react"const styles = (theme: ConsusTheme) => ({
     '.checkbox': {
         color: 'black',
         marginRight: 8,

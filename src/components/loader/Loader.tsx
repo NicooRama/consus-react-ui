@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import {ConsusTheme} from "../../styles/theme.interface";
 
-/** @jsxImportSource @emotion/react */
-const styles = (theme: ConsusTheme) => ({
+/** @jsx jsx */
+import {jsx} from "@emotion/react"const styles = (theme: ConsusTheme) => ({
     '.loader': {
         border: '4px solid rgba(0, 0, 0, 0.1)',
         borderRadius: "50%",

@@ -3,8 +3,8 @@ import {ConsusTheme} from "../../styles/theme.interface";
 import {ReactElement} from "react";
 import { lighten, darken } from "polished";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({
     backgroundColor: theme.colors.primary,
     color: 'white',

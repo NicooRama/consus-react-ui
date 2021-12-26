@@ -7,8 +7,8 @@ import {StrUtils} from "@consus/js-utils";
 import {ButtonWrapper} from "../button-wrapper/ButtonWrapper";
 import {Subtitle} from '../typographic/subtitle/Subtitle';
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({});
 
 export interface CollapseProps {

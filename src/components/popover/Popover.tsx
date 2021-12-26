@@ -5,8 +5,8 @@ import {PopoverHeader} from "./PopoverHeader";
 import {useTheme} from "@emotion/react";
 import {PopoverContent} from "./PopoverContent";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 export interface PopoverProps {
     header: any,
     isOpen: boolean,

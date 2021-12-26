@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {ButtonProps} from "../button/Button";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles = () => ({
     padding: 0,
     border: 'none',

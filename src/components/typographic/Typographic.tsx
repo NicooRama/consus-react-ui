@@ -1,8 +1,8 @@
 import {MeasureEnum, Size} from "../../types";
 import {ConsusTheme} from "../../styles/theme.interface";
 import PropTypes from 'prop-types';
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 type TextColor = 'fade' | 'solid';
 enum TextColorEnum {
     "fade"= "fade",

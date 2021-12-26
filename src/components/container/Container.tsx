@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import {ConsusTheme} from "../../styles/theme.interface";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({
     marginTop: theme.spacing.md,
     marginBottom: theme.spacing.md,

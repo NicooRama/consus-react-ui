@@ -2,8 +2,8 @@ import PropTypes from 'prop-types';
 import {ConsusTheme} from "../../styles/theme.interface";
 import {Spacing, Spacings} from "../../types";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles = (size: Spacing) => (theme: ConsusTheme) => ({
     width: `calc(100% - ${theme.spacing[size] * 2}px)`,
     padding: theme.spacing[size],

@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {ConsusTheme} from "../../styles/theme.interface";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({
     height: "auto",
     backgroundColor: "white",

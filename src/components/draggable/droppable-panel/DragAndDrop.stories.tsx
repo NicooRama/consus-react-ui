@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 import {ComponentStory, ComponentMeta} from '@storybook/react';
 
 import {DroppablePanel, DroppablePanelProps} from './DroppablePanel';

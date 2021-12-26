@@ -2,8 +2,8 @@ import PropTypes from 'prop-types';
 import {Link} from "react-router-dom";
 import {ConsusTheme} from "../../styles/theme.interface";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({
     backgroundColor: '#343a40',
     position: 'sticky',

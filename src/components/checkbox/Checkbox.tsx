@@ -5,8 +5,8 @@ import {ButtonWrapper} from "../button-wrapper/ButtonWrapper";
 import {ReactElement, useEffect, useState} from "react";
 import {ConsusTheme} from "../../styles/theme.interface";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme): any => {
     const {colors} = theme;
     return {

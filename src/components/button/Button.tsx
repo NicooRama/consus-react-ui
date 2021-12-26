@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
 import {lighten, darken, saturate, desaturate, adjustHue} from "polished";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles = (color: ThemeColorIndex) => (theme: ConsusTheme) => {
     const {colors, font} = theme;
     const hoverOrActive = {backgroundColor: adjustHue(347, colors[color])};

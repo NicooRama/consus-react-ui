@@ -4,8 +4,8 @@ import {Button} from "../button/Button";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import React from "react";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
     '.children': {
         display: 'inline-flex'

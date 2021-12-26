@@ -7,8 +7,8 @@ import {Button} from "../button/Button";
 import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
 import {SubstractButton} from "../icon-button/SubstractButton";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({
     display: 'grid',
     gridGap: theme.spacing.xs,

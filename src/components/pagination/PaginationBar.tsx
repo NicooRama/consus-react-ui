@@ -3,8 +3,8 @@ import {ConsusTheme} from "../../styles/theme.interface";
 import ReactPaginate from "react-paginate";
 import {paginationConfig} from "./pagination.config";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme): any => {
     const border = `1px solid ${theme.colors.border}`;
 

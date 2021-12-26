@@ -3,8 +3,8 @@ import {ConsusTheme} from "../../styles/theme.interface";
 import {normalizeDisplay} from "@consus/js-utils";
 import {Button} from "../button/Button";
 
-/** @jsxImportSource @emotion/react */
-
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
 const styles = (minWidth: number) => (theme: ConsusTheme) => ({
     display: 'grid',
     gridTemplateColumns: `repeat(auto-fit, minmax(${minWidth}px, 1fr))`,
