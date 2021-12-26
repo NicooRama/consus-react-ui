@@ -65,7 +65,7 @@ export const List = ({
                          className = "",
                          paginationProps = {},
                      }: ListProps) => {
-    const [renderedItems, setRenderedItems] = useState(items.slice(0, paginationProps.pageSize || 5));
+    const [renderedItems, setRenderedItems] = useState(paginated ? items.slice(0, paginationProps.pageSize || 5) : items);
 
     render = normalizeDisplay(render) as (item: any) => string;
     const emptyMessageRender = (StrUtils.isString(emptyMessage) ? () => emptyMessage : emptyMessage) as () => string;
