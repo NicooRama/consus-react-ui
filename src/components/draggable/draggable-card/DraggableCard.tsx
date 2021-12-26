@@ -15,7 +15,7 @@ export interface DraggableCardProps {
     onClick?: () => void,
     onWheelClick?: () => void,
     dragId: string,
-}|
+}
 
 export const DraggableCard = ({
                                   onClick = () => {},
