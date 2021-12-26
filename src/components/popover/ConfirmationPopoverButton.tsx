@@ -5,11 +5,13 @@ import {Body} from '../typographic/body/Body';
 import {ConsusTheme} from "../../styles/theme.interface";
 import {Button} from "../button/Button";
 import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
-import {SubstractButton} from "../icon-button/SubstractButton";
 
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+import {faTrashAlt} from "@fortawesome/free-regular-svg-icons";
+import { IconButton } from '../icon-button/IconButton';
+
 const styles = (theme: ConsusTheme) => ({
     display: 'grid',
     gridGap: theme.spacing.xs,
@@ -33,6 +35,7 @@ export interface ConfirmationPopoverButtonProps {
     positions?: string[],
     initialIsOpen?: boolean,
     onClick: () => void,
+    children?: ({onClick}: { onClick: () => void }) => any,
     className?: string,
 }
 
@@ -42,8 +45,10 @@ export const ConfirmationPopoverButton = ({
                                               initialIsOpen = false,
                                               className = "",
                                               onAccept,
-                                              onCancel = () => {},
+                                              onCancel = () => {
+                                              },
                                               positions = ['top', 'bottom', 'left', 'right'],
+                                              children,
                                               ...props
                                           }: ConfirmationPopoverButtonProps) => {
     const [isOpen, setIsOpen] = useState(initialIsOpen);
@@ -80,16 +85,25 @@ export const ConfirmationPopoverButton = ({
         </div>
     )
 
+    const onClick = () => setIsOpen(!isOpen);
+
     return (<Popover isOpen={isOpen}
                      header={header}
                      content={popoverContent}
                      positions={positions}
                      {...props}>
         <div className={className}>
-            <SubstractButton onClick={() => setIsOpen(!isOpen)}
-                             circle
-                             mini
-            />
+            {
+                !!children ? children({onClick}) :
+                    <IconButton
+                        className={'entity-delete-button'}
+                        circle
+                        color="error"
+                        icon={faTrashAlt}
+                        onClick={onClick}
+                        variant="reversed"
+                    />
+            }
         </div>
     </Popover>)
 };

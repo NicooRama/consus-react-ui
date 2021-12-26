@@ -49,6 +49,7 @@ Primary.args = {
     onClick: () => console.log('click!')
 };
 
+//TODO: add trash button
 Reversed.args = {
     icon: faTrashAlt,
     circle: true,
