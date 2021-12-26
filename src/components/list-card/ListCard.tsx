@@ -6,6 +6,7 @@ import {card} from "../../styles/common";
 import {ButtonWrapper} from "../button-wrapper/ButtonWrapper";
 import {Card} from "../card/Card";
 
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 export const styles = (theme: ConsusTheme) => ({

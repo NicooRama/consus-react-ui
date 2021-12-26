@@ -4,6 +4,7 @@ import {ConsusTheme} from "../../styles/theme.interface";
 import {useEffect, useState} from 'react';
 import {PaginationUtils} from "@consus/js-utils";
 
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({});

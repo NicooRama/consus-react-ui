@@ -3,6 +3,7 @@ import {ConsusTheme} from "../../styles/theme.interface";
 import {normalizeDisplay} from "@consus/js-utils";
 import {Button} from "../button/Button";
 
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 const styles = (minWidth: number) => (theme: ConsusTheme) => ({

@@ -4,6 +4,7 @@ import {ToastContainer, toast} from "react-toastify";
 import {Button} from "../button/Button";
 import {toastContainerConfig} from "./toastContainerConfig";
 import {ConsusTheme} from "../../styles/theme.interface";
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 export default {

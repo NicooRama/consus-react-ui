@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import {Link} from "react-router-dom";
 import {ConsusTheme} from "../../styles/theme.interface";
 
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({

@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import "react-datepicker/dist/react-datepicker.css";
 import DatePickerLib from "react-datepicker";
 import {configDatePicker, datePickerCustomOptions} from "./datePickerConfig";
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 configDatePicker();

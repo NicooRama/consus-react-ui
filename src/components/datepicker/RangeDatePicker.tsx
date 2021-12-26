@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import {ConsusTheme} from "../../styles/theme.interface";
 import {DatePicker} from "./DatePicker";
 
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({

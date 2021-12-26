@@ -3,6 +3,7 @@ import {ConsusTheme} from "../../styles/theme.interface";
 import ReactPaginate from "react-paginate";
 import {paginationConfig} from "./pagination.config";
 
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme): any => {

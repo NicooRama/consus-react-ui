@@ -7,6 +7,7 @@ import {ListPaginationBar, ListPaginationBarProps} from "../pagination/ListPagin
 import {useState} from "react";
 
 /** @jsxRuntime classic */
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react";
 

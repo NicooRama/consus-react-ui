@@ -4,6 +4,7 @@ import {Button} from "../button/Button";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import React from "react";
 
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({

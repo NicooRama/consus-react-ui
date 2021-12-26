@@ -5,6 +5,7 @@ import {normalizeDisplay} from "@consus/js-utils";
 import {ConsusTheme} from "../../styles/theme.interface";
 import {ConsusRender} from "../../types";
 
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({

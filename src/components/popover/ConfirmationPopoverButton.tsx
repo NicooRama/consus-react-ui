@@ -7,6 +7,7 @@ import {Button} from "../button/Button";
 import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
 import {SubstractButton} from "../icon-button/SubstractButton";
 
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({

@@ -3,6 +3,7 @@ import {ConsusTheme} from "../../styles/theme.interface";
 import {ReactElement} from "react";
 import { lighten, darken } from "polished";
 
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({

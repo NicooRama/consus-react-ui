@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 import {Card} from "../../card/Card";
@@ -14,7 +15,7 @@ export interface DraggableCardProps {
     onClick?: () => void,
     onWheelClick?: () => void,
     dragId: string,
-}
+}|
 
 export const DraggableCard = ({
                                   onClick = () => {},
