@@ -5,11 +5,10 @@ import {ConsusTheme} from "../../styles/theme.interface";
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({
-    marginTop: theme.spacing.md,
-    marginBottom: theme.spacing.md,
     maxWidth: 1128,
     paddingLeft: theme.spacing.md,
     paddingRight: theme.spacing.md,
+    margin: `${theme.spacing.md}px auto`,
 });
 
 export interface ContainerProps {

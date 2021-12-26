@@ -9,6 +9,7 @@ import {Card} from "../card/Card";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+
 export const styles = (theme: ConsusTheme) => ({
     padding: 0,
     display: 'flex',
@@ -43,13 +44,13 @@ export const ListCard = ({
     return (<Card css={styles}
                   className={`${className} ${!!onClick ? 'clickeable' : ''}`}>
         <ActiveIndicator active={active}/>
-        <ButtonWrapper onClick={handleClick}
-                       className={'card-content'}
-                       inherit>
+        <div onClick={handleClick}
+             className={'card-content'}
+             role={"button"}>
             <div>
                 {children}
             </div>
-        </ButtonWrapper>
+        </div>
     </Card>)
 };
 
