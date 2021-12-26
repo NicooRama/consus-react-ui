@@ -2,7 +2,6 @@ import {testTheme} from "../src/components/test.utils";
 import { addDecorator } from '@storybook/react';
 import { withThemes } from '@react-theming/storybook-addon';
 import {ThemeProvider} from "@emotion/react";
-import {ConsusGlobalStyles} from "../src/components/global-styles/ConsusGlobalStyles";
 
 export const parameters = {
   actions: { argTypesRegex: "^on[A-Z].*" },
@@ -21,7 +20,7 @@ addDecorator(withThemes(ThemeProvider, [testTheme]));
 addDecorator(    (Story) => (
     <div>
       <ThemeProvider theme={testTheme}>
-        <ConsusGlobalStyles />
+        <div />
       </ThemeProvider>
       <Story />
     </div>
