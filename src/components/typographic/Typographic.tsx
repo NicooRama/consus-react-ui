@@ -43,7 +43,7 @@ export const Typographic = ({
                               }: TypographicProps & TypographicSpecifiedProps) => (
     // @ts-ignore
     <Tag css={styles(size, color, variant)}
-         className={`${size} color-${color}`}
+         className={`${size} color-${color} ${className}`}
          {...props}>
         {children}
     </Tag>

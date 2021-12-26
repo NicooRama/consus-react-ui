@@ -6,7 +6,7 @@ import {Spacing, Spacings} from "../../types";
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 const styles = (size: Spacing) => (theme: ConsusTheme) => ({
-    width: `calc(100% - ${theme.spacing[size] * 2}px)`,
+    width: '100%',
     padding: theme.spacing[size],
     border: theme.border,
     borderRadius: theme.inputs.borderRadius,
