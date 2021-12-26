@@ -1,9 +1,10 @@
 import {ThemeProvider} from "@emotion/react";
 import {render} from '@testing-library/react';
-import {ConsusTheme} from "../styles/theme.interface";
+// TODO: por alguna razon rompen los test
+// import {ConsusTheme} from "../styles/theme.interface";
 import React, {Component, ReactElement} from 'react';
 
-export const testTheme: ConsusTheme = {
+export const testTheme: any = {
     colors: {
         strong: "#ff5e00",
         primary: "#ff9500",

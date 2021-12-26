@@ -28,12 +28,12 @@
     "noFallthroughCasesInSwitch": false,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "noEmit": false
+    "noEmit": true
   },
   "include": [
     "./src/**/*.tsx",
     "./src/**/*.ts",
-    "./src/index.ts",
+    "./src/index.ts"
   ],
   "exclude": [
     "node_modules",
@@ -41,6 +41,6 @@
     "./**/*.test.tsx",
     "./**/*.test.ts",
     "./src/components/test.utils.tsx",
-    "./src/components/storybook.utils.ts",
+    "./src/components/storybook.utils.ts"
   ]
 }

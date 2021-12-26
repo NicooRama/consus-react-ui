@@ -2,12 +2,18 @@ import PropTypes from 'prop-types';
 import {normalizeDisplay, StrUtils} from "@consus/js-utils";
 import {ConsusRender, Spacing, MeasureEnum} from "../../types";
 import {ConsusTheme} from "../../styles/theme.interface";
-import {ButtonWrapper} from "../button-wrapper/ButtonWrapper";
+import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
+import {ListPaginationBar, ListPaginationBarProps} from "../pagination/ListPaginationBar";
+import {useState} from "react";
 
 /** @jsxImportSource @emotion/react */
 const styles = (theme: ConsusTheme) => {
     const generatedStyles: any = {
-        ul:{
+        '.list-content': {
+          display: 'grid',
+          gridTemplateColumns: '1fr',
+        },
+        ul: {
             listStyleType: 'none',
             margin: 0,
             padding: 0,
@@ -24,6 +30,9 @@ const styles = (theme: ConsusTheme) => {
     Object.values(MeasureEnum).forEach((spacing) => {
         generatedStyles.ul[`&.${spacing}`] = {
             gridGap: theme.spacing[spacing]
+        };
+        generatedStyles['.list-content'][`&.${spacing}`] = {
+            gridGap: theme.spacing[spacing]
         }
     })
 
@@ -38,6 +47,9 @@ export interface ListProps {
     emptyMessage?: string | (() => string),
     className?: string,
     itemSpacing?: Spacing,
+    paginated?: boolean,
+    loading?: boolean,
+    paginationProps?: ListPaginationBarProps | { pageSize?: number },
 }
 
 //TODO: handlear active item
@@ -48,8 +60,13 @@ export const List = ({
                          render,
                          itemSpacing = 'sm',
                          emptyMessage = "No hay elementos en la lista",
-                         className = ""
-}: ListProps) => {
+                         loading = false,
+                         paginated = false,
+                         className = "",
+                         paginationProps = {},
+                     }: ListProps) => {
+    const [renderedItems, setRenderedItems] = useState(items.slice(0, paginationProps.pageSize || 5));
+
     render = normalizeDisplay(render) as (item: any) => string;
     const emptyMessageRender = (StrUtils.isString(emptyMessage) ? () => emptyMessage : emptyMessage) as () => string;
 
@@ -57,22 +74,31 @@ export const List = ({
         return (render as (item: any, active: boolean) => string)(item, activeItem === item)
     }
 
-    return (<div css={styles} className={className}>
-        {
-            items.length > 0 ? <ul className={itemSpacing}>
-                {items.map((item, i) => (
-                    <li key={i}>
-                        {
-                            !!onClick ? <div role={'button'} onClick={() => onClick(item)} className={'button-wrapper'}>
-                                    {renderItem(item)}
-                                </div> :
-                                renderItem(item)
-                        }
-                    </li>
-                ))}
-            </ul>: (emptyMessageRender)()
-        }
+    const changeItems = (newItems: any[]) => setRenderedItems(newItems);
 
+    return (<div css={styles} className={className}>
+        <LoaderWrapper loading={loading} center={true}>
+            {
+                renderedItems.length > 0 ? <div className={`list-content ${itemSpacing}`}>
+                    <ul className={itemSpacing}>
+                        {renderedItems.map((item, i) => (
+                            <li key={i}>
+                                {
+                                    !!onClick ?
+                                        <div role={'button'} onClick={() => onClick(item)} className={'button-wrapper'}>
+                                            {renderItem(item)}
+                                        </div> :
+                                        renderItem(item)
+                                }
+                            </li>
+                        ))}
+                    </ul>
+                    {
+                        paginated && <ListPaginationBar items={items} onPageChange={changeItems} {...paginationProps}/>
+                    }
+                </div> : (emptyMessageRender)()
+            }
+        </LoaderWrapper>
     </div>)
 };
 
@@ -84,4 +110,7 @@ List.propTypes = {
     emptyMessage: PropTypes.oneOfType([PropTypes.func, PropTypes.string]),
     itemSpacing: PropTypes.oneOf(Object.values(MeasureEnum)),
     className: PropTypes.string,
+    loading: PropTypes.bool,
+    paginated: PropTypes.bool,
+    paginationProps: PropTypes.object,
 };
