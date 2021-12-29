@@ -14,6 +14,7 @@ const styles = (theme: ConsusTheme): any => {
         border: theme.border,
         borderRadius: theme.borderRadius,
         padding: theme.spacing.md,
+        height: 'fit-content',
     }
 };
 

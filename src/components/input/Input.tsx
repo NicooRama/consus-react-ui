@@ -9,6 +9,7 @@ const styles = (size: Spacing) => (theme: ConsusTheme) => ({
     width: '100%',
     padding: theme.spacing[size],
     border: theme.border,
+    borderColor: theme.colors.inputs.border,
     borderRadius: theme.inputs.borderRadius,
     lineHeight: 0,
 });

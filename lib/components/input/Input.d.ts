@@ -11,7 +11,7 @@ export interface InputProps {
     [props: string]: any;
 }
 export declare const Input: {
-    ({ className, onFocus, onChange, onTextChange, selectOnFocus, size, tag: Tag, ...props }: InputProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ className, onFocus, onChange, onTextChange, selectOnFocus, size, tag: Tag, inputRef, ...props }: InputProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         selectOnFocus: PropTypes.Requireable<boolean>;
         size: PropTypes.Requireable<string>;

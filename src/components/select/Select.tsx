@@ -9,6 +9,9 @@ import {faChevronDown} from "@fortawesome/free-solid-svg-icons";
 import {ConsusTheme} from "../../styles/theme.interface";
 import {ConsusRender} from "../../types";
 
+// fix
+const minHeight = 19;
+
 const styles: any = (theme: ConsusTheme) => {
     const baseStyles = {
         border: `solid 1px ${theme.colors.inputs.border}`,
@@ -64,7 +67,7 @@ const styles: any = (theme: ConsusTheme) => {
             width: '-moz-available',
         },
         '.content': {
-            lineHeight: '22px',
+            lineHeight: `${minHeight}px`,
             '.placeholder': {
                 color: theme.colors.inputs.placeholder,
                 lineHeight: 'normal',
@@ -76,11 +79,11 @@ const styles: any = (theme: ConsusTheme) => {
         '.select': {
             ...baseStyles,
             boxSizing: 'content-box',
-            padding: `${theme.spacing.xs}px ${theme.spacing.sm}px`,
+            padding: theme.spacing.sm,
             paddingRight: 35,
             fontSize: theme.typographic.body.lg,
             display: 'block',
-            minHeight: 22,
+            minHeight: minHeight,
 
             '&.focus': {
                 borderColor: theme.colors.primary,
