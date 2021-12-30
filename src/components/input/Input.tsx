@@ -5,6 +5,7 @@ import {Spacing, Spacings} from "../../types";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+
 const styles = (size: Spacing) => (theme: ConsusTheme) => ({
     width: '100%',
     padding: theme.spacing[size],

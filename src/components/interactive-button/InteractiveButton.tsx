@@ -23,6 +23,10 @@ const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
         fill: theme.colors[color],
     },
 
+    "&.active path": {
+        fill: theme.colors[color],
+    },
+
     '&.on-corner': {
         position: "absolute",
         right: "-10px",
@@ -32,6 +36,7 @@ const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
 
 export interface InteractiveButtonProps {
     icon: any,
+    active?: boolean,
     onClick: () => void,
     color?: ThemeColorIndex,
     onCorner?: boolean,
@@ -43,11 +48,12 @@ export const InteractiveButton = ({
                                       onClick,
                                       color = 'primary',
                                       onCorner = false,
+                                      active = false,
                                       className = "",
                                       ...props
                                   }: InteractiveButtonProps) => {
     return (
-        <ButtonWrapper css={styles(color)} className={`${!!onCorner ? 'on-corner' : ''} ${className}`} onClick={onClick}>
+        <ButtonWrapper css={styles(color)} className={`${!!onCorner ? 'on-corner' : ''} ${active ? 'active' : ''} ${className}`} onClick={onClick}>
             <FontAwesomeIcon icon={icon} {...props}/>
         </ButtonWrapper>
     )
@@ -56,6 +62,7 @@ export const InteractiveButton = ({
 InteractiveButton.propTypes = {
     className: PropTypes.string,
     icon: PropTypes.oneOfType([PropTypes.string, PropTypes.object]).isRequired,
+    active: PropTypes.bool,
     onCorner: PropTypes.bool,
     color: PropTypes.string,
     onClick: PropTypes.func.isRequired,
