@@ -9,6 +9,7 @@ import {ConsusRender} from "../../types";
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({
+    display: 'flex',
     '.checkbox': {
         color: 'black',
         marginRight: 8,
