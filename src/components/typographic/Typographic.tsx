@@ -3,7 +3,8 @@ import {ConsusTheme} from "../../styles/theme.interface";
 import PropTypes from 'prop-types';
 /** @jsxRuntime classic */
 /** @jsx jsx */
-import {jsx} from "@emotion/react"
+import {jsx} from "@emotion/react";
+
 type TextColor = 'fade' | 'solid';
 enum TextColorEnum {
     "fade"= "fade",
