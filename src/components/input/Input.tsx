@@ -7,6 +7,7 @@ import {Spacing, Spacings} from "../../types";
 import {jsx} from "@emotion/react"
 
 const styles = (size: Spacing) => (theme: ConsusTheme) => ({
+    maxWidth: "-webkit-fill-available",
     width: '100%',
     padding: theme.spacing[size],
     border: theme.border,
