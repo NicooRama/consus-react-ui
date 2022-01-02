@@ -42,4 +42,5 @@ export { Tag } from './components/tag/Tag';
 export { Body } from './components/typographic/body/Body';
 export { Subtitle } from './components/typographic/subtitle/Subtitle';
 export { Title } from './components/typographic/title/Title';
+export { Typeahead } from './components/input/typeahead/Typeahead';
 export type { ConsusTheme } from './styles/theme.interface';

@@ -1,0 +1,81 @@
+import PropTypes from 'prop-types';
+import {ConsusTheme} from "../../styles/theme.interface";
+
+/** @jsxImportSource @emotion/react */
+
+const styles = (theme: ConsusTheme): any => ({
+    '.radio': {
+        fontSize: theme.font.size.sm,
+        display: 'flex',
+        alignItems: 'center',
+        position: 'relative',
+
+        // '&.disabled .box': {
+        //     border: `0px `,
+        //     backgroundColor: colors.gray.lightest,
+        // },
+
+        '.box': {
+            borderRadius: 999,
+            boxShadow: `0 0 0 1px ${theme.colors.inputs.border}`,
+            border: `2px solid white`,
+            position: 'relative',
+            width: theme.font.size.sm,
+            height: theme.font.size.sm,
+            backgroundColor: 'white',
+            marginRight: 10,
+        },
+
+        '&.checked .box': {
+            backgroundColor: theme.colors.primary,
+        },
+        '.icon': {
+            borderRadius: 0.5,
+            position: 'absolute',
+            left: 0,
+            top: 0,
+            width: theme.font.size.sm - 4,
+            height: theme.font.size.sm - 4,
+            cursor: 'pointer',
+            path: {
+                fill: theme.colors.primary,
+            },
+        },
+        '&.disabled .icon': {
+            cursor: 'default',
+            path: {
+                fill: theme.colors.primary,
+            },
+        },
+    }
+});
+
+export interface RadioButtonProps {
+    children?: any,
+    checked?: boolean,
+    onCheck: () => void;
+    className?: string;
+}
+
+export const RadioButton = ({children, checked, onCheck, className = ""}: RadioButtonProps) => {
+    return (<div css={styles} className={className}>
+        <div className={`radio ${className} ${checked ? 'checked' : ''}`}>
+            <div className="box">
+                <div
+                    className="icon"
+                    onClick={onCheck}
+                    role="button"
+                >
+                </div>
+            </div>
+            {children}
+        </div>
+    </div>)
+};
+
+RadioButton.propTypes = {
+    children: PropTypes.node,
+    checked: PropTypes.bool.isRequired,
+    onCheck: PropTypes.func.isRequired,
+    className: PropTypes.string,
+};
