@@ -1,0 +1,112 @@
+import PropTypes from 'prop-types';
+import {ConsusTheme} from "../../../styles/theme.interface";
+import {Typeahead as ReactTypeahead} from 'react-bootstrap-typeahead';
+import {TypeaheadProps as ReactTypeaheadProps} from "react-bootstrap-typeahead/types/types";
+import {typeaheadStyles} from "./typeahead.styles";
+import 'react-bootstrap-typeahead/css/Typeahead.css';
+
+/** @jsxRuntime classic */
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
+import {inputStyles} from "../input.styles";
+import {Spacing} from "../../../types";
+import {optionsStyles, optionStyles} from "../../select/optionsStyles";
+import {opacify} from "polished";
+
+const styles = (size: Spacing) => (theme: ConsusTheme) => {
+    const defaultStyles = inputStyles(size)(theme);
+
+    const defaultOptionsStyles = optionsStyles(theme);
+
+    const defaultOptionStyles = optionStyles(theme) as any;
+
+    defaultOptionStyles.width = undefined;
+
+    return {
+        input: {
+            ...defaultStyles,
+        },
+
+        '.rbt-input-multi': {
+            ...defaultStyles,
+
+            input: {
+                height: theme.spacing[size] * 2,
+            },
+
+            '.rbt-input-main': {
+                margin: 0,
+            },
+
+            '.rbt-close': {
+                padding: 0,
+                backgroundColor: 'transparent',
+                border: 0,
+                paddingRight: 7,
+                cursor: 'pointer',
+            },
+
+            '.rbt-token': {
+                backgroundColor: opacify(0.5, theme.colors.primary),
+                color: theme.colors.typographic.solid,
+            },
+
+            '.rbt-token-active': {
+                backgroundColor: theme.colors.strong,
+            }
+        },
+
+        '.rbt-menu': {
+            ...defaultOptionsStyles,
+
+            a: {
+                ...defaultOptionStyles,
+                backgroundColor: 'transparent',
+                display: 'block',
+                textDecoration: 'none',
+                color: theme.colors.typographic.solid,
+                cursor: 'pointer',
+
+                '.rbt-highlight-text': {
+                    backgroundColor: 'transparent',
+                },
+
+                '&.active': {
+                    backgroundColor: theme.colors.primary,
+                }
+            }
+        },
+        'span.sr-only.visually-hidden': {
+            display: 'none'
+        },
+        'div.rbt-aux > button': {
+            fontSize: theme.font.size.lg,
+            padding: 0,
+            border: 'none',
+            background: 'transparent',
+            cursor: 'pointer',
+        }
+    }
+}
+
+export interface TypeaheadProps {
+    size?: Spacing,
+}
+
+export const Typeahead = ({
+                              size = 'sm',
+                              options,
+                              ...props
+                          }: TypeaheadProps & ReactTypeaheadProps) => {
+    return (<ReactTypeahead
+        css={styles(size)}
+        isLoading={false}
+        emptyLabel="No hay opciones"
+        clearButton={true}
+        options={options}
+        {...props}    />)
+};
+
+Typeahead.propTypes = {
+    className: PropTypes.string,
+};

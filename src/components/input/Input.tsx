@@ -5,16 +5,14 @@ import {Spacing, Spacings} from "../../types";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+import {inputStyles} from "./input.styles";
 
-const styles = (size: Spacing) => (theme: ConsusTheme) => ({
-    maxWidth: "-webkit-fill-available",
-    width: '100%',
-    padding: theme.spacing[size],
-    border: theme.border,
-    borderColor: theme.colors.inputs.border,
-    borderRadius: theme.inputs.borderRadius,
-    lineHeight: 0,
-});
+const styles = (size: Spacing) => (theme: ConsusTheme) => {
+    const defaultStyles = inputStyles(size)(theme);
+    return {
+        ...defaultStyles,
+    }
+};
 
 export interface InputProps {
     className?: string;

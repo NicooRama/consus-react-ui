@@ -6,11 +6,14 @@ import {datePickerGlobalStyles} from "../datepicker/datePickerGlobalStyles";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+import {typeaheadStyles} from "../input/typeahead/typeahead.styles";
+
 export const ConsusGlobalStyles = () => {
     return (<div>
         <Global styles={toastGlobals}/>
         <Global styles={scrollbarStyles}/>
         <Global styles={datePickerGlobalStyles}/>
+        <Global styles={typeaheadStyles}/>
     </div>)
 };
 
