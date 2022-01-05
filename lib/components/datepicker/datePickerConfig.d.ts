@@ -6,7 +6,6 @@ export declare const datePickerCustomOptions: {
     timeCaption: string;
     fixedHeight: boolean;
     timeFormat: string;
-    className: string;
     popperContainer: ({ children }: {
         children: any;
     }) => import("@emotion/react/jsx-runtime").JSX.Element;

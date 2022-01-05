@@ -1,24 +1,43 @@
 import PropTypes from 'prop-types';
 import { ReactElement } from 'react';
 import {Loader} from "../loader/Loader";
+/** @jsxRuntime classic */
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
+import {ConsusTheme} from "../../styles/theme.interface";
 
 export interface LoaderWrapperProps {
     loading: boolean,
     size?: number,
     center?: boolean,
+    centerLoader?: boolean,
+    centerWrapper?: boolean,
     className?: string,
     children: ReactElement | string;
 }
+
+const styles = (theme: ConsusTheme) => ({
+    '&.center': {
+        margin: '0 auto'
+    }
+});
 
 export const LoaderWrapper = ({
                                   loading,
                                   children,
                                   size = 36,
                                   center=false,
+                                  centerLoader=false,
+                                  centerWrapper=false,
                                   className = ""}: LoaderWrapperProps) => {
-    return (<div className={className}>
+    if(center){
+        centerLoader = true;
+        centerWrapper = true;
+    }
+
+    return (<div css={styles} className={`${centerWrapper ? 'center' : ''} ${className}`}>
         {
-            loading ? <Loader size={size} center={center}/> : children
+            loading ? <Loader size={size} center={centerLoader}/> : children
         }
     </div>)
 };
