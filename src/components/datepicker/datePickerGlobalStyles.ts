@@ -25,6 +25,17 @@ export const datePickerGlobalStyles = (theme: ConsusTheme): any => {
         '.react-datepicker': {
             borderColor: colors.border,
         },
+
+        '.react-datepicker-wrapper > div > input': {
+            maxWidth: "-webkit-fill-available",
+            width: '100%',
+            padding: theme.spacing.sm,
+            border: theme.border,
+            borderColor: theme.colors.inputs.border,
+            borderRadius: theme.inputs.borderRadius,
+            lineHeight: 0,
+        },
+
         '.react-datepicker__header': {
             borderColor: colors.border,
             backgroundColor: colors.inputs.disabled,

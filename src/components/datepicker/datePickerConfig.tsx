@@ -25,6 +25,5 @@ export const datePickerCustomOptions = {
     timeCaption: "Hora",
     fixedHeight: true,
     timeFormat: "HH:mm",
-    className: "form-control",
     popperContainer: CalendarContainer
 };
