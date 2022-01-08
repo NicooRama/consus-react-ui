@@ -80,7 +80,7 @@ const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
 });
 
 export interface IconButtonProps {
-    onClick: () => void;
+    onClick: (e?: any) => void;
     icon: any,
     color?: ThemeColorIndex,
     variant?: 'normal' | 'reversed'
