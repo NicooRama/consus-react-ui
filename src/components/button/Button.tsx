@@ -1,4 +1,4 @@
-import React, {ReactElement} from 'react';
+import React, {MouseEventHandler, ReactElement} from 'react';
 import PropTypes from 'prop-types';
 import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
 import {lighten, darken, saturate, desaturate, adjustHue} from "polished";
@@ -30,7 +30,7 @@ const styles = (color: ThemeColorIndex) => (theme: ConsusTheme) => {
 };
 
 export interface ButtonProps {
-    onClick: () => void;
+    onClick: (e?: any) => void;
     children: ReactElement | string | boolean | ReactElement[];
     active?: boolean,
     className?: string,

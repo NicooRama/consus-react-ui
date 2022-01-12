@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { ThemeColorIndex } from "../../styles/theme.interface";
 export interface IconButtonProps {
-    onClick: () => void;
+    onClick: (e?: any) => void;
     icon: any;
     color?: ThemeColorIndex;
     variant?: 'normal' | 'reversed';

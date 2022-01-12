@@ -88,14 +88,16 @@ export const Checkbox = ({
         setChecked(checked);
     }, [checked]);
 
-    const toggleCheck = () => {
+    const toggleCheck = (e: any) => {
+        e.stopPropagation();
+        e.preventDefault();
         if (!disabled) {
             onChange(!checkedState);
             setChecked(!checkedState);
         }
     };
 
-    const toggleLabel = handleLabelClick ? toggleCheck : () => {};
+    const toggleLabel = handleLabelClick ? toggleCheck : (e: any) => {};
 
     return (
         <div
