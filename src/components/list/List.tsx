@@ -4,7 +4,7 @@ import {ConsusRender, Spacing, MeasureEnum} from "../../types";
 import {ConsusTheme} from "../../styles/theme.interface";
 import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
 import {ListPaginationBar, ListPaginationBarProps} from "../pagination/ListPaginationBar";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 
 /** @jsxImportSource @emotion/react */
 
@@ -68,6 +68,10 @@ export const List = ({
                          paginationProps = {},
                      }: ListProps) => {
     const [renderedItems, setRenderedItems] = useState(paginated ? items.slice(0, paginationProps.pageSize || 5) : items);
+
+    useEffect(() => {
+        setRenderedItems(paginated ? items.slice(0, paginationProps.pageSize || 5) : items);
+    }, [items])
 
     render = normalizeDisplay(render) as (item: any) => string;
     const emptyMessageRender = (StrUtils.isString(emptyMessage) ? () => emptyMessage : emptyMessage) as () => string;

@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "outDir": "./lib",
+//    "module": "commonjs",
     "module": "commonjs",
     "target": "es5",
     "lib": [
@@ -29,6 +30,7 @@
     "noFallthroughCasesInSwitch": false,
     "resolveJsonModule": true,
     "isolatedModules": true,
+//    "noEmit": false
     "noEmit": false
   },
   "include": [
