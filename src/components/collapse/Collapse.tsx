@@ -4,7 +4,6 @@ import {ReactElement} from "react";
 import {Collapse as ReactCollapse} from 'react-collapse';
 import {useState} from 'react';
 import {StrUtils} from "@consus/js-utils";
-import {ButtonWrapper} from "../button-wrapper/ButtonWrapper";
 import {Subtitle} from '../typographic/subtitle/Subtitle';
 
 /** @jsxRuntime classic */
@@ -29,13 +28,13 @@ export const Collapse = ({
 
     return (<div css={styles} className={className}>
         {
-            <ButtonWrapper className={`collapse-title ${isOpened ? 'opened' : 'closed'}`} onClick={() => setOpened(!isOpened)}>
+            <div className={`collapse-title ${isOpened ? 'opened' : 'closed'}`} role={'button'} onClick={() => setOpened(!isOpened)}>
                 {
                     StrUtils.isString(Title) ? <Subtitle>
                         {Title}
                     </Subtitle> : <Title/>
                 }
-            </ButtonWrapper>
+            </div>
         }
         <ReactCollapse isOpened={isOpened}>
             {children}
