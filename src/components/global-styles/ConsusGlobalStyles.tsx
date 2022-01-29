@@ -16,7 +16,3 @@ export const ConsusGlobalStyles = () => {
         <Global styles={typeaheadStyles}/>
     </div>)
 };
-
-ConsusGlobalStyles.propTypes = {
-    className: PropTypes.string,
-};
