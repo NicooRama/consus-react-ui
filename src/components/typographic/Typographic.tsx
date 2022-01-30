@@ -23,6 +23,7 @@ export interface TypographicProps {
     color?: TextColor,
     className?: string;
     children: string;
+    [props: string]: any;
 }
 
 const styles = (size: Size, color: TextColor, variant: TextVariant) => (theme: ConsusTheme) => {

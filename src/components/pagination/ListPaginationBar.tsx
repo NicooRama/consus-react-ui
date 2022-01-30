@@ -16,6 +16,7 @@ export interface ListPaginationBarProps {
     pageSize?: number,
     className?: string,
     hideNavigators?: boolean,
+    [props: string]: any;
 }
 
 export const ListPaginationBar = ({

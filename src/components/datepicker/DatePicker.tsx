@@ -17,6 +17,7 @@ export interface DatePickerProps {
     selectsStart?: boolean,
     selectsEnd?: boolean,
     className?: string,
+    [props: string]: any;
 }
 
 export const DatePicker = ({

@@ -18,6 +18,7 @@ export interface RangeDatePickerProps {
     onStartChange: (date: Date) => void,
     onEndChange: (date: Date) => void,
     className?: string,
+    [props: string]: any;
 }
 
 export const RangeDatePicker = ({

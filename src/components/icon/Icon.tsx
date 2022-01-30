@@ -11,6 +11,7 @@ export interface IconProps {
     height?: number;
     title?: string;
     color?: string;
+    [props: string]: any;
 }
 
 const styles = (color?: string) => (

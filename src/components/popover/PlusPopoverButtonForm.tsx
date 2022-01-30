@@ -10,6 +10,7 @@ export interface PlusPopoverButtonFormProps {
     initialOpen?: boolean,
     onClick: () => void,
     className?: string,
+    [props: string]: any;
 }
 
 export const PlusPopoverButtonForm = ({

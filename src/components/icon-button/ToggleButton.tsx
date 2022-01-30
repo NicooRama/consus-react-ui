@@ -8,6 +8,7 @@ export interface ToggleButtonProps {
     onClick: () => void,
     className?: string,
     children?: any,
+    [props: string]: any;
 }
 
 export const ToggleButton = ({

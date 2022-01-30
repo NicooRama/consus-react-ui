@@ -41,6 +41,7 @@ export interface InteractiveButtonProps {
     color?: ThemeColorIndex,
     onCorner?: boolean,
     className?: string,
+    [props: string]: any;
 }
 
 export const InteractiveButton = ({

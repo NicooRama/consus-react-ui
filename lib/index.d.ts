@@ -45,4 +45,5 @@ export { Title } from './components/typographic/title/Title';
 export { Typeahead } from './components/input/typeahead/Typeahead';
 export { RadioButton } from "./components/radio-button/RadioButton";
 export { RadioButtonGroup } from "./components/radio-button-group/RadioButtonGroup";
+export { toastContainerConfig } from "./components/toast";
 export type { ConsusTheme } from './styles/theme.interface';

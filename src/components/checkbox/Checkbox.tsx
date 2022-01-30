@@ -70,6 +70,7 @@ export interface CheckboxProps {
     className?: string;
     handleLabelClick?: boolean,
     iconProps?: any,
+    [props: string]: any;
 }
 
 export const Checkbox = ({

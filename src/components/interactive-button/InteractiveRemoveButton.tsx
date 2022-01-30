@@ -5,6 +5,7 @@ import {faTimesCircle} from "@fortawesome/free-regular-svg-icons";
 export interface InteractiveRemoveButtonProps {
     onClick: () => void,
     className?: string,
+    [props: string]: any;
 }
 
 export const InteractiveRemoveButton = ({

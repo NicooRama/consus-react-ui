@@ -38,6 +38,7 @@ export interface ConfirmationPopoverButtonProps {
     onClick: () => void,
     children?: ({onClick}: { onClick: () => void }) => any,
     className?: string,
+    [props: string]: any;
 }
 
 export const ConfirmationPopoverButton = ({

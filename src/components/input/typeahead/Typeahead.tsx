@@ -91,6 +91,7 @@ const styles = (size: Spacing) => (theme: ConsusTheme) => {
 
 export interface TypeaheadProps {
     size?: Spacing,
+    [props: string]: any;
 }
 
 export const Typeahead = ({

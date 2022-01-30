@@ -35,6 +35,7 @@ export interface ButtonProps {
     active?: boolean,
     className?: string,
     color?: ThemeColorIndex,
+    [props: string]: any,
 }
 
 export const Button = ({

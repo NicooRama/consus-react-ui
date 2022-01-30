@@ -42,6 +42,7 @@ export interface TagProps {
     className?: string;
     active?: boolean;
     onClick: (...params: any) => void;
+    [props: string]: any;
 }
 
 export const Tag = ({
