@@ -11,6 +11,7 @@ export interface ConfirmationPopoverButtonProps {
         onClick: () => void;
     }) => any;
     className?: string;
+    [props: string]: any;
 }
 export declare const ConfirmationPopoverButton: {
     ({ header, message, initialIsOpen, className, onAccept, onCancel, positions, children, ...props }: ConfirmationPopoverButtonProps): import("@emotion/react/jsx-runtime").JSX.Element;

@@ -10,6 +10,7 @@ export interface DatePickerProps {
     selectsStart?: boolean;
     selectsEnd?: boolean;
     className?: string;
+    [props: string]: any;
 }
 export declare const DatePicker: {
     ({ className, onChange, inline, ...props }: DatePickerProps): import("@emotion/react/jsx-runtime").JSX.Element;

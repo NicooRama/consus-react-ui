@@ -9,6 +9,7 @@ export interface IconProps {
     height?: number;
     title?: string;
     color?: string;
+    [props: string]: any;
 }
 export declare const Icon: {
     ({ icon, className, width, height, title, color, ...props }: IconProps): import("@emotion/react/jsx-runtime").JSX.Element;

@@ -8,6 +8,7 @@ export interface CheckboxProps {
     className?: string;
     handleLabelClick?: boolean;
     iconProps?: any;
+    [props: string]: any;
 }
 export declare const Checkbox: {
     ({ checked, disabled, children, onChange, className, handleLabelClick, iconProps, ...props }: CheckboxProps): import("@emotion/react/jsx-runtime").JSX.Element;

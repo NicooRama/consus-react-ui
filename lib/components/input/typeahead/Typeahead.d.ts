@@ -4,6 +4,7 @@ import 'react-bootstrap-typeahead/css/Typeahead.css';
 import { Spacing } from "../../../types";
 export interface TypeaheadProps {
     size?: Spacing;
+    [props: string]: any;
 }
 export declare const Typeahead: {
     ({ size, options, ...props }: TypeaheadProps & ReactTypeaheadProps): import("@emotion/react/jsx-runtime").JSX.Element;

@@ -15,6 +15,7 @@ export interface TypographicProps {
     color?: TextColor;
     className?: string;
     children: string;
+    [props: string]: any;
 }
 export declare const Typographic: ({ tag: Tag, size, color, variant, children, className, ...props }: TypographicProps & TypographicSpecifiedProps) => import("@emotion/react/jsx-runtime").JSX.Element;
 export declare const TypographicPropTypes: {

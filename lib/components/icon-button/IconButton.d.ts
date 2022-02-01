@@ -10,6 +10,7 @@ export interface IconButtonProps {
     children?: any;
     className?: string;
     iconClass?: string;
+    [props: string]: any;
 }
 export interface CustomIconButtonProps extends Omit<IconButtonProps, 'icon'> {
 }

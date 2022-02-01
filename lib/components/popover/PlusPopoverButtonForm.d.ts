@@ -8,6 +8,7 @@ export interface PlusPopoverButtonFormProps {
     initialOpen?: boolean;
     onClick: () => void;
     className?: string;
+    [props: string]: any;
 }
 export declare const PlusPopoverButtonForm: {
     ({ header, children, initialOpen, className, positions, ...props }: PlusPopoverButtonFormProps): import("@emotion/react/jsx-runtime").JSX.Element;

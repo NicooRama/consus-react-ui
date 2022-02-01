@@ -7,6 +7,7 @@ export interface InteractiveButtonProps {
     color?: ThemeColorIndex;
     onCorner?: boolean;
     className?: string;
+    [props: string]: any;
 }
 export declare const InteractiveButton: {
     ({ icon, onClick, color, onCorner, active, className, ...props }: InteractiveButtonProps): import("@emotion/react/jsx-runtime").JSX.Element;

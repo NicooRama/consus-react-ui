@@ -5,6 +5,7 @@ export interface TagProps {
     className?: string;
     active?: boolean;
     onClick: (...params: any) => void;
+    [props: string]: any;
 }
 export declare const Tag: {
     ({ children, className, active, onClick, ...props }: TagProps): import("@emotion/react/jsx-runtime").JSX.Element;
