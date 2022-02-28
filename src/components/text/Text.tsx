@@ -43,7 +43,7 @@ export const Text = ({
                             }: TextProps) => (
     // @ts-ignore
     <Tag css={styles(size, weight, color)}
-         className={`${size} color-${color} ${className}`}
+         className={className}
          {...props}>
         {children}
     </Tag>

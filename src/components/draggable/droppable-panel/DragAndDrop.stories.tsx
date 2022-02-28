@@ -10,7 +10,7 @@ import {DraggableCard} from "../draggable-card/DraggableCard";
 import {Card} from "../../card/Card";
 import {ConsusTheme} from "../../../styles/theme.interface";
 import {Button} from "../../button/Button";
-import { Subtitle } from '../../typographic/subtitle/Subtitle';
+import {Text} from "../../text/Text";
 
 export default {
     title: 'DragAndDrop',
@@ -74,7 +74,7 @@ const Template: ComponentStory<typeof DroppablePanel> = (args: DroppablePanelPro
         <DroppablePanel {...parseArgs(args)} onDrop={onDrop} className={'panel droppable-panel'}>
             {
                 titlesDropped.length > 0 ? titlesDropped.map((titleDropped, i) => <Card className={'card'} key={i}>{titleDropped}</Card>) : (
-                    <Subtitle className={'drop-here-text'} color={'fade'}>Drop here</Subtitle>
+                    <Text size={'md'} weight={'semiBold'} className={'drop-here-text'} color={'fade'}>Drop here</Text>
                 )
             }
         </DroppablePanel>

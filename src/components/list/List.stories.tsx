@@ -30,6 +30,7 @@ export const Strings = Template.bind({});
 export const Objects = Template.bind({});
 export const Paginated = Template.bind({});
 export const Cards = CardTemplate.bind({});
+export const PaginatedCards = CardTemplate.bind({});
 
 const objectItems = [
     {
@@ -95,6 +96,11 @@ Objects.args = {
 
 Cards.args = {
     items: objectItems,
+};
+
+PaginatedCards.args = {
+    items: objectItems,
+    paginated: true,
 };
 
 Paginated.args = {

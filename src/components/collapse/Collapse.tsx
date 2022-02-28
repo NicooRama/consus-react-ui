@@ -4,7 +4,7 @@ import {ReactElement} from "react";
 import {Collapse as ReactCollapse} from 'react-collapse';
 import {useState} from 'react';
 import {StrUtils} from "@consus/js-utils";
-import {Text} from "../typographic/Text";
+import {Text} from "../text/Text";
 
 /** @jsxRuntime classic */
 /** @jsx jsx */

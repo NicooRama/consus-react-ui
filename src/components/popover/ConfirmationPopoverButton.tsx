@@ -4,7 +4,7 @@ import {useState} from "react";
 import {ConsusTheme} from "../../styles/theme.interface";
 import {Button} from "../button/Button";
 import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
-import {Text} from "../typographic/Text";
+import {Text} from "../text/Text";
 
 /** @jsxRuntime classic */
 /** @jsx jsx */

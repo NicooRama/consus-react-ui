@@ -5,9 +5,9 @@ import {ComponentStory, ComponentMeta} from '@storybook/react';
 import {PlusPopoverButtonForm, PlusPopoverButtonFormProps} from './PlusPopoverButtonForm';
 import {parseArgs} from "../storybook.utils";
 import {popoverStoriesStyles} from "./popoverStories.styles";
-import {Body} from '../typographic/body/Body';
 import {Input} from "../input/Input";
 import {Button} from "../button/Button";
+import {Text} from "../text/Text";
 
 export default {
     title: 'PlusPopoverButtonForm',
@@ -21,7 +21,7 @@ const Template: ComponentStory<typeof PlusPopoverButtonForm> = (args: PlusPopove
                 {
                     ({closeModal}) => (
                         <div style={{display: 'grid', gridGap: 8}}>
-                            <Body>Valor</Body>
+                            <Text size={'xs'}>Valor</Text>
                             <Input size={'xs'}/>
                             <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gridGap: 8}}>
                                 <Button onClick={closeModal}>Ok</Button>

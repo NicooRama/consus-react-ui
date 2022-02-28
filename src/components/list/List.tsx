@@ -71,7 +71,8 @@ export const List = ({
 
     useEffect(() => {
         setRenderedItems(paginated ? items.slice(0, paginationProps.pageSize || 5) : items);
-    }, [items])
+        console.log('Entre en effect');
+    }, [items, paginationProps.pageSize])
 
     render = normalizeDisplay(render) as (item: any) => string;
     const emptyMessageRender = (StrUtils.isString(emptyMessage) ? () => emptyMessage : emptyMessage) as () => string;
