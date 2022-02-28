@@ -4,7 +4,7 @@ import {ReactElement} from "react";
 import {Collapse as ReactCollapse} from 'react-collapse';
 import {useState} from 'react';
 import {StrUtils} from "@consus/js-utils";
-import {Subtitle} from '../typographic/subtitle/Subtitle';
+import {Text} from "../typographic/Text";
 
 /** @jsxRuntime classic */
 /** @jsx jsx */
@@ -30,9 +30,9 @@ export const Collapse = ({
         {
             <div className={`collapse-title ${isOpened ? 'opened' : 'closed'}`} role={'button'} onClick={() => setOpened(!isOpened)}>
                 {
-                    StrUtils.isString(Title) ? <Subtitle>
-                        {Title}
-                    </Subtitle> : <Title/>
+                    StrUtils.isString(Title) ? <Text size={'md'}>
+                        {Title as any}
+                    </Text> : <Title/>
                 }
             </div>
         }

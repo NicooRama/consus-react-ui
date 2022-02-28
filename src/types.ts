@@ -22,7 +22,7 @@ export enum WeightEnum {
 }
 
 export type Spacing = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
-export type Size = 'xs' | 'sm' | 'md' | 'lg';
+export type Size = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
 export type Weight = 'bold' | 'semiBold' | 'regular' | 'light';
 
 export const Sizes = ['xs', 'sm', 'md', 'lg'];

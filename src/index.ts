@@ -59,10 +59,7 @@ export {Select} from './components/select/Select';
 
 export {Tag} from './components/tag/Tag';
 
-export {Body} from './components/typographic/body/Body';
-export {Subtitle} from './components/typographic/subtitle/Subtitle';
-export {Title} from './components/typographic/title/Title';
-
+export {Text} from './components/typographic/Text';
 export {Typeahead} from './components/input/typeahead/Typeahead';
 export {RadioButton} from "./components/radio-button/RadioButton";
 export {RadioButtonGroup} from "./components/radio-button-group/RadioButtonGroup";

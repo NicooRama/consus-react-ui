@@ -43,6 +43,7 @@
     "build:esm": "npm run clean && tsc",
     "build:cjs": "npm run clean && tsc --module commonjs --outDir lib",
     "test": "react-scripts test",
+    "test:coverage": "react-scripts test --coverage",
     "eject": "react-scripts eject",
     "storybook": "start-storybook -p 6006 -s public",
     "build-storybook": "build-storybook -s public",

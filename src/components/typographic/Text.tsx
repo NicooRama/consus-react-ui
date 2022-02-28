@@ -12,14 +12,8 @@ enum TextColorEnum {
     "solid" = "solid",
 };
 
-type TextVariant = 'body' | 'subtitle' | 'title';
-
-interface TypographicSpecifiedProps {
-    tag: "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "div",
-    variant: TextVariant,
-}
-
-export interface TypographicProps {
+export interface TextProps {
+    tag?: "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "div",
     size?: Size,
     weight?: Weight,
     color?: TextColor,
@@ -46,7 +40,7 @@ export const Text = ({
                                 children,
                                 className,
                                 ...props
-                            }: TypographicProps & TypographicSpecifiedProps) => (
+                            }: TextProps) => (
     // @ts-ignore
     <Tag css={styles(size, weight, color, variant)}
          className={`${size} color-${color} ${className}`}

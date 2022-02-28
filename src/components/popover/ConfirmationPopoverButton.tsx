@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 import {Popover} from "./Popover";
 import {useState} from "react";
-import {Body} from '../typographic/body/Body';
 import {ConsusTheme} from "../../styles/theme.interface";
 import {Button} from "../button/Button";
 import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
+import {Text} from "../typographic/Text";
 
 /** @jsxRuntime classic */
 /** @jsx jsx */
@@ -75,7 +75,7 @@ export const ConfirmationPopoverButton = ({
 
     const popoverContent = (
         <div className={className} css={styles}>
-            <Body>{message}</Body>
+            <Text size={'xxs'}>{message}</Text>
             <div className={'buttons-panel'}>
                 <LoaderWrapper loading={isAccepting} size={28} center>
                     <Button color={'success'} onClick={handleAccept}>Sí</Button>
