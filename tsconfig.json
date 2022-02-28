@@ -1,8 +1,7 @@
 {
   "compilerOptions": {
     "outDir": "./lib",
-//    "module": "commonjs",
-    "module": "commonjs",
+    "module": "esnext",
     "target": "es5",
     "lib": [
       "es6",
@@ -30,8 +29,7 @@
     "noFallthroughCasesInSwitch": false,
     "resolveJsonModule": true,
     "isolatedModules": true,
-//    "noEmit": false
-    "noEmit": false
+    "noEmit": true
   },
   "include": [
     "./src/**/*.tsx",

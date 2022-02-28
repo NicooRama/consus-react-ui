@@ -61,7 +61,7 @@ export const Input = ({
                  ref={inputRef}
                    onFocus={handleFocus}
                    onChange={handleChange}
-                   className={className} {...props}/>)
+                   className={`${className} fix-firefox`} {...props}/>)
 };
 
 Input.propTypes = {

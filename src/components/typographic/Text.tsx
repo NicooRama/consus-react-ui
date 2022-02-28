@@ -1,4 +1,4 @@
-import {MeasureEnum, Size} from "../../types";
+import {MeasureEnum, Size, Weight, WeightEnum} from "../../types";
 import {ConsusTheme} from "../../styles/theme.interface";
 import PropTypes from 'prop-types';
 /** @jsxRuntime classic */
@@ -6,9 +6,10 @@ import PropTypes from 'prop-types';
 import {jsx} from "@emotion/react";
 
 type TextColor = 'fade' | 'solid';
+
 enum TextColorEnum {
-    "fade"= "fade",
-    "solid"= "solid",
+    "fade" = "fade",
+    "solid" = "solid",
 };
 
 type TextVariant = 'body' | 'subtitle' | 'title';
@@ -20,31 +21,34 @@ interface TypographicSpecifiedProps {
 
 export interface TypographicProps {
     size?: Size,
+    weight?: Weight,
     color?: TextColor,
     className?: string;
     children: string;
+
     [props: string]: any;
 }
 
-const styles = (size: Size, color: TextColor, variant: TextVariant) => (theme: ConsusTheme) => {
+const styles = (size: Size, weight: Weight, color: TextColor) => (theme: ConsusTheme) => {
     return ({
         margin: 0,
-        fontSize: theme.typographic[variant][size],
+        fontSize: theme.font.size[size],
+        fontWeight: theme.font.weight[weight],
         color: theme.colors.typographic[color],
     })
 }
 
-export const Typographic = ({
-                                  tag: Tag,
-                                  size = "sm",
-                                  color = "solid",
-                                  variant,
-                                  children,
-                                  className,
-                                  ...props
-                              }: TypographicProps & TypographicSpecifiedProps) => (
+export const Text = ({
+                                tag: Tag = "p",
+                                size = "sm",
+                                weight = 'regular',
+                                color = "solid",
+                                children,
+                                className,
+                                ...props
+                            }: TypographicProps & TypographicSpecifiedProps) => (
     // @ts-ignore
-    <Tag css={styles(size, color, variant)}
+    <Tag css={styles(size, weight, color, variant)}
          className={`${size} color-${color} ${className}`}
          {...props}>
         {children}
@@ -53,6 +57,7 @@ export const Typographic = ({
 
 export const TypographicPropTypes = {
     size: PropTypes.oneOf(Object.values(MeasureEnum)),
+    weight: PropTypes.oneOf(Object.values(WeightEnum)),
     color: PropTypes.oneOf(Object.values(TextColorEnum)),
     children: PropTypes.string.isRequired,
     className: PropTypes.string,

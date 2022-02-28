@@ -60,7 +60,7 @@ const styles: any = (theme: ConsusTheme) => {
             boxSizing: 'content-box',
             padding: theme.spacing.sm,
             paddingRight: 35,
-            fontSize: theme.typographic.body.lg,
+            fontSize: theme.font.size.sm,
             display: 'block',
             minHeight: minHeight,
 

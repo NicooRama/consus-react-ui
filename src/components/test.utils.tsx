@@ -44,26 +44,13 @@ export const testTheme: any = {
             sm: 16,
             md: 20,
             lg: 24,
-        }
-    },
-    typographic: {
-        body: {
-            xs: 8,
-            sm: 12,
-            md: 14,
-            lg: 16
+            xlg: 28,
         },
-        subtitle: {
-            xs: 16,
-            sm: 18,
-            md: 20,
-            lg: 24
-        },
-        title: {
-            xs: 20,
-            sm: 24,
-            md: 36,
-            lg: 48
+        weight: {
+            bold: 700,
+            semiBold: 500,
+            regular: 400,
+            light: 300,
         }
     },
     boxShadow: `0px 2px 5px #ced4da`,
