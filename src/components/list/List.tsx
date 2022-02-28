@@ -51,7 +51,7 @@ export interface ListProps {
     itemSpacing?: Spacing,
     paginated?: boolean,
     loading?: boolean,
-    paginationProps?: ListPaginationBarProps | { pageSize?: number },
+    paginationProps?: Partial<ListPaginationBarProps>,
 }
 
 //TODO: handlear active item
@@ -68,10 +68,12 @@ export const List = ({
                          paginationProps = {},
                      }: ListProps) => {
     const [renderedItems, setRenderedItems] = useState(paginated ? items.slice(0, paginationProps.pageSize || 5) : items);
+    const [pageNumber, setPageNumber] = useState(paginationProps?.initialPage || 0);
 
+    //TODO: ver por que se esta rerendizando cuando cambia un item
     useEffect(() => {
-        setRenderedItems(paginated ? items.slice(0, paginationProps.pageSize || 5) : items);
-        console.log('Entre en effect');
+        const pageSize = paginationProps.pageSize || 5
+        setRenderedItems(paginated ? items.slice(pageNumber * pageSize, ( pageNumber * pageSize ) + pageSize) : items);
     }, [items, paginationProps.pageSize])
 
     render = normalizeDisplay(render) as (item: any) => string;
@@ -81,7 +83,10 @@ export const List = ({
         return (render as (item: any, active: boolean) => string)(item, activeItem === item)
     }
 
-    const changeItems = (newItems: any[]) => setRenderedItems(newItems);
+    const changeItems = (newItems: any[], newPageNumber: number) => {
+        setPageNumber(newPageNumber);
+        setRenderedItems(newItems)
+    };
 
     return (<div css={styles} className={className}>
         <LoaderWrapper loading={loading} center={true}>

@@ -11,7 +11,7 @@ const styles = (theme: ConsusTheme) => ({});
 
 export interface ListPaginationBarProps {
     items: any[];
-    onPageChange: (items: any) => void,
+    onPageChange: (items: any, pageNumber?: number) => void,
     initialPage?: number,
     pageSize?: number,
     className?: string,
@@ -39,7 +39,7 @@ export const ListPaginationBar = ({
         const [itemsOfPage, pageSelected] = PaginationUtils.pageState(pageNumber, pageSize, items) as any;
         setActualPageNumber(pageSelected);
         console.log('Cambie pagina', pageSelected, itemsOfPage);
-        onPageChange(itemsOfPage);
+        onPageChange(itemsOfPage, pageNumber);
     };
 
     const changePageNormalized = (selectedPageNumber: { selected: number }) => changePage(selectedPageNumber.selected);
