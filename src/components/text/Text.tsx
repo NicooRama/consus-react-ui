@@ -19,7 +19,7 @@ export interface TextProps {
     weight?: Weight,
     color?: TextColor,
     className?: string;
-    children: string | ReactElement | ReactElement[] | ReactElement<any, string | JSXElementConstructor<any>>;
+    children: any;
 
     [props: string]: any;
 }
@@ -54,6 +54,6 @@ export const TypographicPropTypes = {
     size: PropTypes.oneOf(Object.values(MeasureEnum)),
     weight: PropTypes.oneOf(Object.values(WeightEnum)),
     color: PropTypes.oneOf(Object.values(TextColorEnum)),
-    children: PropTypes.string.isRequired,
+    children: PropTypes.node.isRequired,
     className: PropTypes.string,
 };
