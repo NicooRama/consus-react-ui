@@ -41,8 +41,10 @@ export const tableStyles = {
     cellClassName: 'text-center align-self-center'
 };
 
+type Accessor = string | ((value: any) => string);
+
 export const columnFactory = {
-    simple: (Header: string, accessor: string, id: string, className = tableStyles.cellClassName) => {
+    simple: (Header: string, accessor: Accessor, id: string, className = tableStyles.cellClassName) => {
         return {
             ...customColumnsDefaults,
             Header,
@@ -51,7 +53,7 @@ export const columnFactory = {
             className,
         }
     },
-    date: (accessor = 'date') => {
+    date: (accessor: Accessor = 'date') => {
         return {
             ...customColumnsDefaults,
             Header: 'Fecha',
@@ -60,7 +62,7 @@ export const columnFactory = {
             Cell: (props: any) => MyDateUtils.toArgFormat(props.value)
         };
     },
-    time: (accessor = 'date') => {
+    time: (accessor: Accessor = 'date') => {
         return {
             ...customColumnsDefaults,
             Header: 'Hora',
