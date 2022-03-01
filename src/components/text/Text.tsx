@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react";
-import { ReactElement } from "react";
+import {JSXElementConstructor, ReactElement } from "react";
 
 type TextColor = 'fade' | 'solid';
 
@@ -19,7 +19,7 @@ export interface TextProps {
     weight?: Weight,
     color?: TextColor,
     className?: string;
-    children: string | ReactElement | ReactElement[];
+    children: string | ReactElement | ReactElement[] | ReactElement<any, string | JSXElementConstructor<any>>;
 
     [props: string]: any;
 }

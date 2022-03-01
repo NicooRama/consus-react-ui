@@ -12,7 +12,7 @@ export interface TextProps {
     weight?: Weight;
     color?: TextColor;
     className?: string;
-    children: ReactElement | ReactElement[];
+    children: string | ReactElement | ReactElement[];
     [props: string]: any;
 }
 export declare const Text: ({ tag: Tag, size, weight, color, children, className, ...props }: TextProps) => import("@emotion/react/jsx-runtime").JSX.Element;
