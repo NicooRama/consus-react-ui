@@ -11,9 +11,7 @@ export interface ListProps {
     itemSpacing?: Spacing;
     paginated?: boolean;
     loading?: boolean;
-    paginationProps?: ListPaginationBarProps | {
-        pageSize?: number;
-    };
+    paginationProps?: Partial<ListPaginationBarProps>;
 }
 export declare const List: {
     ({ items, activeItem, onClick, render, itemSpacing, emptyMessage, loading, paginated, className, paginationProps, }: ListProps): import("@emotion/react/jsx-runtime").JSX.Element;

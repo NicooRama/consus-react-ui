@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 export interface ListPaginationBarProps {
     items: any[];
-    onPageChange: (items: any) => void;
+    onPageChange: (items: any, pageNumber?: number) => void;
     initialPage?: number;
     pageSize?: number;
     className?: string;
