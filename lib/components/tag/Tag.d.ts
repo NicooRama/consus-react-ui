@@ -4,7 +4,7 @@ export interface TagProps {
     children: ReactElement | string;
     className?: string;
     active?: boolean;
-    onClick: (...params: any) => void;
+    onClick: (value: any) => void;
     [props: string]: any;
 }
 export declare const Tag: {
