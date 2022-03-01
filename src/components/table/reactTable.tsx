@@ -16,7 +16,7 @@ const spanishConfig = {
 };
 
 const customOptions = {
-    defaultPageSize: 10,
+    defaultPageSize: 100,
     LoadingComponent: ReactTableLoader,
 };
 
