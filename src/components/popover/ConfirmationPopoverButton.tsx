@@ -31,8 +31,8 @@ const styles = (theme: ConsusTheme) => ({
 export interface ConfirmationPopoverButtonProps {
     header?: string,
     message: string,
-    onAccept: () => void,
-    onCancel?: () => void,
+    onAccept: () => void | Promise<void>,
+    onCancel?: () => void | Promise<void>,
     positions?: string[],
     initialIsOpen?: boolean,
     children?: ({onClick}: { onClick: () => void }) => any,

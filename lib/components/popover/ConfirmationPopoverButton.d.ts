@@ -6,7 +6,6 @@ export interface ConfirmationPopoverButtonProps {
     onCancel?: () => void;
     positions?: string[];
     initialIsOpen?: boolean;
-    onClick: () => void;
     children?: ({ onClick }: {
         onClick: () => void;
     }) => any;
