@@ -19,7 +19,7 @@ export interface TextProps {
     weight?: Weight,
     color?: TextColor,
     className?: string;
-    children: ReactElement | ReactElement[];
+    children: string | ReactElement | ReactElement[];
 
     [props: string]: any;
 }
