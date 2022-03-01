@@ -58,6 +58,7 @@ export {PopoverContent} from './components/popover/PopoverContent'
 export {Select} from './components/select/Select';
 
 export {Tag} from './components/tag/Tag';
+export {TagList} from './components/tag/TagList';
 
 export {Text} from './components/text/Text';
 export {Typeahead} from './components/input/typeahead/Typeahead';
