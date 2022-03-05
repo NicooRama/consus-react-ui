@@ -47,3 +47,4 @@ export { RadioButtonGroup } from "./components/radio-button-group/RadioButtonGro
 export { toastContainerConfig } from "./components/toast";
 export { ReactTableConfig, customColumnsDefaults, columnFactory } from './components/table';
 export type { ConsusTheme, ThemeColorIndex } from './styles/theme.interface';
+export { mobileMediaQuery } from './styles/common';

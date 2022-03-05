@@ -19,7 +19,7 @@ const styles = (theme: ConsusTheme): any => {
 };
 
 export interface CardProps {
-    children: ReactElement | ReactElement[] | string,
+    children: ReactElement | ReactElement[] | string | any,
     className?: string,
     [props: string]: any
 }

@@ -113,6 +113,6 @@ ConfirmationPopoverButton.propTypes = {
     onAccept: PropTypes.func.isRequired,
     onCancel: PropTypes.func,
     message: PropTypes.string.isRequired,
-    header: PropTypes.node.isRequired,
+    header: PropTypes.node,
     initialOpen: PropTypes.bool,
 };
