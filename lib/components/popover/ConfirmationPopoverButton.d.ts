@@ -19,7 +19,7 @@ export declare const ConfirmationPopoverButton: {
         onAccept: PropTypes.Validator<(...args: any[]) => any>;
         onCancel: PropTypes.Requireable<(...args: any[]) => any>;
         message: PropTypes.Validator<string>;
-        header: PropTypes.Validator<string | number | boolean | {} | PropTypes.ReactElementLike | PropTypes.ReactNodeArray>;
+        header: PropTypes.Requireable<PropTypes.ReactNodeLike>;
         initialOpen: PropTypes.Requireable<boolean>;
     };
 };

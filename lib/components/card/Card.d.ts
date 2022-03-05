@@ -1,7 +1,7 @@
 import { ReactElement } from 'react';
 import PropTypes from 'prop-types';
 export interface CardProps {
-    children: ReactElement | ReactElement[] | string;
+    children: ReactElement | ReactElement[] | string | any;
     className?: string;
     [props: string]: any;
 }

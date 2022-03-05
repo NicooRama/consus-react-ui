@@ -60,6 +60,7 @@ export const CheckOptionsSelector = ({
 
     render = normalizeDisplay(render);
 
+    // @ts-ignore
     return (<div css={styles} className={className}>
         {
             options.map((option, i) => (
