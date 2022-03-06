@@ -9,7 +9,8 @@ const styles = (theme: ConsusTheme) => ({
     borderBottomRightRadius: theme.borderRadius,
     borderBottomLeftRadius: theme.borderRadius,
     padding: theme.spacing.xs,
-    fontSize: theme.font.size.xxs
+    fontSize: theme.font.size.xxs,
+    backgroundColor: 'white',
 });
 
 export interface PopoverContentProps {

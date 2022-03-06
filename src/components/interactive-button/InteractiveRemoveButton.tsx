@@ -12,7 +12,7 @@ export const InteractiveRemoveButton = ({
                                             onClick,
                                             className = "",
                                             ...props}: InteractiveRemoveButtonProps) => {
-    return (<InteractiveButton color={'error'} icon={faTimesCircle} onClick={onClick} {...props}/>)
+    return (<InteractiveButton color={'error'} icon={faTimesCircle} className={className} onClick={onClick} {...props}/>)
 };
 
 InteractiveRemoveButton.propTypes = {
