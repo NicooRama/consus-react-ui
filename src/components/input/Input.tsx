@@ -1,13 +1,13 @@
 import PropTypes from 'prop-types';
 import {ConsusTheme} from "../../styles/theme.interface";
-import {Spacing, Spacings} from "../../types";
+import {SpacingType, Spacings} from "../../types";
 
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 import {inputStyles} from "./input.styles";
 
-const styles = (size: Spacing) => (theme: ConsusTheme) => {
+const styles = (size: SpacingType) => (theme: ConsusTheme) => {
     const defaultStyles = inputStyles(size)(theme);
     return {
         ...defaultStyles,
@@ -20,7 +20,7 @@ export interface InputProps {
     onChange?: (event: Event) => void;
     onTextChange?: (value: string) => void;
     selectOnFocus?: boolean,
-    size?: Spacing,
+    size?: SpacingType,
     tag?: 'input' | 'textarea',
     [props: string]: any
 }

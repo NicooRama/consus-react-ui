@@ -9,11 +9,11 @@ import 'react-bootstrap-typeahead/css/Typeahead.css';
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 import {inputStyles} from "../input.styles";
-import {Spacing} from "../../../types";
+import {SpacingType} from "../../../types";
 import {optionsStyles, optionStyles} from "../../select/optionsStyles";
 import {opacify} from "polished";
 
-const styles = (size: Spacing) => (theme: ConsusTheme) => {
+const styles = (size: SpacingType) => (theme: ConsusTheme) => {
     const defaultStyles = inputStyles(size)(theme);
 
     const defaultOptionsStyles = optionsStyles(theme);
@@ -90,7 +90,7 @@ const styles = (size: Spacing) => (theme: ConsusTheme) => {
 }
 
 export interface TypeaheadProps {
-    size?: Spacing,
+    size?: SpacingType,
     [props: string]: any;
 }
 

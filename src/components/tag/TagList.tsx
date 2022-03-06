@@ -9,10 +9,8 @@ import {Tag} from "./Tag";
 
 const styles = (theme: ConsusTheme) => ({
     display: 'flex',
-    '.tag': {
-        marginRight: theme.spacing.xs,
-        marginBottom: theme.spacing.xs,
-    },
+    flexWrap: 'wrap',
+    gap: theme.spacing.xs
 });
 
 export interface TagListProps {

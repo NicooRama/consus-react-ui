@@ -1,7 +1,7 @@
-import {Spacing} from "../../types";
+import {SpacingType} from "../../types";
 import {ConsusTheme} from "../../styles/theme.interface";
 
-export const inputStyles = (size: Spacing) => (theme: ConsusTheme) => ({
+export const inputStyles = (size: SpacingType) => (theme: ConsusTheme) => ({
     width: '-webkit-fill-available',
     padding: theme.spacing[size],
     border: theme.border,

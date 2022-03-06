@@ -21,7 +21,7 @@ export enum WeightEnum {
     light = 'light'
 }
 
-export type Spacing = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
+export type SpacingType = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
 export type Size = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
 export type Weight = 'bold' | 'semiBold' | 'regular' | 'light';
 
