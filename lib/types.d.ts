@@ -17,7 +17,7 @@ export declare enum WeightEnum {
     regular = "regular",
     light = "light"
 }
-export declare type Spacing = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
+export declare type SpacingType = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
 export declare type Size = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
 export declare type Weight = 'bold' | 'semiBold' | 'regular' | 'light';
 export declare const Sizes: string[];

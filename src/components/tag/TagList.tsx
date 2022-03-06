@@ -48,6 +48,7 @@ export const TagList = ({
         }
     };
 
+    // @ts-ignore
     return (<div css={styles} className={`tag-list ${className}`}>
         {
             items.map((item, key) => (

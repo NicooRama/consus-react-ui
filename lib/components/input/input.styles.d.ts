@@ -1,6 +1,6 @@
-import { Spacing } from "../../types";
+import { SpacingType } from "../../types";
 import { ConsusTheme } from "../../styles/theme.interface";
-export declare const inputStyles: (size: Spacing) => (theme: ConsusTheme) => {
+export declare const inputStyles: (size: SpacingType) => (theme: ConsusTheme) => {
     width: string;
     padding: number;
     border: string;

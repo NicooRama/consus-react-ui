@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { ConsusRender, Spacing, MeasureEnum } from "../../types";
+import { ConsusRender, SpacingType, MeasureEnum } from "../../types";
 import { ListPaginationBarProps } from "../pagination/ListPaginationBar";
 export interface ListProps {
     items: any[];
@@ -8,7 +8,7 @@ export interface ListProps {
     render?: ConsusRender;
     emptyMessage?: string | (() => string);
     className?: string;
-    itemSpacing?: Spacing;
+    itemSpacing?: SpacingType;
     paginated?: boolean;
     loading?: boolean;
     paginationProps?: Partial<ListPaginationBarProps>;

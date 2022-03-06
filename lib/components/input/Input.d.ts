@@ -1,12 +1,12 @@
 import PropTypes from 'prop-types';
-import { Spacing } from "../../types";
+import { SpacingType } from "../../types";
 export interface InputProps {
     className?: string;
     onFocus?: () => void;
     onChange?: (event: Event) => void;
     onTextChange?: (value: string) => void;
     selectOnFocus?: boolean;
-    size?: Spacing;
+    size?: SpacingType;
     tag?: 'input' | 'textarea';
     [props: string]: any;
 }

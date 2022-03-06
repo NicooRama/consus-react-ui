@@ -1,9 +1,9 @@
 import PropTypes from 'prop-types';
 import { TypeaheadProps as ReactTypeaheadProps } from "react-bootstrap-typeahead/types/types";
 import 'react-bootstrap-typeahead/css/Typeahead.css';
-import { Spacing } from "../../../types";
+import { SpacingType } from "../../../types";
 export interface TypeaheadProps {
-    size?: Spacing;
+    size?: SpacingType;
     [props: string]: any;
 }
 export declare const Typeahead: {
