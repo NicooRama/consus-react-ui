@@ -4,6 +4,8 @@ import {ComponentStory, ComponentMeta} from '@storybook/react';
 
 import {Spacing, SpacingProps} from './Spacing';
 import {parseArgs} from "../storybook.utils";
+import { useTheme } from '@emotion/react';
+/** @jsxImportSource @emotion/react */
 
 export default {
     title: 'Spacing',
@@ -15,9 +17,11 @@ export default {
     )]
 } as ComponentMeta<typeof Spacing>;
 
-const Template: ComponentStory<typeof Spacing> = (args: SpacingProps) => (
-    <Spacing {...parseArgs(args)} />
-)
+const Template: ComponentStory<typeof Spacing> = (args: SpacingProps) => {
+    const theme = useTheme();
+
+    return <Spacing {...parseArgs(args)} theme={theme} />
+}
 
 export const Primary = Template.bind({});
 

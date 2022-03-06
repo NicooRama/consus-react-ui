@@ -1,16 +1,31 @@
 import {ConsusTheme} from "../../styles/theme.interface";
 import {SpacingType} from "../../types";
 /** @jsxImportSource @emotion/react */
+import styled from '@emotion/styled';
 
 export interface SpacingProps {
-    size?: SpacingType,
+    theme: ConsusTheme,
+    spacing?: SpacingType,
 }
 
-const styles = (size: SpacingType) => (theme: ConsusTheme) => ({
-    marginBottom: theme.spacing[size],
-})
+export const Spacing = styled.div<SpacingProps>`
+  margin-bottom: ${({theme, spacing = 'sm'}: SpacingProps) => theme.spacing[spacing]}px;
+`
 
-export const Spacing = ({size = 'sm'}: SpacingProps) => (
-    // @ts-ignore
-    <div css={styles(size)}></div>
-)
+
+// import {ConsusTheme} from "../../styles/theme.interface";
+// import {SpacingType} from "../../types";
+// /** @jsxImportSource @emotion/react */
+//
+// export interface SpacingProps {
+//     size?: SpacingType,
+// }
+//
+// const styles = (size: SpacingType) => (theme: ConsusTheme) => ({
+//     marginBottom: theme.spacing[size],
+// })
+//
+// export const Spacing = ({size = 'sm'}: SpacingProps) => (
+//     // @ts-ignore
+//     <div css={styles(size)}></div>
+// )
