@@ -56,6 +56,10 @@ const styles = (size: SpacingType) => (theme: ConsusTheme) => {
             }
         },
 
+        '.rbt-input-hint': {
+            width: 'auto !important'
+        },
+
         '.rbt-menu': {
             ...defaultOptionsStyles,
 
