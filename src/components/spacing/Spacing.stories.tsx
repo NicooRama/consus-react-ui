@@ -25,4 +25,6 @@ const Template: ComponentStory<typeof Spacing> = (args: SpacingProps) => {
 
 export const Primary = Template.bind({});
 
-Primary.args = {};
+Primary.args = {
+
+};

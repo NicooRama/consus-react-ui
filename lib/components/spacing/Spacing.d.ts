@@ -1,5 +1,11 @@
+/// <reference types="react" />
+import { ConsusTheme } from "../../styles/theme.interface";
 import { SpacingType } from "../../types";
 export interface SpacingProps {
-    size?: SpacingType;
+    theme: ConsusTheme;
+    spacing?: SpacingType;
 }
-export declare const Spacing: ({ size }: SpacingProps) => import("@emotion/react/jsx-runtime").JSX.Element;
+export declare const Spacing: import("@emotion/styled").StyledComponent<{
+    theme?: import("@emotion/react").Theme | undefined;
+    as?: import("react").ElementType<any> | undefined;
+} & SpacingProps, import("react").DetailedHTMLProps<import("react").HTMLAttributes<HTMLDivElement>, HTMLDivElement>, {}>;

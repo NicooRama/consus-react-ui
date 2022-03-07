@@ -14,6 +14,7 @@ const styles = (theme: ConsusTheme): any => {
         '.pagination': {
             padding: 0,
             display: 'flex',
+            flexWrap: 'wrap',
             listStyleType: 'none',
             margin: 0,
 
