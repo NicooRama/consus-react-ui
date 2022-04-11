@@ -8,15 +8,16 @@ import {normalizeDisplay} from "@consus/js-utils";
 
 const styles = (theme: ConsusTheme) => ({
     display: 'flex',
+    gap: theme.spacing.xs,
 
     '.radio-container': {
         color: 'black',
-        marginRight: 8,
-        marginBottom: 8,
-        render: 'inline-flex',
         border: theme.border,
         borderRadius: theme.borderRadius,
-        padding: '12px 16px 12px 10px',
+        paddingTop: theme.spacing.xs + 2,
+        paddingBottom: theme.spacing.xs + 2,
+        paddingLeft: theme.spacing.xs + 2,
+        paddingRight: theme.spacing.md,
         backgroundColor: 'white',
     }
 });

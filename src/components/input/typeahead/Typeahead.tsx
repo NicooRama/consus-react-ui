@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import {ConsusTheme} from "../../../styles/theme.interface";
 import {Typeahead as ReactTypeahead} from 'react-bootstrap-typeahead';
 import {TypeaheadProps as ReactTypeaheadProps} from "react-bootstrap-typeahead/types/types";
-import {typeaheadStyles} from "./typeahead.styles";
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 
 /** @jsxRuntime classic */
