@@ -9,6 +9,7 @@ import {normalizeDisplay} from "@consus/js-utils";
 const styles = (theme: ConsusTheme) => ({
     display: 'flex',
     gap: theme.spacing.xs,
+    flexWrap: 'wrap',
 
     '.radio-container': {
         color: 'black',
@@ -33,6 +34,7 @@ export interface RadioButtonGroupProps {
 export const RadioButtonGroup = ({options, render, onCheck, selected, className = ""}: RadioButtonGroupProps) => {
     render = normalizeDisplay(render);
 
+    // @ts-ignore
     return (<div css={styles} className={className}>
         {
             options.map((option: any, index: number) => (

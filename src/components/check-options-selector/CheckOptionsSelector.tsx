@@ -10,11 +10,10 @@ import {ConsusRender} from "../../types";
 import {jsx} from "@emotion/react"
 const styles = (theme: ConsusTheme) => ({
     display: 'flex',
+    gap: theme.spacing.xs,
     flexWrap: 'wrap',
     '.checkbox': {
         color: 'black',
-        marginRight: 8,
-        marginBottom: 8,
         render: 'inline-flex',
         border: theme.border,
         borderRadius: theme.borderRadius,

@@ -23,6 +23,10 @@ const styles = (color: ThemeColorIndex) => (theme: ConsusTheme) => {
         cursor: 'pointer',
 
         '&:hover': hoverOrActive,
+        '&:disabled': {
+          opacity: 0.5,
+            pointerEvents: 'none',
+        },
         '&.active': hoverOrActive,
         '&:focus': focus,
         '&.focus': focus,
@@ -35,6 +39,7 @@ export interface ButtonProps {
     active?: boolean,
     className?: string,
     color?: ThemeColorIndex,
+    disabled?: boolean,
     [props: string]: any,
 }
 
@@ -55,6 +60,7 @@ export const Button = ({
 
 Button.propTypes = {
     active: PropTypes.bool,
+    disabled: PropTypes.bool,
     onClick: PropTypes.func.isRequired,
     children: PropTypes.node.isRequired,
     className: PropTypes.string,

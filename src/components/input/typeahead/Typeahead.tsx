@@ -28,9 +28,8 @@ const styles = (size: SpacingType) => (theme: ConsusTheme) => {
 
         '.rbt-input-multi': {
             ...defaultStyles,
-
             input: {
-                height: theme.spacing[size] * 2,
+                height: (theme.spacing[size] * 2) - 3,
             },
 
             '.rbt-input-main': {
@@ -48,6 +47,9 @@ const styles = (size: SpacingType) => (theme: ConsusTheme) => {
             '.rbt-token': {
                 backgroundColor: opacify(0.5, theme.colors.primary),
                 color: theme.colors.typographic.solid,
+                fontSize: theme.font.size.xs,
+                paddingTop: 2,
+                paddingBottom: 2,
             },
 
             '.rbt-token-active': {
