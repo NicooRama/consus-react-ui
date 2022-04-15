@@ -16,15 +16,27 @@ const Template: ComponentStory<typeof Typeahead> = (args: TypeaheadProps) => (
 )
 
 export const Primary = Template.bind({});
+export const WithObjects = Template.bind({});
 
-Primary.argTypes = {
+const argTypes = {
     multiple: {
         control: {
             type: 'boolean',
         }
     }
-}
+};
+
+Primary.argTypes = argTypes;
 
 Primary.args = {
     options: ["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"]
 };
+
+WithObjects.args = {
+    options: [{name: "Item 1"}, {name: "Item 2"}, {name: "Item 3"}, {name: "Item 4"}, {name: "Item 5"}],
+    labelKey: 'name',
+    clearButton: true,
+    id: 'typeahead'
+};
+
+WithObjects.argTypes = argTypes;

@@ -50,6 +50,10 @@ const styles = (size: SpacingType) => (theme: ConsusTheme) => {
                 fontSize: theme.font.size.xs,
                 paddingTop: 2,
                 paddingBottom: 2,
+
+                '.rbt-token-label': {
+                    padding: 0,
+                }
             },
 
             '.rbt-token-active': {
