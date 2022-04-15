@@ -34,6 +34,11 @@ const styles = (size: SpacingType) => (theme: ConsusTheme) => {
 
             '.rbt-input-main': {
                 margin: 0,
+                paddingLeft: `${theme.spacing.xxs}px !important`,
+            },
+
+            '.rbt-input-hint': {
+                width: 'auto !important'
             },
 
             '.rbt-close': {
