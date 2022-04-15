@@ -7,12 +7,14 @@ export interface ButtonProps {
     active?: boolean;
     className?: string;
     color?: ThemeColorIndex;
+    disabled?: boolean;
     [props: string]: any;
 }
 export declare const Button: {
     ({ onClick, children, active, className, color, ...props }: ButtonProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         active: PropTypes.Requireable<boolean>;
+        disabled: PropTypes.Requireable<boolean>;
         onClick: PropTypes.Validator<(...args: any[]) => any>;
         children: PropTypes.Validator<string | number | boolean | {} | PropTypes.ReactElementLike | PropTypes.ReactNodeArray>;
         className: PropTypes.Requireable<string>;

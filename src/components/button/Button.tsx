@@ -52,6 +52,7 @@ export const Button = ({
                            ...props
                        }: ButtonProps) => {
     return (
+        // @ts-ignore
         <button css={styles(color)}
                 className={`${className} ${active ? 'active': ''}`}
                 onClick={onClick} {...props}>{children}</button>
