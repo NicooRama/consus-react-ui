@@ -26,7 +26,7 @@ const styles = (theme: ConsusTheme) => ({
     '.home-button': {
         color: theme.colors.strong,
         textDecoration: 'none',
-        fontSize: theme.font.size.lg,
+        fontSize: theme.font.size.md,
         '&:hover': {
             color: 'white',
         }
@@ -40,7 +40,7 @@ const styles = (theme: ConsusTheme) => ({
         '.link-button': {
             color: 'hsla(0,0%,100%,.5)',
             textDecoration: 'none',
-            fontSize: theme.font.size.md,
+            fontSize: theme.font.size.sm,
             '&:hover': {
                 color: theme.colors.primary,
             },
@@ -57,7 +57,7 @@ const styles = (theme: ConsusTheme) => ({
             color: theme.colors.secondaryTextButton,
             padding: `${theme.spacing.sm}px ${theme.spacing.md}px`,
             textDecoration: 'none',
-            fontSize: theme.font.size.md,
+            fontSize: theme.font.size.sm,
             '&:hover': {
                 backgroundColor: theme.colors.strong,
             },

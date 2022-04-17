@@ -28,18 +28,27 @@ export interface RadioButtonGroupProps {
     render?: ConsusRender,
     selected?: any,
     className?: string,
+    comparator?: (option: any) => boolean;
     onCheck: (option: any) => void,
 }
 
-export const RadioButtonGroup = ({options, render, onCheck, selected, className = ""}: RadioButtonGroupProps) => {
+export const RadioButtonGroup = ({
+                                     options,
+                                     render,
+                                     onCheck,
+                                     selected,
+                                     comparator,
+                                     className = ""}: RadioButtonGroupProps) => {
     render = normalizeDisplay(render);
+
+    comparator = comparator || ((option) => option === selected);
 
     // @ts-ignore
     return (<div css={styles} className={className}>
         {
             options.map((option: any, index: number) => (
                 <div className={'radio-container'} key={index}>
-                    <RadioButton onCheck={() => onCheck(option)} checked={option === selected}>
+                    <RadioButton onCheck={() => onCheck(option)} checked={(comparator as any)(option)}>
                         {(render as (item: any) => string)(option)}
                     </RadioButton>
                 </div>
