@@ -13,10 +13,6 @@ const styles = (theme: ConsusTheme) => ({
     backgroundColor: 'white',
 });
 
-export interface PopoverContentProps {
-    children: any,
-}
-
 export const PopoverContent = ({
                                    children,
                                }: PopoverContentProps) => {
@@ -24,6 +20,10 @@ export const PopoverContent = ({
         {children}
     </div>)
 };
+
+export interface PopoverContentProps {
+    children: any,
+}
 
 PopoverContent.propTypes = {
     children: PropTypes.node.isRequired,

@@ -27,4 +27,5 @@ Primary.args = {
     content: "I'm a popover",
     isOpen: true,
     positions: ['top', 'bottom', 'left', 'right'],
+    onClose: () => {console.log("Closed")},
 };

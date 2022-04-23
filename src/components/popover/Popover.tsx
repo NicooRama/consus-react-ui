@@ -8,12 +8,15 @@ import {PopoverContent} from "./PopoverContent";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+
 export interface PopoverProps {
     header: any,
     isOpen: boolean,
     children: any,
     content: any,
     className?: string,
+    onClose: () => void,
+
     [props: string]: any,
 }
 
@@ -23,11 +26,12 @@ export const Popover = ({
                             children,
                             content,
                             className = "",
+                            onClose,
                             ...props
                         }: PopoverProps) => {
     const theme = useTheme() as ConsusTheme;
 
-    const parsedContent = ({ position, childRect, popoverRect }: any) => {
+    const parsedContent = ({position, childRect, popoverRect}: any) => {
         const color = position === 'bottom' ? theme.colors.primary : theme.colors.border;
         const style = position === 'bottom' ? {top: '2px'} : {};
 
@@ -42,7 +46,7 @@ export const Popover = ({
             arrowClassName='popover-arrow'
         >
             <div>
-                <PopoverHeader>{header}</PopoverHeader>
+                <PopoverHeader onClose={onClose}>{header}</PopoverHeader>
                 <PopoverContent>{content}</PopoverContent>
             </div>
         </ArrowContainer>
