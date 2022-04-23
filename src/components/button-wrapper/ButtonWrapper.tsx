@@ -8,7 +8,6 @@ import {jsx} from "@emotion/react"
 const styles = () => ({
     padding: 0,
     border: 'none',
-    lineHeight: 0,
     backgroundColor: 'transparent',
     outline: 'none',
     cursor: 'pointer',
