@@ -1,10 +1,11 @@
 import PropTypes from 'prop-types';
 import {ConsusTheme} from "../../styles/theme.interface";
+import {ButtonWrapper} from "../button-wrapper/ButtonWrapper";
 
 /** @jsxImportSource @emotion/react */
 
 const styles = (theme: ConsusTheme): any => ({
-    '.radio': {
+    '&.radio': {
         fontSize: theme.font.size.sm,
         display: 'flex',
         alignItems: 'center',
@@ -55,22 +56,24 @@ export interface RadioButtonProps {
     checked?: boolean,
     onCheck: () => void;
     className?: string;
+    [props: string]: any;
 }
 
-export const RadioButton = ({children, checked, onCheck, className = ""}: RadioButtonProps) => {
-    return (<div css={styles} className={className}>
-        <div className={`radio ${className} ${checked ? 'checked' : ''}`}>
+export const RadioButton = ({children, checked, onCheck, className = "", ...props}: RadioButtonProps) => {
+    return (
+        <ButtonWrapper css={styles}
+            className={`radio ${className} ${checked ? 'checked' : ''}`}
+                       onClick={onCheck}
+                       {...props}
+        >
             <div className="box">
                 <div
                     className="icon"
-                    onClick={onCheck}
-                    role="button"
                 >
                 </div>
             </div>
             {children}
-        </div>
-    </div>)
+        </ButtonWrapper>)
 };
 
 RadioButton.propTypes = {

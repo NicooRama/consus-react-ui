@@ -20,6 +20,10 @@ const styles = (theme: ConsusTheme) => ({
         paddingLeft: theme.spacing.xs + 2,
         paddingRight: theme.spacing.md,
         backgroundColor: 'white',
+
+        '&:focus': {
+            borderColor: theme.colors.primary,
+        }
     }
 });
 
@@ -47,11 +51,13 @@ export const RadioButtonGroup = ({
     return (<div css={styles} className={className}>
         {
             options.map((option: any, index: number) => (
-                <div className={'radio-container'} key={index}>
-                    <RadioButton onCheck={() => onCheck(option)} checked={(comparator as any)(option)}>
+                    <RadioButton onCheck={() => onCheck(option)}
+                                 checked={(comparator as any)(option)}
+                                 className={'radio-container'}
+                                 key={index}
+                    >
                         {(render as (item: any) => string)(option)}
                     </RadioButton>
-                </div>
             ))
         }
     </div>)

@@ -7,11 +7,12 @@ export interface PlusPopoverButtonFormProps {
     positions?: string[];
     initialOpen?: boolean;
     onClick: () => void;
+    onClose: () => void;
     className?: string;
     [props: string]: any;
 }
 export declare const PlusPopoverButtonForm: {
-    ({ header, children, initialOpen, className, positions, ...props }: PlusPopoverButtonFormProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ header, children, initialOpen, className, positions, onClose, ...props }: PlusPopoverButtonFormProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         className: PropTypes.Requireable<string>;
         header: PropTypes.Requireable<PropTypes.ReactNodeLike>;
