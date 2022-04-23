@@ -55,6 +55,8 @@ export const Popover = ({
     return (<ReactPopover content={parsedContent}
                           isOpen={isOpen}
                           reposition={true}
+                          onClickOutside={onClose}
+                          containerStyle={{zIndex: '10'}}
                           {...props}>
         {children}
     </ReactPopover>)
