@@ -9,7 +9,9 @@ export interface PlusPopoverButtonFormProps {
     positions?: string[],
     initialOpen?: boolean,
     onClick: () => void,
+    onClose: () => void,
     className?: string,
+
     [props: string]: any;
 }
 
@@ -19,6 +21,7 @@ export const PlusPopoverButtonForm = ({
                                           initialOpen = false,
                                           className = "",
                                           positions = ['top', 'bottom', 'left', 'right'],
+                                          onClose,
                                           ...props
                                       }: PlusPopoverButtonFormProps) => {
     const [isOpen, setIsOpen] = useState(initialOpen);
@@ -29,6 +32,7 @@ export const PlusPopoverButtonForm = ({
                      header={header}
                      content={children({closeModal})}
                      positions={positions}
+                     onClose={onClose}
                      {...props}>
         <div className={className}>
             <PlusButton onClick={() => setIsOpen(!isOpen)}

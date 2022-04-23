@@ -1,7 +1,4 @@
 import PropTypes from 'prop-types';
-export interface PopoverContentProps {
-    children: any;
-}
 export declare const PopoverContent: {
     ({ children, }: PopoverContentProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
@@ -9,3 +6,6 @@ export declare const PopoverContent: {
         className: PropTypes.Requireable<string>;
     };
 };
+export interface PopoverContentProps {
+    children: any;
+}

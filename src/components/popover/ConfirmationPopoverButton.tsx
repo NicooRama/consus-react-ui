@@ -92,6 +92,7 @@ export const ConfirmationPopoverButton = ({
                      header={header}
                      content={popoverContent}
                      positions={positions}
+                     onClose={closeModal}
                      {...props}>
         <div className={className}>
             {
