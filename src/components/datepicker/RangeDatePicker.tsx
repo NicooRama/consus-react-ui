@@ -5,11 +5,17 @@ import {DatePicker} from "./DatePicker";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+import {mobileMediaQuery} from "../../styles/common";
 const styles = (theme: ConsusTheme) => ({
     display: 'grid',
     gridTemplateColumns: '1fr 1fr',
     gridGap: theme.spacing.md,
-    width: 'fit-content'
+    width: 'fit-content',
+
+    [mobileMediaQuery]: {
+        gridTemplateColumns: '1fr',
+    }
+
 });
 
 export interface RangeDatePickerProps {
