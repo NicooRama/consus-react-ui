@@ -12,9 +12,10 @@ export interface ListProps {
     paginated?: boolean;
     loading?: boolean;
     paginationProps?: Partial<ListPaginationBarProps>;
+    [props: string]: any;
 }
 export declare const List: {
-    ({ items, activeItem, onClick, render, itemSpacing, emptyMessage, loading, paginated, className, paginationProps, }: ListProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ items, activeItem, onClick, render, itemSpacing, emptyMessage, loading, paginated, className, paginationProps, ...props, }: ListProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         items: PropTypes.Validator<any[]>;
         onClick: PropTypes.Validator<(...args: any[]) => any>;

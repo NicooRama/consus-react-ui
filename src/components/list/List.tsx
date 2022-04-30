@@ -12,8 +12,8 @@ import {useEffect, useState} from "react";
 const styles = (theme: ConsusTheme) => {
     const generatedStyles: any = {
         '.list-content': {
-          display: 'grid',
-          gridTemplateColumns: '1fr',
+            display: 'grid',
+            gridTemplateColumns: '1fr',
         },
         ul: {
             listStyleType: 'none',
@@ -52,6 +52,7 @@ export interface ListProps {
     paginated?: boolean,
     loading?: boolean,
     paginationProps?: Partial<ListPaginationBarProps>,
+
     [props: string]: any;
 }
 
@@ -67,7 +68,7 @@ export const List = ({
                          paginated = false,
                          className = "",
                          paginationProps = {},
-    ...props,
+                         ...props
                      }: ListProps) => {
     const [renderedItems, setRenderedItems] = useState(paginated ? items.slice(0, paginationProps.pageSize || 5) : items);
     const [pageNumber, setPageNumber] = useState(paginationProps?.initialPage || 0);
@@ -75,7 +76,7 @@ export const List = ({
     //TODO: ver por que se esta rerendizando cuando cambia un item
     useEffect(() => {
         const pageSize = paginationProps.pageSize || 5
-        setRenderedItems(paginated ? items.slice(pageNumber * pageSize, ( pageNumber * pageSize ) + pageSize) : items);
+        setRenderedItems(paginated ? items.slice(pageNumber * pageSize, (pageNumber * pageSize) + pageSize) : items);
     }, [items, paginationProps.pageSize])
 
     render = normalizeDisplay(render) as (item: any) => string;
