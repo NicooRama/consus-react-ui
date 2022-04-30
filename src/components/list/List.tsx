@@ -52,6 +52,7 @@ export interface ListProps {
     paginated?: boolean,
     loading?: boolean,
     paginationProps?: Partial<ListPaginationBarProps>,
+    [props: string]: any;
 }
 
 //TODO: handlear active item
@@ -66,6 +67,7 @@ export const List = ({
                          paginated = false,
                          className = "",
                          paginationProps = {},
+    ...props,
                      }: ListProps) => {
     const [renderedItems, setRenderedItems] = useState(paginated ? items.slice(0, paginationProps.pageSize || 5) : items);
     const [pageNumber, setPageNumber] = useState(paginationProps?.initialPage || 0);
@@ -88,7 +90,7 @@ export const List = ({
         setRenderedItems(newItems)
     };
 
-    return (<div css={styles} className={className}>
+    return (<div css={styles} className={className} {...props}>
         <LoaderWrapper loading={loading} center={true}>
             {
                 renderedItems.length > 0 ? <div className={`list-content ${itemSpacing}`}>
