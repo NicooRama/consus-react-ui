@@ -46,7 +46,7 @@ const styles: any = (theme: ConsusTheme) => {
             width: '-moz-available',
         },
         '.content': {
-            lineHeight: `${minHeight}px`,
+            lineHeight: `${minHeight - 3}px`,
             '.placeholder': {
                 color: theme.colors.inputs.placeholder,
                 lineHeight: 'normal',
