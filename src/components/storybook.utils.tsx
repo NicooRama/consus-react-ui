@@ -1,3 +1,5 @@
+import { BrowserRouter } from "react-router-dom";
+
 export const parseArgs = (args: any) => {
     const parsed: any = {...args};
     delete parsed.abortSignal
@@ -13,6 +15,12 @@ export const parseArgs = (args: any) => {
     delete parsed.undecoratedStoryFn
     return parsed;
 }
+
+export const routerDecorator = (Story: any) => (
+    <BrowserRouter>
+        <Story />
+    </BrowserRouter>
+)
 
 function range(start: number, end: number) {
     return Array(end - start + 1).fill("").map((_, idx) => start + idx)

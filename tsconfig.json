@@ -43,6 +43,6 @@
     "./**/*.test.tsx",
     "./**/*.test.ts",
     "./src/components/test.utils.tsx",
-    "./src/components/storybook.utils.ts"
+    "./src/components/storybook.utils.tsx"
   ]
 }

@@ -1,33 +1,46 @@
-import React from 'react';
-import {BrowserRouter} from 'react-router-dom';
-
-import {ComponentStory, ComponentMeta} from '@storybook/react';
-
-import {Header, HeaderProps} from './Header';
-import {parseArgs} from "../storybook.utils";
+import {Header, HeaderProps} from "./Header";
+import { ComponentStory, ComponentMeta } from '@storybook/react';
+import {parseArgs, routerDecorator} from "../storybook.utils";
 
 export default {
     title: 'Header',
     component: Header,
-} as ComponentMeta<typeof Header>;
+    decorators: [routerDecorator]
+} as ComponentMeta<typeof  Header>;
 
 const Template: ComponentStory<typeof Header> = (args: HeaderProps) => (
-    <BrowserRouter>
-        <Header {...parseArgs(args)} />
-    </BrowserRouter>
-)
+    <Header {...parseArgs(args)} />
+);
 
 export const Primary = Template.bind({});
 
+const centerButtonsArg = [
+    {
+        id: 'components',
+        link: '/',
+        label: 'Components'
+    },
+    {
+        id: 'stories',
+        link: '/',
+        label: 'Stories'
+    },
+];
+
 Primary.args = {
-    appName: 'Storybook',
-    centerButtons: [
-        {label: 'Page 1', link: '/page1'},
-        {label: 'Page 2', link: '/page2'},
-        {label: 'Page 3', link: '/page3'},
-    ],
+    appName: 'React UI',
+    centerButtons: centerButtonsArg,
     rightButtons: [
-        {label: 'SignIn', link: '/SignIn'},
-        {label: 'SignUp', link: '/signup'},
-    ]
+        {
+            link: '/',
+            label: 'Ingresar'
+        },
+    ],
+}
+
+Primary.argTypes = {
+    active: {
+        options: [...centerButtonsArg.map(x => x.id), 'Nothing...'],
+        control: { type: 'select' },
+    },
 };
