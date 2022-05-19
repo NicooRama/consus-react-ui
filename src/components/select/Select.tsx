@@ -1,3 +1,4 @@
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
 import PropTypes from 'prop-types';
@@ -7,6 +8,10 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faChevronDown} from "@fortawesome/free-solid-svg-icons";
 import {ConsusTheme} from "../../styles/theme.interface";
 import {ConsusRender} from "../../types";
+import {optionsStyles, optionStyles} from "./optionsStyles";
+
+// fix
+const minHeight = 19;
 
 const styles: any = (theme: ConsusTheme) => {
     const baseStyles = {
@@ -19,39 +24,17 @@ const styles: any = (theme: ConsusTheme) => {
         color: theme.colors.typographic.solid,
     };
 
+    const defaultOptionsStyles = optionsStyles(theme);
+    const defaultOptionStyles = optionStyles(theme);
+
     const fieldBaseStyles = {
         options: {
-            border: `solid 1px ${theme.colors.inputs.border}`,
-            borderRadius: theme.inputs.borderRadius,
-            cursor: 'pointer',
-            width: 'inherit',
-            backgroundColor: 'white',
-            color: theme.colors.typographic.solid,
-            borderColor: theme.colors.inputs.border,
-            paddingTop: theme.spacing.xxs,
-            paddingBottom: theme.spacing.xxs,
-            marginTop: -1,
-            zIndex: 1,
-            maxHeight: 152,
-            overflow: 'auto',
+            ...defaultOptionsStyles,
             div: {
                 width: 'inherit',
             },
             '.option': {
-                width: 'inherit',
-                padding: `${theme.spacing.xs}px ${theme.spacing.sm}px`,
-                '&:hover': {
-                    backgroundColor: theme.colors.primary,
-                    transitionDuration: '0.2s',
-                },
-                '&:first-of-type': {
-                    borderTopLeftRadius: theme.inputs.borderRadius,
-                    borderTopRightRadius: theme.inputs.borderRadius,
-                },
-                '&:last-of-type': {
-                    borderBottomLeftRadius: theme.inputs.borderRadius,
-                    borderBottomRightRadius: theme.inputs.borderRadius,
-                },
+                ...defaultOptionStyles,
             },
         },
     };
@@ -63,7 +46,7 @@ const styles: any = (theme: ConsusTheme) => {
             width: '-moz-available',
         },
         '.content': {
-            lineHeight: '22px',
+            lineHeight: `${minHeight - 3}px`,
             '.placeholder': {
                 color: theme.colors.inputs.placeholder,
                 lineHeight: 'normal',
@@ -75,11 +58,11 @@ const styles: any = (theme: ConsusTheme) => {
         '.select': {
             ...baseStyles,
             boxSizing: 'content-box',
-            padding: `${theme.spacing.xs}px ${theme.spacing.sm}px`,
+            padding: theme.spacing.sm,
             paddingRight: 35,
-            fontSize: theme.typographic.body.lg,
+            fontSize: theme.font.size.sm,
             display: 'block',
-            minHeight: 22,
+            minHeight: minHeight,
 
             '&.focus': {
                 borderColor: theme.colors.primary,

@@ -4,18 +4,19 @@ import {ConsusTheme} from "../../styles/theme.interface";
 import {useEffect, useState} from 'react';
 import {PaginationUtils} from "@consus/js-utils";
 
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
-
 const styles = (theme: ConsusTheme) => ({});
 
 export interface ListPaginationBarProps {
     items: any[];
-    onPageChange: (items: any) => void,
+    onPageChange: (items: any, pageNumber?: number) => void,
     initialPage?: number,
     pageSize?: number,
     className?: string,
     hideNavigators?: boolean,
+    [props: string]: any;
 }
 
 export const ListPaginationBar = ({
@@ -37,7 +38,8 @@ export const ListPaginationBar = ({
     const changePage = (pageNumber: number) => {
         const [itemsOfPage, pageSelected] = PaginationUtils.pageState(pageNumber, pageSize, items) as any;
         setActualPageNumber(pageSelected);
-        onPageChange(itemsOfPage);
+        console.log('Cambie pagina', pageSelected, itemsOfPage);
+        onPageChange(itemsOfPage, pageNumber);
     };
 
     const changePageNormalized = (selectedPageNumber: { selected: number }) => changePage(selectedPageNumber.selected);

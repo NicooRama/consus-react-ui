@@ -1,19 +1,19 @@
 import PropTypes from 'prop-types';
 import {normalizeDisplay, StrUtils} from "@consus/js-utils";
-import {ConsusRender, Spacing, MeasureEnum} from "../../types";
+import {ConsusRender, SpacingType, MeasureEnum} from "../../types";
 import {ConsusTheme} from "../../styles/theme.interface";
 import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
 import {ListPaginationBar, ListPaginationBarProps} from "../pagination/ListPaginationBar";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 
-/** @jsx jsx */
-import {jsx} from "@emotion/react"
+/** @jsxImportSource @emotion/react */
+
 
 const styles = (theme: ConsusTheme) => {
     const generatedStyles: any = {
         '.list-content': {
-          display: 'grid',
-          gridTemplateColumns: '1fr',
+            display: 'grid',
+            gridTemplateColumns: '1fr',
         },
         ul: {
             listStyleType: 'none',
@@ -48,10 +48,12 @@ export interface ListProps {
     render?: ConsusRender,
     emptyMessage?: string | (() => string),
     className?: string,
-    itemSpacing?: Spacing,
+    itemSpacing?: SpacingType,
     paginated?: boolean,
     loading?: boolean,
-    paginationProps?: ListPaginationBarProps | { pageSize?: number },
+    paginationProps?: Partial<ListPaginationBarProps>,
+
+    [props: string]: any;
 }
 
 //TODO: handlear active item
@@ -66,8 +68,16 @@ export const List = ({
                          paginated = false,
                          className = "",
                          paginationProps = {},
+                         ...props
                      }: ListProps) => {
     const [renderedItems, setRenderedItems] = useState(paginated ? items.slice(0, paginationProps.pageSize || 5) : items);
+    const [pageNumber, setPageNumber] = useState(paginationProps?.initialPage || 0);
+
+    //TODO: ver por que se esta rerendizando cuando cambia un item
+    useEffect(() => {
+        const pageSize = paginationProps.pageSize || 5
+        setRenderedItems(paginated ? items.slice(pageNumber * pageSize, (pageNumber * pageSize) + pageSize) : items);
+    }, [items, paginationProps.pageSize])
 
     render = normalizeDisplay(render) as (item: any) => string;
     const emptyMessageRender = (StrUtils.isString(emptyMessage) ? () => emptyMessage : emptyMessage) as () => string;
@@ -76,9 +86,12 @@ export const List = ({
         return (render as (item: any, active: boolean) => string)(item, activeItem === item)
     }
 
-    const changeItems = (newItems: any[]) => setRenderedItems(newItems);
+    const changeItems = (newItems: any[], newPageNumber: number) => {
+        setPageNumber(newPageNumber);
+        setRenderedItems(newItems)
+    };
 
-    return (<div css={styles} className={className}>
+    return (<div css={styles} className={className} {...props}>
         <LoaderWrapper loading={loading} center={true}>
             {
                 renderedItems.length > 0 ? <div className={`list-content ${itemSpacing}`}>

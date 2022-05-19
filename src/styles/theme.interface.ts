@@ -43,26 +43,6 @@ export interface ConsusColors {
 
 export interface ConsusTheme {
     colors: ConsusColors,
-    typographic: {
-        body: {
-            xs: number;
-            sm: number;
-            md: number;
-            lg: number;
-        },
-        subtitle: {
-            xs: number;
-            sm: number;
-            md: number;
-            lg: number;
-        },
-        title: {
-            xs: number;
-            sm: number;
-            md: number;
-            lg: number;
-        }
-    },
     font: {
         size: {
             xxs: number,
@@ -70,6 +50,13 @@ export interface ConsusTheme {
             sm: number,
             md: number,
             lg: number,
+            xlg: number,
+        },
+        weight: {
+            bold: number,
+            semiBold: number,
+            regular: number,
+            light: number,
         }
     },
     inputs: {

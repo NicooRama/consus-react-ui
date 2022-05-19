@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "outDir": "./lib",
-    "module": "esnext",
+    "module": "commonjs",
     "target": "es5",
     "lib": [
       "es6",
@@ -12,11 +12,12 @@
     "noImplicitAny": true,
     "strictNullChecks": true,
     "removeComments": true,
-    "declaration": false,
+    "declaration": true,
     "moduleResolution": "node",
     "esModuleInterop": false,
     "sourceMap": true,
     "jsx": "react-jsx",
+    "jsxImportSource": "@emotion/react",
     "types": [
       "@emotion/react/types/css-prop"
     ],
@@ -37,6 +38,7 @@
   ],
   "exclude": [
     "node_modules",
+    "lib",
     "./**/*.stories.tsx",
     "./**/*.test.tsx",
     "./**/*.test.ts",

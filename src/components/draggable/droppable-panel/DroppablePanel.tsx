@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import React, {ReactElement} from 'react';
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
-
 export interface DroppablePanelProps {
     onDrop: (event: any, id: string) => void;
     children: ReactElement | ReactElement[] | string;

@@ -1,11 +1,11 @@
-import React, {ReactElement} from 'react';
+import React, {MouseEventHandler, ReactElement} from 'react';
 import PropTypes from 'prop-types';
 import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
 import {lighten, darken, saturate, desaturate, adjustHue} from "polished";
 
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
-
 const styles = (color: ThemeColorIndex) => (theme: ConsusTheme) => {
     const {colors, font} = theme;
     const hoverOrActive = {backgroundColor: adjustHue(347, colors[color])};
@@ -23,6 +23,10 @@ const styles = (color: ThemeColorIndex) => (theme: ConsusTheme) => {
         cursor: 'pointer',
 
         '&:hover': hoverOrActive,
+        '&:disabled': {
+          opacity: 0.5,
+            pointerEvents: 'none',
+        },
         '&.active': hoverOrActive,
         '&:focus': focus,
         '&.focus': focus,
@@ -30,11 +34,13 @@ const styles = (color: ThemeColorIndex) => (theme: ConsusTheme) => {
 };
 
 export interface ButtonProps {
-    onClick: () => void;
+    onClick: (e?: any) => void;
     children: ReactElement | string | boolean | ReactElement[];
     active?: boolean,
     className?: string,
     color?: ThemeColorIndex,
+    disabled?: boolean,
+    [props: string]: any,
 }
 
 export const Button = ({
@@ -46,6 +52,7 @@ export const Button = ({
                            ...props
                        }: ButtonProps) => {
     return (
+        // @ts-ignore
         <button css={styles(color)}
                 className={`${className} ${active ? 'active': ''}`}
                 onClick={onClick} {...props}>{children}</button>
@@ -54,6 +61,7 @@ export const Button = ({
 
 Button.propTypes = {
     active: PropTypes.bool,
+    disabled: PropTypes.bool,
     onClick: PropTypes.func.isRequired,
     children: PropTypes.node.isRequired,
     className: PropTypes.string,

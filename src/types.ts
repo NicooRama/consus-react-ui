@@ -6,6 +6,7 @@ export enum MeasureEnum {
     sm = "sm" ,
     md = "md" ,
     lg = "lg",
+    xlg = "lg",
 }
 
 export enum TypographicColor {
@@ -13,8 +14,16 @@ export enum TypographicColor {
     solid = "solid",
 }
 
-export type Spacing = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
-export type Size = 'xs' | 'sm' | 'md' | 'lg';
+export enum WeightEnum {
+    bold = 'bold',
+    semiBold = 'semiBold',
+    regular = 'regular',
+    light = 'light'
+}
+
+export type SpacingType = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
+export type Size = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
+export type Weight = 'bold' | 'semiBold' | 'regular' | 'light';
 
 export const Sizes = ['xs', 'sm', 'md', 'lg'];
 export const Spacings = ['xxs', 'xs', 'sm', 'md', 'lg'];

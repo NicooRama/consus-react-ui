@@ -1,0 +1,86 @@
+import PropTypes from 'prop-types';
+import {Checkbox} from "../checkbox/Checkbox";
+import {useEffect, useState} from "react";
+import {normalizeDisplay} from "@consus/js-utils";
+import {ConsusTheme} from "../../styles/theme.interface";
+import {ConsusRender} from "../../types";
+
+/** @jsxRuntime classic */
+/** @jsx jsx */
+import {jsx} from "@emotion/react"
+const styles = (theme: ConsusTheme) => ({
+    display: 'flex',
+    gap: theme.spacing.xs,
+    flexWrap: 'wrap',
+    '.checkbox': {
+        color: 'black',
+        render: 'inline-flex',
+        border: theme.border,
+        borderRadius: theme.borderRadius,
+        padding: '12px 16px 12px 10px',
+        backgroundColor: 'white',
+    }
+});
+
+export interface CheckOptionsSelectorProps{
+    options: any[];
+    selecteds?: any[];
+    render?: ConsusRender,
+    onChange: (selecteds: any[]) => void;
+    className?: string;
+}
+
+export const CheckOptionsSelector = ({
+                                         options,
+                                         selecteds = [],
+                                         render,
+                                         onChange,
+                                         className = ""
+                                     }: CheckOptionsSelectorProps) => {
+    const [innerSelecteds, setInnerSelecteds] = useState(selecteds);
+
+    useEffect(() => {
+        setInnerSelecteds(selecteds);
+    }, [JSON.stringify(selecteds)]);
+
+    const handleChange = (selected: any, i: number) => {
+        const updatedSelecteds: any[] = [...innerSelecteds];
+        const option = options[i];
+
+        if (selected) {
+            updatedSelecteds.push(option);
+        } else {
+            updatedSelecteds.splice(updatedSelecteds.findIndex(u => u === option), 1);
+        }
+
+        setInnerSelecteds(updatedSelecteds);
+        onChange(updatedSelecteds);
+    };
+
+    render = normalizeDisplay(render);
+
+    // @ts-ignore
+    return (<div css={styles} className={className}>
+        {
+            options.map((option, i) => (
+                <Checkbox key={i}
+                          className={'checkbox'}
+                          checked={innerSelecteds.some(selected => selected === option)}
+                          handleLabelClick={true}
+                          onChange={(selected: any) => handleChange(selected, i)}
+                          data-testid={`checkbox`}
+                >
+                    {(render as (item: any) => string)(option)}
+                </Checkbox>
+            ))
+        }
+    </div>)
+};
+
+CheckOptionsSelector.propTypes = {
+    className: PropTypes.string,
+    onChange: PropTypes.func.isRequired,
+    options: PropTypes.array.isRequired,
+    render: PropTypes.oneOfType([PropTypes.string, PropTypes.func]),
+    selecteds: PropTypes.array,
+};

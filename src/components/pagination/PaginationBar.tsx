@@ -3,9 +3,9 @@ import {ConsusTheme} from "../../styles/theme.interface";
 import ReactPaginate from "react-paginate";
 import {paginationConfig} from "./pagination.config";
 
+/** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
-
 const styles = (theme: ConsusTheme): any => {
     const border = `1px solid ${theme.colors.border}`;
 
@@ -14,6 +14,7 @@ const styles = (theme: ConsusTheme): any => {
         '.pagination': {
             padding: 0,
             display: 'flex',
+            flexWrap: 'wrap',
             listStyleType: 'none',
             margin: 0,
 
