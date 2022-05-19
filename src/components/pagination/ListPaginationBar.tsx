@@ -38,7 +38,6 @@ export const ListPaginationBar = ({
     const changePage = (pageNumber: number) => {
         const [itemsOfPage, pageSelected] = PaginationUtils.pageState(pageNumber, pageSize, items) as any;
         setActualPageNumber(pageSelected);
-        console.log('Cambie pagina', pageSelected, itemsOfPage);
         onPageChange(itemsOfPage, pageNumber);
     };
 

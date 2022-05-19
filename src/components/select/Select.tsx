@@ -120,7 +120,6 @@ export const Select = ({
     }, [selected]);
 
     const selectItem = (item: any) => {
-        console.log(item);
         setSelectedItem(item);
         setShowOptions(false);
         onChange(item);
