@@ -5,6 +5,7 @@ import {ConsusTheme} from "../../styles/theme.interface";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+
 const styles = (theme: ConsusTheme) => ({
     backgroundColor: '#343a40',
     position: 'sticky',
@@ -41,11 +42,11 @@ const styles = (theme: ConsusTheme) => ({
             color: 'hsla(0,0%,100%,.5)',
             textDecoration: 'none',
             fontSize: theme.font.size.sm,
-            '&:hover': {
+            '&:hover, &.active': {
                 color: theme.colors.primary,
             },
             '+ .link-button': {
-               marginLeft: theme.spacing.sm,
+                marginLeft: theme.spacing.sm,
             }
         }
     },
@@ -53,15 +54,12 @@ const styles = (theme: ConsusTheme) => ({
     '.right-buttons': {
         '.link-filled-button': {
             display: 'inline-flex',
-            backgroundColor: theme.colors.primary,
-            color: theme.colors.secondaryTextButton,
-            padding: `${theme.spacing.sm}px ${theme.spacing.md}px`,
+            color: theme.colors.strong,
             textDecoration: 'none',
             fontSize: theme.font.size.sm,
             '&:hover': {
-                backgroundColor: theme.colors.strong,
+                color: 'white',
             },
-
             '+ .link-filled-button': {
                 marginLeft: theme.spacing.sm,
             }
@@ -70,12 +68,14 @@ const styles = (theme: ConsusTheme) => ({
 });
 
 export interface HeaderLink {
+    id: string,
     link: string,
     label: string,
 }
 
 export interface HeaderProps {
     appName: string,
+    active?: string,
     className?: string,
     centerButtons?: HeaderLink[];
     rightButtons?: HeaderLink[];
@@ -87,6 +87,7 @@ export const Header = ({
                            className = "",
                            centerButtons = [],
                            rightButtons = [],
+                           active,
                        }: HeaderProps) => {
     // @ts-ignore
     return (<navbar css={styles} className={className}>
@@ -94,7 +95,8 @@ export const Header = ({
         <div className={'center-buttons'}>
             {
                 centerButtons.map((button) => (
-                    <Link to={button.link} className={'link-button'}>{button.label}</Link>
+                    <Link to={button.link}
+                          className={`link-button ${active === button.id ? 'active' : ''}`}>{button.label}</Link>
                 ))
             }
         </div>
@@ -105,12 +107,13 @@ export const Header = ({
                 ))
             }
         </div>
-    {/** @ts-ignore **/}
+        {/** @ts-ignore **/}
     </navbar>)
 };
 
 
 const buttonLinkPropTypes = PropTypes.shape({
+    id: PropTypes.string.isRequired,
     link: PropTypes.string.isRequired,
     label: PropTypes.string.isRequired,
 })
@@ -118,6 +121,7 @@ const buttonLinkPropTypes = PropTypes.shape({
 Header.propTypes = {
     appName: PropTypes.string.isRequired,
     className: PropTypes.string,
+    active: PropTypes.string,
     centerButtons: PropTypes.arrayOf(buttonLinkPropTypes),
     rightButtons: PropTypes.arrayOf(buttonLinkPropTypes),
 };
