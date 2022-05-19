@@ -22,6 +22,7 @@ export {DroppablePanel} from './components/draggable/droppable-panel/DroppablePa
 export {ConsusGlobalStyles} from './components/global-styles/ConsusGlobalStyles';
 
 export {Header} from './components/header/Header';
+export {useActiveHeaderButton} from './components/header/header.hooks';
 
 export {useToggle} from './components/hooks/useToggle'
 export {useLoadingState} from './components/hooks/useLoadingState'
