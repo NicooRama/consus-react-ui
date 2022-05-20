@@ -7,7 +7,7 @@ import {Button, ButtonProps} from './Button';
 import {parseArgs} from "../storybook.utils";
 
 export default {
-    title: 'Button',
+    title: 'Buttons/Button',
     component: Button,
 } as ComponentMeta<typeof Button>;
 

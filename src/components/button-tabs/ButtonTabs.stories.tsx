@@ -6,7 +6,7 @@ import {ButtonTabs, ButtonTabsProps} from './ButtonTabs';
 import {makeControlForObjectArray, makeControlForRender, parseArgs} from "../storybook.utils";
 
 export default {
-    title: 'ButtonTabs',
+    title: 'Buttons/ButtonTabs',
     component: ButtonTabs,
 } as ComponentMeta<typeof ButtonTabs>;
 

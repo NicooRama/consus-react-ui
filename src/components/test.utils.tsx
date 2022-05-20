@@ -13,6 +13,7 @@ export const testTheme: any = {
         warn: '#ff8d00',
         success: '#51a351',
         info: '#2f96b4',
+        tag: "#606060",
         text: "#000",
         textButton: "#000",
         secondaryTextButton: "#000",

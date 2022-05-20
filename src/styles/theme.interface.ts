@@ -1,15 +1,23 @@
 export type ThemeColorIndex =
-    'strong'              |
-    'primary'             |
-    'secondary'           |
-    'error'               |
-    'warn'                |
-    'success'             |
-    'info'                |
-    'text'                |
-    'textButton'          |
+    'strong' |
+    'primary' |
+    'secondary' |
+    'error' |
+    'warn' |
+    'success' |
+    'info' |
+    'text' |
+    'textButton' |
     'secondaryTextButton' |
-    'calendarText'
+    'calendarText' |
+    'tag'
+
+export type FontSize = 'xxs' |
+    'xs' |
+    'sm' |
+    'md' |
+    'lg' |
+    'xlg'
 
 export interface ConsusColors {
     strong: string,
@@ -23,6 +31,7 @@ export interface ConsusColors {
     textButton: string,
     secondaryTextButton: string,
     calendarText: string,
+    tag: string,
 
     typographic: {
         solid: string,

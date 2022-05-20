@@ -34,6 +34,20 @@ export const makeControlForRender = (item: any, key: string) => (
     }
 )
 
+export const styledComponentDecorator = (Story) => <Story />;
+export const disableDummyArgTypes = {
+    as: {
+        table: {
+            disable: true,
+        },
+    },
+    theme: {
+        table: {
+            disable: true,
+        },
+    },
+};
+
 export const makeControlForObjectArray = (
     items: any[],
     key: string,

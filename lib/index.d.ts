@@ -14,6 +14,7 @@ export { DraggableCard } from './components/draggable/draggable-card/DraggableCa
 export { DroppablePanel } from './components/draggable/droppable-panel/DroppablePanel';
 export { ConsusGlobalStyles } from './components/global-styles/ConsusGlobalStyles';
 export { Header } from './components/header/Header';
+export { useActiveHeaderButton } from './components/header/header.hooks';
 export { useToggle } from './components/hooks/useToggle';
 export { useLoadingState } from './components/hooks/useLoadingState';
 export { Icon } from './components/icon/Icon';

@@ -1,13 +1,12 @@
-import PropTypes from 'prop-types';
-import {ConsusTheme} from "../../styles/theme.interface";
+import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
 import {ReactElement} from "react";
 import { lighten, darken } from "polished";
 
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
-const styles = (theme: ConsusTheme) => ({
-    backgroundColor: theme.colors.primary,
+const styles = (color: ThemeColorIndex = 'primary') => (theme: ConsusTheme) => ({
+    backgroundColor: theme.colors[color],
     color: 'white',
     borderRadius: 4,
     fontSize: 14,
@@ -16,7 +15,7 @@ const styles = (theme: ConsusTheme) => ({
 
     '&:focus': {
         outline: 'none',
-        boxShadow: `0 0 0 0.15rem ${lighten(0.2, theme.colors.primary)}`,
+        boxShadow: `0 0 0 0.15rem ${lighten(0.2, theme.colors[color])}`,
     },
 
     '&:last-of-type': {
@@ -28,17 +27,18 @@ const styles = (theme: ConsusTheme) => ({
         cursor: 'pointer',
 
         '&:hover': {
-            backgroundColor: theme.colors.strong,
+            backgroundColor: darken(0.1, theme.colors[color]),
         }
     },
 
     '&.active': {
-        backgroundColor: theme.colors.strong,
+        backgroundColor: darken(0.1, theme.colors[color]),
     }
 });
 
 export interface TagProps {
     children: ReactElement | string;
+    color?: ThemeColorIndex;
     className?: string;
     active?: boolean;
     onClick: (value: any) => void;
@@ -46,6 +46,7 @@ export interface TagProps {
 }
 
 export const Tag = ({
+                        color = 'tag',
                         children,
                         className = "",
                         active = false,
@@ -55,16 +56,9 @@ export const Tag = ({
     className = `tag ${className} ${!!onClick ? 'clickeable' : ' '} ${active ? 'active' : ''}`;
     const handleClick = !!onClick ? onClick : () => {};
     return <button type={'button'}
-                   css={styles}
+                   css={styles(color)}
                    className={className}
                    onClick={handleClick} {...props}>
         {children}
     </button>
-};
-
-Tag.propTypes = {
-    className: PropTypes.string,
-    children: PropTypes.any,
-    active: PropTypes.bool,
-    onClick: PropTypes.func,
 };

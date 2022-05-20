@@ -7,7 +7,7 @@ import {ButtonWrapper} from './ButtonWrapper';
 import {parseArgs} from "../storybook.utils";
 
 export default {
-    title: 'ButtonWrapper',
+    title: 'Buttons/ButtonWrapper',
     component: ButtonWrapper,
 } as ComponentMeta<typeof ButtonWrapper>;
 

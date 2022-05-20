@@ -12,7 +12,7 @@ import {PlusButton} from "./PlusButton";
 import {SubstractButton} from "./SubstractButton";
 
 export default {
-    title: 'IconButton',
+    title: 'Buttons/IconButton',
     component: IconButton,
 } as ComponentMeta<typeof IconButton>;
 

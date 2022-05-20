@@ -8,7 +8,7 @@ import * as icons from "@fortawesome/free-regular-svg-icons";
 import {faEye, faEyeSlash} from "@fortawesome/free-regular-svg-icons";
 
 export default {
-    title: 'ToggleButton',
+    title: 'Buttons/ToggleButton',
     component: ToggleButton,
 } as ComponentMeta<typeof ToggleButton>;
 

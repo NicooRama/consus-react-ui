@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import {ConsusRender} from "../../types";
-import {ConsusTheme} from "../../styles/theme.interface";
+import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
 import {useEffect, useState} from 'react';
 import {normalizeDisplay} from '@consus/js-utils';
 import {Tag} from "./Tag";
@@ -14,6 +14,7 @@ const styles = (theme: ConsusTheme) => ({
 });
 
 export interface TagListProps {
+    color?: ThemeColorIndex;
     items: any[];
     render?: ConsusRender;
     className?: string;
@@ -22,6 +23,7 @@ export interface TagListProps {
 }
 
 export const TagList = ({
+                            color = 'tag',
                             items,
                             render,
                             onChange,
@@ -52,17 +54,13 @@ export const TagList = ({
     return (<div css={styles} className={`tag-list ${className}`}>
         {
             items.map((item, key) => (
-                <Tag key={key} onClick={onClick(item) as any}
+                <Tag key={key}
+                     color={color}
+                     onClick={onClick(item) as any}
                      active={isOptionSelected(item)}>
                     {normalizedRender(item)}
                 </Tag>
             ))
         }
     </div>)
-};
-
-TagList.propTypes = {
-    className: PropTypes.string,
-    items: PropTypes.array.isRequired,
-    render: PropTypes.oneOfType([PropTypes.string, PropTypes.func])
 };

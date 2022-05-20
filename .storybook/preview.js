@@ -3,6 +3,7 @@ import { addDecorator } from '@storybook/react';
 import { withThemes } from '@react-theming/storybook-addon';
 import {ThemeProvider} from "@emotion/react";
 import {ConsusGlobalStyles} from "../src/components/global-styles/ConsusGlobalStyles";
+/** @jsxImportSource @emotion/react */
 
 export const parameters = {
   actions: { argTypesRegex: "^on[A-Z].*" },

@@ -8,7 +8,7 @@ import {InteractiveRemoveButton, InteractiveRemoveButtonProps} from "./Interacti
 import * as icons from "@fortawesome/free-regular-svg-icons";
 
 export default {
-    title: 'InteractiveButton',
+    title: 'Buttons/InteractiveButton',
     component: InteractiveButton,
 } as ComponentMeta<typeof InteractiveButton>;
 
