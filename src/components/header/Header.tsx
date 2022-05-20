@@ -34,6 +34,10 @@ const styles = (theme: ConsusTheme) => ({
     },
 
     '.center-buttons': {
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: theme.spacing.sm,
+
         '@media (min-width: 768px)': {
             justifySelf: 'center',
         },
@@ -45,13 +49,14 @@ const styles = (theme: ConsusTheme) => ({
             '&:hover, &.active': {
                 color: theme.colors.primary,
             },
-            '+ .link-button': {
-                marginLeft: theme.spacing.sm,
-            }
         }
     },
 
     '.right-buttons': {
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: theme.spacing.sm,
+
         '.link-filled-button': {
             display: 'inline-flex',
             color: theme.colors.strong,
@@ -60,9 +65,6 @@ const styles = (theme: ConsusTheme) => ({
             '&:hover': {
                 color: 'white',
             },
-            '+ .link-filled-button': {
-                marginLeft: theme.spacing.sm,
-            }
         }
     }
 });

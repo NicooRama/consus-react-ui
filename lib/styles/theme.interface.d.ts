@@ -1,4 +1,5 @@
-export declare type ThemeColorIndex = 'strong' | 'primary' | 'secondary' | 'error' | 'warn' | 'success' | 'info' | 'text' | 'textButton' | 'secondaryTextButton' | 'calendarText';
+export declare type ThemeColorIndex = 'strong' | 'primary' | 'secondary' | 'error' | 'warn' | 'success' | 'info' | 'text' | 'textButton' | 'secondaryTextButton' | 'calendarText' | 'tag';
+export declare type FontSize = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xlg';
 export interface ConsusColors {
     strong: string;
     primary: string;
@@ -11,6 +12,7 @@ export interface ConsusColors {
     textButton: string;
     secondaryTextButton: string;
     calendarText: string;
+    tag: string;
     typographic: {
         solid: string;
         fade: string;

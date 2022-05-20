@@ -48,5 +48,6 @@ export { RadioButtonGroup } from "./components/radio-button-group/RadioButtonGro
 export { Spacing } from './components/spacing/Spacing';
 export { toastContainerConfig } from "./components/toast";
 export { ReactTableConfig, customColumnsDefaults, columnFactory } from './components/table';
-export type { ConsusTheme, ThemeColorIndex } from './styles/theme.interface';
+export type { ConsusTheme, ThemeColorIndex, FontSize } from './styles/theme.interface';
 export { mobileMediaQuery } from './styles/common';
+export { SkeletonLoader, SkeletonButton, SkeletonButtonList, SkeletonCardList, SkeletonLabel, SkeletonPagination, SkeletonCard, SkeletonSquareCard, SkeletonSquare, SkeletonCircleImage, SkeletonText, SkeletonInput } from './components/skeletons';

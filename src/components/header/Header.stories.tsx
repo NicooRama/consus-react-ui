@@ -16,14 +16,34 @@ export const Primary = Template.bind({});
 
 const centerButtonsArg = [
     {
-        id: 'components',
+        id: 'page1',
         link: '/',
-        label: 'Components'
+        label: 'Page1'
     },
     {
-        id: 'stories',
+        id: 'page2',
         link: '/',
-        label: 'Stories'
+        label: 'Page2'
+    },
+    {
+        id: 'page3',
+        link: '/',
+        label: 'Page3'
+    },
+    {
+        id: 'page4',
+        link: '/',
+        label: 'Page4'
+    },
+    {
+        id: 'page5',
+        link: '/',
+        label: 'Page5'
+    },
+    {
+        id: 'page6',
+        link: '/',
+        label: 'Page6'
     },
 ];
 
@@ -33,7 +53,19 @@ Primary.args = {
     rightButtons: [
         {
             link: '/',
-            label: 'Ingresar'
+            label: 'Button1'
+        },
+        {
+            link: '/',
+            label: 'Button2'
+        },
+        {
+            link: '/',
+            label: 'Button3'
+        },
+        {
+            link: '/',
+            label: 'Button4'
         },
     ],
 }
