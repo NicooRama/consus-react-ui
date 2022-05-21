@@ -8,6 +8,8 @@ import {ConsusRender} from "../../types";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+import {mobileMediaQuery} from "../../styles/common";
+
 const styles = (theme: ConsusTheme) => ({
     display: 'flex',
     gap: theme.spacing.xs,
@@ -19,10 +21,18 @@ const styles = (theme: ConsusTheme) => ({
         borderRadius: theme.borderRadius,
         padding: '12px 16px 12px 10px',
         backgroundColor: 'white',
+
+        '&:focus': {
+            borderColor: theme.colors.primary,
+        },
+
+        [mobileMediaQuery]: {
+            width: '100%',
+        }
     }
 });
 
-export interface CheckOptionsSelectorProps{
+export interface CheckOptionsSelectorProps {
     options: any[];
     selecteds?: any[];
     render?: ConsusRender,

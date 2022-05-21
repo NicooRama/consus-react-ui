@@ -8,6 +8,8 @@ import {ConsusTheme} from "../../styles/theme.interface";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+import {mobileMediaQuery} from "../../styles/common";
+
 const styles = (theme: ConsusTheme): any => {
     const {colors} = theme;
     return {
@@ -17,40 +19,30 @@ const styles = (theme: ConsusTheme): any => {
         alignItems: 'center',
         position: 'relative',
 
-        '.square': {
-            position: 'relative',
-            width: 20,
-            height: 20,
-            borderRadius: 4,
-            border: `1px solid ${colors.inputs.border}`,
-            backgroundColor: 'white',
-            marginRight: 0,
-        },
-
-        '&.have-children .square': {
+        '&.have-children .icon': {
             marginRight: 10,
         },
 
-        '&.checked .square': {
-            // backgroundColor: colors.primary,
-        },
         '&.disabled .square': {
             backgroundColor: colors.disabled,
         },
+
         '.icon': {
-            position: 'absolute',
-            left: 0,
-            top: 0,
+            borderRadius: 4,
+            border: `1px solid ${colors.inputs.border}`,
             width: 20,
             height: 20,
             cursor: 'pointer',
             path: {
                 fill: `${colors.primary}`,
             },
+            '&:focus': {
+                borderColor: theme.colors.primary,
+            }
         },
 
         '.check-label': {
-          color: colors.text,
+            color: colors.text,
         },
 
         '&.disabled .icon': {
@@ -70,6 +62,7 @@ export interface CheckboxProps {
     className?: string;
     handleLabelClick?: boolean,
     iconProps?: any,
+
     [props: string]: any;
 }
 
@@ -77,12 +70,13 @@ export const Checkbox = ({
                              checked = false,
                              disabled = false,
                              children,
-                             onChange = () => {},
+                             onChange = () => {
+                             },
                              className = "",
-                             handleLabelClick = false,
+                             handleLabelClick = true,
                              iconProps,
                              ...props
-}: CheckboxProps) => {
+                         }: CheckboxProps) => {
     const [checkedState, setChecked] = useState(checked);
 
     useEffect(() => {
@@ -98,24 +92,27 @@ export const Checkbox = ({
         }
     };
 
-    const toggleLabel = handleLabelClick ? toggleCheck : (e: any) => {};
+    const toggleLabel = handleLabelClick ? toggleCheck : (e: any) => {
+    };
 
     return (
-        <div
+        <ButtonWrapper
             data-testid={'checkbox'}
             css={styles}
-            className={`${className}  ${disabled ? 'disabled' : ''} ${checkedState ? 'checked' : ''} ${!!children ? 'have-children': ''}`}
+            className={`${className}  ${disabled ? 'disabled' : ''} ${checkedState ? 'checked' : ''} ${!!children ? 'have-children' : ''}`}
+            onClick={toggleLabel}
             {...props}
         >
-            <div className="square">
-                <ButtonWrapper className="icon" onClick={toggleCheck}>
-                    {checkedState && <Icon data-testid="check-icon" icon={icons.check} width={18} height={18} {...iconProps}/>}
-                </ButtonWrapper>
+            {/*<div className="square">*/}
+            <div className="icon" onClick={toggleCheck}>
+                {checkedState &&
+                <Icon data-testid="check-icon" icon={icons.check} width={18} height={18} {...iconProps}/>}
             </div>
+            {/*</div>*/}
             <div data-testid={'check-label'} className={'check-label'} onClick={toggleLabel}>
                 {children}
             </div>
-        </div>
+        </ButtonWrapper>
     );
 };
 

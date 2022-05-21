@@ -1,8 +1,9 @@
 import PropTypes from 'prop-types';
-import { ConsusTheme } from '../../styles/theme.interface';
+import {ConsusTheme} from '../../styles/theme.interface';
 import {ConsusRender} from "../../types";
 import {RadioButton} from "../radio-button/RadioButton";
 import {normalizeDisplay} from "@consus/js-utils";
+import {mobileMediaQuery} from "../../styles/common";
 
 /** @jsxImportSource @emotion/react */
 
@@ -23,6 +24,10 @@ const styles = (theme: ConsusTheme) => ({
 
         '&:focus': {
             borderColor: theme.colors.primary,
+        },
+
+        [mobileMediaQuery]: {
+            width: '100%',
         }
     }
 });
@@ -42,7 +47,8 @@ export const RadioButtonGroup = ({
                                      onCheck,
                                      selected,
                                      comparator,
-                                     className = ""}: RadioButtonGroupProps) => {
+                                     className = ""
+                                 }: RadioButtonGroupProps) => {
     render = normalizeDisplay(render);
 
     comparator = comparator || ((option) => option === selected);
@@ -51,13 +57,13 @@ export const RadioButtonGroup = ({
     return (<div css={styles} className={className}>
         {
             options.map((option: any, index: number) => (
-                    <RadioButton onCheck={() => onCheck(option)}
-                                 checked={(comparator as any)(option)}
-                                 className={'radio-container'}
-                                 key={index}
-                    >
-                        {(render as (item: any) => string)(option)}
-                    </RadioButton>
+                <RadioButton onCheck={() => onCheck(option)}
+                             checked={(comparator as any)(option)}
+                             className={'radio-container'}
+                             key={index}
+                >
+                    {(render as (item: any) => string)(option)}
+                </RadioButton>
             ))
         }
     </div>)
