@@ -89,4 +89,8 @@ export {
     SkeletonText,
     SkeletonInput,
     SkeletonInputWithLabel,
+    skeletonBorderAnimation,
+    skeletonBackgroundLoading,
+    skeletonBackgroundAnimation,
+    borderSkeletonLoading
 } from './components/skeletons'
