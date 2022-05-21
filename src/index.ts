@@ -87,5 +87,6 @@ export {
     SkeletonSquare,
     SkeletonCircleImage,
     SkeletonText,
-    SkeletonInput
+    SkeletonInput,
+    SkeletonInputWithLabel,
 } from './components/skeletons'
