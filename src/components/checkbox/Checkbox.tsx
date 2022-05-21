@@ -43,6 +43,7 @@ const styles = (theme: ConsusTheme): any => {
 
         '.check-label': {
             color: colors.text,
+            textAlign: 'left'
         },
 
         '&.disabled .icon': {

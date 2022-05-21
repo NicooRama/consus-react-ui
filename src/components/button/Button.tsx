@@ -6,6 +6,7 @@ import {lighten, darken, saturate, desaturate, adjustHue} from "polished";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+import {mobileMediaQuery} from "../../styles/common";
 const styles = (color: ThemeColorIndex) => (theme: ConsusTheme) => {
     const {colors, font} = theme;
     const hoverOrActive = {backgroundColor: adjustHue(347, colors[color])};
@@ -30,6 +31,10 @@ const styles = (color: ThemeColorIndex) => (theme: ConsusTheme) => {
         '&.active': hoverOrActive,
         '&:focus': focus,
         '&.focus': focus,
+
+        [mobileMediaQuery]: {
+            width: '100%'
+        }
     };
 };
 

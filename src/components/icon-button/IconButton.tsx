@@ -7,6 +7,8 @@ import React from "react";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+import {mobileMediaQuery} from "../../styles/common";
+
 const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
     '.children': {
         display: 'inline-flex'
@@ -27,6 +29,10 @@ const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
     },
     '&.with-children': {
         width: 'auto',
+
+        [mobileMediaQuery]: {
+            width: '100%'
+        },
     },
 
     '&.reversed': {
@@ -75,8 +81,11 @@ const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
                 },
             }
         }
-    }
 
+    },
+    [mobileMediaQuery]: {
+        width: '100%'
+    },
 });
 
 export interface IconButtonProps {
@@ -89,10 +98,12 @@ export interface IconButtonProps {
     children?: any;
     className?: string;
     iconClass?: string;
+
     [props: string]: any;
 }
 
-export interface CustomIconButtonProps extends Omit<IconButtonProps, 'icon'> {}
+export interface CustomIconButtonProps extends Omit<IconButtonProps, 'icon'> {
+}
 
 export const IconButton = ({
                                className = "",
@@ -108,10 +119,10 @@ export const IconButton = ({
                            }: IconButtonProps) => {
     const generateClass = () => {
         let generatedClass = "";
-        if(variant === 'reversed') generatedClass += "reversed ";
-        if(circle) generatedClass += "circle ";
-        if(mini) generatedClass += "mini ";
-        if(children) generatedClass += "with-children ";
+        if (variant === 'reversed') generatedClass += "reversed ";
+        if (circle) generatedClass += "circle ";
+        if (mini) generatedClass += "mini ";
+        if (children) generatedClass += "with-children ";
         generatedClass += className;
         return generatedClass;
     };
