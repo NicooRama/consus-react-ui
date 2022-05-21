@@ -15,7 +15,7 @@
     "declaration": true,
     "moduleResolution": "node",
     "esModuleInterop": true,
-    "sourceMap": true,
+    "sourceMap": false,
     "jsx": "react-jsx",
     "jsxImportSource": "@emotion/react",
     "types": [
