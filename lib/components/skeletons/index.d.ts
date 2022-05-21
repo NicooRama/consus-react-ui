@@ -3,7 +3,7 @@ export { SkeletonButtonList } from './SkeletonButtonList/SkeletonButtonList';
 export { SkeletonCard } from './SkeletonCard/SkeletonCard';
 export { SkeletonCardList } from './SkeletonCardList/SkeletonCardList';
 export { SkeletonCircleImage } from './SkeletonCircleImage/SkeletonCircleImage';
-export { SkeletonInput } from './SkeletonInput/SkeletonInput';
+export { SkeletonInput, SkeletonInputWithLabel } from './SkeletonInput/SkeletonInput';
 export { SkeletonLabel } from './SkeletonLabel/SkeletonLabel';
 export { SkeletonLoader } from './SkeletonLoader/SkeletonLoader';
 export { SkeletonPagination } from './SkeletonPagination/SkeletonPagination';
