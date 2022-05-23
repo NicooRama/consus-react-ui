@@ -62,6 +62,7 @@ export interface RadioButtonProps {
 export const RadioButton = ({children, checked, onCheck, className = "", ...props}: RadioButtonProps) => {
     return (
         <ButtonWrapper css={styles}
+                       type="button"
             className={`radio ${className} ${checked ? 'checked' : ''}`}
                        onClick={onCheck}
                        {...props}

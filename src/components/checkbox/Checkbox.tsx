@@ -99,6 +99,7 @@ export const Checkbox = ({
     return (
         <ButtonWrapper
             data-testid={'checkbox'}
+            type="button"
             css={styles}
             className={`${className}  ${disabled ? 'disabled' : ''} ${checkedState ? 'checked' : ''} ${!!children ? 'have-children' : ''}`}
             onClick={toggleLabel}
