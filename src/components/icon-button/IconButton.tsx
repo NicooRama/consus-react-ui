@@ -83,9 +83,6 @@ const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
         }
 
     },
-    [mobileMediaQuery]: {
-        width: '100%'
-    },
 });
 
 export interface IconButtonProps {

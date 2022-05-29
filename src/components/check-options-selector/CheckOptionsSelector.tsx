@@ -36,6 +36,7 @@ export interface CheckOptionsSelectorProps {
     options: any[];
     selecteds?: any[];
     render?: ConsusRender,
+    comparator?: (option: any) => ((selected: any) => boolean);
     onChange: (selecteds: any[]) => void;
     className?: string;
 }
@@ -43,11 +44,14 @@ export interface CheckOptionsSelectorProps {
 export const CheckOptionsSelector = ({
                                          options,
                                          selecteds = [],
+                                         comparator,
                                          render,
                                          onChange,
                                          className = ""
                                      }: CheckOptionsSelectorProps) => {
     const [innerSelecteds, setInnerSelecteds] = useState(selecteds);
+
+    comparator = comparator || ((option) => ((selected: any) => selected === option));
 
     useEffect(() => {
         setInnerSelecteds(selecteds);
@@ -75,7 +79,7 @@ export const CheckOptionsSelector = ({
             options.map((option, i) => (
                 <Checkbox key={i}
                           className={'checkbox'}
-                          checked={innerSelecteds.some(selected => selected === option)}
+                          checked={innerSelecteds.some((comparator as any)(option))}
                           handleLabelClick={true}
                           onChange={(selected: any) => handleChange(selected, i)}
                           data-testid={`checkbox`}
