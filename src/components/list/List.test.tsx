@@ -41,6 +41,13 @@ describe('<List />', () => {
         expect(emptyMessageElement).toBeInTheDocument();
     })
 
+    it('renders empty message react element because items have length equals 0 successfully', () => {
+        const emptyMessage = 'Not elements in list';
+        renderWithTheme(<List items={[]} emptyMessage={<div>{emptyMessage}</div>} onClick={jest.fn}/>)
+        const emptyMessageElement = screen.getByText(emptyMessage);
+        expect(emptyMessageElement).toBeInTheDocument();
+    })
+
     it('renders empty message function because items have length equals 0 successfully', () => {
         const emptyMessage = 'Not elements in list';
         const emptyMessageFunc = jest.fn().mockReturnValue(emptyMessage);

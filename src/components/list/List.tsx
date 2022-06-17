@@ -4,7 +4,7 @@ import {ConsusRender, SpacingType, MeasureEnum} from "../../types";
 import {ConsusTheme} from "../../styles/theme.interface";
 import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
 import {ListPaginationBar, ListPaginationBarProps} from "../pagination/ListPaginationBar";
-import {useEffect, useState} from "react";
+import React, {ReactElement, useEffect, useState} from "react";
 
 /** @jsxImportSource @emotion/react */
 
@@ -46,7 +46,7 @@ export interface ListProps {
     activeItem?: any,
     onClick?: (item: any) => void,
     render?: ConsusRender,
-    emptyMessage?: string | (() => any),
+    emptyMessage?: string | ((values?: any) => any) | ReactElement,
     className?: string,
     itemSpacing?: SpacingType,
     paginated?: boolean,
@@ -80,7 +80,7 @@ export const List = ({
     }, [items, paginationProps.pageSize])
 
     render = normalizeDisplay(render) as (item: any) => string;
-    const emptyMessageRender = (StrUtils.isString(emptyMessage) ? () => emptyMessage : emptyMessage) as () => string;
+    const emptyMessageRender = (StrUtils.isString(emptyMessage) || React.isValidElement(emptyMessage) ? () => emptyMessage : emptyMessage) as () => any;
 
     function renderItem(item: any) {
         return (render as (item: any, active: boolean) => string)(item, activeItem === item)
@@ -115,17 +115,4 @@ export const List = ({
             }
         </LoaderWrapper>
     </div>)
-};
-
-List.propTypes = {
-    items: PropTypes.array.isRequired,
-    onClick: PropTypes.func.isRequired,
-    activeItem: PropTypes.any,
-    render: PropTypes.oneOfType([PropTypes.func, PropTypes.string]),
-    emptyMessage: PropTypes.oneOfType([PropTypes.func, PropTypes.string]),
-    itemSpacing: PropTypes.oneOf(Object.values(MeasureEnum)),
-    className: PropTypes.string,
-    loading: PropTypes.bool,
-    paginated: PropTypes.bool,
-    paginationProps: PropTypes.object,
 };
