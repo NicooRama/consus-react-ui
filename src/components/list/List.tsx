@@ -46,7 +46,7 @@ export interface ListProps {
     activeItem?: any,
     onClick?: (item: any) => void,
     render?: ConsusRender,
-    emptyMessage?: string | (() => string),
+    emptyMessage?: string | (() => any),
     className?: string,
     itemSpacing?: SpacingType,
     paginated?: boolean,

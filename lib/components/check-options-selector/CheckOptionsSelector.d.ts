@@ -4,11 +4,12 @@ export interface CheckOptionsSelectorProps {
     options: any[];
     selecteds?: any[];
     render?: ConsusRender;
+    comparator?: (option: any) => ((selected: any) => boolean);
     onChange: (selecteds: any[]) => void;
     className?: string;
 }
 export declare const CheckOptionsSelector: {
-    ({ options, selecteds, render, onChange, className }: CheckOptionsSelectorProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ options, selecteds, comparator, render, onChange, className }: CheckOptionsSelectorProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         className: PropTypes.Requireable<string>;
         onChange: PropTypes.Validator<(...args: any[]) => any>;
