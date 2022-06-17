@@ -13,6 +13,14 @@ describe('<Button />', () => {
         expect(handleClick).toHaveBeenCalled();
     });
 
+    test('onClick not fires event because button is disabled', () => {
+        const handleClick = jest.fn();
+        renderWithTheme(<Button onClick={handleClick} disabled={true}>foo</Button>);
+        const button = screen.getByRole('button');
+        button.click();
+        expect(handleClick).not.toHaveBeenCalled();
+    });
+
     test('text render successfully', () => {
         renderWithTheme(<Button onClick={() => {}}>Hello world</Button>)
         const text = screen.getByText('Hello world');
