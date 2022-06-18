@@ -11,7 +11,7 @@ export interface ButtonProps {
     [props: string]: any;
 }
 export declare const Button: {
-    ({ onClick, children, active, className, color, ...props }: ButtonProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ onClick, children, active, className, color, disabled, ...props }: ButtonProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         active: PropTypes.Requireable<boolean>;
         disabled: PropTypes.Requireable<boolean>;

@@ -67,10 +67,6 @@ const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
             },
         },
 
-        '&:focus': {
-            boxShadow: 'none',
-        },
-
         '&[disabled="true"], &[disabled]': {
             '&:hover': {
                 backgroundColor: 'inherit',
