@@ -26,7 +26,7 @@ export interface CollapseProps {
     titleProps?: TextProps,
     initialOpen?: boolean,
     children: any,
-    showArrow: boolean,
+    showArrow?: boolean,
     className?: string,
 }
 
