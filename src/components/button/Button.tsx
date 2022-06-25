@@ -63,6 +63,7 @@ export const Button = ({
         // @ts-ignore
         <button css={styles(color)}
                 className={`${className} ${active ? 'active': ''}`}
+                disabled={disabled}
                 onClick={handleClick} {...props}>{children}</button>
     )
 };

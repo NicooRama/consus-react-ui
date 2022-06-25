@@ -15,6 +15,7 @@ const TitleContainer = styled.div`
   flex-direction: row;
   gap: ${({theme}: any) => theme.spacing.xs}px;
   align-items: center;
+  cursor: pointer;
 `
 
 const ArrowIcon = styled(FontAwesomeIcon)`

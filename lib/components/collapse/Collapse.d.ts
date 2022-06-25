@@ -5,7 +5,7 @@ export interface CollapseProps {
     titleProps?: TextProps;
     initialOpen?: boolean;
     children: any;
-    showArrow: boolean;
+    showArrow?: boolean;
     className?: string;
 }
 export declare const Collapse: ({ title: Title, titleProps, children, initialOpen, showArrow, className }: CollapseProps) => import("@emotion/react/jsx-runtime").JSX.Element;
