@@ -1,11 +1,12 @@
+import React from 'react';
 import PropTypes from 'prop-types';
 import {Popover} from "./Popover";
 import {useState} from "react";
 import {ConsusTheme} from "../../styles/theme.interface";
 import {Button} from "../button/Button";
 import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
-import {Text} from "../text/Text";
 
+import {Text} from "../text/Text";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
@@ -31,11 +32,11 @@ const styles = (theme: ConsusTheme) => ({
 export interface ConfirmationPopoverButtonProps {
     header?: string,
     message: string,
-    onAccept: () => void | Promise<void>,
-    onCancel?: () => void | Promise<void>,
+    onAccept: (event: Event) => void | Promise<void>,
+    onCancel?: (event: Event) => void | Promise<void>,
     positions?: string[],
     initialIsOpen?: boolean,
-    children?: ({onClick}: { onClick: () => void }) => any,
+    children?: ({onClick}: { onClick: (event?: Event) => void }) => any,
     className?: string,
     [props: string]: any;
 }
@@ -58,16 +59,16 @@ export const ConfirmationPopoverButton = ({
 
     const closeModal = () => setIsOpen(false);
 
-    const handleAccept = async () => {
+    const handleAccept = async (event: Event) => {
         setIsAccepting(true);
-        await onAccept();
+        await onAccept(event);
         setIsAccepting(false);
         closeModal();
     }
 
-    const handleCancel = async () => {
+    const handleCancel = async (event: Event) => {
         setIsCanceling(true);
-        await onCancel();
+        await onCancel(event);
         closeModal();
         setIsCanceling(false);
     }
@@ -94,7 +95,7 @@ export const ConfirmationPopoverButton = ({
                      positions={positions}
                      onClose={closeModal}
                      {...props}>
-        <div className={className}>
+        <span className={className}>
             {
                 !!children ? children({onClick}) :
                     <IconButton
@@ -105,7 +106,7 @@ export const ConfirmationPopoverButton = ({
                         variant="reversed"
                     />
             }
-        </div>
+        </span>
     </Popover>)
 };
 
