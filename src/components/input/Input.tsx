@@ -7,10 +7,11 @@ import {SpacingType, Spacings} from "../../types";
 import {jsx} from "@emotion/react"
 import {inputStyles} from "./input.styles";
 
-const styles = (size: SpacingType) => (theme: ConsusTheme) => {
+const styles = (size: SpacingType) => (theme: ConsusTheme): any => {
     const defaultStyles = inputStyles(size)(theme);
     return {
         ...defaultStyles,
+        resize: 'none'
     }
 };
 
@@ -61,14 +62,8 @@ export const Input = ({
                  ref={inputRef}
                    onFocus={handleFocus}
                    onChange={handleChange}
-                   className={`${className} fix-firefox`} {...props}/>)
-};
-
-Input.propTypes = {
-    selectOnFocus: PropTypes.bool,
-    size: PropTypes.oneOf(Spacings),
-    onFocus: PropTypes.func,
-    onChange: PropTypes.func,
-    onTextChange: PropTypes.func,
-    className: PropTypes.string,
+                   className={`${className}`}
+                 rows={5}
+                 {...props}
+    />)
 };
