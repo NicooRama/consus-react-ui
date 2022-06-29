@@ -117,6 +117,7 @@ export const Typeahead = ({
         css={styles(size)}
         isLoading={false}
         emptyLabel="No hay opciones"
+        paginationText="Mostrar mas resultados"
         clearButton={true}
         options={options}
         {...props}    />)

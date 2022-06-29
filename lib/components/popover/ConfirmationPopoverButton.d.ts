@@ -2,12 +2,12 @@ import PropTypes from 'prop-types';
 export interface ConfirmationPopoverButtonProps {
     header?: string;
     message: string;
-    onAccept: () => void | Promise<void>;
-    onCancel?: () => void | Promise<void>;
+    onAccept: (event: Event) => void | Promise<void>;
+    onCancel?: (event: Event) => void | Promise<void>;
     positions?: string[];
     initialIsOpen?: boolean;
     children?: ({ onClick }: {
-        onClick: () => void;
+        onClick: (event?: Event) => void;
     }) => any;
     className?: string;
     [props: string]: any;
