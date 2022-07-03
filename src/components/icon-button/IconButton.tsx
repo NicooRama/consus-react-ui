@@ -65,6 +65,9 @@ const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
                     fill: 'white',
                 }
             },
+            '.children': {
+                color: 'white',
+            }
         },
 
         '&[disabled="true"], &[disabled]': {
