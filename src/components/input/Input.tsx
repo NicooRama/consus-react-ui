@@ -11,7 +11,7 @@ const styles = (size: SpacingType) => (theme: ConsusTheme): any => {
     const defaultStyles = inputStyles(size)(theme);
     return {
         ...defaultStyles,
-        resize: 'none'
+        resize: 'vertical'
     }
 };
 

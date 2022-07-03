@@ -16,14 +16,14 @@ const styles = (theme: ConsusTheme): any => {
             display: 'flex',
             flexWrap: 'wrap',
             listStyleType: 'none',
+            gap: theme.spacing.xs,
             margin: 0,
 
             a: {
                 display: 'block',
-                borderTop: border,
-                borderBottom: border,
-                borderRight: border,
-                padding: theme.spacing.xxs,
+                border,
+                borderRadius: theme.borderRadius,
+                padding: theme.spacing.xs,
                 minWidth: 30,
                 textAlign: 'center',
                 cursor: 'pointer',
@@ -39,36 +39,41 @@ const styles = (theme: ConsusTheme): any => {
 
                 '&:hover': {
                     backgroundColor: theme.colors.strong,
+                    borderRadius: theme.borderRadius,
                 },
             },
 
             li: {
                 '&.active': {
                     backgroundColor: theme.colors.primary,
+                    borderRadius: theme.borderRadius,
+                    a: {
+                        color: theme.colors.textButton,
+                    }
                 },
                 '&.selected': {
                     backgroundColor: theme.colors.primary,
-                },
-                '&:nth-of-type(2)': {
+                    borderRadius: theme.borderRadius,
                     a: {
-                        borderLeft: border,
+                        color: theme.colors.textButton,
+                    }
+                },
+                '&:hover': {
+                    a: {
+                        color: theme.colors.textButton,
                     }
                 }
             },
 
             '.previous': {
                 a: {
-                    borderLeft: border,
-                    borderRight: 0,
-                    borderTopLeftRadius: theme.borderRadius,
-                    borderBottomLeftRadius: theme.borderRadius,
+                    borderRadius: theme.borderRadius,
                 }
             },
 
             '.next': {
                 a: {
-                    borderTopRightRadius: theme.borderRadius,
-                    borderBottomRightRadius: theme.borderRadius,
+                    borderRadius: theme.borderRadius,
                 }
             }
         }

@@ -6,7 +6,6 @@ export declare const inputStyles: (size: SpacingType) => (theme: ConsusTheme) =>
     border: string;
     borderColor: string;
     borderRadius: number;
-    lineHeight: number;
     '&.fix-firefox': {
         width: string;
     };

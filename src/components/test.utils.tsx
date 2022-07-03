@@ -15,7 +15,7 @@ export const testTheme: any = {
         info: '#2f96b4',
         tag: "#606060",
         text: "#000",
-        textButton: "#000",
+        textButton: "white",
         secondaryTextButton: "#000",
         calendarText: "#000",
 
