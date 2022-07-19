@@ -11,6 +11,7 @@ import {inputStyles} from "../input.styles";
 import {SpacingType} from "../../../types";
 import {optionsStyles, optionStyles} from "../../select/optionsStyles";
 import {opacify} from "polished";
+import {typeaheadConfig} from "./typeahead.config";
 
 const styles = (size: SpacingType) => (theme: ConsusTheme) => {
     const defaultStyles = inputStyles(size)(theme);
@@ -116,8 +117,7 @@ export const Typeahead = ({
     return (<ReactTypeahead
         css={styles(size)}
         isLoading={false}
-        emptyLabel="No hay opciones"
-        paginationText="Mostrar mas resultados"
+        {...typeaheadConfig}
         clearButton={true}
         options={options}
         {...props}    />)

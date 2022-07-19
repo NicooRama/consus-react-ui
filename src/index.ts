@@ -63,6 +63,7 @@ export {TagList} from './components/tag/TagList';
 
 export {Text} from './components/text/Text';
 export {Typeahead} from './components/input/typeahead/Typeahead';
+export {typeaheadConfig} from './components/input/typeahead/typeahead.config';
 export {RadioButton} from "./components/radio-button/RadioButton";
 export {RadioButtonGroup} from "./components/radio-button-group/RadioButtonGroup";
 export {Spacing} from './components/spacing/Spacing';
