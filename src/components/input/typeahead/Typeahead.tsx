@@ -109,12 +109,14 @@ const styles = (size: SpacingType) => (theme: ConsusTheme) => {
 export interface TypeaheadProps {
     size?: SpacingType,
     controlledSort?: boolean,
+    onInputChange?: (text: string) => void;
     [props: string]: any;
 }
 
 export const Typeahead = ({
                               size = 'sm',
                               options,
+                              onInputChange,
                               controlledSort = false,
                               ...props
                           }: TypeaheadProps & ReactTypeaheadProps) => {
@@ -128,6 +130,9 @@ export const Typeahead = ({
     }, [options, options.length, controlledSort])
 
     const setNormalizedSearchText = (text: string) => {
+        if(onInputChange) {
+            onInputChange(text);
+        }
         if(!controlledSort){
             return
         }
