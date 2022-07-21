@@ -133,7 +133,7 @@ export const Typeahead = ({
         }
         const searchText = StrUtils.normalize(text.trim());
         if(!searchText) setSortedOptions([...options]);
-        sortedOptions.sort(sortPrioritizingStart(searchText, props.labelKey))
+        sortedOptions.sort(sortPrioritizingStart(searchText, props.labelKey as any))
     }
 
     return (
