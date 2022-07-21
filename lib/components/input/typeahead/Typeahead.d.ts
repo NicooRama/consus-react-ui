@@ -4,6 +4,7 @@ import { SpacingType } from "../../../types";
 export interface TypeaheadProps {
     size?: SpacingType;
     controlledSort?: boolean;
+    onInputChange?: (text: string) => void;
     [props: string]: any;
 }
-export declare const Typeahead: ({ size, options, controlledSort, ...props }: TypeaheadProps & ReactTypeaheadProps) => import("@emotion/react/jsx-runtime").JSX.Element;
+export declare const Typeahead: ({ size, options, onInputChange, controlledSort, ...props }: TypeaheadProps & ReactTypeaheadProps) => import("@emotion/react/jsx-runtime").JSX.Element;

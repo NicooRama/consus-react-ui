@@ -45,7 +45,7 @@ export const typeaheadStyles = (theme: ConsusTheme): any => ({
         overflow: "hidden"
     },
     ".rbt-input-multi .rbt-input-main": { margin: "1px 0 4px" },
-    ".rbt-close": { zIndex: 1 },
+    ".rbt-close": { zIndex: 0 },
     ".rbt-close-lg": { fontSize: "24px" },
     ".rbt-token": {
         backgroundColor: "#e7f4ff",
