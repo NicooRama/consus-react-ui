@@ -17,6 +17,7 @@ const Template: ComponentStory<typeof Typeahead> = (args: TypeaheadProps) => (
 
 export const Primary = Template.bind({});
 export const WithObjects = Template.bind({});
+export const ControlledSort = Template.bind({});
 
 const argTypes = {
     multiple: {
@@ -34,6 +35,13 @@ Primary.args = {
 
 WithObjects.args = {
     options: [{name: "Item 1"}, {name: "Item 2"}, {name: "Item 3"}, {name: "Item 4"}, {name: "Item 5"}],
+    labelKey: 'name',
+    clearButton: true,
+    id: 'typeahead'
+};
+
+ControlledSort.args = {
+    options: [{name: 'Frutilla'}, {name: "Banana con chocolate"}, {name: "Chocolate amargo"}, {name: "Chocolate semiamargo"}, {name: "Item 4"}, {name: "Item 5"}],
     labelKey: 'name',
     clearButton: true,
     id: 'typeahead'

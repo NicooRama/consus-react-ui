@@ -12,6 +12,8 @@ import {SpacingType} from "../../../types";
 import {optionsStyles, optionStyles} from "../../select/optionsStyles";
 import {opacify} from "polished";
 import {typeaheadConfig} from "./typeahead.config";
+import {useEffect, useState } from 'react';
+import { StrUtils, sortPrioritizingStart  } from '@consus/js-utils';
 
 const styles = (size: SpacingType) => (theme: ConsusTheme) => {
     const defaultStyles = inputStyles(size)(theme);
@@ -39,7 +41,7 @@ const styles = (size: SpacingType) => (theme: ConsusTheme) => {
             },
 
             '.rbt-input-hint': {
-                width: 'auto !important'
+                // width: 'auto !important'
             },
 
             '.rbt-close': {
@@ -68,7 +70,7 @@ const styles = (size: SpacingType) => (theme: ConsusTheme) => {
         },
 
         '.rbt-input-hint': {
-            width: 'auto !important'
+            // width: 'auto !important'
         },
 
         '.rbt-menu': {
@@ -106,23 +108,42 @@ const styles = (size: SpacingType) => (theme: ConsusTheme) => {
 
 export interface TypeaheadProps {
     size?: SpacingType,
+    controlledSort?: boolean,
     [props: string]: any;
 }
 
 export const Typeahead = ({
                               size = 'sm',
                               options,
+                              controlledSort = false,
                               ...props
                           }: TypeaheadProps & ReactTypeaheadProps) => {
-    return (<ReactTypeahead
+    const [sortedOptions, setSortedOptions] = useState<any[]>([]);
+
+    useEffect(() => {
+        if(!controlledSort){
+            return
+        }
+        setSortedOptions([...options]);
+    }, [options, options.length, controlledSort])
+
+    const setNormalizedSearchText = (text: string) => {
+        if(!controlledSort){
+            return
+        }
+        const searchText = StrUtils.normalize(text.trim());
+        if(!searchText) setSortedOptions([...options]);
+        sortedOptions.sort(sortPrioritizingStart(searchText, props.labelKey))
+    }
+
+    return (
+        <ReactTypeahead
         css={styles(size)}
         isLoading={false}
         {...typeaheadConfig}
         clearButton={true}
-        options={options}
+        options={controlledSort ? sortedOptions : options}
+        // @ts-ignore
+        onInputChange={setNormalizedSearchText}
         {...props}    />)
-};
-
-Typeahead.propTypes = {
-    className: PropTypes.string,
 };
