@@ -103,7 +103,7 @@ export const ConfirmationPopoverButton = ({
                         color="error"
                         icon={faTrashAlt}
                         onClick={onClick}
-                        variant="reversed"
+                        variant="secondary"
                     />
             }
         </span>

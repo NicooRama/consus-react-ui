@@ -23,15 +23,28 @@ export interface ConsusColors {
     strong: string,
     primary: string,
     secondary: string,
+
     error: string,
     warn: string,
     success: string,
     info: string,
+
     text: string,
     textButton: string,
-    secondaryTextButton: string,
     calendarText: string,
     tag: string,
+
+    gray: {
+        g100: string;
+        g200: string;
+        g300: string;
+        g400: string;
+        g500: string;
+        g600: string;
+        g700: string;
+        g800: string;
+        g900: string;
+    }
 
     typographic: {
         solid: string,
@@ -60,6 +73,8 @@ export interface ConsusTheme {
             md: number,
             lg: number,
             xlg: number,
+            xxlg: number,
+            xxxlg: number,
         },
         weight: {
             bold: number,
@@ -76,11 +91,15 @@ export interface ConsusTheme {
     border: string,
     borderRadius: number,
     spacing: {
-        xxxs: number,
-        xxs: number,
         xs: number,
+        xxs: number,
         sm: number,
         md: number,
         lg: number,
+        xlg: number,
+        x1: number,
+        x2: number,
+        x3: number,
+        x4: number,
     }
 }

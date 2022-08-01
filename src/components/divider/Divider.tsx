@@ -9,8 +9,8 @@ const styles = (theme: ConsusTheme) => ({
     width: '100%'
 });
 
-export const Divider = ({className = ""}) => {
-    return (<div css={styles} className={className}>
+export const Divider = ({className = "", ...props}) => {
+    return (<div css={styles} className={className} {...props}>
     </div>)
 };
 

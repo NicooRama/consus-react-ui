@@ -1,42 +1,89 @@
-import React, {MouseEventHandler, ReactElement} from 'react';
+import React, {ReactElement} from 'react';
 import PropTypes from 'prop-types';
-import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
-import {lighten, darken, saturate, desaturate, adjustHue} from "polished";
+import {ThemeColorIndex} from "../../styles/theme.interface";
+import {adjustHue, lighten} from "polished";
 
-/** @jsxRuntime classic */
-/** @jsx jsx */
-import {jsx} from "@emotion/react"
+/** @jsxImportSource @emotion/react */
+import styled from '@emotion/styled';
+
 import {mobileMediaQuery} from "../../styles/common";
-const styles = (color: ThemeColorIndex) => (theme: ConsusTheme) => {
-    const {colors, font} = theme;
-    const hoverOrActive = {backgroundColor: adjustHue(347, colors[color])};
-    const focus = {boxShadow: `0 0 0 0.2rem ${lighten(0.2, colors[color])}`};
+import {css, useTheme} from '@emotion/react';
 
-    return {
-        backgroundColor: colors[color],
-        color: colors.textButton,
-        outline: "none",
-        border: 0,
-        borderRadius: theme.borderRadius,
-        padding: `${theme.spacing.xs}px ${theme.spacing.sm}px`,
-        lineHeight: `${theme.spacing.sm * 2}px`,
-        fontSize: font.size.sm,
-        cursor: 'pointer',
+const commonCss = (theme: any, color: any) => css`
+  line-height: ${theme.spacing.sm * 2}px;
+  font-size: ${theme.font.size.sm}px;
+  font-weight: ${theme.font.weight.semiBold};
+  border: 2px solid ${theme.colors[color]};
+  border-radius: ${theme.borderRadius}px;
+  outline: none;
+  padding: ${theme.spacing.xs}px ${theme.spacing.sm}px;
 
-        '&:hover': hoverOrActive,
-        '&:disabled': {
-          opacity: 0.5,
-            pointerEvents: 'none',
-        },
-        '&.active': hoverOrActive,
-        '&:focus': focus,
-        '&.focus': focus,
+  cursor: pointer;
 
-        [mobileMediaQuery]: {
-            width: '100%'
-        }
-    };
-};
+  ${mobileMediaQuery} {
+    width: 100%;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+`
+
+const PrimaryButton = styled.button`
+  ${({theme, color}: any) => commonCss(theme, color)};
+
+  background-color: ${({theme, color}: any) => theme.colors[color]};
+  color: ${({theme}: any) => theme.colors.textButton};
+
+  &:hover, &.active {
+    transition-duration: 0.2s;
+    background-color: ${({theme, color}: any) => adjustHue(347, theme.colors[color])};
+    border-color: ${({theme, color}: any) => adjustHue(347, theme.colors[color])};
+  }
+
+  &:focus, &.focus {
+    transition-duration: 0.2s;
+    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, theme.colors[color])}`}
+  }
+`
+
+const SecondaryButton = styled.button`
+  ${({theme, color}: any) => commonCss(theme, color)};
+  background: transparent;
+  color: ${({theme, color}: any) => theme.colors[color]};
+
+  &:hover, &.active {
+    transition-duration: 0.2s;
+    background-color: ${({theme, color}: any) => adjustHue(347, theme.colors[color])};
+    border-color: ${({theme, color}: any) => adjustHue(347, theme.colors[color])};
+    color: ${({theme}: any) => theme.colors.textButton};
+  }
+
+  &:focus, &.focus {
+    transition-duration: 0.2s;
+    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, theme.colors[color])}`}
+  }
+`
+
+const TertiaryButton = styled.button`
+  ${({theme, color}: any) => commonCss(theme, color)};
+  background: transparent;
+  border-color: transparent;
+  color: ${({theme, color}: any) => theme.colors[color]};
+
+  &:hover, &.active {
+    transition-duration: 0.2s;
+    text-decoration: underline;
+  }
+;
+
+  &:focus, &.focus {
+    transition-duration: 0.2s;
+    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, theme.colors[color])}`}
+  }
+
+`
 
 export interface ButtonProps {
     onClick: (e?: any) => void;
@@ -45,8 +92,23 @@ export interface ButtonProps {
     className?: string,
     color?: ThemeColorIndex,
     disabled?: boolean,
+    variant?: 'primary' | 'secondary' | 'tertiary'
+
     [props: string]: any,
 }
+
+const variants = new Map([
+    [
+        'primary', PrimaryButton
+    ],
+    [
+        'secondary', SecondaryButton
+    ],
+    [
+        'tertiary', TertiaryButton
+    ],
+
+])
 
 export const Button = ({
                            onClick,
@@ -55,23 +117,23 @@ export const Button = ({
                            className = "",
                            color = 'primary',
                            disabled = false,
+                           variant = 'primary',
                            ...props
                        }: ButtonProps) => {
-    const handleClick = !disabled ? onClick : () => {};
+    const theme = useTheme();
+
+    const handleClick = !disabled ? onClick : () => {
+    };
+
+    const Component = variants.get(variant);
 
     return (
         // @ts-ignore
-        <button css={styles(color)}
-                className={`${className} ${active ? 'active': ''}`}
-                disabled={disabled}
-                onClick={handleClick} {...props}>{children}</button>
+        <Component color={color}
+                   className={`${className} ${active ? 'active' : ''} ${variant}`}
+                   disabled={disabled}
+                   onClick={handleClick}
+                   theme={theme}
+                   {...props}>{children}</Component>
     )
-};
-
-Button.propTypes = {
-    active: PropTypes.bool,
-    disabled: PropTypes.bool,
-    onClick: PropTypes.func.isRequired,
-    children: PropTypes.node.isRequired,
-    className: PropTypes.string,
 };

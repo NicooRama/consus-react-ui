@@ -16,10 +16,10 @@ const styles = (theme: ConsusTheme) => ({
         color: 'black',
         border: theme.border,
         borderRadius: theme.borderRadius,
-        paddingTop: theme.spacing.xs + 2,
-        paddingBottom: theme.spacing.xs + 2,
-        paddingLeft: theme.spacing.xs + 2,
-        paddingRight: theme.spacing.md,
+        paddingTop: theme.spacing.sm,
+        paddingBottom: theme.spacing.sm,
+        paddingLeft: theme.spacing.sm,
+        paddingRight: theme.spacing.lg,
         backgroundColor: 'white',
 
         '&:focus': {

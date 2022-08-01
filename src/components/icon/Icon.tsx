@@ -4,6 +4,7 @@ import {ConsusTheme} from "../../styles/theme.interface";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+
 export interface IconProps {
     icon: { viewBox: string, path: string };
     className?: string,

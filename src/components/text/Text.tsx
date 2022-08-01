@@ -4,14 +4,8 @@ import PropTypes from 'prop-types';
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react";
-import {JSXElementConstructor, ReactElement } from "react";
 
 type TextColor = 'fade' | 'solid';
-
-enum TextColorEnum {
-    "fade" = "fade",
-    "solid" = "solid",
-};
 
 export interface TextProps {
     tag?: "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "div",
@@ -49,11 +43,3 @@ export const Text = ({
         {children}
     </Tag>
 );
-
-export const TypographicPropTypes = {
-    size: PropTypes.oneOf(Object.values(MeasureEnum)),
-    weight: PropTypes.oneOf(Object.values(WeightEnum)),
-    color: PropTypes.oneOf(Object.values(TextColorEnum)),
-    children: PropTypes.node.isRequired,
-    className: PropTypes.string,
-};

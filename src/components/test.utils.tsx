@@ -16,8 +16,19 @@ export const testTheme: any = {
         tag: "#606060",
         text: "#000",
         textButton: "white",
-        secondaryTextButton: "#000",
         calendarText: "#000",
+
+        gray: {
+            g100: '',
+            g200: '',
+            g300: '',
+            g400: '',
+            g500: '',
+            g600: '',
+            g700: '',
+            g800: '',
+            g900: '',
+        },
 
         typographic: {
             solid: "#000",
@@ -43,13 +54,15 @@ export const testTheme: any = {
             xxs: 12,
             xs: 14,
             sm: 16,
-            md: 20,
-            lg: 24,
-            xlg: 28,
+            md: 18,
+            lg: 20,
+            xlg: 24,
+            xxlg: 32,
+            xxxlg: 48,
         },
         weight: {
             bold: 700,
-            semiBold: 500,
+            semiBold: 600,
             regular: 400,
             light: 300,
         }
@@ -59,12 +72,16 @@ export const testTheme: any = {
     border: `1px solid #E0E0E0`,
     borderRadius: 4,
     spacing: {
-        xxxs: 2,
-        xxs: 4,
-        xs: 8,
+        xs: 4,
+        xxs: 8,
         sm: 12,
         md: 16,
-        lg: 20,
+        lg: 24,
+        xlg: 32,
+        x1: 48,
+        x2: 64,
+        x3: 96,
+        x4: 128,
     }
 }
 
