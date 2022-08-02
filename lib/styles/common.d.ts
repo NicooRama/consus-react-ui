@@ -12,7 +12,15 @@ export declare const card: (colors: ConsusColors) => {
     boxShadow: string;
     '&.active': {
         boxShadow: string;
-        borderColor: string;
+        borderColor: {
+            darkest: string;
+            darken: string;
+            dark: string;
+            normal: string;
+            light: string;
+            lighten: string;
+            lightest: string;
+        };
         transitionDuration: string;
     };
     border: string;

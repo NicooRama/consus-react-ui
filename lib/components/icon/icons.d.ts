@@ -3,4 +3,12 @@ export declare const icons: {
         path: string;
         viewBox: string;
     };
+    user: {
+        path: string;
+        viewBox: string;
+    };
+    signUp: {
+        path: string;
+        viewBox: string;
+    };
 };
