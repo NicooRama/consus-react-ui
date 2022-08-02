@@ -1,19 +1,24 @@
 import PropTypes from 'prop-types';
-import {ConsusTheme} from "../../styles/theme.interface";
+import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
 
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
-const styles = (theme: ConsusTheme) => ({
-    borderBottom: theme.border,
+import {getIn} from "../../utils";
+
+const styles = (color?: ThemeColorIndex) => (theme: ConsusTheme) => ({
+    borderBottom: `1px solid ${color ? getIn(theme.colors, color) : theme.colors.border}`,
     width: '100%'
 });
 
-export const Divider = ({className = "", ...props}) => {
-    return (<div css={styles} className={className} {...props}>
-    </div>)
-};
+export interface DividerProps {
+    color?: ThemeColorIndex,
+    className?: string;
 
-Divider.propTypes = {
-    className: PropTypes.string,
+    [props: string]: any;
+}
+
+export const Divider = ({className = "", color, ...props}: DividerProps) => {
+    return (<div css={styles(color)} className={className} {...props}>
+    </div>)
 };

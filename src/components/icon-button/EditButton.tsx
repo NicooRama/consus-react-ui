@@ -8,7 +8,7 @@ export const EditButton = ({
                                className = "",
                                ...props
                            }: CustomIconButtonProps) => {
-    return (<IconButton icon={faEdit} color={'warn'} onClick={onClick} className={className} {...props}>{children}</IconButton>)
+    return (<IconButton icon={faEdit} color={'warn.normal'} onClick={onClick} className={className} {...props}>{children}</IconButton>)
 };
 
 EditButton.propTypes = {

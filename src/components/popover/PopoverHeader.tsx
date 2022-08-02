@@ -15,7 +15,7 @@ const Container = styled.div`
     border-top-left-radius: ${({theme}: any) => theme.borderRadius}px;
     padding: ${({theme}: any) => theme.spacing.xs}px;
     font-size: ${({theme}: any) => theme.font.size.xs}px;
-    background-color: ${({theme}: any) => theme.colors.primary};
+    background-color: ${({theme}: any) => theme.colors.primary.normal};
     display: flex;
 `
 

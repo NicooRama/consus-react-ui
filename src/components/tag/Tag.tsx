@@ -5,8 +5,9 @@ import { lighten, darken } from "polished";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
-const styles = (color: ThemeColorIndex = 'primary') => (theme: ConsusTheme) => ({
-    backgroundColor: theme.colors[color],
+import { getIn } from "../../utils";
+const styles = (color: ThemeColorIndex = 'primary.normal') => (theme: ConsusTheme) => ({
+    backgroundColor: getIn(theme.colors, color),
     color: 'white',
     borderRadius: 4,
     fontSize: 14,
@@ -15,7 +16,7 @@ const styles = (color: ThemeColorIndex = 'primary') => (theme: ConsusTheme) => (
 
     '&:focus': {
         outline: 'none',
-        boxShadow: `0 0 0 0.15rem ${lighten(0.2, theme.colors[color])}`,
+        boxShadow: `0 0 0 0.15rem ${lighten(0.2, getIn(theme.colors, color))}`,
     },
 
     '&:last-of-type': {
@@ -27,12 +28,12 @@ const styles = (color: ThemeColorIndex = 'primary') => (theme: ConsusTheme) => (
         cursor: 'pointer',
 
         '&:hover': {
-            backgroundColor: darken(0.1, theme.colors[color]),
+            backgroundColor: darken(0.1, getIn(theme.colors, color)),
         }
     },
 
     '&.active': {
-        backgroundColor: darken(0.1, theme.colors[color]),
+        backgroundColor: darken(0.1, getIn(theme.colors, color)),
     }
 });
 

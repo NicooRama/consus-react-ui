@@ -4,20 +4,20 @@ export const datePickerGlobalStyles = (theme: ConsusTheme): any => {
     const colors = theme.colors;
 
     const daySelected = {
-        backgroundColor: colors.primary,
+        backgroundColor: colors.primary.normal,
         color: colors.calendarText,
         transitionDuration: theme.transitionDuration,
         '&:hover': {
-            backgroundColor: colors.strong,
+            backgroundColor: colors.primary.darken,
         }
     };
 
     const rangeStyles = {
-        backgroundColor: colors.secondary,
+        backgroundColor: colors.primary.dark,
         opacity: 0.5,
         color: colors.calendarText,
         '&:hover': {
-            backgroundColor: colors.strong,
+            backgroundColor: colors.primary.darken,
         },
     };
 
@@ -74,11 +74,11 @@ export const datePickerGlobalStyles = (theme: ConsusTheme): any => {
                                   height: 'auto',
                                 },
                                 '&.react-datepicker__time-list-item--selected': {
-                                    backgroundColor: colors.primary,
+                                    backgroundColor: colors.primary.normal,
                                     color: colors.calendarText,
                                     transitionDuration: '0.2s',
                                     '&:hover': {
-                                        backgroundColor: colors.strong,
+                                        backgroundColor: colors.primary.darken,
                                     }
                                 }
                             }

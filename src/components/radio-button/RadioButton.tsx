@@ -28,7 +28,7 @@ const styles = (theme: ConsusTheme): any => ({
         },
 
         '&.checked .box': {
-            backgroundColor: theme.colors.primary,
+            backgroundColor: theme.colors.primary.normal,
         },
         '.icon': {
             borderRadius: 0.5,
@@ -39,13 +39,13 @@ const styles = (theme: ConsusTheme): any => ({
             height: theme.font.size.sm - 4,
             cursor: 'pointer',
             path: {
-                fill: theme.colors.primary,
+                fill: theme.colors.primary.normal,
             },
         },
         '&.disabled .icon': {
             cursor: 'default',
             path: {
-                fill: theme.colors.primary,
+                fill: theme.colors.primary.normal,
             },
         },
     }

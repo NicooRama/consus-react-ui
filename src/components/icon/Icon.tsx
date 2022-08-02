@@ -1,9 +1,10 @@
 import PropTypes from 'prop-types';
-import {ConsusTheme} from "../../styles/theme.interface";
+import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
 
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+import {getIn} from "../../utils";
 
 export interface IconProps {
     icon: { viewBox: string, path: string };
@@ -11,14 +12,14 @@ export interface IconProps {
     width?: number;
     height?: number;
     title?: string;
-    color?: string;
+    color?: ThemeColorIndex;
     [props: string]: any;
 }
 
-const styles = (color?: string) => (
+const styles = (color: ThemeColorIndex) => (
     (theme: ConsusTheme) => ({
         path: {
-            fill: color || theme.colors.primary
+            fill: getIn(theme.colors, color)
         }
     })
 )
@@ -29,7 +30,7 @@ export const Icon = ({
                          width = 20,
                          height = 20,
                          title,
-                         color,
+                         color = 'primary.normal',
                          ...props
                      }: IconProps) => {
     return (<svg css={styles(color)}

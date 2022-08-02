@@ -14,7 +14,7 @@ const styles = (theme: ConsusTheme): any => {
     const {colors} = theme;
     return {
         fontSize: 16,
-        color: colors.primary,
+        color: colors.primary.normal,
         display: 'flex',
         alignItems: 'center',
         position: 'relative',
@@ -34,10 +34,10 @@ const styles = (theme: ConsusTheme): any => {
             height: 20,
             cursor: 'pointer',
             path: {
-                fill: `${colors.primary}`,
+                fill: `${colors.primary.normal}`,
             },
             '&:focus': {
-                borderColor: theme.colors.primary,
+                borderColor: theme.colors.primary.normal,
             }
         },
 

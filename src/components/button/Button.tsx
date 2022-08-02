@@ -8,12 +8,13 @@ import styled from '@emotion/styled';
 
 import {mobileMediaQuery} from "../../styles/common";
 import {css, useTheme} from '@emotion/react';
+import {getIn} from "../../utils";
 
 const commonCss = (theme: any, color: any) => css`
   line-height: ${theme.spacing.sm * 2}px;
   font-size: ${theme.font.size.sm}px;
   font-weight: ${theme.font.weight.semiBold};
-  border: 2px solid ${theme.colors[color]};
+  border: 2px solid ${getIn(theme.colors, color)};
   border-radius: ${theme.borderRadius}px;
   outline: none;
   padding: ${theme.spacing.xs}px ${theme.spacing.sm}px;
@@ -33,36 +34,36 @@ const commonCss = (theme: any, color: any) => css`
 const PrimaryButton = styled.button`
   ${({theme, color}: any) => commonCss(theme, color)};
 
-  background-color: ${({theme, color}: any) => theme.colors[color]};
+  background-color: ${({theme, color}: any) => getIn(theme.colors, color)};
   color: ${({theme}: any) => theme.colors.textButton};
 
   &:hover, &.active {
     transition-duration: 0.2s;
-    background-color: ${({theme, color}: any) => adjustHue(347, theme.colors[color])};
-    border-color: ${({theme, color}: any) => adjustHue(347, theme.colors[color])};
+    background-color: ${({theme, color}: any) => adjustHue(347, getIn(theme.colors, color))};
+    border-color: ${({theme, color}: any) => adjustHue(347, getIn(theme.colors, color))};
   }
 
   &:focus, &.focus {
     transition-duration: 0.2s;
-    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, theme.colors[color])}`}
+    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, getIn(theme.colors, color))}`}
   }
 `
 
 const SecondaryButton = styled.button`
   ${({theme, color}: any) => commonCss(theme, color)};
   background: transparent;
-  color: ${({theme, color}: any) => theme.colors[color]};
+  color: ${({theme, color}: any) => getIn(theme.colors, color)};
 
   &:hover, &.active {
     transition-duration: 0.2s;
-    background-color: ${({theme, color}: any) => adjustHue(347, theme.colors[color])};
-    border-color: ${({theme, color}: any) => adjustHue(347, theme.colors[color])};
+    background-color: ${({theme, color}: any) => adjustHue(347, getIn(theme.colors, color))};
+    border-color: ${({theme, color}: any) => adjustHue(347, getIn(theme.colors, color))};
     color: ${({theme}: any) => theme.colors.textButton};
   }
 
   &:focus, &.focus {
     transition-duration: 0.2s;
-    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, theme.colors[color])}`}
+    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, getIn(theme.colors, color))}`}
   }
 `
 
@@ -70,7 +71,7 @@ const TertiaryButton = styled.button`
   ${({theme, color}: any) => commonCss(theme, color)};
   background: transparent;
   border-color: transparent;
-  color: ${({theme, color}: any) => theme.colors[color]};
+  color: ${({theme, color}: any) => getIn(theme.colors, color)};
 
   &:hover, &.active {
     transition-duration: 0.2s;
@@ -80,7 +81,7 @@ const TertiaryButton = styled.button`
 
   &:focus, &.focus {
     transition-duration: 0.2s;
-    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, theme.colors[color])}`}
+    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, getIn(theme.colors, color))}`}
   }
 
 `
@@ -115,7 +116,7 @@ export const Button = ({
                            children,
                            active = false,
                            className = "",
-                           color = 'primary',
+                           color = 'primary.normal',
                            disabled = false,
                            variant = 'primary',
                            ...props

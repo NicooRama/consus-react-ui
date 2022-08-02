@@ -4,30 +4,106 @@ import {render} from '@testing-library/react';
 // import {ConsusTheme} from "../styles/theme.interface";
 import React, {Component, ReactElement} from 'react';
 
+const gray = {
+    black: 'hsla(158, 0%, 15%, 1)',
+    darkest: 'hsla(158, 0%, 22%, 1)',
+    darken: 'hsla(158, 3%, 40%, 0.75)',
+    dark: 'hsla(158, 6%, 59%, 0.7)',
+    normal: 'hsla(158, 0%, 96%, 0.37)',
+    light: 'hsla(158, 10%, 95%, 0.74)',
+    lighten: 'hsla(158, 0%, 72%, 1)',
+    lightest: 'hsla(158, 0%, 91%, 0.65)',
+    white: 'hsla(158, 0%, 90%, 0.95)',
+};
+
+const primary = {
+    darkest: '',
+    darken: '#ff5e00',
+    dark: '',
+    normal: '#ff9500',
+    light: '#ffa200',
+    lighten: '',
+    lightest: '',
+}
+
 export const testTheme: any = {
     colors: {
-        strong: "#ff5e00",
-        primary: "#ff9500",
-        secondary: "#ffa200",
-        error: '#ec2900',
-        warn: '#ff8d00',
-        success: '#51a351',
-        info: '#2f96b4',
         tag: "#606060",
         text: "#000",
         textButton: "white",
         calendarText: "#000",
 
-        gray: {
-            g100: '',
-            g200: '',
-            g300: '',
-            g400: '',
-            g500: '',
-            g600: '',
-            g700: '',
-            g800: '',
-            g900: '',
+        primary,
+
+        success: {
+            darkest: 'hsla(155, 59%, 20%, 1)',
+            darken: 'hsla(146, 65%, 28%, 1)',
+            dark: 'hsla(146, 62%, 38%, 1)',
+            normal: 'hsla(145, 55%, 49%, 1)',
+            light: 'hsla(146, 57%, 65%, 1)',
+            lighten: 'hsla(141, 67%, 80%, 1)',
+            lightest: 'hsla(142, 81%, 94%, 1)',
+        },
+
+        info: {
+            darkest: 'hsla(207, 45%, 23%, 1)',
+            darken: 'hsla(208, 63%, 27%, 1)',
+            dark: 'hsla(207, 64%, 39%, 1)',
+            normal: 'hsla(207, 61%, 49%, 1)',
+            light: 'hsla(208, 60%, 62%, 1)',
+            lighten: 'hsla(206, 79%, 81%, 1)',
+            lightest: 'hsla(206, 100%, 97%, 1)',
+        },
+
+        error: {
+            darkest: 'hsla(0, 60%, 24%, 1)',
+            darken: 'hsla(0, 67%, 32%, 1)',
+            dark: 'hsla(0, 70%, 42%, 1)',
+            normal: 'hsla(0, 71%, 53%, 1)',
+            light: 'hsla(0, 70%, 64%, 1)',
+            lighten: 'hsla(0, 79%, 81%, 1)',
+            lightest: 'hsla(0, 77%, 95%, 1)',
+        },
+
+        warn: {
+            darkest: 'hsla(44, 66%, 22%, 1)',
+            darken: 'hsla(43, 64%, 34%, 1)',
+            dark: 'hsla(44, 57%, 52%, 1)',
+            normal: 'hsla(42, 87%, 67%, 1)',
+            light: 'hsla(44, 90%, 80%, 1)',
+            lighten: 'hsla(44, 90%, 92%, 1)',
+            lightest: 'hsla(44, 100%, 98%, 1)',
+        },
+
+        gray,
+
+        card: {
+            background: 'white'
+        },
+
+        sidebar: {
+            background: {
+                normal: gray.black,
+                hover: 'hsla(158, 0%, 39%, 1)',
+                active: gray.darken,
+                pressed: gray.dark
+            },
+            text: {
+                normal: gray.lighten,
+                hover: 'white',
+                active: 'white'
+            }
+        },
+
+        bar: {
+            background: {
+                hover: primary.darken,
+                pressed: primary.normal,
+            },
+            text: {
+                normal: primary.normal,
+                hover: 'white'
+            }
         },
 
         typographic: {
@@ -43,7 +119,7 @@ export const testTheme: any = {
 
         scrollbar: '#828282',
         disabled: '#BDBDBD',
-        border: '#E0E0E0',
+        border: 'hsla(158, 0%, 81%, 1)',
         boxShadow: '#ced4da'
     },
     inputs: {
@@ -72,8 +148,8 @@ export const testTheme: any = {
     border: `1px solid #E0E0E0`,
     borderRadius: 4,
     spacing: {
-        xs: 4,
-        xxs: 8,
+        xxs: 4,
+        xs: 8,
         sm: 12,
         md: 16,
         lg: 24,

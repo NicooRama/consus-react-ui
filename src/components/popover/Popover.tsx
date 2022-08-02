@@ -32,7 +32,7 @@ export const Popover = ({
     const theme = useTheme() as ConsusTheme;
 
     const parsedContent = ({position, childRect, popoverRect}: any) => {
-        const color = position === 'bottom' ? theme.colors.primary : theme.colors.border;
+        const color = position === 'bottom' ? theme.colors.primary.normal : theme.colors.border;
         const style = position === 'bottom' ? {top: '2px'} : {};
 
         return <ArrowContainer

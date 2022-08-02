@@ -38,21 +38,21 @@ const styles = (theme: ConsusTheme): any => {
                 msUserSelect: "none",
 
                 '&:hover': {
-                    backgroundColor: theme.colors.strong,
+                    backgroundColor: theme.colors.primary.darken,
                     borderRadius: theme.borderRadius,
                 },
             },
 
             li: {
                 '&.active': {
-                    backgroundColor: theme.colors.primary,
+                    backgroundColor: theme.colors.primary.normal,
                     borderRadius: theme.borderRadius,
                     a: {
                         color: theme.colors.textButton,
                     }
                 },
                 '&.selected': {
-                    backgroundColor: theme.colors.primary,
+                    backgroundColor: theme.colors.primary.normal,
                     borderRadius: theme.borderRadius,
                     a: {
                         color: theme.colors.textButton,

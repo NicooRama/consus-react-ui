@@ -65,10 +65,10 @@ const styles: any = (theme: ConsusTheme) => {
             minHeight: minHeight,
 
             '&.focus': {
-                borderColor: theme.colors.primary,
+                borderColor: theme.colors.primary.normal,
 
                 '& + .options': {
-                    borderColor: theme.colors.primary,
+                    borderColor: theme.colors.primary.normal,
                 }
             },
 
@@ -77,7 +77,7 @@ const styles: any = (theme: ConsusTheme) => {
                 top: '30%',
                 right: '12px',
                 path: {
-                    fill: theme.colors.primary,
+                    fill: theme.colors.primary.normal,
                 }
             }
         },

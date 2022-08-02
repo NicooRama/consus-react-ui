@@ -64,7 +64,7 @@ export const IconButton = ({
                                circle = false,
                                onClick,
                                children,
-                               color = 'primary',
+                               color = 'primary.normal',
                                variant = 'primary',
                                ...props
                            }: IconButtonProps) => {

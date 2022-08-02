@@ -8,6 +8,6 @@ export const scrollbarStyles = (theme: ConsusTheme) => ({
             borderRadius: "5px"
         },
         "*::-webkit-scrollbar-thumb": {background: theme.colors.primary, borderRadius: "5px"},
-        "*::-webkit-scrollbar-thumb:hover": {background: darken(0.1, theme.colors.primary)}
+        "*::-webkit-scrollbar-thumb:hover": {background: darken(0.1, theme.colors.primary.normal)}
     }
 );

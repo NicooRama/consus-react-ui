@@ -6,6 +6,7 @@ const styles = (theme: ConsusTheme): any => {
     const boxShadow = `0px 0px 3px 0px ${theme.colors.boxShadow}`;
 
     return {
+        backgroundColor: theme.colors.card.background,
         WebkitBoxShadow: boxShadow,
         MozBoxShadow: boxShadow,
         boxShadow,
@@ -24,7 +25,6 @@ export interface CardProps {
     [props: string]: any
 }
 
-//TODO: ¿Agregar title?
 export const Card = ({children, className = "", ...props}: CardProps) => {
     return (<div css={styles} className={className}
                  data-testid={'card'} {...props}>

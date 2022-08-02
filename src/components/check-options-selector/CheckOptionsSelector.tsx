@@ -23,7 +23,7 @@ const styles = (theme: ConsusTheme) => ({
         backgroundColor: 'white',
 
         '&:focus': {
-            borderColor: theme.colors.primary,
+            borderColor: theme.colors.primary.normal,
         },
 
         [mobileMediaQuery]: {

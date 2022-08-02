@@ -78,10 +78,10 @@ export const ConfirmationPopoverButton = ({
             <Text size={'xxs'}>{message}</Text>
             <div className={'buttons-panel'}>
                 <LoaderWrapper loading={isAccepting} size={28} center>
-                    <Button color={'success'} onClick={handleAccept}>Sí</Button>
+                    <Button color={'success.dark'} onClick={handleAccept}>Sí</Button>
                 </LoaderWrapper>
                 <LoaderWrapper loading={isCanceling} size={28} center>
-                    <Button color={'error'} onClick={handleCancel}>No</Button>
+                    <Button color={'error.normal'} onClick={handleCancel}>No</Button>
                 </LoaderWrapper>
             </div>
         </div>
@@ -100,7 +100,7 @@ export const ConfirmationPopoverButton = ({
                 !!children ? children({onClick}) :
                     <IconButton
                         circle
-                        color="error"
+                        color="error.normal"
                         icon={faTrashAlt}
                         onClick={onClick}
                         variant="secondary"

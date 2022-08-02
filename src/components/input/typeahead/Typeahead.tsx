@@ -53,7 +53,7 @@ const styles = (size: SpacingType) => (theme: ConsusTheme) => {
             },
 
             '.rbt-token': {
-                backgroundColor: opacify(0.5, theme.colors.primary),
+                backgroundColor: opacify(0.5, theme.colors.primary.normal),
                 color: theme.colors.typographic.solid,
                 fontSize: theme.font.size.xs,
                 paddingTop: 2,
@@ -65,7 +65,7 @@ const styles = (size: SpacingType) => (theme: ConsusTheme) => {
             },
 
             '.rbt-token-active': {
-                backgroundColor: theme.colors.strong,
+                backgroundColor: theme.colors.primary.darken,
             }
         },
 
@@ -89,7 +89,7 @@ const styles = (size: SpacingType) => (theme: ConsusTheme) => {
                 },
 
                 '&.active': {
-                    backgroundColor: theme.colors.primary,
+                    backgroundColor: theme.colors.primary.normal,
                 }
             }
         },
