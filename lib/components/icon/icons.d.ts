@@ -11,4 +11,8 @@ export declare const icons: {
         path: string;
         viewBox: string;
     };
+    logout: {
+        path: string;
+        viewBox: string;
+    };
 };

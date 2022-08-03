@@ -1,9 +1,12 @@
 import { SidebarButton } from "./sidebar.interfaces";
 export interface TopSidebarProps {
+    isLoggedIn?: boolean;
     topButtons?: SidebarButton[];
     signInText?: string;
-    signUpText?: string;
     signInLink?: string;
+    signUpText?: string;
     signUpLink?: string;
+    logoutText?: string;
+    logoutLink?: string;
 }
-export declare const TopSidebar: ({ topButtons, signInText, signUpText, signInLink, signUpLink, }: TopSidebarProps) => import("@emotion/react/jsx-runtime").JSX.Element;
+export declare const TopSidebar: ({ topButtons, isLoggedIn, signInText, signUpText, logoutText, signInLink, signUpLink, logoutLink, }: TopSidebarProps) => import("@emotion/react/jsx-runtime").JSX.Element;
