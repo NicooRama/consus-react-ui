@@ -25,6 +25,7 @@ const Dummy = styled.div`
 `
 
 export interface TopSidebarProps {
+    isLoggedIn?: boolean;
     topButtons?: SidebarButton[];
     signInText?: string;
     signUpText?: string;
@@ -58,11 +59,11 @@ const BarLink = styled(Link)`
   &:active {
     background-color: ${({theme}: any) => backgroundPressed(theme)};
   }
-  
+
   &:hover {
     background-color: ${({theme}: any) => backgroundHover(theme)};
     border-color: ${({theme}: any) => backgroundHover(theme)};
-    
+
     .link-label {
       color: ${({theme}: any) => textHover(theme)};
     }
@@ -83,6 +84,7 @@ const ButtonsContainer = styled.div`
 
 export const TopSidebar = ({
                                topButtons,
+                               isLoggedIn = false,
                                signInText = 'Acceder',
                                signUpText = 'Registrarse',
                                signInLink = '/sign-in',
@@ -91,7 +93,7 @@ export const TopSidebar = ({
     const theme = useTheme();
     const {open} = useSidebar();
 
-    topButtons = topButtons || [
+    topButtons = topButtons || (isLoggedIn ? [] : [
         {
             id: 'signIn',
             label: signInText || 'Acceder',
@@ -104,7 +106,7 @@ export const TopSidebar = ({
             to: signUpLink,
             icon: icons.signUp,
         },
-    ]
+    ]);
 
     return (<div>
         <Container theme={theme}>
