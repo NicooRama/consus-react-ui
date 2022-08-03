@@ -1,3 +1,4 @@
+export {Sidebar} from './Sidebar';
 export {TopSidebar} from './TopSidebar';
 export {LeftSidebar} from './LeftSidebar';
 export {SidebarProvider, useSidebar} from './SidebarContext';

@@ -99,6 +99,7 @@ export {
 export {
     LeftSidebar,
     TopSidebar,
+    Sidebar,
     SidebarProvider,
     useSidebar,
     HamburgerButton,
