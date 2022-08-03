@@ -137,7 +137,7 @@ const Content = styled.div`
   z-index: 20;
   background-color: ${({theme}: any) => backgroundColor(theme)};
   overflow-y: auto;
-  height: 100%;
+  height: fill-available;
   width: 0;
   transition-duration: 0.25s;
 

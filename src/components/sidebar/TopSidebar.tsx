@@ -17,7 +17,7 @@ const Container = styled.div`
   background-color: ${({theme}: any) => theme.colors.sidebar.background.normal};
   padding: ${({theme}: any) => theme.spacing.xs}px;
   position: fixed;
-  width: 100%;
+  width: fill-available;
 `
 
 const Dummy = styled.div`
