@@ -16,8 +16,10 @@ const Container = styled.div`
   gap: ${({theme}: any) => theme.spacing.sm}px;
   background-color: ${({theme}: any) => theme.colors.sidebar.background.normal};
   padding: ${({theme}: any) => theme.spacing.xs}px;
+  padding-right: ${({theme}: any) => theme.spacing.xs + theme.spacing.sm}px;
   position: fixed;
   width: fill-available;
+  z-index: 20;
 `
 
 const Dummy = styled.div`
@@ -28,9 +30,11 @@ export interface TopSidebarProps {
     isLoggedIn?: boolean;
     topButtons?: SidebarButton[];
     signInText?: string;
-    signUpText?: string;
     signInLink?: string;
+    signUpText?: string;
     signUpLink?: string;
+    logoutText?: string;
+    logoutLink?: string;
 }
 
 const textColor = (theme: ConsusTheme) => theme.colors.bar.text.normal
@@ -45,7 +49,7 @@ const BarLink = styled(Link)`
   padding: ${({theme}: any) => theme.spacing.sm}px;
   border: 1px solid ${({theme}: any) => textColor(theme)};
   border-radius: ${({theme}: any) => theme.borderRadius}px;
-
+  
   .link-label {
     color: ${({theme}: any) => textColor(theme)};
   }
@@ -87,13 +91,15 @@ export const TopSidebar = ({
                                isLoggedIn = false,
                                signInText = 'Acceder',
                                signUpText = 'Registrarse',
+                               logoutText = 'Salir',
                                signInLink = '/sign-in',
                                signUpLink = '/sign-up',
+                               logoutLink = '/logout',
                            }: TopSidebarProps) => {
     const theme = useTheme();
     const {open} = useSidebar();
 
-    topButtons = topButtons || (isLoggedIn ? [] : [
+    topButtons = topButtons || (!isLoggedIn ? [
         {
             id: 'signIn',
             label: signInText || 'Acceder',
@@ -105,6 +111,13 @@ export const TopSidebar = ({
             label: signUpText || 'Registrarse',
             to: signUpLink,
             icon: icons.signUp,
+        },
+    ] : [
+        {
+            id: 'logout',
+            label: logoutText || 'Salir',
+            to: logoutLink,
+            icon: icons.logout,
         },
     ]);
 

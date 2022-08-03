@@ -8,7 +8,7 @@ import {Divider} from "../divider/Divider";
 import {ConsusTheme} from "../../styles/theme.interface";
 import {HamburgerButton} from "./HamburgerButton";
 import {useSidebar} from "./SidebarContext";
-import { SidebarButton } from "./sidebar.interfaces";
+import {SidebarButton} from "./sidebar.interfaces";
 
 export interface LeftSidebarProps {
     sections: SidebarSection[];
@@ -77,11 +77,10 @@ const SidebarLink = styled(Link)<{ active: boolean }>`
       }
     }
   `}
-  
   &:active {
-    background-color: ${({theme}: any) => backgroundPressed(theme)};    
+    background-color: ${({theme}: any) => backgroundPressed(theme)};
   }
-  
+
   &:hover {
     transition-duration: 0.2s;
     background-color: ${({theme}: any) => backgroundHover(theme)};
@@ -121,23 +120,23 @@ const Nav = styled.nav<{ open: boolean }>`
   left: 0;
 `
 
-const Overlay = styled.div`
+const Overlay = styled.div<{ open: boolean }>`
   background-color: rgba(0, 0, 0, 0.4);
   width: 100%;
   height: 100%;
-  position: absolute;
+  position: ${({open}: any) => open ? 'fixed' : 'absolute'};
   top: 0;
   bottom: 0;
   left: 0;
-  z-index: 9;
+  z-index: 21;
 `
 
 const Content = styled.div`
-  position: relative;
-  z-index: 20;
+  position: fixed;
+  z-index: 22;
   background-color: ${({theme}: any) => backgroundColor(theme)};
   overflow-y: auto;
-  height: fill-available;
+  height: 100%;
   width: 0;
   transition-duration: 0.25s;
 
@@ -170,9 +169,9 @@ const Content = styled.div`
 `
 
 export const LeftSidebar = ({
-                            sections,
-                            active,
-                        }: LeftSidebarProps) => {
+                                sections,
+                                active,
+                            }: LeftSidebarProps) => {
     const theme = useTheme();
     const {opened, close} = useSidebar();
 
@@ -180,30 +179,33 @@ export const LeftSidebar = ({
         <Content theme={theme} className={opened ? 'open' : ''}>
             <HamburgerButton onClick={close}/>
             {
-                sections.map((section, i) => (
-                    <div>
-                        <Section key={i} theme={theme}>
-                            {
-                                section.title && <SectionTitle className={'section-title'} theme={theme} size={'xxs'}
-                                                               weight={'semiBold'}>{section.title}</SectionTitle>
-                            }
-                            {
-                                section.buttons.map((button) => (
-                                    <SidebarLink to={button.to} theme={theme} active={button.id === active} key={button.id}>
-                                        <StyledIcon icon={button.icon} width={16} height={16} theme={theme}
-                                                    className={'sidebar-icon'}/>
-                                        <ButtonLabel size={'xs'} theme={theme} className={'button-label'}>
-                                            {button.label}
-                                        </ButtonLabel>
-                                    </SidebarLink>
-                                ))
-                            }
-                        </Section>
-                        {i !== sections.length - 1 && <SectionDivider className={'section-divider'} theme={theme}/>}
-                    </div>
-                ))
+                sections.filter(section => section.buttons.length > 0)
+                    .map((section, i) => (
+                        <div>
+                            <Section key={i} theme={theme}>
+                                {
+                                    section.title &&
+                                    <SectionTitle className={'section-title'} theme={theme} size={'xxs'}
+                                                  weight={'semiBold'}>{section.title}</SectionTitle>
+                                }
+                                {
+                                    section.buttons.map((button) => (
+                                        <SidebarLink to={button.to} theme={theme} active={button.id === active}
+                                                     key={button.id}>
+                                            <StyledIcon icon={button.icon} width={16} height={16} theme={theme}
+                                                        className={'sidebar-icon'}/>
+                                            <ButtonLabel size={'xs'} theme={theme} className={'button-label'}>
+                                                {button.label}
+                                            </ButtonLabel>
+                                        </SidebarLink>
+                                    ))
+                                }
+                            </Section>
+                            {i !== sections.length - 1 && <SectionDivider className={'section-divider'} theme={theme}/>}
+                        </div>
+                    ))
             }
         </Content>
-        <Overlay onClick={close}/>
+        <Overlay onClick={close} open={opened}/>
     </Nav>)
 };

@@ -11,7 +11,9 @@ export const Sidebar = ({
                             signInText,
                             signInLink,
                             signUpLink,
-                            signUpText
+                            signUpText,
+                            logoutText,
+                            logoutLink,
                         }: TopSidebarProps & LeftSidebarProps) => {
     return (<div>
         <TopSidebar isLoggedIn={isLoggedIn}
@@ -20,7 +22,9 @@ export const Sidebar = ({
                     signInText={signInText}
                     signUpLink={signUpLink}
                     signUpText={signUpText}
+                    logoutText={logoutText}
+                    logoutLink={logoutLink}
         />
-        <LeftSidebar sections={sections} active={active} />
+        <LeftSidebar sections={sections} active={active}/>
     </div>)
 };
