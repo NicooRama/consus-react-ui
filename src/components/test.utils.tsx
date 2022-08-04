@@ -17,14 +17,16 @@ const gray = {
 };
 
 const primary = {
-    darkest: '',
-    darken: '#ff5e00',
-    dark: '',
-    normal: '#ff9500',
-    light: '#ffa200',
-    lighten: '',
-    lightest: '',
-}
+    black: 'hsla(159, 100%, 16%, 1)',
+    darkest: 'hsla(159, 100%, 25%, 1)',
+    darken: 'hsla(159, 100%, 34%, 1)',
+    dark: 'hsla(159, 100%, 40%, 1)',
+    normal: 'hsla(159, 100%, 43%, 1)',
+    light: 'hsla(159, 99%, 46%, 0.9)',
+    lighten: 'hsla(159, 85%, 54%, 0.65)',
+    lightest: 'hsla(159, 100%, 54%, 0.35)',
+    white: 'hsla(159, 100%, 69%, 0.15)',
+};
 
 export const testTheme: any = {
     colors: {

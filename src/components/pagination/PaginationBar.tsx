@@ -21,15 +21,14 @@ const styles = (theme: ConsusTheme): any => {
 
             a: {
                 display: 'block',
-                border,
-                borderRadius: theme.borderRadius,
                 padding: theme.spacing.xs,
-                minWidth: 30,
+                minWidth: 18,
                 textAlign: 'center',
                 cursor: 'pointer',
                 textDecoration: 'none',
-                color: theme.colors.text,
+                color: theme.colors.primary.normal,
                 outline: 'none',
+                fontWeight: theme.font.weight.semiBold,
 
                 WebkitTouchCallout: "none",
                 WebkitUserSelect: "none",
@@ -38,42 +37,48 @@ const styles = (theme: ConsusTheme): any => {
                 msUserSelect: "none",
 
                 '&:hover': {
-                    backgroundColor: theme.colors.primary.darken,
-                    borderRadius: theme.borderRadius,
+                    color: theme.colors.primary.darkest,
                 },
             },
 
             li: {
                 '&.active': {
-                    backgroundColor: theme.colors.primary.normal,
-                    borderRadius: theme.borderRadius,
                     a: {
-                        color: theme.colors.textButton,
+                        color: theme.colors.primary.darkest,
+                        backgroundColor: theme.colors.primary.light,
+                        borderRadius: 50,
+                    }
+                },
+                '&:active': {
+                    a: {
+                        color: theme.colors.primary.darkest,
+                        backgroundColor: theme.colors.primary.normal,
+                        borderRadius: 50,
                     }
                 },
                 '&.selected': {
-                    backgroundColor: theme.colors.primary.normal,
-                    borderRadius: theme.borderRadius,
                     a: {
-                        color: theme.colors.textButton,
+                        color: theme.colors.primary.darkest,
+                        backgroundColor: theme.colors.primary.light,
+                        borderRadius: 50,
                     }
                 },
                 '&:hover': {
                     a: {
-                        color: theme.colors.textButton,
+                        color: theme.colors.primary.darkest,
+                        backgroundColor: theme.colors.primary.normal,
+                        borderRadius: 50,
                     }
                 }
             },
 
             '.previous': {
                 a: {
-                    borderRadius: theme.borderRadius,
                 }
             },
 
             '.next': {
                 a: {
-                    borderRadius: theme.borderRadius,
                 }
             }
         }

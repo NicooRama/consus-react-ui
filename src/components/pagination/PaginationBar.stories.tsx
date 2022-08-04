@@ -17,5 +17,5 @@ const Template: ComponentStory<typeof PaginationBar> = (args: PaginationBarProps
 export const Primary = Template.bind({});
 
 Primary.args = {
-    pageCount: 5,
+    pageCount: 15,
 };
