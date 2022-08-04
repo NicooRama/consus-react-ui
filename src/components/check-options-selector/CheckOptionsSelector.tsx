@@ -20,7 +20,6 @@ const styles = (theme: ConsusTheme) => ({
         border: theme.border,
         borderRadius: theme.borderRadius,
         padding: '12px 16px 12px 10px',
-        backgroundColor: 'white',
 
         '&:focus': {
             borderColor: theme.colors.primary.normal,

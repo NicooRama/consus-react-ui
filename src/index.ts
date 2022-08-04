@@ -75,6 +75,7 @@ export {ReactTableConfig, customColumnsDefaults, columnFactory} from './componen
 export type {ConsusTheme, ThemeColorIndex, FontSize} from './styles/theme.interface';
 
 export {mobileMediaQuery} from './styles/common';
+export {globalStyles} from './styles/globals.styles';
 
 export {
     SkeletonLoader,

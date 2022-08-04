@@ -11,14 +11,15 @@ import {mobileMediaQuery} from "../../styles/common";
 import styled from '@emotion/styled';
 
 const StyledButton = styled(Button)`
+  display: flex;
+  gap: ${({theme}: any) => theme.spacing.sm}px;
+  align-items: center;
+  flex-wrap: wrap;
+  
   .children {
     display: inline-flex
   }
 
-  .icon.with-brother {
-    margin-right: ${({theme}: any) => theme.spacing.sm}px;
-  }
-  
   &.circle {
     border-radius: 50px;
     position: relative;

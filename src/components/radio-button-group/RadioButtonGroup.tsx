@@ -20,7 +20,6 @@ const styles = (theme: ConsusTheme) => ({
         paddingBottom: theme.spacing.sm,
         paddingLeft: theme.spacing.sm,
         paddingRight: theme.spacing.lg,
-        backgroundColor: 'white',
 
         '&:focus': {
             borderColor: theme.colors.primary.normal,

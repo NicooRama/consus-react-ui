@@ -86,6 +86,8 @@ export interface ConsusColors {
     calendarText: string,
     tag: string,
 
+    body: string;
+
     primary: {
         darkest: string;
         darken: string;

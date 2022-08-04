@@ -13,7 +13,7 @@ const gray = {
     light: 'hsla(158, 10%, 95%, 0.74)',
     lighten: 'hsla(158, 0%, 72%, 1)',
     lightest: 'hsla(158, 0%, 91%, 0.65)',
-    white: 'hsla(158, 0%, 90%, 0.95)',
+    white: 'hsla(0, 0%, 97%, 1)',
 };
 
 const primary = {
@@ -36,6 +36,8 @@ export const testTheme: any = {
         calendarText: "#000",
 
         primary,
+
+        body: gray.white,
 
         success: {
             darkest: 'hsla(155, 59%, 20%, 1)',
