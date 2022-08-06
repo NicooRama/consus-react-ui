@@ -51,5 +51,6 @@ export { toastContainerConfig } from "./components/toast";
 export { ReactTableConfig, customColumnsDefaults, columnFactory } from './components/table';
 export type { ConsusTheme, ThemeColorIndex, FontSize } from './styles/theme.interface';
 export { mobileMediaQuery } from './styles/common';
+export { globalStyles } from './styles/globals.styles';
 export { SkeletonLoader, SkeletonButton, SkeletonButtonList, SkeletonCardList, SkeletonLabel, SkeletonPagination, SkeletonCard, SkeletonSquareCard, SkeletonSquare, SkeletonCircleImage, SkeletonText, SkeletonInput, SkeletonInputWithLabel, skeletonBorderAnimation, skeletonBackgroundLoading, skeletonBackgroundAnimation, borderSkeletonLoading } from './components/skeletons';
 export { LeftSidebar, TopSidebar, Sidebar, SidebarProvider, useSidebar, HamburgerButton, useActiveSidebarButton, } from './components/sidebar';

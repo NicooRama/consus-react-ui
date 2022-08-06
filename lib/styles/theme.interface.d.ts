@@ -5,6 +5,7 @@ export interface ConsusColors {
     textButton: string;
     calendarText: string;
     tag: string;
+    body: string;
     primary: {
         darkest: string;
         darken: string;
