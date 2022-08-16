@@ -23,6 +23,7 @@ const commonCss = (theme: any, color: any) => css`
 
   ${mobileMediaQuery} {
     width: 100%;
+    justify-content: center;
   }
 
   &:disabled {

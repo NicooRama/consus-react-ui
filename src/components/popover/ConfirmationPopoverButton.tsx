@@ -9,14 +9,17 @@ import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
 import {Text} from "../text/Text";
 /** @jsxRuntime classic */
 /** @jsx jsx */
-import {jsx} from "@emotion/react"
+import {jsx, useTheme} from "@emotion/react"
 import {faTrashAlt} from "@fortawesome/free-regular-svg-icons";
-import { IconButton } from '../icon-button/IconButton';
+import {IconButton} from '../icon-button/IconButton';
+import styled from '@emotion/styled';
+import { faTimes } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 const styles = (theme: ConsusTheme) => ({
     backgroundColor: 'white',
     display: 'grid',
-    gridGap: theme.spacing.xs,
+    gridGap: theme.spacing.sm,
     '.buttons-panel': {
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
@@ -24,10 +27,12 @@ const styles = (theme: ConsusTheme) => ({
 
         button: {
             width: '100%',
-            color: 'white',
         }
-    }
+    },
 })
+
+const StyledPopover = styled(Popover)`
+`
 
 export interface ConfirmationPopoverButtonProps {
     header?: string,
@@ -38,7 +43,32 @@ export interface ConfirmationPopoverButtonProps {
     initialIsOpen?: boolean,
     children?: ({onClick}: { onClick: (event?: Event) => void }) => any,
     className?: string,
+
     [props: string]: any;
+}
+
+const Header = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${({theme}: any) => theme.spacing.xs}px;
+  border: 1px solid ${({theme}: any) => theme.colors.border};
+  border-radius: ${({theme}: any) => theme.borderRadius}px;
+  padding: ${({theme}: any) => theme.spacing.sm}px;
+  padding-bottom: 0;
+  border-bottom: 0;
+  
+  svg {
+    margin-left: auto;
+    cursor: pointer;
+  }
+`
+
+const ConfirmationHeader = ({title, onClose}: any) => {
+    const theme = useTheme();
+    return <Header theme={theme}>
+        <Text size={'xs'} weight={'semiBold'}>{title}</Text>
+        <FontAwesomeIcon icon={faTimes} onClick={onClose} size={'sm'}/>
+    </Header>
 }
 
 export const ConfirmationPopoverButton = ({
@@ -75,13 +105,13 @@ export const ConfirmationPopoverButton = ({
 
     const popoverContent = (
         <div className={className} css={styles}>
-            <Text size={'xxs'}>{message}</Text>
+            <Text size={'xs'}>{message}</Text>
             <div className={'buttons-panel'}>
-                <LoaderWrapper loading={isAccepting} size={28} center>
-                    <Button color={'success.dark'} onClick={handleAccept}>Sí</Button>
-                </LoaderWrapper>
                 <LoaderWrapper loading={isCanceling} size={28} center>
-                    <Button color={'error.normal'} onClick={handleCancel}>No</Button>
+                    <Button color={'gray.darken'} variant={'tertiary'} onClick={handleCancel}>Cancelar</Button>
+                </LoaderWrapper>
+                <LoaderWrapper loading={isAccepting} size={28} center>
+                    <Button color={'error.normal'} onClick={handleAccept}>Eliminar</Button>
                 </LoaderWrapper>
             </div>
         </div>
@@ -89,12 +119,13 @@ export const ConfirmationPopoverButton = ({
 
     const onClick = () => setIsOpen(!isOpen);
 
-    return (<Popover isOpen={isOpen}
-                     header={header}
-                     content={popoverContent}
-                     positions={positions}
-                     onClose={closeModal}
-                     {...props}>
+    return (<StyledPopover isOpen={isOpen}
+                           header={({onClose}: any) => <ConfirmationHeader title={header} onClose={onClose}/>}
+                           content={popoverContent}
+                           positions={positions}
+                           onClose={closeModal}
+                           contentStyles={{borderTop: 0}}
+                           {...props}>
         <span className={className}>
             {
                 !!children ? children({onClick}) :
@@ -107,7 +138,7 @@ export const ConfirmationPopoverButton = ({
                     />
             }
         </span>
-    </Popover>)
+    </StyledPopover>)
 };
 
 ConfirmationPopoverButton.propTypes = {

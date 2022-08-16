@@ -106,3 +106,5 @@ export {
     HamburgerButton,
     useActiveSidebarButton,
 } from './components/sidebar'
+
+export {ProgressBar} from './components/progress-bar/ProgressBar';
