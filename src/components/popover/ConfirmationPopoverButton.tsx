@@ -48,6 +48,7 @@ export interface ConfirmationPopoverButtonProps {
 }
 
 const Header = styled.div`
+  background-color: white;
   display: flex;
   align-items: center;
   gap: ${({theme}: any) => theme.spacing.xs}px;

@@ -6,10 +6,11 @@ export interface PopoverProps {
     content: any;
     className?: string;
     onClose: () => void;
+    contentStyles?: any;
     [props: string]: any;
 }
 export declare const Popover: {
-    ({ header, isOpen, children, content, className, onClose, ...props }: PopoverProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ header, isOpen, children, content, className, onClose, contentStyles, ...props }: PopoverProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         header: PropTypes.Validator<string | number | boolean | {} | PropTypes.ReactElementLike | PropTypes.ReactNodeArray>;
         isOpen: PropTypes.Validator<boolean>;
