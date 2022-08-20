@@ -76,12 +76,16 @@ Primary.args = {};
 
 HorizontalVariants.argTypes = {
     spacing: {
-        control: false,
+                table: {
+            disable: true,
+        },
     },
 };
 
 VerticalVariants.argTypes = {
     spacing: {
-        control: false,
+                table: {
+            disable: true,
+        },
     },
 };

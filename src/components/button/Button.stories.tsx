@@ -43,6 +43,8 @@ Variants.args = {
 
 Variants.argTypes = {
     variant: {
-        control: false,
+                table: {
+            disable: true,
+        },
     },
 };

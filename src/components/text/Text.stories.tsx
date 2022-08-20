@@ -66,6 +66,8 @@ Variants.args = {
 
 Variants.argTypes = {
     size: {
-        control: false,
+                table: {
+            disable: true,
+        },
     },
 };

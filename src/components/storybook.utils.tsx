@@ -40,12 +40,16 @@ export const styledComponentDecorator = (Story) => <Story />;
 export const disableDummyArgTypes = {
     as: {
         table: {
+                    table: {
             disable: true,
+        },
         },
     },
     theme: {
         table: {
+                    table: {
             disable: true,
+        },
         },
     },
 };

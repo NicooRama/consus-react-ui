@@ -38,9 +38,13 @@ Remove.args = {
 Remove.argTypes = {
     onCorner: false,
     color: {
-        control: false,
+                table: {
+            disable: true,
+        },
     },
     icon: {
-        control: false,
+                table: {
+            disable: true,
+        },
     },
 };

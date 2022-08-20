@@ -54,7 +54,10 @@ const SecondaryButton = styled.button`
   ${({theme, color}: any) => commonCss(theme, color)};
   background: transparent;
   color: ${({theme, color}: any) => getIn(theme.colors, color)};
-
+  // Substract 1 for the border width
+  padding-top: ${({theme}: any) => theme.spacing.xs -1}px;
+  padding-bottom: ${({theme}: any) => theme.spacing.xs -1}px;
+  
   &:hover, &.active {
     transition-duration: 0.2s;
     background-color: ${({theme, color}: any) => adjustHue(347, getIn(theme.colors, color))};
