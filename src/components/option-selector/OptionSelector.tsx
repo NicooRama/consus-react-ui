@@ -5,7 +5,7 @@ import styled from "@emotion/styled";
 import {normalizeDisplay} from "@consus/js-utils";
 import { Button } from '../button/Button';
 import {ConsusRender} from "../../types";
-import {ConsusTheme} from "../../styles/theme.interface";
+import { useTheme } from '@emotion/react';
 
 const Container = styled.div`
   display: flex;
@@ -20,7 +20,6 @@ export interface OptionSelectorProps {
     onChange: (option: any) => void;
     comparator?: (option: any) => boolean;
     render?: ConsusRender,
-    theme?: ConsusTheme,
     [props: string]: any;
 }
 
@@ -38,10 +37,10 @@ export const OptionSelector = ({
                                    onChange = () => {},
                                    comparator,
                                    render,
-                                   theme,
                                    ...props
                                }: OptionSelectorProps) => {
     const [innerSelected, setInnerSelected] = useState(selected);
+    const theme = useTheme();
 
     comparator = comparator || ((option: any) => innerSelected === option);
 
