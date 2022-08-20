@@ -1,7 +1,7 @@
 import {css} from "@emotion/react";
 import {darken} from 'polished';
-import { mobileMediaQuery } from "./common";
-import { ConsusTheme } from "./theme.interface";
+import {mobileMediaQuery} from "./common";
+import {ConsusTheme} from "./theme.interface";
 
 export const cssHorizontalScroll = css`
   overflow-x: auto;
@@ -56,10 +56,15 @@ export const cssScrollBar = ({
 export const discreetScrollBar = (theme: ConsusTheme) => cssScrollBar({
     size: '6px',
     boxShadow: 'none',
-    color: theme.colors.gray.dark
+    color: theme.colors.gray.dark,
 })
 
 export const swiperScrollBar = (theme: ConsusTheme) => css`
   ${cssHorizontalScroll};
   ${discreetScrollBar(theme)};
+  padding-bottom: ${theme.spacing.xxs}px;
+  
+  ${mobileMediaQuery} {
+    padding-bottom: 0;
+  }
 `
