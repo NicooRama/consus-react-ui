@@ -9,6 +9,7 @@ const styles = (theme: ConsusTheme) => ({
     border: `1px solid ${theme.colors.border}`,
     borderBottomRightRadius: theme.borderRadius,
     borderBottomLeftRadius: theme.borderRadius,
+    borderTop: 0,
     padding: theme.spacing.sm,
     fontSize: theme.font.size.xxs,
     backgroundColor: 'white',

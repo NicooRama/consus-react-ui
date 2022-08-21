@@ -13,8 +13,6 @@ import {jsx, useTheme} from "@emotion/react"
 import {faTrashAlt} from "@fortawesome/free-regular-svg-icons";
 import {IconButton} from '../icon-button/IconButton';
 import styled from '@emotion/styled';
-import { faTimes } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 const styles = (theme: ConsusTheme) => ({
     backgroundColor: 'white',
@@ -45,31 +43,6 @@ export interface ConfirmationPopoverButtonProps {
     className?: string,
 
     [props: string]: any;
-}
-
-const Header = styled.div`
-  background-color: white;
-  display: flex;
-  align-items: center;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  border: 1px solid ${({theme}: any) => theme.colors.border};
-  border-radius: ${({theme}: any) => theme.borderRadius}px;
-  padding: ${({theme}: any) => theme.spacing.sm}px;
-  padding-bottom: 0;
-  border-bottom: 0;
-  
-  svg {
-    margin-left: auto;
-    cursor: pointer;
-  }
-`
-
-const ConfirmationHeader = ({title, onClose}: any) => {
-    const theme = useTheme();
-    return <Header theme={theme}>
-        <Text size={'xs'} weight={'semiBold'}>{title}</Text>
-        <FontAwesomeIcon icon={faTimes} onClick={onClose} size={'sm'}/>
-    </Header>
 }
 
 export const ConfirmationPopoverButton = ({
@@ -121,7 +94,7 @@ export const ConfirmationPopoverButton = ({
     const onClick = () => setIsOpen(!isOpen);
 
     return (<StyledPopover isOpen={isOpen}
-                           header={({onClose}: any) => <ConfirmationHeader title={header} onClose={onClose}/>}
+                           header={header}
                            content={popoverContent}
                            positions={positions}
                            onClose={closeModal}
