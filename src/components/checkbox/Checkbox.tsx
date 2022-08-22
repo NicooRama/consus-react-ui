@@ -16,22 +16,20 @@ const styles = (theme: ConsusTheme): any => {
         fontSize: 16,
         color: colors.primary.normal,
         display: 'flex',
+        gap: theme.spacing.xs,
         alignItems: 'center',
         position: 'relative',
-
-        '&.have-children .icon': {
-            marginRight: 10,
-        },
 
         '&.disabled .square': {
             backgroundColor: colors.disabled,
         },
 
         '.icon': {
+            backgroundColor: 'white',
             borderRadius: 4,
             border: `1px solid ${colors.inputs.border}`,
-            width: 20,
-            height: 20,
+            width: 17,
+            height: 17,
             cursor: 'pointer',
             path: {
                 fill: `${colors.primary.normal}`,

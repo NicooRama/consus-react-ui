@@ -23,12 +23,17 @@ const StyledButton = styled(Button)`
   &.circle {
     border-radius: 50px;
     position: relative;
-    padding: ${({theme}: any) => `${theme.spacing.sm / 2}px ${theme.spacing.sm}px`};
+    padding: ${({theme}: any) => `${(theme.spacing.sm / 2) + 1}px ${theme.spacing.sm}px`};
+  }
+
+  &.circle:not(&.with-children):not(&.mini) {
+    padding-top: ${({theme}: any) => theme.spacing.sm - 1}px;
+    padding-bottom: ${({theme}: any) => theme.spacing.sm - 1}px;
   }
   
   &.mini {
     font-size: ${({theme}: any) => theme.font.size.xxs}px;
-    padding ${({theme}: any) => `${theme.spacing.xs}px ${theme.spacing.xs + 2}px`};
+    padding ${({theme}: any) => `${theme.spacing.xxs}px ${theme.spacing.xxs + 0.75}px`};
     height: auto;
   }
   

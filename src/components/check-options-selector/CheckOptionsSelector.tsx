@@ -19,7 +19,7 @@ const styles = (theme: ConsusTheme) => ({
         render: 'inline-flex',
         border: theme.border,
         borderRadius: theme.borderRadius,
-        padding: '12px 16px 12px 10px',
+        padding: '10.5px 16px 10.5px 10px',
 
         '&:focus': {
             borderColor: theme.colors.primary.normal,
