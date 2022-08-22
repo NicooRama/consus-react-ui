@@ -11,7 +11,7 @@ const StyledIconButton = styled(IconButton)`
   }
 
   &.mini {
-    padding ${({theme}: any) => `${theme.spacing.xxs}px ${theme.spacing.xxs - 0.75}px`};
+    padding: ${({theme}: any) => `${theme.spacing.xxs}px ${theme.spacing.xxs - 0.75}px`};
   }
 `
 

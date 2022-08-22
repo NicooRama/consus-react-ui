@@ -24,6 +24,9 @@ const StyledButton = styled(Button)`
     border-radius: 50px;
     position: relative;
     padding: ${({theme}: any) => `${(theme.spacing.sm / 2) + 1}px ${theme.spacing.sm}px`};
+    ${mobileMediaQuery} {
+      width: auto;
+    }
   }
 
   &.circle:not(&.with-children):not(&.mini) {
@@ -35,6 +38,9 @@ const StyledButton = styled(Button)`
     font-size: ${({theme}: any) => theme.font.size.xxs}px;
     padding ${({theme}: any) => `${theme.spacing.xxs}px ${theme.spacing.xxs + 0.75}px`};
     height: auto;
+    ${mobileMediaQuery} {
+      width: auto;
+    }
   }
   
   &.with-children {
