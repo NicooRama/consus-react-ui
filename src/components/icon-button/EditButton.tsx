@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
-import {faEdit} from "@fortawesome/free-solid-svg-icons";
 import {CustomIconButtonProps, IconButton, IconButtonProps} from "./IconButton";
 import {useTheme} from '@emotion/react';
 import styled from '@emotion/styled';
+import { faEdit } from '@fortawesome/free-regular-svg-icons';
 
 const StyledIconButton = styled(IconButton)`
   &.circle:not(&.with-children):not(&.mini) {

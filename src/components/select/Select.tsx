@@ -11,9 +11,10 @@ import {ConsusRender} from "../../types";
 import {optionsStyles, optionStyles} from "./optionsStyles";
 
 // fix
-const minHeight = 19;
 
 const styles: any = (theme: ConsusTheme) => {
+    const minHeight = theme.font.size.sm;
+
     const baseStyles = {
         border: `solid 1px ${theme.colors.inputs.border}`,
         borderRadius: theme.inputs.borderRadius,
@@ -49,7 +50,6 @@ const styles: any = (theme: ConsusTheme) => {
             lineHeight: `${minHeight - 3}px`,
             '.placeholder': {
                 color: theme.colors.inputs.placeholder,
-                lineHeight: 'normal',
             },
             '.selected-item': {
                 display: 'flex',
@@ -61,7 +61,8 @@ const styles: any = (theme: ConsusTheme) => {
             padding: theme.spacing.sm,
             paddingRight: 35,
             fontSize: theme.font.size.sm,
-            display: 'block',
+            display: 'flex',
+            alignItems: 'center',
             minHeight: minHeight,
 
             '&.focus': {
