@@ -8,6 +8,8 @@ export type ThemeColorIndex =
     'calendarText' |
     'tag' |
 
+    'border' |
+
     'gray.white' |
     'gray.lightest' |
     'gray.lighten' |

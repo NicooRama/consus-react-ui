@@ -6,7 +6,8 @@ export {ButtonWrapper} from './components/button-wrapper/ButtonWrapper';
 
 export {Card} from './components/card/Card';
 export {Container} from './components/container/Container';
-export {Divider} from './components/divider/Divider';
+export {Divider, VerticalDivider, HorizontalDivider} from './components/divider/Divider';
+export type { DividerOrientation } from './components/divider/Divider';
 
 export {CheckOptionsSelector} from './components/check-options-selector/CheckOptionsSelector';
 export {Checkbox} from './components/checkbox/Checkbox';
