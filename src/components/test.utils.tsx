@@ -116,7 +116,7 @@ export const testTheme: any = {
         },
 
         inputs: {
-            placeholder: '#BDBDBD',
+            placeholder: '#797979',
             border: '#BDBDBD',
             disabled: '#F2F2F2',
         },

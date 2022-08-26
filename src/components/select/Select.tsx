@@ -47,9 +47,13 @@ const styles: any = (theme: ConsusTheme) => {
             width: '-moz-available',
         },
         '.content': {
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            whiteSpace: 'nowrap',
             lineHeight: `${minHeight - 3}px`,
             '.placeholder': {
                 color: theme.colors.inputs.placeholder,
+                fontSize: theme.font.size.xs,
             },
             '.selected-item': {
                 display: 'flex',
@@ -60,7 +64,7 @@ const styles: any = (theme: ConsusTheme) => {
             boxSizing: 'content-box',
             padding: theme.spacing.sm,
             paddingRight: 35,
-            fontSize: theme.font.size.sm,
+            fontSize: theme.font.size.xs,
             display: 'flex',
             alignItems: 'center',
             minHeight: minHeight,
