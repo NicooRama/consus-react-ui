@@ -38,7 +38,7 @@ export interface CheckOptionsSelectorProps {
     comparator?: (option: any) => ((selected: any) => boolean);
     onChange: (selecteds: any[]) => void;
     className?: string;
-    children: any;
+    children?: any;
 }
 
 export const CheckOptionsSelector = ({
