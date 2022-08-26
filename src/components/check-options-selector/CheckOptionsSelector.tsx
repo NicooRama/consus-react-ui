@@ -38,6 +38,7 @@ export interface CheckOptionsSelectorProps {
     comparator?: (option: any) => ((selected: any) => boolean);
     onChange: (selecteds: any[]) => void;
     className?: string;
+    children: any;
 }
 
 export const CheckOptionsSelector = ({
@@ -46,7 +47,8 @@ export const CheckOptionsSelector = ({
                                          comparator,
                                          render,
                                          onChange,
-                                         className = ""
+                                         className = "",
+                                         children,
                                      }: CheckOptionsSelectorProps) => {
     const [innerSelecteds, setInnerSelecteds] = useState(selecteds);
 
@@ -86,6 +88,9 @@ export const CheckOptionsSelector = ({
                     {(render as (item: any) => string)(option)}
                 </Checkbox>
             ))
+        }
+        {
+            !!children && children
         }
     </div>)
 };
