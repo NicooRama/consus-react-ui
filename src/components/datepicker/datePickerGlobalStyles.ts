@@ -22,6 +22,10 @@ export const datePickerGlobalStyles = (theme: ConsusTheme): any => {
     };
 
     return {
+        '.react-datepicker-popper': {
+            zIndex: 20,
+        },
+
         '.react-datepicker': {
             borderColor: colors.border,
         },
