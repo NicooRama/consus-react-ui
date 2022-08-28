@@ -30,6 +30,7 @@ export {useLoadingState} from './components/hooks/useLoadingState'
 
 export {Icon} from './components/icon/Icon';
 export {icons} from './components/icon/icons';
+export {fontAwesomeToIcon} from './components/icon/icon.utils';
 
 export {EditButton} from './components/icon-button/EditButton';
 export {IconButton} from './components/icon-button/IconButton';
