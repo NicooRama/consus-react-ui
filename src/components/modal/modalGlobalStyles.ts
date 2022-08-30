@@ -12,6 +12,7 @@ export const modalGlobalStyles = (theme: ConsusTheme) =>
         },
         ".ReactModal__Content": {
             height: "fit-content",
+            maxHeight: "85vh",
             width: "fit-content",
             margin: "0 auto",
             inset: `${theme.spacing.md}px !important`
