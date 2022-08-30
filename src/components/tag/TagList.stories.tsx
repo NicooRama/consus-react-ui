@@ -1,4 +1,5 @@
 import React from 'react';
+import './taglist.stories.css';
 
 import {ComponentStory, ComponentMeta} from '@storybook/react';
 
@@ -15,7 +16,13 @@ const Template: ComponentStory<typeof TagList> = (args: TagListProps) => (
 )
 
 export const Primary = Template.bind({});
+export const ConditionalClassName = Template.bind({});
 
 Primary.args = {
     items: ["Item 1", "Item 2", "Item 3", "Item 4"],
+};
+
+ConditionalClassName.args = {
+    items: ["Item 1", "Item 2", "Item 3", "Item 4"],
+    conditionalClassName: (item: any) => item === 'Item 2' ? 'tag-error' : '',
 };

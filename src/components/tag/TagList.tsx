@@ -19,6 +19,7 @@ export interface TagListProps {
     render?: ConsusRender;
     className?: string;
     onChange?: (item: any) => void;
+    conditionalClassName?: (item: any, index?: number) => string;
     selected?: any;
 }
 
@@ -28,6 +29,7 @@ export const TagList = ({
                             render,
                             onChange,
                             selected,
+                            conditionalClassName = (item: any) => '',
                             className = ""
                         }: TagListProps) => {
     const [itemSelected, setItemSelected] = useState(selected);
@@ -56,6 +58,7 @@ export const TagList = ({
             items.map((item, key) => (
                 <Tag key={key}
                      color={color}
+                     className={conditionalClassName(item, key)}
                      onClick={onClick(item) as any}
                      active={isOptionSelected(item)}>
                     {normalizedRender(item)}
