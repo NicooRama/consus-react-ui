@@ -5,6 +5,7 @@ export declare const modalGlobalStyles: (theme: ConsusTheme) => {
     };
     ".ReactModal__Content": {
         height: string;
+        maxHeight: string;
         width: string;
         margin: string;
         inset: string;

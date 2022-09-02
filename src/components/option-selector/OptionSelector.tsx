@@ -68,6 +68,7 @@ export const OptionSelector = ({
                         active={(comparator as any)(option)}
                         variant={'secondary'}
                         key={index}
+                        type={'button'}
                 >
                     {(render as (option: any) => string)(option)}
                 </Button>
