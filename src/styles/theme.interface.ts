@@ -1,8 +1,4 @@
 export type ThemeColorIndex =
-    'error' |
-    'warn' |
-    'success' |
-    'info' |
     'text' |
     'textButton' |
     'calendarText' |
@@ -59,6 +55,9 @@ export type ThemeColorIndex =
     'warn.light' |
     'warn.lighten' |
     'warn.lightest' |
+
+    'typographic.solid' |
+    'typographic.fade' |
 
     'card.background' |
 

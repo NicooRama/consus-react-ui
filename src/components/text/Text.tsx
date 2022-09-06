@@ -1,9 +1,7 @@
-import {MeasureEnum, Size, Weight, WeightEnum} from "../../types";
-import {ConsusTheme} from "../../styles/theme.interface";
-import PropTypes from 'prop-types';
-/** @jsxRuntime classic */
-/** @jsx jsx */
-import {jsx} from "@emotion/react";
+/** @jsxImportSource @emotion/react */
+import {Size, Weight} from "../../types";
+import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
+import { getIn } from "../../utils";
 
 type TextColor = 'fade' | 'solid';
 
@@ -18,12 +16,13 @@ export interface TextProps {
     [props: string]: any;
 }
 
-const styles = (size: Size, weight: Weight, color: TextColor) => (theme: ConsusTheme) => {
+const styles = (size: Size, weight: Weight, color: TextColor | ThemeColorIndex) => (theme: ConsusTheme) => {
+    const normalizedColor = color === 'fade' || color === 'solid' ? `typographic.${color}` : color;
     return ({
         margin: 0,
         fontSize: theme.font.size[size],
         fontWeight: theme.font.weight[weight],
-        color: theme.colors.typographic[color],
+        color: getIn(theme.colors, normalizedColor),
     })
 }
 
@@ -35,11 +34,11 @@ export const Text = ({
                                 children,
                                 className,
                                 ...props
-                            }: TextProps) => (
+                            }: TextProps) => {
     // @ts-ignore
-    <Tag css={styles(size, weight, color)}
+    return <Tag css={styles(size, weight, color)}
          className={className}
          {...props}>
         {children}
     </Tag>
-);
+}

@@ -103,7 +103,6 @@
     "cross-env": "^7.0.3",
     "react": "^17.0.0",
     "react-dom": "^17.0.0",
-    "react-router-dom": "^6.3.0",
     "react-scripts": "^4.0.3",
     "storybook-addon-emotion-theme": "^2.1.1",
     "storybook-addon-jsx": "^7.3.14",
