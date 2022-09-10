@@ -44,7 +44,6 @@ const StyledButton = styled(Button)`
   }
   
   &.with-children {
-    width: auto;
     ${mobileMediaQuery} {
       width: 100%;
     }

@@ -54,13 +54,13 @@ export const SubstractButtonStory = SubstractButtonTemplate.bind({});
 Primary.args = {
     icon: faCoffee,
     children: 'Coffe',
-    onClick: () => console.log('click!')
+    tag: 'button',
 };
 
 Variants.args = {
     icon: faCoffee,
     children: 'Coffe',
-    onClick: () => console.log('click!')
+    tag: 'button',
 };
 
 Variants.argTypes = {

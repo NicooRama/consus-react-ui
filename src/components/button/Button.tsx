@@ -11,6 +11,9 @@ import {css, useTheme} from '@emotion/react';
 import {getIn} from "../../utils";
 
 const commonCss = (theme: any, color: any) => css`
+  display: block;
+  width: fit-content;
+  user-select: none;
   line-height: ${theme.spacing.sm * 2}px;
   font-size: ${theme.font.size.sm}px;
   font-weight: ${theme.font.weight.semiBold};
@@ -32,7 +35,7 @@ const commonCss = (theme: any, color: any) => css`
   }
 `
 
-const PrimaryButton = styled.button`
+const PrimaryButton = (tag: any) => styled(tag)`
   ${({theme, color}: any) => commonCss(theme, color)};
 
   background-color: ${({theme, color}: any) => getIn(theme.colors, color)};
@@ -46,18 +49,18 @@ const PrimaryButton = styled.button`
 
   &:focus, &.focus {
     transition-duration: 0.2s;
-    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, getIn(theme.colors, color))}`}
+    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, getIn(theme.colors, color))}`};
   }
 `
 
-const SecondaryButton = styled.button`
+const SecondaryButton = (tag: any) => styled(tag)`
   ${({theme, color}: any) => commonCss(theme, color)};
   background: transparent;
   color: ${({theme, color}: any) => getIn(theme.colors, color)};
   // Substract 1 for the border width
-  padding-top: ${({theme}: any) => theme.spacing.xs -1}px;
-  padding-bottom: ${({theme}: any) => theme.spacing.xs -1}px;
-  
+  padding-top: ${({theme}: any) => theme.spacing.xs - 1}px;
+  padding-bottom: ${({theme}: any) => theme.spacing.xs - 1}px;
+
   &:hover, &.active {
     transition-duration: 0.2s;
     background-color: ${({theme, color}: any) => adjustHue(347, getIn(theme.colors, color))};
@@ -67,11 +70,11 @@ const SecondaryButton = styled.button`
 
   &:focus, &.focus {
     transition-duration: 0.2s;
-    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, getIn(theme.colors, color))}`}
+    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, getIn(theme.colors, color))}`};
   }
 `
 
-const TertiaryButton = styled.button`
+const TertiaryButton = (tag: any) => styled(tag)`
   ${({theme, color}: any) => commonCss(theme, color)};
   background: transparent;
   border-color: transparent;
@@ -85,10 +88,12 @@ const TertiaryButton = styled.button`
 
   &:focus, &.focus {
     transition-duration: 0.2s;
-    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, getIn(theme.colors, color))}`}
+    box-shadow: ${({theme, color}: any) => `0 0 0 0.2rem ${lighten(0.2, getIn(theme.colors, color))}`};
   }
 
 `
+
+type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
 
 export interface ButtonProps {
     onClick: (e?: any) => void;
@@ -97,25 +102,25 @@ export interface ButtonProps {
     className?: string,
     color?: ThemeColorIndex,
     disabled?: boolean,
-    variant?: 'primary' | 'secondary' | 'tertiary'
-
+    variant?: ButtonVariant
+    tag?: 'button' | 'span' | any
     [props: string]: any,
 }
 
-const variants = new Map([
-    [
-        'primary', PrimaryButton
-    ],
-    [
-        'secondary', SecondaryButton
-    ],
-    [
-        'tertiary', TertiaryButton
-    ],
-
-])
+const buildComponent = (variant: ButtonVariant, tag: string) => {
+    if (variant === 'primary') {
+        return PrimaryButton(tag)
+    }
+    ;
+    if (variant === 'secondary') {
+        return SecondaryButton(tag)
+    }
+    ;
+    return TertiaryButton(tag)
+}
 
 export const Button = ({
+                           tag = 'button',
                            onClick,
                            children,
                            active = false,
@@ -130,7 +135,7 @@ export const Button = ({
     const handleClick = !disabled ? onClick : () => {
     };
 
-    const Component = variants.get(variant);
+    const Component = buildComponent(variant, tag);
 
     return (
         // @ts-ignore

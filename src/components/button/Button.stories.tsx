@@ -34,11 +34,13 @@ export const Primary = Template.bind({});
 export const Variants = VariantsTemplate.bind({});
 
 Primary.args = {
-    children: "I'm a Button"
+    children: "I'm a Button",
+    tag: 'button'
 };
 
 Variants.args = {
-    children: "I'm a Button"
+    children: "I'm a Button",
+    tag: 'button'
 };
 
 Variants.argTypes = {
