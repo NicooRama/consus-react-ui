@@ -1,5 +1,6 @@
 import { ReactElement } from 'react';
 import { ThemeColorIndex } from "../../styles/theme.interface";
+declare type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
 export interface ButtonProps {
     onClick: (e?: any) => void;
     children: ReactElement | string | boolean | ReactElement[];
@@ -7,7 +8,9 @@ export interface ButtonProps {
     className?: string;
     color?: ThemeColorIndex;
     disabled?: boolean;
-    variant?: 'primary' | 'secondary' | 'tertiary';
+    variant?: ButtonVariant;
+    tag?: 'button' | 'span' | any;
     [props: string]: any;
 }
-export declare const Button: ({ onClick, children, active, className, color, disabled, variant, ...props }: ButtonProps) => import("@emotion/react/jsx-runtime").JSX.Element;
+export declare const Button: ({ tag, onClick, children, active, className, color, disabled, variant, ...props }: ButtonProps) => import("@emotion/react/jsx-runtime").JSX.Element;
+export {};
