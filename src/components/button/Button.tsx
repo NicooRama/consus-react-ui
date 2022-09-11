@@ -10,9 +10,9 @@ import {mobileMediaQuery} from "../../styles/common";
 import {css, useTheme} from '@emotion/react';
 import {getIn} from "../../utils";
 
-const commonCss = (theme: any, color: any) => css`
+const commonCss = (theme: any, color: any, tag: string) => css`
   display: block;
-  width: fit-content;
+  width: ${tag === 'button' ? 'auto' : 'fit-content'};
   user-select: none;
   line-height: ${theme.spacing.sm * 2}px;
   font-size: ${theme.font.size.sm}px;
@@ -24,6 +24,7 @@ const commonCss = (theme: any, color: any) => css`
 
   cursor: pointer;
 
+  
   ${mobileMediaQuery} {
     width: 100%;
     justify-content: center;
@@ -36,7 +37,7 @@ const commonCss = (theme: any, color: any) => css`
 `
 
 const PrimaryButton = (tag: any) => styled(tag)`
-  ${({theme, color}: any) => commonCss(theme, color)};
+  ${({theme, color}: any) => commonCss(theme, color, tag)};
 
   background-color: ${({theme, color}: any) => getIn(theme.colors, color)};
   color: ${({theme}: any) => theme.colors.textButton};

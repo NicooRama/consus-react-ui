@@ -13,4 +13,8 @@ export const inputStyles = (size: SpacingType) => (theme: ConsusTheme) => ({
     '&.fix-firefox': {
         width: '-moz-available',
     },
+
+    '&:disabled': {
+        backgroundColor: theme.colors.disabled
+    }
 });
