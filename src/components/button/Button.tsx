@@ -55,7 +55,7 @@ const PrimaryButton = (tag: any) => styled(tag)`
 `
 
 const SecondaryButton = (tag: any) => styled(tag)`
-  ${({theme, color}: any) => commonCss(theme, color)};
+  ${({theme, color}: any) => commonCss(theme, color, tag)};
   background: transparent;
   color: ${({theme, color}: any) => getIn(theme.colors, color)};
   // Substract 1 for the border width
@@ -76,7 +76,7 @@ const SecondaryButton = (tag: any) => styled(tag)`
 `
 
 const TertiaryButton = (tag: any) => styled(tag)`
-  ${({theme, color}: any) => commonCss(theme, color)};
+  ${({theme, color}: any) => commonCss(theme, color, tag)};
   background: transparent;
   border-color: transparent;
   color: ${({theme, color}: any) => getIn(theme.colors, color)};
