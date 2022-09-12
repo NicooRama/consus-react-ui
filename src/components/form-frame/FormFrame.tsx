@@ -14,11 +14,13 @@ const Container = styled.div`
 `
 
 const StyledCard = styled(Card)`
-    width: auto;
-  max-width: 425px;
-  display: block;
-  margin: 0 auto;
-  padding-top: calc(30px + ${({theme}: any) => theme.spacing.md}px);
+    &.form-frame-card {
+      width: auto;
+      max-width: 425px;
+      display: block;
+      margin: 0 auto;
+      padding-top: calc(30px + ${({theme}: any) => theme.spacing.md}px);
+    }
 `
 
 const CircleIconContainer = styled.div<{color: ThemeColorIndex}>`
