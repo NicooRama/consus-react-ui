@@ -13,10 +13,13 @@ const styles = (theme: ConsusTheme) => ({
     gridGap: theme.spacing.sm,
     '.title, .message, .button-container': {
         textAlign: 'center',
+        button: {
+            margin: '0 auto'
+        }
     },
 });
 
-interface ResultMessageProps {
+export interface ResultMessageProps {
     message: string,
     title: string,
     error?: boolean,
