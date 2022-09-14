@@ -1,4 +1,4 @@
-interface ResultMessageProps {
+export interface ResultMessageProps {
     message: string;
     title: string;
     error?: boolean;
@@ -8,4 +8,3 @@ interface ResultMessageProps {
     className?: string;
 }
 export declare const ResultMessage: ({ message, title, error, errorMessage, buttonText, onButtonClick, className }: ResultMessageProps) => import("@emotion/react/jsx-runtime").JSX.Element;
-export {};
