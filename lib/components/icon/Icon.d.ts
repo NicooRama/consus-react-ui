@@ -1,10 +1,12 @@
 import PropTypes from 'prop-types';
 import { ThemeColorIndex } from "../../styles/theme.interface";
+export interface IconInterface {
+    viewBox: string;
+    path: string;
+    [props: string]: any;
+}
 export interface IconProps {
-    icon: {
-        viewBox: string;
-        path: string;
-    };
+    icon: IconInterface;
     className?: string;
     width?: number;
     height?: number;
