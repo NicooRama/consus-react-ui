@@ -16,12 +16,10 @@ export interface DatePickerProps {
     showTimeSelect?: boolean,
     selectsStart?: boolean,
     selectsEnd?: boolean,
-    className?: string,
     [props: string]: any;
 }
 
 export const DatePicker = ({
-                               className = "",
                                onChange,
                                inline = true,
                                ...props

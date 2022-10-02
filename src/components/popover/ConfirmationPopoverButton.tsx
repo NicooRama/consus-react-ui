@@ -9,14 +9,15 @@ import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
 import {Text} from "../text/Text";
 /** @jsxRuntime classic */
 /** @jsx jsx */
-import {jsx} from "@emotion/react"
+import {jsx, useTheme} from "@emotion/react"
 import {faTrashAlt} from "@fortawesome/free-regular-svg-icons";
-import { IconButton } from '../icon-button/IconButton';
+import {IconButton} from '../icon-button/IconButton';
+import styled from '@emotion/styled';
 
 const styles = (theme: ConsusTheme) => ({
     backgroundColor: 'white',
     display: 'grid',
-    gridGap: theme.spacing.xs,
+    gridGap: theme.spacing.sm,
     '.buttons-panel': {
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
@@ -24,10 +25,12 @@ const styles = (theme: ConsusTheme) => ({
 
         button: {
             width: '100%',
-            color: 'white',
         }
-    }
+    },
 })
+
+const StyledPopover = styled(Popover)`
+`
 
 export interface ConfirmationPopoverButtonProps {
     header?: string,
@@ -38,6 +41,7 @@ export interface ConfirmationPopoverButtonProps {
     initialIsOpen?: boolean,
     children?: ({onClick}: { onClick: (event?: Event) => void }) => any,
     className?: string,
+
     [props: string]: any;
 }
 
@@ -75,13 +79,13 @@ export const ConfirmationPopoverButton = ({
 
     const popoverContent = (
         <div className={className} css={styles}>
-            <Text size={'xxs'}>{message}</Text>
+            <Text size={'xs'}>{message}</Text>
             <div className={'buttons-panel'}>
-                <LoaderWrapper loading={isAccepting} size={28} center>
-                    <Button color={'success'} onClick={handleAccept}>Sí</Button>
-                </LoaderWrapper>
                 <LoaderWrapper loading={isCanceling} size={28} center>
-                    <Button color={'error'} onClick={handleCancel}>No</Button>
+                    <Button color={'gray.darken'} variant={'tertiary'} onClick={handleCancel}>Cancelar</Button>
+                </LoaderWrapper>
+                <LoaderWrapper loading={isAccepting} size={28} center>
+                    <Button color={'error.normal'} onClick={handleAccept}>Eliminar</Button>
                 </LoaderWrapper>
             </div>
         </div>
@@ -89,25 +93,26 @@ export const ConfirmationPopoverButton = ({
 
     const onClick = () => setIsOpen(!isOpen);
 
-    return (<Popover isOpen={isOpen}
-                     header={header}
-                     content={popoverContent}
-                     positions={positions}
-                     onClose={closeModal}
-                     {...props}>
+    return (<StyledPopover isOpen={isOpen}
+                           header={header}
+                           content={popoverContent}
+                           positions={positions}
+                           onClose={closeModal}
+                           contentStyles={{borderTop: 0}}
+                           {...props}>
         <span className={className}>
             {
                 !!children ? children({onClick}) :
                     <IconButton
                         circle
-                        color="error"
+                        color="error.normal"
                         icon={faTrashAlt}
                         onClick={onClick}
-                        variant="reversed"
+                        variant="secondary"
                     />
             }
         </span>
-    </Popover>)
+    </StyledPopover>)
 };
 
 ConfirmationPopoverButton.propTypes = {

@@ -17,7 +17,9 @@ export declare const optionsStyles: (theme: ConsusTheme) => {
 export declare const optionStyles: (theme: ConsusTheme) => {
     width: string;
     padding: string;
-    '&:hover': {
+    textAlign: string;
+    fontSize: number;
+    '&:hover, &:focus': {
         backgroundColor: string;
         transitionDuration: string;
     };

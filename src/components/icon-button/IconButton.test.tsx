@@ -35,10 +35,10 @@ describe('<IconButton />', () => {
         expect(button).toHaveClass('with-children')
     })
 
-    it('set reversed class when the button has variant "reversed"', () => {
-        renderWithTheme(<IconButton onClick={jest.fn()} variant={'reversed'} icon={faCoffee}>Cafe</IconButton>)
+    it('set reversed class when the button has variant "secondary"', () => {
+        renderWithTheme(<IconButton onClick={jest.fn()} variant={'secondary'} icon={faCoffee}>Cafe</IconButton>)
         const button = screen.getByRole('button')
-        expect(button).toHaveClass('reversed')
+        expect(button).toHaveClass('secondary')
     })
 
     it('doesn\'t have with-children class because doen\'t have a children', () => {

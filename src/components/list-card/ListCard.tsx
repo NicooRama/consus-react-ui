@@ -1,16 +1,11 @@
 import React, {ReactElement} from 'react';
 import PropTypes from 'prop-types';
 import {ActiveIndicator} from "../active-indicator/ActiveIndicator";
-import {ConsusTheme} from "../../styles/theme.interface";
-import {card} from "../../styles/common";
-import {ButtonWrapper} from "../button-wrapper/ButtonWrapper";
 import {Card} from "../card/Card";
 
-/** @jsxRuntime classic */
-/** @jsx jsx */
-import {jsx} from "@emotion/react"
+/** @jsxImportSource @emotion/react */
 
-export const styles = (theme: ConsusTheme) => ({
+export const styles = () => ({
     padding: 0,
     display: 'flex',
 

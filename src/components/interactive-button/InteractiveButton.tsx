@@ -6,6 +6,7 @@ import {ButtonWrapper} from "../button-wrapper/ButtonWrapper";
 /** @jsxRuntime classic */
 /** @jsx jsx */
 import {jsx} from "@emotion/react"
+import {getIn} from "../../utils";
 const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
     zIndex: 1,
     background: "white",
@@ -20,11 +21,11 @@ const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
     },
 
     "&:hover path": {
-        fill: theme.colors[color],
+        fill: getIn(theme.colors, color),
     },
 
     "&.active path": {
-        fill: theme.colors[color],
+        fill: getIn(theme.colors, color),
     },
 
     '&.on-corner': {
@@ -47,7 +48,7 @@ export interface InteractiveButtonProps {
 export const InteractiveButton = ({
                                       icon,
                                       onClick,
-                                      color = 'primary',
+                                      color = 'primary.normal',
                                       onCorner = false,
                                       active = false,
                                       className = "",

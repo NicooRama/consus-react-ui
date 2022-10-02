@@ -6,7 +6,11 @@ export declare const inputStyles: (size: SpacingType) => (theme: ConsusTheme) =>
     border: string;
     borderColor: string;
     borderRadius: number;
+    backgroundColor: string;
     '&.fix-firefox': {
         width: string;
+    };
+    '&:disabled': {
+        backgroundColor: string;
     };
 };

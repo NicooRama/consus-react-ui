@@ -27,11 +27,13 @@ export const ButtonWrapper = ({
                                   onClick,
                                   className = "",
                                   inherit = false,
+    buttonRef,
                                   ...props
                               }: ButtonWrapperProps) => {
     return (<button css={styles as any}
                     onClick={onClick}
                     className={`${className} ${inherit ? 'inherit': ''}`}
+                    ref={buttonRef}
                     {...props}>
         {children}
     </button>)

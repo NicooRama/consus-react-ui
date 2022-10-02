@@ -8,6 +8,13 @@ import {parseArgs} from "../storybook.utils";
 export default {
     title: 'Divider',
     component: Divider,
+    decorators: [
+        (Story) => (
+            <div style={{display: 'flex', height: 100}}>
+              <Story />
+            </div>
+        )
+    ]
 } as ComponentMeta<typeof Divider>;
 
 const Template: ComponentStory<typeof Divider> = (args: any) => (

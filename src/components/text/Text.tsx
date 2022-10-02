@@ -1,17 +1,9 @@
-import {MeasureEnum, Size, Weight, WeightEnum} from "../../types";
-import {ConsusTheme} from "../../styles/theme.interface";
-import PropTypes from 'prop-types';
-/** @jsxRuntime classic */
-/** @jsx jsx */
-import {jsx} from "@emotion/react";
-import {JSXElementConstructor, ReactElement } from "react";
+/** @jsxImportSource @emotion/react */
+import {Size, Weight} from "../../types";
+import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
+import { getIn } from "../../utils";
 
 type TextColor = 'fade' | 'solid';
-
-enum TextColorEnum {
-    "fade" = "fade",
-    "solid" = "solid",
-};
 
 export interface TextProps {
     tag?: "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "div",
@@ -24,12 +16,13 @@ export interface TextProps {
     [props: string]: any;
 }
 
-const styles = (size: Size, weight: Weight, color: TextColor) => (theme: ConsusTheme) => {
+const styles = (size: Size, weight: Weight, color: TextColor | ThemeColorIndex) => (theme: ConsusTheme) => {
+    const normalizedColor = color === 'fade' || color === 'solid' ? `typographic.${color}` : color;
     return ({
         margin: 0,
         fontSize: theme.font.size[size],
         fontWeight: theme.font.weight[weight],
-        color: theme.colors.typographic[color],
+        color: getIn(theme.colors, normalizedColor),
     })
 }
 
@@ -41,19 +34,11 @@ export const Text = ({
                                 children,
                                 className,
                                 ...props
-                            }: TextProps) => (
+                            }: TextProps) => {
     // @ts-ignore
-    <Tag css={styles(size, weight, color)}
+    return <Tag css={styles(size, weight, color)}
          className={className}
          {...props}>
         {children}
     </Tag>
-);
-
-export const TypographicPropTypes = {
-    size: PropTypes.oneOf(Object.values(MeasureEnum)),
-    weight: PropTypes.oneOf(Object.values(WeightEnum)),
-    color: PropTypes.oneOf(Object.values(TextColorEnum)),
-    children: PropTypes.node.isRequired,
-    className: PropTypes.string,
-};
+}

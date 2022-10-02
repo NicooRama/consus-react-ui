@@ -8,7 +8,7 @@ const styles = (theme: ConsusTheme) => ({
     '.loader': {
         border: '4px solid rgba(0, 0, 0, 0.1)',
         borderRadius: "50%",
-        borderLeftColor: theme.colors.primary,
+        borderLeftColor: theme.colors.primary.normal,
         animation: "spin 1s ease infinite",
 
         "@keyframes spin": {

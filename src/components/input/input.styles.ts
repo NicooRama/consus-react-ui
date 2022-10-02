@@ -7,9 +7,14 @@ export const inputStyles = (size: SpacingType) => (theme: ConsusTheme) => ({
     border: theme.border,
     borderColor: theme.colors.inputs.border,
     borderRadius: theme.inputs.borderRadius,
+    backgroundColor: 'white',
     // lineHeight: 0,
 
     '&.fix-firefox': {
         width: '-moz-available',
     },
+
+    '&:disabled': {
+        backgroundColor: theme.colors.disabled
+    }
 });

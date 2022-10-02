@@ -17,7 +17,7 @@ export const card = (colors: ConsusColors) => ({
     boxShadow: boxShadow(),
 
     '&.active': {
-        boxShadow: boxShadow(colors.primary),
+        boxShadow: boxShadow(colors.primary.normal),
         borderColor: colors.primary,
         transitionDuration: '0.8s'
     },

@@ -14,11 +14,10 @@ export declare enum TypographicColor {
 export declare enum WeightEnum {
     bold = "bold",
     semiBold = "semiBold",
-    regular = "regular",
-    light = "light"
+    regular = "regular"
 }
-export declare type SpacingType = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
-export declare type Size = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
-export declare type Weight = 'bold' | 'semiBold' | 'regular' | 'light';
+export declare type SpacingType = 'xs' | 'sm' | 'md' | 'lg' | 'xlg' | 'x1' | 'x2' | 'x3' | 'x4';
+export declare type Size = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xlg' | 'xxlg' | 'xxxlg';
+export declare type Weight = 'bold' | 'semiBold' | 'regular';
 export declare const Sizes: string[];
 export declare const Spacings: string[];

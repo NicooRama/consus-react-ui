@@ -1,4 +1,6 @@
+import styled from "@emotion/styled";
 import { BrowserRouter } from "react-router-dom";
+import {Divider} from "./divider/Divider";
 
 export const parseArgs = (args: any) => {
     const parsed: any = {...args};
@@ -38,12 +40,16 @@ export const styledComponentDecorator = (Story) => <Story />;
 export const disableDummyArgTypes = {
     as: {
         table: {
+                    table: {
             disable: true,
+        },
         },
     },
     theme: {
         table: {
+                    table: {
             disable: true,
+        },
         },
     },
 };
@@ -67,3 +73,35 @@ export const makeControlForObjectArray = (
         defaultValue,
     }
 }
+
+const VariantsContainer = styled.div`
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-gap: 8px;
+`
+
+const Title = styled.div`
+  text-align: center;
+  font-weight: 600;
+  color: gray;
+`;
+
+const StyledDivider = styled(Divider)`
+  margin-top: 8px;
+  margin-bottom: 8px;
+`
+
+export const VariantsDisplay = ({children}: any) => (
+    <div>
+        <VariantsContainer>
+            <Title>Primary</Title>
+            <Title>Secondary</Title>
+            <Title>Tertiary</Title>
+        </VariantsContainer>
+        <StyledDivider style={{borderWidth: 2}}/>
+        <VariantsContainer>
+            {children}
+        </VariantsContainer>
+    </div>
+)
+

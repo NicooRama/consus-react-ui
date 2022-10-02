@@ -18,7 +18,7 @@ export const Strings = Template.bind({});
 export const Objects = Template.bind({});
 export const Function = Template.bind({});
 
-const stringItems = ["Item 1", "Item 2", "Item 3"];
+const stringItems = ["Item 1", "Item 2", "Item 3", "Un item demasiado largo largo largo largo demasiado largo largo"];
 
 Strings.args = {
     items: stringItems,

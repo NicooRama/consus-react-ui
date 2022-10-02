@@ -8,7 +8,7 @@ export const SubstractButton = ({
                                className = "",
                                ...props
                            }: CustomIconButtonProps) => {
-    return (<IconButton icon={faMinus} color={'error'} onClick={onClick} className={className} {...props}>{children}</IconButton>)
+    return (<IconButton icon={faMinus} color={'error.normal'} onClick={onClick} className={className} {...props}>{children}</IconButton>)
 };
 
 SubstractButton.propTypes = {

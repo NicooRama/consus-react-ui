@@ -25,7 +25,7 @@ const styles = (theme: ConsusTheme) => ({
     },
 
     '.home-button': {
-        color: theme.colors.strong,
+        color: theme.colors.primary.darken,
         textDecoration: 'none',
         fontSize: theme.font.size.md,
         '&:hover': {
@@ -47,7 +47,7 @@ const styles = (theme: ConsusTheme) => ({
             textDecoration: 'none',
             fontSize: theme.font.size.sm,
             '&:hover, &.active': {
-                color: theme.colors.primary,
+                color: theme.colors.primary.normal,
             },
         }
     },
@@ -59,7 +59,7 @@ const styles = (theme: ConsusTheme) => ({
 
         '.link-filled-button': {
             display: 'inline-flex',
-            color: theme.colors.strong,
+            color: theme.colors.primary.darken,
             textDecoration: 'none',
             fontSize: theme.font.size.sm,
             '&:hover': {

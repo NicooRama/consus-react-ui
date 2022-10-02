@@ -2,5 +2,6 @@ export const paginationConfig = {
     previousLabel: 'Anterior',
     nextLabel: 'Siguiente',
     breakLabel: '...',
-    marginPagesDisplayed: 1,
+    pageRangeDisplayed: 3,
+    marginPagesDisplayed: 2,
 };

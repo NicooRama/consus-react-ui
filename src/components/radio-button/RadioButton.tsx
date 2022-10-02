@@ -4,58 +4,57 @@ import {ButtonWrapper} from "../button-wrapper/ButtonWrapper";
 
 /** @jsxImportSource @emotion/react */
 
-const styles = (theme: ConsusTheme): any => ({
-    '&.radio': {
-        fontSize: theme.font.size.sm,
-        display: 'flex',
-        alignItems: 'center',
-        position: 'relative',
-
-        // '&.disabled .box': {
-        //     border: `0px `,
-        //     backgroundColor: colors.gray.lightest,
-        // },
-
-        '.box': {
-            borderRadius: 999,
-            boxShadow: `0 0 0 1px ${theme.colors.inputs.border}`,
-            border: `2px solid white`,
+const styles = (theme: ConsusTheme): any => {
+    const boxSize = theme.font.size.xxs;
+    return ({
+        gap: theme.spacing.xs,
+        '&.radio': {
+            fontSize: theme.font.size.sm,
+            display: 'flex',
+            alignItems: 'center',
             position: 'relative',
-            width: theme.font.size.sm,
-            height: theme.font.size.sm,
-            backgroundColor: 'white',
-            marginRight: 10,
-        },
 
-        '&.checked .box': {
-            backgroundColor: theme.colors.primary,
-        },
-        '.icon': {
-            borderRadius: 0.5,
-            position: 'absolute',
-            left: 0,
-            top: 0,
-            width: theme.font.size.sm - 4,
-            height: theme.font.size.sm - 4,
-            cursor: 'pointer',
-            path: {
-                fill: theme.colors.primary,
+            '.box': {
+                borderRadius: (boxSize + 2) * 2,
+                boxShadow: `0 0 0 1px ${theme.colors.inputs.border}`,
+                border: `2px solid white`,
+                position: 'relative',
+                width: boxSize + 2,
+                height: boxSize + 2,
+                backgroundColor: 'white',
             },
-        },
-        '&.disabled .icon': {
-            cursor: 'default',
-            path: {
-                fill: theme.colors.primary,
+
+            '&.checked .box': {
+                backgroundColor: theme.colors.primary.normal,
             },
-        },
-    }
-});
+            '.icon': {
+                borderRadius: 0.5,
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                width: boxSize - 4,
+                height: boxSize - 4,
+                cursor: 'pointer',
+                path: {
+                    fill: theme.colors.primary.normal,
+                },
+            },
+            '&.disabled .icon': {
+                cursor: 'default',
+                path: {
+                    fill: theme.colors.primary.normal,
+                },
+            },
+        }
+    })
+};
 
 export interface RadioButtonProps {
     children?: any,
     checked?: boolean,
     onCheck: () => void;
     className?: string;
+
     [props: string]: any;
 }
 
@@ -63,7 +62,7 @@ export const RadioButton = ({children, checked, onCheck, className = "", ...prop
     return (
         <ButtonWrapper css={styles}
                        type="button"
-            className={`radio ${className} ${checked ? 'checked' : ''}`}
+                       className={`radio ${className} ${checked ? 'checked' : ''}`}
                        onClick={onCheck}
                        {...props}
         >

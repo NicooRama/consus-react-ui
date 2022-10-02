@@ -14,7 +14,7 @@ const styles = (theme: ConsusTheme) => ({
     marginTop: "4px",
     borderRadius: "50px",
     '&.active': {
-        backgroundColor: theme.colors.primary,
+        backgroundColor: theme.colors.primary.normal,
     }
 });
 

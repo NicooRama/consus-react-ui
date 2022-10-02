@@ -25,12 +25,3 @@ export const ToggleButton = ({
                         className={className}
                         {...props}>{children}</IconButton>)
 };
-
-ToggleButton.propTypes = {
-    enabled: PropTypes.bool.isRequired,
-    enabledIcon: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
-    disabledIcon: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
-    onClick: PropTypes.func.isRequired,
-    className: PropTypes.string,
-    children: PropTypes.node,
-};

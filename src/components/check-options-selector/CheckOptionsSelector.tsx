@@ -19,11 +19,10 @@ const styles = (theme: ConsusTheme) => ({
         render: 'inline-flex',
         border: theme.border,
         borderRadius: theme.borderRadius,
-        padding: '12px 16px 12px 10px',
-        backgroundColor: 'white',
+        padding: '10.5px 16px 10.5px 10px',
 
         '&:focus': {
-            borderColor: theme.colors.primary,
+            borderColor: theme.colors.primary.normal,
         },
 
         [mobileMediaQuery]: {
@@ -39,6 +38,7 @@ export interface CheckOptionsSelectorProps {
     comparator?: (option: any) => ((selected: any) => boolean);
     onChange: (selecteds: any[]) => void;
     className?: string;
+    children?: any;
 }
 
 export const CheckOptionsSelector = ({
@@ -47,7 +47,8 @@ export const CheckOptionsSelector = ({
                                          comparator,
                                          render,
                                          onChange,
-                                         className = ""
+                                         className = "",
+                                         children,
                                      }: CheckOptionsSelectorProps) => {
     const [innerSelecteds, setInnerSelecteds] = useState(selecteds);
 
@@ -87,6 +88,9 @@ export const CheckOptionsSelector = ({
                     {(render as (item: any) => string)(option)}
                 </Checkbox>
             ))
+        }
+        {
+            !!children && children
         }
     </div>)
 };

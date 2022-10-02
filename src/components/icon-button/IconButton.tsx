@@ -6,89 +6,55 @@ import React from "react";
 
 /** @jsxRuntime classic */
 /** @jsx jsx */
-import {jsx} from "@emotion/react"
+import {jsx, useTheme} from "@emotion/react"
 import {mobileMediaQuery} from "../../styles/common";
+import styled from '@emotion/styled';
 
-const styles: any = (color: ThemeColorIndex) => (theme: ConsusTheme) => ({
-    '.children': {
-        display: 'inline-flex'
-    },
-    '.icon.with-brother': {
-        marginRight: theme.spacing.xxs,
-    },
-    '&.circle': {
-        borderRadius: 50,
-        position: 'relative',
-        padding: `${theme.spacing.sm / 2}px ${theme.spacing.sm}px`
-    },
+const StyledButton = styled(Button)`
+  display: flex;
+  gap: ${({theme}: any) => theme.spacing.sm}px;
+  align-items: center;
+  flex-wrap: wrap;
+  
+  .children {
+    display: inline-flex
+  }
 
-    '&.mini': {
-        fontSize: theme.font.size.xxs,
-        padding: `${theme.spacing.xxs}px ${theme.spacing.xxs + 2}px`,
-        height: 'auto',
-    },
-    '&.with-children': {
-        width: 'auto',
+  &.circle {
+    border-radius: 50px;
+    position: relative;
+    padding: ${({theme}: any) => `${(theme.spacing.sm / 2) + 1}px ${theme.spacing.sm}px`};
+    ${mobileMediaQuery} {
+      width: auto;
+    }
+  }
 
-        [mobileMediaQuery]: {
-            width: '100%'
-        },
-    },
-
-    '&.reversed': {
-        border: `1px solid ${theme.colors[color]}`,
-        backgroundColor: 'transparent',
-
-        '&.circle': {
-            borderRadius: 50,
-            position: 'relative',
-        },
-
-        '.children': {
-            color: theme.colors[color],
-            '&:hover': {
-                color: 'white',
-            }
-        },
-
-        svg: {
-            path: {
-                fill: theme.colors[color],
-            }
-        },
-
-        '&:hover': {
-            transitionDuration: '0.2s',
-            backgroundColor: theme.colors[color],
-            svg: {
-                path: {
-                    fill: 'white',
-                }
-            },
-            '.children': {
-                color: 'white',
-            }
-        },
-
-        '&[disabled="true"], &[disabled]': {
-            '&:hover': {
-                backgroundColor: 'inherit',
-                svg: {
-                    path: {
-                        fill: theme.colors[color],
-                    }
-                },
-            }
-        }
-
-    },
-});
+  &.circle:not(&.with-children):not(&.mini) {
+    padding-top: ${({theme}: any) => theme.spacing.sm - 1}px;
+    padding-bottom: ${({theme}: any) => theme.spacing.sm - 1}px;
+  }
+  
+  &.mini {
+    font-size: ${({theme}: any) => theme.font.size.xxs}px;
+    padding ${({theme}: any) => `${theme.spacing.xxs}px ${theme.spacing.xxs + 0.75}px`};
+    height: auto;
+    ${mobileMediaQuery} {
+      width: auto;
+    }
+  }
+  
+  &.with-children {
+    ${mobileMediaQuery} {
+      width: 100%;
+    }
+  }
+`
 
 export interface IconButtonProps {
     onClick: (e?: any) => void;
     icon: any,
     color?: ThemeColorIndex,
-    variant?: 'normal' | 'reversed'
+    variant?: 'primary' | 'secondary' | 'tertiary'
     mini?: boolean,
     circle?: boolean,
     children?: any;
@@ -109,13 +75,15 @@ export const IconButton = ({
                                circle = false,
                                onClick,
                                children,
-                               color = 'primary',
-                               variant = 'normal',
+                               color = 'primary.normal',
+                               variant = 'primary',
                                ...props
                            }: IconButtonProps) => {
+    const theme = useTheme();
+
     const generateClass = () => {
         let generatedClass = "";
-        if (variant === 'reversed') generatedClass += "reversed ";
+        // if (variant === 'reversed') generatedClass += "reversed ";
         if (circle) generatedClass += "circle ";
         if (mini) generatedClass += "mini ";
         if (children) generatedClass += "with-children ";
@@ -123,25 +91,17 @@ export const IconButton = ({
         return generatedClass;
     };
 
-    return (<Button className={generateClass()}
-                    onClick={onClick}
-                    color={color}
-                    css={styles(color)}
-                    {...props}>
-        <FontAwesomeIcon icon={icon} className={`icon ${iconClass} ${!!children && "with-brother"}`}/>
+    return (<StyledButton className={generateClass()}
+                          onClick={onClick}
+                          color={color}
+                          theme={theme}
+                          variant={variant}
+                          {...props}>
+        <FontAwesomeIcon icon={icon}
+                         className={`icon ${iconClass} ${!!children && "with-brother"}`}
+        />
         {(!!children && <div className={"children"}>
             {children}
         </div>) as any}
-    </Button>)
-};
-
-IconButton.propTypes = {
-    active: PropTypes.bool,
-    icon: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
-    variant: PropTypes.oneOf(['normal', 'reversed']),
-    circle: PropTypes.bool,
-    mini: PropTypes.bool,
-    onClick: PropTypes.func.isRequired,
-    className: PropTypes.string,
-    color: PropTypes.string,
+    </StyledButton>)
 };

@@ -1,7 +1,6 @@
 import { ReactElement } from 'react';
 import PropTypes from 'prop-types';
-import { ConsusTheme } from "../../styles/theme.interface";
-export declare const styles: (theme: ConsusTheme) => {
+export declare const styles: () => {
     padding: number;
     display: string;
     '.card-content': {

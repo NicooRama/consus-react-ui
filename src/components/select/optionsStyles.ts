@@ -19,8 +19,10 @@ export const optionsStyles = (theme: ConsusTheme) => ({
 export const optionStyles = (theme: ConsusTheme) => ({
     width: 'inherit',
     padding: `${theme.spacing.xs}px ${theme.spacing.sm}px`,
-    '&:hover': {
-        backgroundColor: theme.colors.primary,
+    textAlign: 'left',
+    fontSize: theme.font.size.sm,
+    '&:hover, &:focus': {
+        backgroundColor: theme.colors.primary.normal,
         transitionDuration: '0.2s',
     },
     '&:first-of-type': {

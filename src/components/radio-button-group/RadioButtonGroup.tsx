@@ -16,14 +16,13 @@ const styles = (theme: ConsusTheme) => ({
         color: 'black',
         border: theme.border,
         borderRadius: theme.borderRadius,
-        paddingTop: theme.spacing.xs + 2,
-        paddingBottom: theme.spacing.xs + 2,
-        paddingLeft: theme.spacing.xs + 2,
-        paddingRight: theme.spacing.md,
-        backgroundColor: 'white',
+        paddingTop: theme.spacing.sm - 1.5,
+        paddingBottom: theme.spacing.sm  - 1.5,
+        paddingLeft: theme.spacing.sm,
+        paddingRight: theme.spacing.lg,
 
         '&:focus': {
-            borderColor: theme.colors.primary,
+            borderColor: theme.colors.primary.normal,
         },
 
         [mobileMediaQuery]: {

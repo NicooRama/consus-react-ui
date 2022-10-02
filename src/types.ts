@@ -18,12 +18,11 @@ export enum WeightEnum {
     bold = 'bold',
     semiBold = 'semiBold',
     regular = 'regular',
-    light = 'light'
 }
 
-export type SpacingType = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
-export type Size = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
-export type Weight = 'bold' | 'semiBold' | 'regular' | 'light';
+export type SpacingType = 'xs' | 'sm' | 'md' | 'lg' | 'xlg' | 'x1' | 'x2' | 'x3' | 'x4';
+export type Size = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xlg' | 'xxlg' | 'xxxlg';
+export type Weight = 'bold' | 'semiBold' | 'regular';
 
 export const Sizes = ['xs', 'sm', 'md', 'lg'];
 export const Spacings = ['xxs', 'xs', 'sm', 'md', 'lg'];

@@ -5,10 +5,11 @@ export interface ButtonTabsProps {
     selected?: any;
     render?: any;
     className?: string;
+    buttonProps?: object;
     onClick: (item: any) => void;
 }
 export declare const ButtonTabs: {
-    ({ minWidth, items, selected, render, className, onClick, }: ButtonTabsProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ minWidth, items, selected, render, className, onClick, buttonProps, }: ButtonTabsProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         className: PropTypes.Requireable<string>;
         minWidth: PropTypes.Requireable<number>;
