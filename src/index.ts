@@ -29,7 +29,9 @@ export {useToggle} from './components/hooks/useToggle'
 export {useLoadingState} from './components/hooks/useLoadingState'
 
 export {Icon} from './components/icon/Icon';
+export type {IconInterface} from './components/icon/Icon';
 export {icons} from './components/icon/icons';
+export type {IconIndex} from './components/icon/icons';
 export {fontAwesomeToIcon} from './components/icon/icon.utils';
 
 export {EditButton} from './components/icon-button/EditButton';

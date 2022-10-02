@@ -3,23 +3,31 @@ import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
 
 /** @jsxRuntime classic */
 /** @jsx jsx */
-import {jsx} from "@emotion/react"
+import {jsx, useTheme} from "@emotion/react"
 import {getIn} from "../../utils";
 
+export interface IconInterface {
+    viewBox: string,
+    path: string,
+
+    [props: string]: any
+}
+
 export interface IconProps {
-    icon: { viewBox: string, path: string };
+    icon: IconInterface;
     className?: string,
     width?: number;
     height?: number;
     title?: string;
     color?: ThemeColorIndex;
+
     [props: string]: any;
 }
 
-const styles = (color: ThemeColorIndex) => (
+const styles = (color: ThemeColorIndex, fill?: string) => (
     (theme: ConsusTheme) => ({
         path: {
-            fill: getIn(theme.colors, color)
+            fill: fill || getIn(theme.colors, color)
         }
     })
 )
@@ -33,14 +41,16 @@ export const Icon = ({
                          color = 'primary.normal',
                          ...props
                      }: IconProps) => {
-    return (<svg css={styles(color)}
+    const theme = useTheme() as ConsusTheme;
+    return (<svg css={styles(color, icon?.fill)}
                  className={className}
                  width={width}
                  height={height}
-                 viewBox={icon.viewBox}
+                 stroke={getIn(theme.colors, color)}
+                 {...icon}
                  {...props}
     >
-        <path fillRule="evenodd" clipRule="evenodd" d={icon.path}/>
+        <path d={icon.path}/>
         <title>{title}</title>
     </svg>)
 };

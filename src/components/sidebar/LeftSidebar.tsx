@@ -182,7 +182,7 @@ export const LeftSidebar = ({
                 sections.filter(section => section.buttons.length > 0)
                     .map((section, i) => (
                         <div>
-                            <Section key={i} theme={theme}>
+                            <Section key={section.title || `section-${i}`} theme={theme}>
                                 {
                                     section.title &&
                                     <SectionTitle className={'section-title'} theme={theme} size={'xxs'}
