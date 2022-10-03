@@ -72,3 +72,4 @@ export { NewEntityCard } from './components/new-entity-card/NewEntityCard';
 export { SelectEntityCard } from './components/select-entity-card/SelectEntityCard';
 export { FormFrame } from './components/form-frame/FormFrame';
 export { ResultMessage } from './components/result-message/ResultMessage';
+export { RichInput } from './components/input/rich-input/RichInput';
