@@ -5,6 +5,8 @@ import { ConsusTheme } from "../../styles/theme.interface";
 import styled from "@emotion/styled";
 
 const Container = styled.div`
+    word-break: break-all;
+  
     p, ul, ol, pre, blockquote {
       margin-top: ${({theme}: any) => theme.spacing.xs}px;
       margin-bottom: ${({theme}: any) => theme.spacing.xs}px;

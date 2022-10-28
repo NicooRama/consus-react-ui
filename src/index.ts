@@ -127,3 +127,4 @@ export {FormFrame} from './components/form-frame/FormFrame';
 export {ResultMessage} from './components/result-message/ResultMessage';
 export {RichInput} from './components/input/rich-input/RichInput';
 export {Description} from './components/description/Description';
+export {VideoFrame} from './components/video-frame/VideoFrame';
