@@ -5,7 +5,7 @@ export interface TagProps {
     color?: ThemeColorIndex;
     className?: string;
     active?: boolean;
-    onClick: (value: any) => void;
+    onClick?: (value: any) => void;
     [props: string]: any;
 }
 export declare const Tag: ({ color, children, className, active, onClick, ...props }: TagProps) => import("@emotion/react/jsx-runtime").JSX.Element;

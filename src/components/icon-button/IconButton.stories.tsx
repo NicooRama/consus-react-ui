@@ -10,6 +10,7 @@ import {EditButton} from "./EditButton";
 import {MinusButton} from "./MinusButton";
 import {PlusButton} from "./PlusButton";
 import {SubstractButton} from "./SubstractButton";
+import {TrashButton} from "./TrashButton";
 
 export default {
     title: 'Buttons/IconButton',
@@ -44,12 +45,17 @@ const SubstractButtonTemplate: ComponentStory<typeof SubstractButton> = (args: I
     <SubstractButton {...parseArgs(args)}>{args.children}</SubstractButton>
 )
 
+const TrashButtonTemplate: ComponentStory<typeof TrashButton> = (args: IconButtonProps) => (
+    <TrashButton {...parseArgs(args)}>{args.children}</TrashButton>
+)
+
 export const Primary = Template.bind({});
 export const Variants = VariantsTemplate.bind({});
 export const EditButtonStory = EditButtonTemplate.bind({});
 export const MinusButtonStory = MinusButtonTemplate.bind({});
 export const PlusButtonStory = PlusButtonTemplate.bind({});
 export const SubstractButtonStory = SubstractButtonTemplate.bind({});
+export const TrashButtonStory = TrashButtonTemplate.bind({});
 
 Primary.args = {
     icon: faCoffee,
@@ -85,4 +91,8 @@ PlusButtonStory.args = {
 
 SubstractButtonStory.args = {
     children: 'Substract'
+}
+
+TrashButtonStory.args = {
+    children: ''
 }
