@@ -26,6 +26,7 @@ export { fontAwesomeToIcon } from './components/icon/icon.utils';
 export { EditButton } from './components/icon-button/EditButton';
 export { IconButton } from './components/icon-button/IconButton';
 export { MinusButton } from './components/icon-button/MinusButton';
+export { TrashButton } from './components/icon-button/TrashButton';
 export { PlusButton } from './components/icon-button/PlusButton';
 export { SubstractButton } from './components/icon-button/SubstractButton';
 export { ToggleButton } from './components/icon-button/ToggleButton';

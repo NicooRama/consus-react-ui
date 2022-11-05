@@ -1,7 +1,8 @@
 import styled from '@emotion/styled';
 import React, {useCallback, useEffect, useRef, useState } from 'react';
 
-const Container = styled.div`
+const IFrame = styled.iframe`
+  max-height: 100%;
 `
 
 export interface VideoFrameProps {
@@ -58,7 +59,7 @@ export const VideoFrame = ({
     }, [videoHeight, handleChangeVideoWidth]);
 
 
-    return (<iframe className="embed-responsive-item"
+    return (<IFrame className={`embed-responsive-item ${className}`}
                 src={normalizeUrl ? urlNormalizer(videoUrl) : videoUrl}
                     ref={iframeRef}
                     title={"video"}

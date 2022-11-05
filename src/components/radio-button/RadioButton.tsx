@@ -22,6 +22,7 @@ const styles = (theme: ConsusTheme): any => {
                 width: boxSize + 2,
                 height: boxSize + 2,
                 backgroundColor: 'white',
+                flexShrink: 0
             },
 
             '&.checked .box': {
