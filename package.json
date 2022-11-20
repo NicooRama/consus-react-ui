@@ -40,7 +40,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "unsafe:publish": "npm run test:coverage && git add . && git commit -m \"publishing new version\" && npm version patch && git push origin master && npm publish",
+    "unsafe:publish": "git add . && git commit -m \"publishing new version\" && npm version patch && git push origin master && npm publish",
     "prepare": "npm run build",
     "build": "npm run build:esm",
     "build:esm": "npm run clean && tsc --build tsconfig.build.json",

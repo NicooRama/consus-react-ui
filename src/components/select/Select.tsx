@@ -179,6 +179,7 @@ export const Select = ({
                            className={`select ${showOptions ? 'focus' : ''}`}
                            onClick={onSelectClick}
                            onKeyDown={selectHandleKey}
+                           type={'button'}
             >
                 <div className="content">
                     <div className={selectedItem === null ? 'placeholder' : ''}>
@@ -202,6 +203,7 @@ export const Select = ({
                                        onClick={() => selectItem(item)}
                                        buttonRef={(buttonRef: any) => (ref.current as any)[index] = buttonRef}
                                        onKeyDown={optionHandleKey(index)}
+                                       type={'button'}
                         >
                             {normalizedDisplay(item)}
                         </ButtonWrapper>

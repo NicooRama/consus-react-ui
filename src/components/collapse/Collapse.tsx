@@ -24,7 +24,7 @@ const ArrowIcon = styled(FontAwesomeIcon)`
 
 export interface CollapseProps {
     title: string | (() => ReactElement),
-    titleProps?: TextProps,
+    titleProps?: Partial<TextProps>,
     initialOpen?: boolean,
     children: any,
     showArrow?: boolean,
