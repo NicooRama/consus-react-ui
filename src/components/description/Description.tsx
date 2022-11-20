@@ -7,7 +7,7 @@ import styled from "@emotion/styled";
 const Container = styled.div`
     word-break: break-all;
   
-    & > p {
+    p:first-of-type {
       margin: 0;
     }
   
