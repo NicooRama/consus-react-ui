@@ -2,7 +2,7 @@ import { ReactElement } from "react";
 import { TextProps } from "../text/Text";
 export interface CollapseProps {
     title: string | (() => ReactElement);
-    titleProps?: TextProps;
+    titleProps?: Partial<TextProps>;
     initialOpen?: boolean;
     children: any;
     showArrow?: boolean;

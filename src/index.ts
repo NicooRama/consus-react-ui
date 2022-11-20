@@ -5,6 +5,7 @@ export {ButtonTabs} from './components/button-tabs/ButtonTabs';
 export {ButtonWrapper} from './components/button-wrapper/ButtonWrapper';
 
 export {Card} from './components/card/Card';
+export {CardFooter} from './components/card/CardFooter';
 export {Container} from './components/container/Container';
 export {Divider, VerticalDivider, HorizontalDivider} from './components/divider/Divider';
 export type { DividerOrientation } from './components/divider/Divider';
