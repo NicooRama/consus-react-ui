@@ -4,7 +4,6 @@ import {ComponentStory, ComponentMeta} from '@storybook/react';
 
 import {SkeletonSquare, SkeletonSquareProps} from './SkeletonSquare';
 import {disableDummyArgTypes, parseArgs, styledComponentDecorator} from "../../storybook.utils";
-import { useTheme } from '@emotion/react';
 
 export default {
     title: 'Skeletons/SkeletonSquare',

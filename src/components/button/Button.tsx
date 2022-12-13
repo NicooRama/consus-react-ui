@@ -145,6 +145,7 @@ export const Button = ({
                    disabled={disabled}
                    onClick={handleClick}
                    theme={theme}
+                   type={'button'}
                    {...props}>{children}</Component>
     )
 };

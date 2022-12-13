@@ -10,4 +10,6 @@ export {SkeletonPagination} from './SkeletonPagination/SkeletonPagination';
 export {SkeletonSquare} from './SkeletonSquare/SkeletonSquare';
 export {SkeletonSquareCard} from './SkeletonSquareCard/SkeletonSquareCard';
 export {SkeletonText} from './SkeletonText/SkeletonText';
+export {SkeletonRadioButtonGroup} from './SkeletonRadioButtonGroup/SkeletonRadioButtonGroup';
+export {SkeletonRadioButtonGroup as SkeletonCheckOptionsSelector} from './SkeletonRadioButtonGroup/SkeletonRadioButtonGroup';
 export {skeletonBackgroundAnimation, skeletonBackgroundLoading, skeletonBorderAnimation, borderSkeletonLoading} from './skeleton.animations';

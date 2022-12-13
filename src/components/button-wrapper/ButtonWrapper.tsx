@@ -34,6 +34,7 @@ export const ButtonWrapper = ({
                     onClick={onClick}
                     className={`${className} ${inherit ? 'inherit': ''}`}
                     ref={buttonRef}
+                    type={'button'}
                     {...props}>
         {children}
     </button>)
