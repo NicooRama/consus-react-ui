@@ -30,6 +30,7 @@ export interface CardFooterProps {
     editTitle: string;
     removeTitle: string;
     showRemoveButton?: boolean;
+    showEditButton?: boolean;
     onClickRemove: () => void;
     onActionClick?: () => void;
     confirmationRemoveMessage: string;
@@ -48,6 +49,7 @@ export const CardFooter = ({
                                confirmationRemoveMessage,
                                showActionButton = false,
                                showRemoveButton = true,
+                               showEditButton = true,
                                className = ""
                            }: CardFooterProps) => {
     const theme = useTheme();
@@ -74,12 +76,14 @@ export const CardFooter = ({
             )
         }
         <ButtonsContainer theme={theme}>
-            <Link to={editLink}>
-                <EditButton circle
-                            title={editTitle}
-                            variant={'secondary'}
-                            onClick={() => {}}/>
-            </Link>
+            {
+                showEditButton && <Link to={editLink}>
+                    <EditButton circle
+                                title={editTitle}
+                                variant={'secondary'}
+                                onClick={() => {}}/>
+                </Link>
+            }
             {
                 showRemoveButton &&
                 <ConfirmationPopoverButton message={confirmationRemoveMessage}
