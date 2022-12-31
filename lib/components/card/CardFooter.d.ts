@@ -3,6 +3,7 @@ export interface CardFooterProps {
     editTitle: string;
     removeTitle: string;
     showRemoveButton?: boolean;
+    showEditButton?: boolean;
     onClickRemove: () => void;
     onActionClick?: () => void;
     confirmationRemoveMessage: string;
@@ -10,4 +11,4 @@ export interface CardFooterProps {
     showActionButton?: boolean;
     className?: string;
 }
-export declare const CardFooter: ({ onActionClick, actionText, editLink, editTitle, removeTitle, onClickRemove, confirmationRemoveMessage, showActionButton, showRemoveButton, className }: CardFooterProps) => import("@emotion/react/jsx-runtime").JSX.Element;
+export declare const CardFooter: ({ onActionClick, actionText, editLink, editTitle, removeTitle, onClickRemove, confirmationRemoveMessage, showActionButton, showRemoveButton, showEditButton, className }: CardFooterProps) => import("@emotion/react/jsx-runtime").JSX.Element;
