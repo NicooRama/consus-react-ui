@@ -97,6 +97,7 @@ export {
     SkeletonText,
     SkeletonInput,
     SkeletonInputWithLabel,
+    CardListSkeleton,
     skeletonBorderAnimation,
     skeletonBackgroundLoading,
     skeletonBackgroundAnimation,

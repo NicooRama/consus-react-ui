@@ -77,3 +77,5 @@ export { ResultMessage } from './components/result-message/ResultMessage';
 export { RichInput } from './components/input/rich-input/RichInput';
 export { Description } from './components/description/Description';
 export { VideoFrame } from './components/video-frame/VideoFrame';
+export { createToastNotifier } from './utils/notifier/ToastNotifier';
+export type { Notifier } from './utils/notifier/notifier.interface';
