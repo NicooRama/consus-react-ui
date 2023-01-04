@@ -133,3 +133,6 @@ export {Description} from './components/description/Description';
 export {VideoFrame} from './components/video-frame/VideoFrame';
 export {createToastNotifier} from './utils/notifier/ToastNotifier';
 export type {Notifier} from './utils/notifier/notifier.interface';
+
+export {scrollToTop} from './utils/window.utils';
+export {useDebounce} from './hooks/useDebounce';
