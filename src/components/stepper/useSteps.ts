@@ -2,14 +2,20 @@ import {useState} from "react";
 import { Step } from "./step.interface";
 
 //TODO: mejorar, permitir navegacion hacia adelante cuando estas en edit mode (Manejarlo con dirty)
-export const useSteps = (steps: Step[], initialNumberStep = 1) => {
+export const useSteps = (steps: Step[], {
+    initialNumberStep = 1,
+    onBack = (activeStep: number) => {},
+    onNext = (activeStep: number) => {},
+} = {}) => {
     const [activeStep, setActiveStep] = useState(initialNumberStep);
 
     const goNext = () => {
+        onNext(activeStep);
         setActiveStep(activeStep + 1);
     }
 
     const goBack = () => {
+        onBack(activeStep);
         setActiveStep(activeStep - 1);
     }
 
