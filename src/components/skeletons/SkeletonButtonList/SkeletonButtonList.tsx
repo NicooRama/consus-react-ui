@@ -1,7 +1,6 @@
 import styled from '@emotion/styled';
 import {ConsusTheme} from "../../../styles/theme.interface";
 import {SkeletonButton} from "../SkeletonButton/SkeletonButton";
-import {range} from '@consus/js-utils';
 
 /** @jsxImportSource @emotion/react */
 
@@ -20,12 +19,16 @@ export interface SkeletonButtonListProps {
     [props: string]: any;
 }
 
-export const SkeletonButtonList = ({quantity, width = '100%', height='40px', className = "", ...props}: SkeletonButtonListProps) => {
+export const SkeletonButtonList = ({
+                                       quantity,
+                                       width = '100%',
+                                       height='40px',
+                                       className = "",
+                                       ...props}: SkeletonButtonListProps) => {
     // @ts-ignore
     return (<Container className={className} {...props}>
         {
-            // @ts-ignore
-            range( quantity, () => <SkeletonButton width={width} height={height} />)
+            Array.from(Array(quantity).keys()).map((index: number) => <SkeletonButton key={`skeletonButtonList-${index}`} width={width} height={height} />)
         }
     </Container>)
 };
