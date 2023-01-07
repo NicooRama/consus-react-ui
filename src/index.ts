@@ -134,5 +134,11 @@ export {VideoFrame} from './components/video-frame/VideoFrame';
 export {createToastNotifier} from './utils/notifier/ToastNotifier';
 export type {Notifier} from './utils/notifier/notifier.interface';
 
+export {Stepper} from './components/stepper/Stepper';
+export {useSteps} from './components/stepper/useSteps';
+export type {Step} from './components/stepper/step.interface';
+export {NavigationPanel} from './components/navigation-panel/NavigationPanel';
+export {NavigationPanelSkeleton} from './components/navigation-panel/NavigationPanelSkeleton';
+
 export {scrollToTop} from './utils/window.utils';
 export {useDebounce} from './hooks/useDebounce';
