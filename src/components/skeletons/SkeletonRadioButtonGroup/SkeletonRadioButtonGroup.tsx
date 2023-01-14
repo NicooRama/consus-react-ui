@@ -19,15 +19,17 @@ const Container = styled.div`
 export interface SkeletonRadioButtonGroupProps {
     buttonWidth?: string;
     quantity?: number;
+    [props: string]: any;
 }
 
 export const SkeletonRadioButtonGroup = ({
                                              buttonWidth = '125px',
                                              quantity = 5,
+    ...props
                                          }: SkeletonRadioButtonGroupProps) => {
     const theme = useTheme();
 
-    return (<Container theme={theme}>
+    return (<Container theme={theme} {...props}>
         {
             Array.from(Array(quantity).keys()).map((index: number) => <SkeletonButton width={buttonWidth}
                                                                                       key={`button${index}`}/>)

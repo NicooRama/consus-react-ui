@@ -52,6 +52,7 @@ export interface NavigationPanelProps {
     isSubmitting: boolean;
     onBack?: () => void;
     onNext?: () => void;
+    [props: string]: any;
 }
 
 export const NavigationPanel = ({
@@ -64,9 +65,10 @@ export const NavigationPanel = ({
                                     onBack = () => {
                                     },
                                     onNext,
+                                    ...props
                                 }: NavigationPanelProps) => {
     const theme = useTheme();
-    return (<Container theme={theme}>
+    return (<Container theme={theme} {...props}>
         <NavigationButtonsContainer theme={theme}>
             <PrevButton onClick={onBack} disabled={!showPrev} theme={theme}>{prevText}</PrevButton>
             <StepsText size={'xs'} theme={theme}>Paso {actualStep} de {totalSteps}</StepsText>

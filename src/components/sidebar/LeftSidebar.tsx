@@ -13,6 +13,7 @@ import {SidebarButton} from "./sidebar.interfaces";
 export interface LeftSidebarProps {
     sections: SidebarSection[];
     active?: string;
+    [props: string]: any;
 }
 
 interface SidebarSection {
@@ -171,11 +172,12 @@ const Content = styled.div`
 export const LeftSidebar = ({
                                 sections,
                                 active,
+    ...props
                             }: LeftSidebarProps) => {
     const theme = useTheme();
     const {opened, close} = useSidebar();
 
-    return (<Nav theme={theme} open={opened}>
+    return (<Nav theme={theme} open={opened} {...props}>
         <Content theme={theme} className={opened ? 'open' : ''}>
             <HamburgerButton onClick={close}/>
             {

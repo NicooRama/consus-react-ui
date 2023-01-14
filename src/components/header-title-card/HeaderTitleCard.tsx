@@ -33,6 +33,7 @@ export interface HeaderTitleCardProps {
     showBadge?: boolean;
     onEditClick: () => void;
     className?: string;
+    [props: string]: any;
 }
 
 export const HeaderTitleCard = ({
@@ -41,12 +42,13 @@ export const HeaderTitleCard = ({
                                     showEditButton = true,
                                     showBadge = true,
                                     onEditClick,
-                                    className = ""
+                                    className = "",
+    ...props
                                 }: HeaderTitleCardProps) => {
     const theme = useTheme();
 
     // @ts-ignore
-    return (<Container theme={theme} className={className}>
+    return (<Container theme={theme} className={className} {...props}>
         <TitleContainer theme={theme}>
             <Text size={'lg'} tag={'h1'} weight="semiBold">
                 {text}

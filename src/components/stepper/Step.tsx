@@ -130,6 +130,7 @@ export interface StepProps {
     status: 'actual' | 'completed' | 'uncompleted';
     alignment: 'start' | 'center' | 'end';
     onClick?: () => void;
+    [props: string]: any;
 }
 
 export const Step = ({
@@ -138,9 +139,10 @@ export const Step = ({
                          alignment,
                          status,
                          onClick,
+    ...props
                      }: StepProps) => {
     const theme = useTheme();
-    return (<Container theme={theme} alignment={alignment}>
+    return (<Container theme={theme} alignment={alignment} {...props}>
         <Content theme={theme}>
             <NumberCircle theme={theme}
                           size={'md'}

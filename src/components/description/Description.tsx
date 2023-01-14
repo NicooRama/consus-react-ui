@@ -42,12 +42,14 @@ const Container = styled.div`
 
 export interface DescriptionProps {
     content: string;
+    [props: string]: any;
 }
 
 export const Description = ({
-    content
+    content,
+    ...props
                             }: DescriptionProps) => {
     const theme = useTheme() as ConsusTheme;
-    return (<Container dangerouslySetInnerHTML={{ __html: content }} theme={theme}>
+    return (<Container dangerouslySetInnerHTML={{ __html: content }} theme={theme} {...props}>
     </Container>)
 };

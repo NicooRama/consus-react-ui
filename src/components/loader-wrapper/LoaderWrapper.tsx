@@ -14,6 +14,7 @@ export interface LoaderWrapperProps {
     centerWrapper?: boolean,
     className?: string,
     children: ReactElement | string;
+    [props: string]: any;
 }
 
 const styles = (theme: ConsusTheme) => ({
@@ -29,13 +30,14 @@ export const LoaderWrapper = ({
                                   center=false,
                                   centerLoader=false,
                                   centerWrapper=false,
-                                  className = ""}: LoaderWrapperProps) => {
+                                  className = "",
+                              ...props}: LoaderWrapperProps) => {
     if(center){
         centerLoader = true;
         centerWrapper = true;
     }
 
-    return (<div css={styles} className={`${centerWrapper ? 'center' : ''} ${className}`}>
+    return (<div css={styles} className={`${centerWrapper ? 'center' : ''} ${className}`} {...props}>
         {
             loading ? <Loader size={size} center={centerLoader}/> : children
         }

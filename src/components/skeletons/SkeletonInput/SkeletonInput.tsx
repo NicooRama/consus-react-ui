@@ -10,8 +10,8 @@ export const SkeletonInput = styled.div`
   height: 42px;
 `
 
-export const SkeletonInputWithLabel = () => (
-    <div>
+export const SkeletonInputWithLabel = (props: any) => (
+    <div {...props}>
       <SkeletonLabel />
       <SkeletonInput />
     </div>

@@ -39,6 +39,7 @@ export interface CheckOptionsSelectorProps {
     onChange: (selecteds: any[]) => void;
     className?: string;
     children?: any;
+    [props: string]: any;
 }
 
 export const CheckOptionsSelector = ({
@@ -49,6 +50,7 @@ export const CheckOptionsSelector = ({
                                          onChange,
                                          className = "",
                                          children,
+    ...props
                                      }: CheckOptionsSelectorProps) => {
     const [innerSelecteds, setInnerSelecteds] = useState(selecteds);
 
@@ -75,7 +77,7 @@ export const CheckOptionsSelector = ({
     render = normalizeDisplay(render);
 
     // @ts-ignore
-    return (<div css={styles} className={className}>
+    return (<div css={styles} className={className} {...props}>
         {
             options.map((option, i) => (
                 <Checkbox key={i}

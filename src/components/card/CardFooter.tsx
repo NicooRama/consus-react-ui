@@ -37,6 +37,7 @@ export interface CardFooterProps {
     actionText?: string;
     showActionButton?: boolean;
     className?: string;
+    [props: string]: any;
 }
 
 export const CardFooter = ({
@@ -50,7 +51,8 @@ export const CardFooter = ({
                                showActionButton = false,
                                showRemoveButton = true,
                                showEditButton = true,
-                               className = ""
+                               className = "",
+    ...props
                            }: CardFooterProps) => {
     const theme = useTheme();
 
@@ -67,7 +69,7 @@ export const CardFooter = ({
     }
 
     // @ts-ignore
-    return (<Container className={className} theme={theme}>
+    return (<Container className={className} theme={theme} {...props}>
         {
             (showActionButton && !!onActionClick) && (
                 loading ? <Loader/> : <Button onClick={handleActionClick}>

@@ -106,6 +106,7 @@ export interface SelectProps {
     onClick: (showOptions: boolean) => any;
     render?: ConsusRender,
     id?: string,
+    [props: string]: any;
 }
 
 export const Select = ({
@@ -118,6 +119,7 @@ export const Select = ({
                            onClick,
                            render,
                            id,
+    ...props
                        }: SelectProps) => {
     const [showOptions, setShowOptions] = useState(false);
     const [selectedItem, setSelectedItem] = useState(selected);
@@ -174,7 +176,7 @@ export const Select = ({
     }
 
     return (
-        <div css={styles} className={`${className} fix-firefox`} id={id}>
+        <div css={styles} className={`${className} fix-firefox`} id={id} {...props}>
             <ButtonWrapper role={'button'}
                            className={`select ${showOptions ? 'focus' : ''}`}
                            onClick={onSelectClick}

@@ -11,6 +11,7 @@ export interface StepperProps {
     steps: Step[];
     activeStep: number;
     onClick: (step: number) => void;
+    [props: string]: any;
 }
 
 const calculateAlignment = (index: number, totalSteps: number) => {
@@ -32,9 +33,10 @@ const calculateStatus = (index: number, activeStep: number) => {
 export const Stepper = ({
     steps,
     activeStep,
-    onClick
+    onClick,
+    ...props
                         }: StepperProps) => {
-    return (<Container>
+    return (<Container {...props}>
         {
             steps.map((step, index) => {
                 const status = calculateStatus(index, activeStep);

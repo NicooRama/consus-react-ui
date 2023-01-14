@@ -11,12 +11,13 @@ const StyledSkeletonCard = styled(SkeletonCard)`
 
 export interface SkeletonSquareCardProps {
     height: string;
+    [props: string]: any;
 }
 
-export const SkeletonSquareCard = ({height}: SkeletonSquareCardProps) => {
+export const SkeletonSquareCard = ({height, ...props}: SkeletonSquareCardProps) => {
     const theme = useTheme();
 
-    return (<StyledSkeletonCard height={height} theme={theme}>
+    return (<StyledSkeletonCard height={height} theme={theme} {...props}>
         <SkeletonSquare />
     </StyledSkeletonCard>)
 };

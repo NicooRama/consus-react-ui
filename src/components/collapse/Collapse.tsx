@@ -7,8 +7,8 @@ import {Text, TextProps} from "../text/Text";
 /** @jsxImportSource @emotion/react */
 import styled from '@emotion/styled';
 import {useTheme} from '@emotion/react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faAngleUp, faAngleDown } from '@fortawesome/free-solid-svg-icons';
+import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
+import {faAngleUp, faAngleDown} from '@fortawesome/free-solid-svg-icons';
 
 const TitleContainer = styled.div`
   display: flex;
@@ -19,16 +19,17 @@ const TitleContainer = styled.div`
 `
 
 const ArrowIcon = styled(FontAwesomeIcon)`
-    margin-left: auto;
+  margin-left: auto;
 `
 
 export interface CollapseProps {
-    title: string | (() => ReactElement),
-    titleProps?: Partial<TextProps>,
-    initialOpen?: boolean,
-    children: any,
-    showArrow?: boolean,
-    className?: string,
+    title: string | (() => ReactElement);
+    titleProps?: Partial<TextProps>;
+    initialOpen?: boolean;
+    children: any;
+    showArrow?: boolean;
+    className?: string;
+    [props: string]: any;
 }
 
 export const Collapse = ({
@@ -37,7 +38,8 @@ export const Collapse = ({
                              children,
                              initialOpen = true,
                              showArrow = true,
-                             className = ""
+                             className = "",
+                             ...props
                          }: CollapseProps) => {
     const [isOpened, setOpened] = useState(initialOpen);
     const theme = useTheme();
@@ -50,12 +52,12 @@ export const Collapse = ({
                 </Text> : <Title/>
             }
             {
-                showArrow && <ArrowIcon icon={isOpened ? faAngleUp : faAngleDown} size={"1x"} />
+                showArrow && <ArrowIcon icon={isOpened ? faAngleUp : faAngleDown} size={"1x"}/>
             }
         </TitleContainer>
 
 
-    return (<div className={className}>
+    return (<div className={className} {...props}>
         {
             <div className={`collapse-title ${isOpened ? 'opened' : 'closed'}`} role={'button'}
                  onClick={() => setOpened(!isOpened)}>

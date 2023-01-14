@@ -35,6 +35,7 @@ export interface TopSidebarProps {
     signUpLink?: string;
     logoutText?: string;
     logoutLink?: string;
+    [props: string]: any;
 }
 
 const textColor = (theme: ConsusTheme) => theme.colors.bar.text.normal
@@ -95,6 +96,7 @@ export const TopSidebar = ({
                                signInLink = '/sign-in',
                                signUpLink = '/sign-up',
                                logoutLink = '/logout',
+    ...props
                            }: TopSidebarProps) => {
     const theme = useTheme();
     const {open} = useSidebar();
@@ -121,7 +123,7 @@ export const TopSidebar = ({
         },
     ]);
 
-    return (<div>
+    return (<div {...props}>
         <Container theme={theme}>
             <HamburgerButton onClick={open}/>
             <ButtonsContainer theme={theme}>

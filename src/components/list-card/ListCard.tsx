@@ -25,19 +25,21 @@ export interface ListCardProps {
     onClick?: () => void;
     active?: boolean;
     className?: string;
+    [props: string]: any;
 }
 
 export const ListCard = ({
                              children,
                              onClick,
                              active,
-                             className = ""
+                             className = "",
+    ...props
                          }: ListCardProps) => {
     const handleClick = onClick || (() => {
     });
 
     return (<Card css={styles}
-                  className={`${className} ${!!onClick ? 'clickeable' : ''}`}>
+                  className={`${className} ${!!onClick ? 'clickeable' : ''}`} {...props}>
         <ActiveIndicator active={active}/>
         <div onClick={handleClick}
              className={'card-content'}

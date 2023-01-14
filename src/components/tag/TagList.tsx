@@ -21,6 +21,7 @@ export interface TagListProps {
     onChange?: (item: any) => void;
     conditionalClassName?: (item: any, index?: number) => string;
     selected?: any;
+    [props: string]: any;
 }
 
 export const TagList = ({
@@ -30,7 +31,8 @@ export const TagList = ({
                             onChange,
                             selected,
                             conditionalClassName = (item: any) => '',
-                            className = ""
+                            className = "",
+    ...props
                         }: TagListProps) => {
     const [itemSelected, setItemSelected] = useState(selected);
 
@@ -53,7 +55,7 @@ export const TagList = ({
     };
 
     // @ts-ignore
-    return (<div css={styles} className={`tag-list ${className}`}>
+    return (<div css={styles} className={`tag-list ${className}`} {...props}>
         {
             items.map((item, key) => (
                 <Tag key={key}

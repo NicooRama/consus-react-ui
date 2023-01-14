@@ -81,6 +81,8 @@ export interface HeaderProps {
     className?: string,
     centerButtons?: HeaderLink[];
     rightButtons?: HeaderLink[];
+
+    [props: string]: any;
 }
 
 //TODO: real responsive
@@ -90,9 +92,10 @@ export const Header = ({
                            centerButtons = [],
                            rightButtons = [],
                            active,
+                           ...props
                        }: HeaderProps) => {
     // @ts-ignore
-    return (<navbar css={styles} className={className}>
+    return (<navbar css={styles} className={className} {...props}>
         <Link to={'/'} className={'home-button'}>{appName}</Link>
         <div className={'center-buttons'}>
             {

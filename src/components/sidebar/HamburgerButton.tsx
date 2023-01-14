@@ -5,6 +5,7 @@ import styled from "@emotion/styled";
 
 interface Props {
     onClick: () => void;
+    [props: string]: any;
 }
 
 const Line = styled.div`
@@ -39,10 +40,10 @@ const Container = styled.div`
   }
 `
 
-export const HamburgerButton = ({onClick}: Props) => {
+export const HamburgerButton = ({onClick, ...props}: Props) => {
     const theme = useTheme();
 
-    return (<Container theme={theme} onClick={onClick} role={'button'}>
+    return (<Container theme={theme} onClick={onClick} role={'button'} {...props}>
         <Line theme={theme}/>
         <Line theme={theme}/>
         <Line theme={theme}/>

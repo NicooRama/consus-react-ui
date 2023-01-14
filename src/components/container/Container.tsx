@@ -14,13 +14,15 @@ const styles = (theme: ConsusTheme) => ({
 export interface ContainerProps {
     children: any,
     className?: string,
+    [props: string]: any;
 }
 
 export const Container = ({
                               children,
-                              className = ""
+                              className = "",
+    ...props
                           }: ContainerProps) => {
-    return (<div css={styles} className={className}>
+    return (<div css={styles} className={className} {...props}>
         {children}
     </div>)
 };

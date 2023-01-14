@@ -17,7 +17,7 @@ const styles = (theme: ConsusTheme) => ({
         border: theme.border,
         borderRadius: theme.borderRadius,
         paddingTop: theme.spacing.sm - 1.5,
-        paddingBottom: theme.spacing.sm  - 1.5,
+        paddingBottom: theme.spacing.sm - 1.5,
         paddingLeft: theme.spacing.sm,
         paddingRight: theme.spacing.lg,
 
@@ -38,6 +38,8 @@ export interface RadioButtonGroupProps {
     className?: string,
     comparator?: (option: any) => boolean;
     onCheck: (option: any) => void,
+
+    [props: string]: any;
 }
 
 export const RadioButtonGroup = ({
@@ -46,14 +48,15 @@ export const RadioButtonGroup = ({
                                      onCheck,
                                      selected,
                                      comparator,
-                                     className = ""
+                                     className = "",
+                                     ...props
                                  }: RadioButtonGroupProps) => {
     render = normalizeDisplay(render);
 
     comparator = comparator || ((option) => option === selected);
 
     // @ts-ignore
-    return (<div css={styles} className={className}>
+    return (<div css={styles} className={className} {...props}>
         {
             options.map((option: any, index: number) => (
                 <RadioButton onCheck={() => onCheck(option)}

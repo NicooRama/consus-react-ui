@@ -24,6 +24,7 @@ export interface ButtonTabsProps {
     className?: string,
     buttonProps?: object;
     onClick: (item: any) => void,
+    [props: string]: any;
 }
 
 export const ButtonTabs = ({
@@ -34,11 +35,12 @@ export const ButtonTabs = ({
                                className = "",
                                onClick,
     buttonProps = {},
+    ...props
                            }: ButtonTabsProps) => {
     render = normalizeDisplay(render) as (item: any) => string;
     const isActive = (item: any) => item === selected;
 
-    return (<div css={styles(minWidth)} className={className}>
+    return (<div css={styles(minWidth)} className={className} {...props}>
         {
             items.map((item, key) =>
                 <Button key={key} onClick={() => onClick(item)} active={isActive(item)} {...buttonProps}>

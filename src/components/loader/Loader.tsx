@@ -27,8 +27,8 @@ const styles = (theme: ConsusTheme) => ({
     }
 });
 
-export const Loader = ({size = 36, center=true, className = ""}) => {
-    return (<div css={styles} className={`${className} ${center ? 'center': ''}`}>
+export const Loader = ({size = 36, center=true, className = "", ...props}) => {
+    return (<div css={styles} className={`${className} ${center ? 'center': ''}`} {...props}>
         <div className={'loader'} style={{width: size, height: size}}/>
     </div>)
 };

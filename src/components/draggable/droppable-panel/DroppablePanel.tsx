@@ -7,6 +7,7 @@ export interface DroppablePanelProps {
     onDrop: (event: any, id: string) => void;
     children: ReactElement | ReactElement[] | string;
     className?: string;
+    [props: string]: any;
 }
 
 const onDragOver = (event: any) => event.preventDefault();
@@ -16,6 +17,7 @@ export const DroppablePanel = ({
                                    onDrop,
                                    children,
                                    className = '',
+    ...props
                                }: DroppablePanelProps) => {
     const handleDrop = (event: any) => {
         const id = event.dataTransfer.getData("id");
@@ -25,7 +27,9 @@ export const DroppablePanel = ({
     return (
         <div className={`droppable-panel ${className}`}
              onDragOver={onDragOver}
-             onDrop={handleDrop}>
+             onDrop={handleDrop}
+             {...props}
+        >
             {
                 children
             }

@@ -18,9 +18,9 @@ const styles = (theme: ConsusTheme) => ({
     }
 });
 
-export const ActiveIndicator = ({active = false, className = ""}) => {
+export const ActiveIndicator = ({active = false, className = "", ...props}) => {
     return (<div css={styles} className={`${active ? 'active' : ''} ${className}`}
-                 data-testid={'active-indicator-test'}>
+                 data-testid={'active-indicator-test'} {...props}>
     </div>)
 };
 

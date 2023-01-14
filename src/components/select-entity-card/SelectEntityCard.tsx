@@ -38,10 +38,11 @@ const styles = () => ({
 export interface SelectEntityCardProps {
     text: string;
     className?: string;
+    [props: string]: any;
 }
 
-export const SelectEntityCard = ({className = "", text}: SelectEntityCardProps) => {
-    return (<StyledCard className={`select-entity-card ${className}`}>
+export const SelectEntityCard = ({className = "", text, ...props}: SelectEntityCardProps) => {
+    return (<StyledCard className={`select-entity-card ${className}`} {...props}>
         <Text size={'md'} className={'select-description'} color={'fade'}>
             {text}
         </Text>

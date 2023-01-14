@@ -8,7 +8,8 @@ const IFrame = styled.iframe`
 export interface VideoFrameProps {
     className?: string;
     videoUrl: string;
-    normalizeUrl?: boolean
+    normalizeUrl?: boolean;
+    [props: string]: any;
 }
 
 const urlNormalizer = (url: string) => url.replace("watch?v=", "embed/");
@@ -17,6 +18,7 @@ export const VideoFrame = ({
                                className = '',
                                videoUrl,
                                normalizeUrl = true,
+    ...props
                            }: VideoFrameProps) => {
     const iframeRef = useRef<HTMLIFrameElement>(null);
     const defaultHeight = 495;
@@ -68,5 +70,5 @@ export const VideoFrame = ({
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
-                />)
+        {...props}/>)
 };

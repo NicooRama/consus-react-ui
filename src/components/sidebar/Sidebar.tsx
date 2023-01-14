@@ -14,8 +14,9 @@ export const Sidebar = ({
                             signUpText,
                             logoutText,
                             logoutLink,
+    ...props
                         }: TopSidebarProps & LeftSidebarProps) => {
-    return (<div>
+    return (<div {...props}>
         <TopSidebar isLoggedIn={isLoggedIn}
                     topButtons={topButtons}
                     signInLink={signInLink}

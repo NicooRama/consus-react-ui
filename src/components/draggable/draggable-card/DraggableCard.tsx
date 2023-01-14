@@ -16,6 +16,7 @@ export interface DraggableCardProps {
     onWheelClick?: () => void,
     dragId: string,
     className?: string;
+    [props: string]: any;
 }
 
 export const DraggableCard = ({
@@ -24,6 +25,7 @@ export const DraggableCard = ({
                                   children,
                                   dragId,
     className = "",
+    ...props
                               }: DraggableCardProps) => {
     const onDragStart = (event: any) => {
         event.dataTransfer.setData("id", dragId);
@@ -44,7 +46,9 @@ export const DraggableCard = ({
               onClick={onClick}
               onMouseDown={onMouseDown}
             //Ver en mobile de usar onTouchStart y onTouchLeave
-              draggable>
+              draggable
+              {...props}
+        >
             {children}
         </Card>
     )

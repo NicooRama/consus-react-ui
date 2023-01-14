@@ -27,6 +27,7 @@ export interface ResultMessageProps {
     buttonText?: string,
     onButtonClick?: () => void,
     className?: string,
+    [props: string]: any;
 }
 
 export const ResultMessage = ({
@@ -36,13 +37,14 @@ export const ResultMessage = ({
                                   errorMessage = '¡Algo salio mal!',
                                   buttonText = '',
                                   onButtonClick,
-                                  className = ""
+                                  className = "",
+    ...props
                               }: ResultMessageProps) => {
     title = !error ? title : errorMessage
 
     return (<FormFrame icon={fontAwesomeToIcon(error ? faTimesCircle : faCheckCircle)}
                        color={error ? 'error.normal' : 'success.dark'}
-                       className={className}>
+                       className={className} {...props}>
         { /** @ts-ignore **/}
         <div css={styles}>
             <Text size={'lg'} weight={'semiBold'} className={'title'}>{title}</Text>

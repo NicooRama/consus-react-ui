@@ -39,6 +39,7 @@ export interface BadgeProps {
     textColor?: ThemeColorIndex;
     className?: string;
     variant?: BadgeVariant;
+    [props: string]: any;
 }
 
 export const Badge = ({
