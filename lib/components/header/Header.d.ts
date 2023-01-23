@@ -10,9 +10,10 @@ export interface HeaderProps {
     className?: string;
     centerButtons?: HeaderLink[];
     rightButtons?: HeaderLink[];
+    [props: string]: any;
 }
 export declare const Header: {
-    ({ appName, className, centerButtons, rightButtons, active, }: HeaderProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ appName, className, centerButtons, rightButtons, active, ...props }: HeaderProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         appName: PropTypes.Validator<string>;
         className: PropTypes.Requireable<string>;

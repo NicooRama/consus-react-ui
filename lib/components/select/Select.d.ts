@@ -10,9 +10,10 @@ export interface SelectProps {
     onClick: (showOptions: boolean) => any;
     render?: ConsusRender;
     id?: string;
+    [props: string]: any;
 }
 export declare const Select: {
-    ({ className, pretext, items, selected, placeholder, onChange, onClick, render, id, }: SelectProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ className, pretext, items, selected, placeholder, onChange, onClick, render, id, ...props }: SelectProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         className: PropTypes.Requireable<string>;
         pretext: PropTypes.Requireable<string>;

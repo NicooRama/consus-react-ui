@@ -17,9 +17,10 @@ export interface ListCardProps {
     onClick?: () => void;
     active?: boolean;
     className?: string;
+    [props: string]: any;
 }
 export declare const ListCard: {
-    ({ children, onClick, active, className }: ListCardProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ children, onClick, active, className, ...props }: ListCardProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         active: PropTypes.Requireable<boolean>;
         onClick: PropTypes.Requireable<(...args: any[]) => any>;

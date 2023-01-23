@@ -7,5 +7,6 @@ export interface NavigationPanelProps {
     isSubmitting: boolean;
     onBack?: () => void;
     onNext?: () => void;
+    [props: string]: any;
 }
-export declare const NavigationPanel: ({ showPrev, prevText, nextText, actualStep, totalSteps, isSubmitting, onBack, onNext, }: NavigationPanelProps) => import("@emotion/react/jsx-runtime").JSX.Element;
+export declare const NavigationPanel: ({ showPrev, prevText, nextText, actualStep, totalSteps, isSubmitting, onBack, onNext, ...props }: NavigationPanelProps) => import("@emotion/react/jsx-runtime").JSX.Element;

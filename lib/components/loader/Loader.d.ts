@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 export declare const Loader: {
-    ({ size, center, className }: {
+    ({ size, center, className, ...props }: {
+        [x: string]: any;
         size?: number | undefined;
         center?: boolean | undefined;
         className?: string | undefined;

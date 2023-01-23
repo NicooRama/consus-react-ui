@@ -8,5 +8,6 @@ export interface TopSidebarProps {
     signUpLink?: string;
     logoutText?: string;
     logoutLink?: string;
+    [props: string]: any;
 }
-export declare const TopSidebar: ({ topButtons, isLoggedIn, signInText, signUpText, logoutText, signInLink, signUpLink, logoutLink, }: TopSidebarProps) => import("@emotion/react/jsx-runtime").JSX.Element;
+export declare const TopSidebar: ({ topButtons, isLoggedIn, signInText, signUpText, logoutText, signInLink, signUpLink, logoutLink, ...props }: TopSidebarProps) => import("@emotion/react/jsx-runtime").JSX.Element;

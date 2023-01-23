@@ -8,9 +8,10 @@ export interface LoaderWrapperProps {
     centerWrapper?: boolean;
     className?: string;
     children: ReactElement | string;
+    [props: string]: any;
 }
 export declare const LoaderWrapper: {
-    ({ loading, children, size, center, centerLoader, centerWrapper, className }: LoaderWrapperProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ loading, children, size, center, centerLoader, centerWrapper, className, ...props }: LoaderWrapperProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         loading: PropTypes.Validator<boolean>;
         children: PropTypes.Validator<string | number | boolean | {} | PropTypes.ReactElementLike | PropTypes.ReactNodeArray>;

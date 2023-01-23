@@ -6,9 +6,10 @@ export interface DraggableCardProps {
     onWheelClick?: () => void;
     dragId: string;
     className?: string;
+    [props: string]: any;
 }
 export declare const DraggableCard: {
-    ({ onClick, onWheelClick, children, dragId, className, }: DraggableCardProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ onClick, onWheelClick, children, dragId, className, ...props }: DraggableCardProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         dragId: PropTypes.Validator<string>;
         className: PropTypes.Requireable<string>;

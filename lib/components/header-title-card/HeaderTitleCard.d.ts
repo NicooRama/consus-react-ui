@@ -6,9 +6,10 @@ export interface HeaderTitleCardProps {
     showBadge?: boolean;
     onEditClick: () => void;
     className?: string;
+    [props: string]: any;
 }
 export declare const HeaderTitleCard: {
-    ({ text, active, showEditButton, showBadge, onEditClick, className }: HeaderTitleCardProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ text, active, showEditButton, showBadge, onEditClick, className, ...props }: HeaderTitleCardProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         text: PropTypes.Validator<string>;
         active: PropTypes.Requireable<boolean>;

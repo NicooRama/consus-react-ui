@@ -7,9 +7,10 @@ export interface RadioButtonGroupProps {
     className?: string;
     comparator?: (option: any) => boolean;
     onCheck: (option: any) => void;
+    [props: string]: any;
 }
 export declare const RadioButtonGroup: {
-    ({ options, render, onCheck, selected, comparator, className }: RadioButtonGroupProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ options, render, onCheck, selected, comparator, className, ...props }: RadioButtonGroupProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         options: PropTypes.Validator<any[]>;
         onCheck: PropTypes.Validator<(...args: any[]) => any>;

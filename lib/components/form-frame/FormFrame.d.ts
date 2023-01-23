@@ -8,9 +8,10 @@ export interface FormFrameProps {
     children: any;
     className?: string;
     color?: ThemeColorIndex;
+    [props: string]: any;
 }
 export declare const FormFrame: {
-    ({ icon, color, children, className }: FormFrameProps): import("@emotion/react/jsx-runtime").JSX.Element;
+    ({ icon, color, children, className, ...props }: FormFrameProps): import("@emotion/react/jsx-runtime").JSX.Element;
     propTypes: {
         children: PropTypes.Validator<string | number | boolean | {} | PropTypes.ReactElementLike | PropTypes.ReactNodeArray>;
         icon: PropTypes.Validator<object>;

@@ -8,5 +8,6 @@ export interface TagListProps {
     onChange?: (item: any) => void;
     conditionalClassName?: (item: any, index?: number) => string;
     selected?: any;
+    [props: string]: any;
 }
-export declare const TagList: ({ color, items, render, onChange, selected, conditionalClassName, className }: TagListProps) => import("@emotion/react/jsx-runtime").JSX.Element;
+export declare const TagList: ({ color, items, render, onChange, selected, conditionalClassName, className, ...props }: TagListProps) => import("@emotion/react/jsx-runtime").JSX.Element;
