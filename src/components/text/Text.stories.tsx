@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 
 import {ComponentStory, ComponentMeta} from '@storybook/react';
 
@@ -15,9 +15,9 @@ export default {
     decorators: [styledComponentDecorator]
 } as ComponentMeta<typeof Text>;
 
-const Template: ComponentStory<typeof Text> = (args: TextProps) => (
-    <Text {...parseArgs(args)}>{args.children}</Text>
-)
+const Template: ComponentStory<typeof Text> = (args: TextProps) => {
+    return <Text {...parseArgs(args)} href={ref}>{args.children}</Text>
+}
 
 const Container = styled.div`
   display: grid;

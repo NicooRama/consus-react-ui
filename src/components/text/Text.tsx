@@ -2,7 +2,6 @@
 import {Size, Weight} from "../../types";
 import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
 import {getIn} from "../../utils";
-import {forwardRef} from "react";
 
 type TextColor = 'fade' | 'solid';
 
@@ -13,7 +12,6 @@ export interface TextProps {
     color?: TextColor,
     className?: string;
     children: any;
-
     [props: string]: any;
 }
 
@@ -27,23 +25,21 @@ const styles = (size: Size, weight: Weight, color: TextColor | ThemeColorIndex) 
     })
 }
 
-export const Text = forwardRef(({
-                                    tag: Tag = "p",
-                                    size = "sm",
-                                    weight = 'regular',
-                                    color = "solid",
-                                    children,
-                                    className,
-                                    ref,
-                                    ...props
-                                }: TextProps) => {
-    console.log(ref);
+export const Text = ({
+                         tag: Tag = "p",
+                         size = "sm",
+                         weight = 'regular',
+                         color = "solid",
+                         children,
+                         className,
+                         href,
+                         ...props
+                     }: TextProps) => {
     // @ts-ignore
     return <Tag css={styles(size, weight, color)}
                 className={className}
-                {...props}
-                ref={ref}
-    >
+                ref={href}
+                {...props}>
         {children}
     </Tag>
-});
+}
