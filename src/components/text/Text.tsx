@@ -1,8 +1,8 @@
 /** @jsxImportSource @emotion/react */
 import {Size, Weight} from "../../types";
 import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
-import { getIn } from "../../utils";
-import { forwardRef } from "react";
+import {getIn} from "../../utils";
+import {forwardRef} from "react";
 
 type TextColor = 'fade' | 'solid';
 
@@ -28,18 +28,22 @@ const styles = (size: Size, weight: Weight, color: TextColor | ThemeColorIndex) 
 }
 
 export const Text = forwardRef(({
-                                tag: Tag = "p",
-                                size = "sm",
-                                weight = 'regular',
-                                color = "solid",
-                                children,
-                                className,
-                                ...props
-                            }: TextProps) => {
+                                    tag: Tag = "p",
+                                    size = "sm",
+                                    weight = 'regular',
+                                    color = "solid",
+                                    children,
+                                    className,
+                                    ref,
+                                    ...props
+                                }: TextProps) => {
+    console.log(ref);
     // @ts-ignore
     return <Tag css={styles(size, weight, color)}
-         className={className}
-         {...props}>
+                className={className}
+                {...props}
+                ref={ref}
+    >
         {children}
     </Tag>
 });
