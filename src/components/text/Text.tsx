@@ -2,6 +2,7 @@
 import {Size, Weight} from "../../types";
 import {ConsusTheme, ThemeColorIndex} from "../../styles/theme.interface";
 import { getIn } from "../../utils";
+import { forwardRef } from "react";
 
 type TextColor = 'fade' | 'solid';
 
@@ -26,7 +27,7 @@ const styles = (size: Size, weight: Weight, color: TextColor | ThemeColorIndex) 
     })
 }
 
-export const Text = ({
+export const Text = forwardRef(({
                                 tag: Tag = "p",
                                 size = "sm",
                                 weight = 'regular',
@@ -41,4 +42,4 @@ export const Text = ({
          {...props}>
         {children}
     </Tag>
-}
+});
