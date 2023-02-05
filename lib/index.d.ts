@@ -58,7 +58,7 @@ export { ReactTableConfig, customColumnsDefaults, columnFactory } from './compon
 export type { ConsusTheme, ThemeColorIndex, FontSize } from './styles/theme.interface';
 export { mobileMediaQuery } from './styles/common';
 export { globalStyles } from './styles/globals.styles';
-export { SkeletonLoader, SkeletonButton, SkeletonButtonList, SkeletonCardList, SkeletonLabel, SkeletonPagination, SkeletonCard, SkeletonSquareCard, SkeletonSquare, SkeletonCircleImage, SkeletonText, SkeletonInput, SkeletonInputWithLabel, CardListSkeleton, skeletonBorderAnimation, skeletonBackgroundLoading, skeletonBackgroundAnimation, borderSkeletonLoading } from './components/skeletons';
+export { SkeletonLoader, SkeletonButton, SkeletonButtonList, SkeletonCardList, SkeletonLabel, SkeletonPagination, SkeletonCard, SkeletonSquareCard, SkeletonSquare, SkeletonCircleImage, SkeletonText, SkeletonInput, SkeletonInputWithLabel, CardListSkeleton, skeletonBorderAnimation, skeletonBackgroundLoading, skeletonBackgroundAnimation, borderSkeletonLoading, SkeletonList } from './components/skeletons';
 export { LeftSidebar, TopSidebar, Sidebar, SidebarProvider, useSidebar, HamburgerButton, useActiveSidebarButton, } from './components/sidebar';
 export { ProgressBar } from './components/progress-bar/ProgressBar';
 export { cssHorizontalScroll, cssScrollBar, discreetScrollBar, swiperScrollBar } from './styles/css.utils';

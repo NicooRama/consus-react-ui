@@ -17,8 +17,8 @@ const Container = styled.div`
 export interface SkeletonListProps {
     cardQuantity?: number;
     cardWidth: string;
-    showPagination: boolean;
-    showInput: boolean;
+    showPagination?: boolean;
+    showInput?: boolean;
 }
 
 export const SkeletonList = ({
