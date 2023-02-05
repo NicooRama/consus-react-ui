@@ -101,7 +101,8 @@ export {
     skeletonBorderAnimation,
     skeletonBackgroundLoading,
     skeletonBackgroundAnimation,
-    borderSkeletonLoading
+    borderSkeletonLoading,
+    SkeletonList
 } from './components/skeletons'
 
 export {

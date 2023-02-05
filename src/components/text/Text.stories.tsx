@@ -16,7 +16,7 @@ export default {
 } as ComponentMeta<typeof Text>;
 
 const Template: ComponentStory<typeof Text> = (args: TextProps) => {
-    return <Text {...parseArgs(args)} href={ref}>{args.children}</Text>
+    return <Text {...parseArgs(args)}>{args.children}</Text>
 }
 
 const Container = styled.div`

@@ -1,4 +1,3 @@
-/// <reference types="react" />
 import { Size, Weight } from "../../types";
 declare type TextColor = 'fade' | 'solid';
 export interface TextProps {
@@ -10,5 +9,5 @@ export interface TextProps {
     children: any;
     [props: string]: any;
 }
-export declare const Text: import("react").ForwardRefExoticComponent<Pick<TextProps, keyof TextProps> & import("react").RefAttributes<unknown>>;
+export declare const Text: ({ tag: Tag, size, weight, color, children, className, href, ...props }: TextProps) => import("@emotion/react/jsx-runtime").JSX.Element;
 export {};

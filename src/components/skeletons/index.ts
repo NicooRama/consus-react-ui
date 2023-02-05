@@ -14,3 +14,4 @@ export {SkeletonRadioButtonGroup} from './SkeletonRadioButtonGroup/SkeletonRadio
 export {SkeletonRadioButtonGroup as SkeletonCheckOptionsSelector} from './SkeletonRadioButtonGroup/SkeletonRadioButtonGroup';
 export {skeletonBackgroundAnimation, skeletonBackgroundLoading, skeletonBorderAnimation, borderSkeletonLoading} from './skeleton.animations';
 export {CardListSkeleton} from './CardListSkeleton/CardListSkeleton';
+export {SkeletonList} from './SkeletonList/SkeletonList';
