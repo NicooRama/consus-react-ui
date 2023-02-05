@@ -3,7 +3,7 @@ import styled from '@emotion/styled';
 import {SkeletonPagination} from '../SkeletonPagination/SkeletonPagination';
 import {SkeletonCardList} from '../SkeletonCardList/SkeletonCardList';
 import {SkeletonInput} from '../SkeletonInput/SkeletonInput';
-import { useTheme } from '@emotion/react';
+import {useTheme} from '@emotion/react';
 
 const Container = styled.div`
   display: grid;
@@ -11,7 +11,6 @@ const Container = styled.div`
   grid-gap: ${({theme}: any) => theme.spacing.sm}px;
   overflow: auto;
   max-width: 100%;
-  grid-area: list;
 `
 
 export interface SkeletonListProps {
@@ -19,6 +18,8 @@ export interface SkeletonListProps {
     cardWidth: string;
     showPagination?: boolean;
     showInput?: boolean;
+
+    [props: string]: any;
 }
 
 export const SkeletonList = ({
@@ -26,10 +27,11 @@ export const SkeletonList = ({
                                  cardWidth,
                                  showPagination = true,
                                  showInput = false,
+                                 ...props
                              }: SkeletonListProps) => {
     const theme = useTheme();
 
-    return (<Container theme={theme}>
+    return (<Container theme={theme} {...props}>
         {
             showInput && <SkeletonInput theme={theme}/>
         }
