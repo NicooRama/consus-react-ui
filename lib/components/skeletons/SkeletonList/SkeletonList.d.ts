@@ -3,5 +3,6 @@ export interface SkeletonListProps {
     cardWidth: string;
     showPagination?: boolean;
     showInput?: boolean;
+    [props: string]: any;
 }
-export declare const SkeletonList: ({ cardQuantity, cardWidth, showPagination, showInput, }: SkeletonListProps) => import("@emotion/react/jsx-runtime").JSX.Element;
+export declare const SkeletonList: ({ cardQuantity, cardWidth, showPagination, showInput, ...props }: SkeletonListProps) => import("@emotion/react/jsx-runtime").JSX.Element;
