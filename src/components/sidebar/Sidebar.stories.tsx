@@ -9,6 +9,8 @@ import {HamburgerButton} from "./HamburgerButton";
 import {TopSidebar} from "./TopSidebar";
 import {SidebarProvider} from "./SidebarContext";
 import {Sidebar} from "./Sidebar";
+import {fontAwesomeToIcon} from "../icon/icon.utils";
+import {faCoffee} from "@fortawesome/free-solid-svg-icons";
 
 export default {
     title: 'Sidebar',
@@ -33,6 +35,7 @@ const Template: ComponentStory<typeof LeftSidebar> = (args: LeftSidebarProps) =>
 }
 
 export const Primary = Template.bind({});
+export const WithExternalButton = Template.bind({});
 
 const check = icons.check;
 
@@ -112,4 +115,21 @@ Primary.args = {
 
 Primary.argTypes = {
     active: ['dashboard', 'search', 'insights', 'docs', 'products']
+}
+
+WithExternalButton.args= {
+    ...Primary.args,
+    topButtons: [
+        {
+            id: 'donation',
+            label: 'Ayudame con un cafecito',
+            to: 'https://cafecito.app/poke-collection',
+            icon: faCoffee,
+            type: 'button'
+        }
+    ]
+}
+
+WithExternalButton.argTypes = {
+    ...Primary.argTypes
 }

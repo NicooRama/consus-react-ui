@@ -7,8 +7,9 @@ import {SidebarButton} from "./sidebar.interfaces";
 import {Link} from "react-router-dom";
 import {ConsusTheme} from "../../styles/theme.interface";
 import {Text} from "../text/Text";
-import {Icon} from "../icon/Icon";
+import {Icon, IconInterface} from "../icon/Icon";
 import {icons} from "../icon/icons";
+import {IconButton} from "../icon-button/IconButton";
 
 const Container = styled.div`
   display: flex;
@@ -35,6 +36,7 @@ export interface TopSidebarProps {
     signUpLink?: string;
     logoutText?: string;
     logoutLink?: string;
+
     [props: string]: any;
 }
 
@@ -50,7 +52,7 @@ const BarLink = styled(Link)`
   padding: ${({theme}: any) => theme.spacing.sm}px;
   border: 1px solid ${({theme}: any) => textColor(theme)};
   border-radius: ${({theme}: any) => theme.borderRadius}px;
-  
+
   .link-label {
     color: ${({theme}: any) => textColor(theme)};
   }
@@ -96,7 +98,7 @@ export const TopSidebar = ({
                                signInLink = '/sign-in',
                                signUpLink = '/sign-up',
                                logoutLink = '/logout',
-    ...props
+                               ...props
                            }: TopSidebarProps) => {
     const theme = useTheme();
     const {open} = useSidebar();
@@ -123,18 +125,33 @@ export const TopSidebar = ({
         },
     ]);
 
+    const openLink = (link: string) => {
+        window.open(link, '_blank')
+    }
+
+    const onMiddleClick = (link: string) =>  (event: any) => {
+        if (event.nativeEvent.button === 1) {
+            openLink(link)
+        }
+    }
+
     return (<div {...props}>
         <Container theme={theme}>
             <HamburgerButton onClick={open}/>
             <ButtonsContainer theme={theme}>
                 {
                     topButtons.map((button) =>
-                        <BarLink to={button.to} key={button.id} theme={theme}>
-                            <Icon icon={button.icon} width={16} height={16} className={'link-icon'} theme={theme}/>
-                            <Text size={'xs'} theme={theme} className={'link-label'}>
-                                {button.label}
-                            </Text>
-                        </BarLink>)
+                        (button.type === 'button' ? <IconButton icon={button.icon}
+                                                                onClick={() => openLink(button.to)}
+                                                                onMouseDown={onMiddleClick(button.to)}
+                            >{button.label}</IconButton> :
+                            <BarLink to={button.to} key={button.id} theme={theme}>
+                                <Icon icon={button.icon as IconInterface} width={16} height={16} className={'link-icon'}
+                                      theme={theme}/>
+                                <Text size={'xs'} theme={theme} className={'link-label'}>
+                                    {button.label}
+                                </Text>
+                            </BarLink>))
                 }
             </ButtonsContainer>
         </Container>
