@@ -40,8 +40,8 @@ export const Popover = ({
     const theme = useTheme() as ConsusTheme;
 
     const parsedContent = ({position, childRect, popoverRect}: any) => {
-        const color = position === 'bottom' ? theme.colors.primary.normal : theme.colors.border;
-        const style = position === 'bottom' ? {top: '2px'} : {};
+        const color = theme.colors.border;
+        const style = position === 'bottom' ? {top: '1px'} : {};
 
         return <ArrowContainer
             position={position}
@@ -67,7 +67,7 @@ export const Popover = ({
                           isOpen={isOpen}
                           reposition={true}
                           onClickOutside={onClose}
-                          containerStyle={{zIndex: '10'}}
+                          containerStyle={{zIndex: '20'}}
                           {...props}>
         {children}
     </ReactPopover>)

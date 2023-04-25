@@ -22,5 +22,6 @@ export const Primary = Template.bind({});
 Primary.args = {
     message: '¿Estas seguro que queres eliminar la entidad?',
     onAccept: () => new Promise(resolve => setTimeout(resolve, 1000)),
-    onCancel: () => new Promise(resolve => setTimeout(resolve, 1000))
+    onCancel: () => new Promise(resolve => setTimeout(resolve, 1000)),
+    positions: ['top', 'bottom', 'left', 'right']
 };

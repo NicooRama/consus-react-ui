@@ -84,6 +84,7 @@ export { useSteps } from './components/stepper/useSteps';
 export type { Step } from './components/stepper/step.interface';
 export { NavigationPanel } from './components/navigation-panel/NavigationPanel';
 export { NavigationPanelSkeleton } from './components/navigation-panel/NavigationPanelSkeleton';
+export { Switch } from './components/switch/Switch';
 export { NotFound } from './components/not-found/NotFound';
 export { NotFoundCard } from './components/not-found/NotFoundCard';
 export { NotFoundPage } from './components/not-found/NotFoundPage';
