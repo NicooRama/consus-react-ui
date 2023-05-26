@@ -1,6 +1,6 @@
 {
   "name": "@consus/react-ui-v2",
-  "version": "2.0.74",
+  "version": "2.0.75",
   "main": "lib/index.js",
   "module": "lib/index.js",
   "types": "lib/index.d.ts",
