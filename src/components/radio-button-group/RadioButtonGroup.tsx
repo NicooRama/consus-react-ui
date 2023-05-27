@@ -21,8 +21,19 @@ const styles = (theme: ConsusTheme) => ({
         paddingLeft: theme.spacing.sm,
         paddingRight: theme.spacing.lg,
 
-        '&:focus': {
+        '&:focus:not(.disabled)': {
             borderColor: theme.colors.primary.normal,
+        },
+
+        '&.disabled': {
+            backgroundColor: theme.colors.inputs.disabled,
+            cursor: 'default'
+        },
+
+        '&.disabled:not(.checked)': {
+            '.box': {
+                backgroundColor: theme.colors.inputs.disabled,
+            }
         },
 
         [mobileMediaQuery]: {
@@ -38,6 +49,7 @@ export interface RadioButtonGroupProps {
     className?: string,
     comparator?: (option: any) => boolean;
     onCheck: (option: any) => void,
+    disabled?: boolean;
 
     [props: string]: any;
 }
@@ -49,6 +61,7 @@ export const RadioButtonGroup = ({
                                      selected,
                                      comparator,
                                      className = "",
+                                     disabled,
                                      ...props
                                  }: RadioButtonGroupProps) => {
     render = normalizeDisplay(render);
@@ -63,18 +76,11 @@ export const RadioButtonGroup = ({
                              checked={(comparator as any)(option)}
                              className={'radio-container'}
                              key={index}
+                             disabled={disabled}
                 >
                     {(render as (item: any) => string)(option)}
                 </RadioButton>
             ))
         }
     </div>)
-};
-
-RadioButtonGroup.propTypes = {
-    options: PropTypes.array.isRequired,
-    onCheck: PropTypes.func.isRequired,
-    selected: PropTypes.any,
-    render: PropTypes.oneOfType([PropTypes.string, PropTypes.func]),
-    className: PropTypes.string,
 };

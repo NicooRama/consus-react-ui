@@ -122,7 +122,7 @@ export const testTheme: any = {
         },
 
         scrollbar: '#828282',
-        disabled: '#BDBDBD',
+        disabled: '#F2F2F2',
         border: 'hsla(158, 0%, 81%, 1)',
         boxShadow: '#ced4da'
     },

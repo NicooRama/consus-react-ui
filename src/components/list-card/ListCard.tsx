@@ -25,6 +25,7 @@ export interface ListCardProps {
     onClick?: () => void;
     active?: boolean;
     className?: string;
+
     [props: string]: any;
 }
 
@@ -33,7 +34,7 @@ export const ListCard = ({
                              onClick,
                              active,
                              className = "",
-    ...props
+                             ...props
                          }: ListCardProps) => {
     const handleClick = onClick || (() => {
     });

@@ -55,16 +55,23 @@ export interface RadioButtonProps {
     checked?: boolean,
     onCheck: () => void;
     className?: string;
-
+    disabled?: boolean;
     [props: string]: any;
 }
 
-export const RadioButton = ({children, checked, onCheck, className = "", ...props}: RadioButtonProps) => {
+export const RadioButton = ({
+                                children,
+                                checked,
+                                onCheck,
+                                className = "",
+                                disabled,
+                                ...props
+                            }: RadioButtonProps) => {
     return (
         <ButtonWrapper css={styles}
                        type="button"
-                       className={`radio ${className} ${checked ? 'checked' : ''}`}
-                       onClick={onCheck}
+                       className={`radio ${className} ${checked ? 'checked' : ''} ${disabled ? 'disabled' : ''}`}
+                       onClick={!disabled ? onCheck : () => {}}
                        {...props}
         >
             <div className="box">
@@ -75,11 +82,4 @@ export const RadioButton = ({children, checked, onCheck, className = "", ...prop
             </div>
             {children}
         </ButtonWrapper>)
-};
-
-RadioButton.propTypes = {
-    children: PropTypes.node,
-    checked: PropTypes.bool.isRequired,
-    onCheck: PropTypes.func.isRequired,
-    className: PropTypes.string,
 };

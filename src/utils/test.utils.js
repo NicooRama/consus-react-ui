@@ -28,7 +28,7 @@ export const testTheme = {
         },
 
         scrollbar: '#828282',
-        disabled: '#BDBDBD',
+        disabled: '#F2F2F2',
         border: '#E0E0E0',
         boxShadow: '#ced4da'
     },
