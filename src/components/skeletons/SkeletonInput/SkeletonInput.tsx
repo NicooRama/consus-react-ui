@@ -12,7 +12,7 @@ export const SkeletonInput = styled.div`
 
 export const SkeletonInputWithLabel = (props: any) => (
     <div {...props}>
-      <SkeletonLabel />
+      <SkeletonLabel width={props.labelWidth || '100%'}/>
       <SkeletonInput />
     </div>
 )
