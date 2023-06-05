@@ -151,3 +151,6 @@ export {ErrorPage} from './components/error-page/ErrorPage'
 
 export {scrollToTop} from './utils/window.utils';
 export {useDebounce} from './hooks/useDebounce';
+
+export {Image} from './components/image/Image';
+export {CircleImage} from './components/image/CircleImage';
