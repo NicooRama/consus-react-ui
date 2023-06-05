@@ -20,7 +20,7 @@ const Template: ComponentStory<typeof CircleImage> = (args: CircleImageProps) =>
 export const Primary = Template.bind({});
 
 Primary.args = {
-    src: 'https://us.123rf.com/450wm/aquir/aquir1909/aquir190907813/129839336-example-button-example-rounded-green-sign-example.jpg?ver=6',
+    src: 'https://i.imgur.com/waWTm9f.jpeg',
     alt: 'example',
     size: 50,
     clickeable: false

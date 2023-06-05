@@ -1,6 +1,7 @@
 /** @jsxImportSource @emotion/react */
 import {css, useTheme} from '@emotion/react';
 import styled from '@emotion/styled';
+import { useState } from 'react';
 import {mobileMediaQuery} from "../../styles/common";
 
 const Container = styled.div`
@@ -42,8 +43,19 @@ export interface ImageProps {
 }
 
 export const Image = ({src, alt, placeholder, ...props}: ImageProps) => {
+    const [loading,setLoading] = useState(true);
     const theme = useTheme();
+
+    const onLoadFinish = () => {
+        setLoading(false);
+    }
+
     return (<Container theme={theme} {...props}>
-        <StyledImage theme={theme} src={src} alt={alt} placeholder={placeholder}/>
+        <StyledImage theme={theme}
+                     src={src}
+                     alt={alt}
+                     placeholder={loading && placeholder}
+                     onLoad={onLoadFinish}
+        />
     </Container>)
 };
