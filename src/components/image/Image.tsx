@@ -44,18 +44,24 @@ export interface ImageProps {
 
 export const Image = ({src, alt, placeholder, ...props}: ImageProps) => {
     const [loading,setLoading] = useState(true);
+    const [error,setError] = useState(false);
     const theme = useTheme();
 
     const onLoadFinish = () => {
         setLoading(false);
     }
 
+    const onError = () => {
+        setError(true);
+    }
+
     return (<Container theme={theme} {...props}>
         <StyledImage theme={theme}
                      src={src}
-                     alt={alt}
+                     alt={!error ? alt : ''}
                      placeholder={loading && placeholder}
                      onLoad={onLoadFinish}
+                     onError={onError}
         />
     </Container>)
 };
