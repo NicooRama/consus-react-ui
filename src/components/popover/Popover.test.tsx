@@ -1,10 +1,12 @@
 import {Popover} from "./Popover.tsx";
 import {render} from "../../../test/test.utils.tsx";
+import {screen} from "@testing-library/react";
 
 describe('<Popover />', () => {
     it('renders <Popover /> successfully', () => {
-        const {getByTestId} = render(<Popover data-testid={'popover'}/>)
-        expect(getByTestId('popover')).toBeInTheDocument();
+        render(<Popover data-testid={'popover'} content={'Content'} header={'Header'} isOpen={false} onClose={() => {}}>
+            <div data-testid={'popover-firer'}>Content</div>
+        </Popover>)
+        expect(screen.getByTestId('popover-firer')).toBeInTheDocument();
     });
 });
-    

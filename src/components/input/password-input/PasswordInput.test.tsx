@@ -1,5 +1,5 @@
 import {PasswordInput} from "./PasswordInput.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {render} from "../../../../test/test.utils.tsx";
 
 describe('<PasswordInput />', () => {
     it('renders <PasswordInput /> successfully', () => {
@@ -7,4 +7,3 @@ describe('<PasswordInput />', () => {
         expect(getByTestId('password-input')).toBeInTheDocument();
     });
 });
-    
