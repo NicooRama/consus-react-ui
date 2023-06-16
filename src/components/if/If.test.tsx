@@ -3,7 +3,9 @@ import {render} from "../../../test/test.utils.tsx";
 
 describe('<If />', () => {
     it('renders <If /> successfully', () => {
-        const {getByTestId} = render(<If data-testid={'if'} children={'Foo'} condition={true}/>)
-        expect(getByTestId('if')).toBeInTheDocument();
+        const {getByTestId} = render(<If condition={true}>
+            <div data-testid={'content'}>Content</div>
+        </If>)
+        expect(getByTestId('content')).toBeInTheDocument();
     });
 });
