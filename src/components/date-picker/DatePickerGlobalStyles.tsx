@@ -10,6 +10,7 @@ export const DatePickerGlobalStyles = createGlobalStyle`
   }
 
   .react-datepicker-wrapper > div > input {
+    max-width: -moz-available;
     max-width: -webkit-fill-available;
     width: 100%;
     padding: ${({ theme }) => theme.spacing.sm}px;

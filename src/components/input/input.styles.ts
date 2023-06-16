@@ -3,7 +3,7 @@ import { Spacing } from '../../types.ts'
 import { css } from 'styled-components'
 
 export const inputStyles = (size: Spacing, theme: ConsusTheme) => css`
-  width: fill-available;
+  width: -moz-available;
   width: -webkit-fill-available;
   padding: ${theme.spacing[size]}px;
   border: ${theme.border};

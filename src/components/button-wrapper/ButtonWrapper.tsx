@@ -18,6 +18,7 @@ const Component = styled.button`
 export interface ButtonWrapperProps extends ButtonProps {
   inherit?: boolean;
   buttonRef?: any;
+  [props: string]: any;
 }
 
 export const ButtonWrapper: React.FC<ButtonWrapperProps> = ({

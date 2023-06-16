@@ -1,0 +1,122 @@
+import type {Meta, StoryObj} from '@storybook/react';
+import {Sidebar} from './Sidebar';
+import {routerDecorator} from "../../storybook.utils.tsx";
+import {SidebarProvider} from "./SidebarContext";
+import {icons} from "../icon/icons.ts";
+import {faCoffee} from "@fortawesome/free-solid-svg-icons";
+
+const meta: any = {
+    title: 'Sidebar',
+    component: Sidebar,
+    decorators: [
+        routerDecorator,
+        (Story: any) => (
+            <SidebarProvider>
+                <Story/>
+                <p>
+                    Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                    industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and
+                    scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap
+                    into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the
+                    release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing
+                    software like Aldus PageMaker including versions of Lorem Ipsum.
+                </p>
+            </SidebarProvider>
+        ),
+    ],
+    tags: ['autodocs'],
+} satisfies Meta<typeof Sidebar>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Primary: Story = {
+    args: {
+        sections: [
+            {
+                title: '',
+                buttons: [
+                    {
+                        id: 'dashboard',
+                        icon: icons.check,
+                        label: 'Dashboard',
+                        to: ''
+                    },
+                    {
+                        id: 'search',
+                        icon: icons.check,
+                        label: 'Search',
+                        to: ''
+                    },
+                    {
+                        id: 'insights',
+                        icon: icons.check,
+                        label: 'Insights',
+                        to: ''
+                    },
+                    {
+                        id: 'docs',
+                        icon: icons.check,
+                        label: 'Docs',
+                        to: ''
+                    },
+                ]
+            },
+            {
+                title: 'PRODUCTOS',
+                buttons: [
+                    {
+                        id: 'products',
+                        icon: icons.check,
+                        label: 'Products',
+                        to: ''
+                    },
+                ]
+            },
+            {
+                title: '',
+                buttons: [
+                    {
+                        id: 'dashboard',
+                        icon: icons.check,
+                        label: 'Dashboard',
+                        to: ''
+                    },
+                    {
+                        id: 'search',
+                        icon: icons.check,
+                        label: 'Search',
+                        to: ''
+                    },
+                    {
+                        id: 'insights',
+                        icon: icons.check,
+                        label: 'Insights',
+                        to: ''
+                    },
+                    {
+                        id: 'docs',
+                        icon: icons.check,
+                        label: 'Docs',
+                        to: ''
+                    },
+                ]
+            },
+        ],
+    },
+};
+
+export const WithExternalButton: Story = {
+    args: {
+        ...Primary.args,
+        topButtons: [
+            {
+                id: 'donation',
+                label: 'Ayudame con un cafecito',
+                to: 'https://cafecito.app/poke-collection',
+                icon: faCoffee,
+                type: 'button'
+            }
+        ]
+    }
+};

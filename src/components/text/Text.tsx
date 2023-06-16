@@ -36,7 +36,7 @@ export const Text: React.FC<TextProps> = ({
   ...props
 }) => {
   return (
-    <Component as={tag} weight={weight} color={color} size={size} ref={href} {...props}>
+    <Component as={tag} weight={weight} color={color} size={size} ref={href} className={className} {...props}>
       {children}
     </Component>
   )

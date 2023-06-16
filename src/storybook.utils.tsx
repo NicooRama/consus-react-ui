@@ -11,6 +11,7 @@ function range(start: number, end: number) {
     .fill('')
     .map((_, idx) => start + idx)
 }
+
 export const makeControlForObjectArray = (
   items: any[],
   key: string,
@@ -36,3 +37,34 @@ export const makeControlForRender = (item: any, key: string) => ({
   defaultValue: key,
   control: { type: 'select' },
 })
+
+export const disableDummyArgTypes = {
+  as: {
+    table: {
+      table: {
+        disable: true,
+      },
+    },
+  },
+  forwardedAs: {
+    table: {
+      table: {
+        disable: true,
+      },
+    },
+  },
+  ref: {
+    table: {
+      table: {
+        disable: true,
+      },
+    },
+  },
+  theme: {
+    table: {
+      table: {
+        disable: true,
+      },
+    },
+  },
+}
