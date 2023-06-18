@@ -23,6 +23,7 @@ export const ErrorPage = ({
   onClick,
   message = 'Ha ocurrido un error inesperado',
   buttonText = 'Volver a la página principal',
+  ...props
 }: ErrorPageProps) => {
   return (
     <StyledNotFound
@@ -30,6 +31,7 @@ export const ErrorPage = ({
       illustration={errorImg}
       buttonText={buttonText}
       onClick={onClick}
+      {...props}
     />
   )
 }

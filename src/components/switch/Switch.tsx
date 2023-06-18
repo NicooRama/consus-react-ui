@@ -1,10 +1,10 @@
-import React from "react"
-import styled, {keyframes} from "styled-components";
-import RcSwitch from "rc-switch";
-import {toDimension} from "../skeletons/skeleton.utils.ts";
+import React from 'react'
+import styled, {keyframes} from 'styled-components'
+import RcSwitch from 'rc-switch'
+import {toDimension} from '../skeletons/skeleton.utils.ts'
 
-const switchPrefixCls = 'rc-switch';
-const duration = '0.3s';
+const switchPrefixCls = 'rc-switch'
+const duration = '0.3s'
 
 const rcSwitchOn = keyframes`
   0% {
@@ -16,7 +16,7 @@ const rcSwitchOn = keyframes`
   100% {
     transform: scale(1.1);
   }
-`;
+`
 
 const rcSwitchOff = keyframes`
   0% {
@@ -25,11 +25,11 @@ const rcSwitchOff = keyframes`
   100% {
     transform: scale(1);
   }
-`;
+`
 
-const height = 42;
+const height = 42
 
-const Container = styled.div<{width: string | number}>`
+const Container = styled.div<{ width: string | number }>`
   .${switchPrefixCls} {
     position: relative;
     display: inline-block;
@@ -134,28 +134,32 @@ const Container = styled.div<{width: string | number}>`
       user-select: text;
     }
   }
-
-`;
+`
 
 export interface SwitchProps {
-    checked: boolean;
-    onChange: (value: boolean, event: any) => void;
-    checkedText: string;
-    unCheckedText: string;
+    checked: boolean
+    onChange: (value: boolean, event: any) => void
+    checkedText: string
+    unCheckedText: string
     width?: number;
-    }
-
+    className?: string;
+    [props: string]: any
+}
 
 export const Switch: React.FC<SwitchProps> = ({
-                           checked,
-                           onChange,
-                           checkedText,
-                           unCheckedText,
-                           width = 120,
-                           ...props
-                       }) => {
+                                                  checked,
+                                                  onChange,
+                                                  checkedText,
+                                                  unCheckedText,
+                                                  width = 120,
+                                                  className = '',
+                                              ...props
+}) =>
+{
+    const dataTestId = props['data-testid'];
+    delete props['data-testid'];
     return (
-        <Container width={width} {...props}>
+        <Container width={width} className={className} data-testid={dataTestId}>
             <RcSwitch
                 checked={checked}
                 onChange={onChange}
@@ -164,5 +168,5 @@ export const Switch: React.FC<SwitchProps> = ({
                 {...props}
             />
         </Container>
-    );
-};
+    )
+}
