@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {PopoverContent} from './PopoverContent';
 
 const meta: any = {
-    title: 'PopoverContent',
+    title: 'Popover/PopoverContent',
     component: PopoverContent,
     tags: ['autodocs'],
 } satisfies Meta<typeof PopoverContent>;

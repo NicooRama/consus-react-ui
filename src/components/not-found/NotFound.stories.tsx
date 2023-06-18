@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {NotFound} from './NotFound';
 
 const meta: any = {
-    title: 'NotFound',
+    title: 'Layout/NotFound',
     component: NotFound,
     tags: ['autodocs'],
 } satisfies Meta<typeof NotFound>;

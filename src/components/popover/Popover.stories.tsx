@@ -3,7 +3,7 @@ import {Popover} from './Popover';
 import {PopoverStorybookDecorator} from "./popover.storybookDecorator.tsx";
 
 const meta: any = {
-    title: 'Popover',
+    title: 'Popover/Popover',
     component: Popover,
     tags: ['autodocs'],
     decorators: [PopoverStorybookDecorator]

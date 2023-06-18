@@ -5,7 +5,7 @@ import styled from 'styled-components'
 import { Text } from '../text/Text'
 
 const meta: any = {
-  title: 'Icon',
+  title: 'Commons/Icon',
   component: Icon,
   tags: ['autodocs'],
 } satisfies Meta<typeof Icon>

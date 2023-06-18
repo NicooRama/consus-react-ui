@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { Description } from './Description'
 
 const meta: any = {
-  title: 'Description',
+  title: 'Commons/Description',
   component: Description,
   tags: ['autodocs'],
 } satisfies Meta<typeof Description>

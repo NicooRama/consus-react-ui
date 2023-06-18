@@ -6,7 +6,7 @@ import {Input} from "../input/Input";
 import {Button} from "../button/Button.tsx";
 
 const meta: any = {
-    title: 'PlusPopoverButtonForm',
+    title: 'Popover/PlusPopoverButtonForm',
     component: PlusPopoverButtonForm,
     tags: ['autodocs'],
     decorators: [PopoverStorybookDecorator]

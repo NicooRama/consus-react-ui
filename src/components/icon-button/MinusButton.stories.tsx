@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {MinusButton} from './MinusButton';
 
 const meta: any = {
-    title: 'MinusButton',
+    title: 'Button/MinusButton',
     component: MinusButton,
     tags: ['autodocs'],
 } satisfies Meta<typeof MinusButton>;

@@ -32,6 +32,8 @@
     "draft-js": "^0.11.7",
     "keycode": "^2.2.1",
     "polished": "^4.2.2",
+    "qs": "^6.11.2",
+    "rc-switch": "^4.0.0",
     "react-bootstrap-typeahead": "^6.0.0-alpha.4",
     "react-collapse": "^5.1.1",
     "react-datepicker": "^4.5.0",

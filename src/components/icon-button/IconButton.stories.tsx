@@ -3,7 +3,7 @@ import {IconButton} from './IconButton';
 import {faCoffee} from "@fortawesome/free-solid-svg-icons";
 
 const meta: any = {
-    title: 'IconButton',
+    title: 'Button/IconButton',
     component: IconButton,
     tags: ['autodocs'],
 } satisfies Meta<typeof IconButton>;

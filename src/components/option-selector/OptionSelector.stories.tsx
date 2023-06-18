@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {OptionSelector} from './OptionSelector';
 
 const meta: any = {
-    title: 'OptionSelector',
+    title: 'Commons/OptionSelector',
     component: OptionSelector,
     tags: ['autodocs'],
 } satisfies Meta<typeof OptionSelector>;

@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {EntityListCard} from './EntityListCard';
 
 const meta: any = {
-    title: 'EntityListCard',
+    title: 'Card/EntityListCard',
     component: EntityListCard,
     tags: ['autodocs'],
 } satisfies Meta<typeof EntityListCard>;

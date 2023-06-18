@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {DatePicker} from './DatePicker';
 
 const meta: any = {
-    title: 'DatePicker',
+    title: 'Date Picker/DatePicker',
     component: DatePicker,
     tags: ['autodocs'],
 } satisfies Meta<typeof DatePicker>;

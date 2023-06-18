@@ -6,7 +6,7 @@ import {icons} from "../icon/icons.ts";
 import {faCoffee} from "@fortawesome/free-solid-svg-icons";
 
 const meta: any = {
-    title: 'Sidebar',
+    title: 'Commons/Sidebar',
     component: Sidebar,
     decorators: [
         routerDecorator,

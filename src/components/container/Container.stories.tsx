@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {Container} from './Container';
 
 const meta: any = {
-    title: 'Container',
+    title: 'Commons/Container',
     component: Container,
     tags: ['autodocs'],
 } satisfies Meta<typeof Container>;

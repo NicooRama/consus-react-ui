@@ -3,7 +3,7 @@ import {ButtonTabs} from './ButtonTabs';
 import {makeControlForObjectArray, makeControlForRender} from "../../storybook.utils.tsx";
 
 const meta: any = {
-    title: 'ButtonTabs',
+    title: 'Button/ButtonTabs',
     component: ButtonTabs,
     tags: ['autodocs'],
 } satisfies Meta<typeof ButtonTabs>;

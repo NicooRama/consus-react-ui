@@ -4,7 +4,7 @@ import {fontAwesomeToIcon} from "../icon/icon.utils.ts";
 import {faUser} from "@fortawesome/free-solid-svg-icons";
 
 const meta: any = {
-    title: 'FormFrame',
+    title: 'Commons/FormFrame',
     component: FormFrame,
     tags: ['autodocs'],
 } satisfies Meta<typeof FormFrame>;

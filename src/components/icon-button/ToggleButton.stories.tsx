@@ -5,7 +5,7 @@ import {faEye, faEyeSlash} from "@fortawesome/free-solid-svg-icons";
 import {icons} from "../icon/icons.ts";
 
 const meta: any = {
-    title: 'ToggleButton',
+    title: 'Button/ToggleButton',
     component: ToggleButton,
     tags: ['autodocs'],
 } satisfies Meta<typeof ToggleButton>;

@@ -3,7 +3,7 @@ import {CheckOptionsSelector} from './CheckOptionsSelector';
 import {makeControlForObjectArray, makeControlForRender} from "../../storybook.utils.tsx";
 
 const meta: any = {
-    title: 'CheckOptionsSelector',
+    title: 'Commons/CheckOptionsSelector',
     component: CheckOptionsSelector,
     tags: ['autodocs'],
 } satisfies Meta<typeof CheckOptionsSelector>;

@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {Spacing} from './Spacing';
 
 const meta: any = {
-    title: 'Spacing',
+    title: 'Layout/Spacing',
     component: Spacing,
     tags: ['autodocs'],
     decorators: [

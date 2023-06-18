@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {Stepper} from './Stepper';
 
 const meta: any = {
-    title: 'Stepper',
+    title: 'Commons/Stepper',
     component: Stepper,
     tags: ['autodocs'],
 } satisfies Meta<typeof Stepper>;

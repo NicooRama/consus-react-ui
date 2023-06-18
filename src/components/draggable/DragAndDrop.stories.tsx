@@ -8,7 +8,7 @@ import {DraggableCard} from "./draggable-card/DraggableCard.tsx";
 import {Text} from "../text/Text.tsx";
 
 const meta: any = {
-    title: 'DragAndDrop',
+    title: 'Drag and Drop/DragAndDrop',
     component: DroppablePanel,
     tags: ['autodocs'],
 } satisfies Meta<typeof DroppablePanel>;

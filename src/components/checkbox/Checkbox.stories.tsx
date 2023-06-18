@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {Checkbox} from './Checkbox';
 
 const meta: any = {
-    title: 'Checkbox',
+    title: 'Commons/Checkbox',
     component: Checkbox,
     tags: ['autodocs'],
 } satisfies Meta<typeof Checkbox>;

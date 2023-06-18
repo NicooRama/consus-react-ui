@@ -3,7 +3,7 @@ import {PaletteChooser} from './PaletteChooser';
 import {Text} from "../text/Text.tsx";
 
 const meta: any = {
-    title: 'PaletteChooser',
+    title: 'Utils/PaletteChooser',
     component: PaletteChooser,
     tags: ['autodocs'],
     decorators: [

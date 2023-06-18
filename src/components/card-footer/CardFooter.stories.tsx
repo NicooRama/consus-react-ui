@@ -3,7 +3,7 @@ import { CardFooter } from './CardFooter'
 import { routerDecorator } from '../../storybook.utils.tsx'
 
 const meta: any = {
-  title: 'CardFooter',
+  title: 'Card/CardFooter',
   component: CardFooter,
   decorators: [
     routerDecorator,

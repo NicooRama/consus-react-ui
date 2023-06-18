@@ -6,7 +6,7 @@ import { PaginationBar } from '../pagination-bar/PaginationBar.tsx'
 
 export interface ListPaginationBarProps {
   items: any[]
-  onPageChange: (items: any, pageNumber?: number) => void
+  onPageChange: (items: any[], pageNumber: number) => void
   initialPage?: number
   pageSize?: number
   className?: string

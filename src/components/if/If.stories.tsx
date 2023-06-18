@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {If} from './If';
 
 const meta: any = {
-    title: 'If',
+    title: 'Commons/If',
     component: If,
     tags: ['autodocs'],
 } satisfies Meta<typeof If>;

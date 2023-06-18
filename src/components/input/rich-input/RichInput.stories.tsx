@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {RichInput} from './RichInput';
 
 const meta: any = {
-    title: 'RichInput',
+    title: 'Input/RichInput',
     component: RichInput,
     tags: ['autodocs'],
 } satisfies Meta<typeof RichInput>;

@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {NotFoundCard} from './NotFoundCard.tsx';
 
 const meta: any = {
-    title: 'NotFoundCard',
+    title: 'Layout/NotFoundCard',
     component: NotFoundCard,
     tags: ['autodocs'],
 } satisfies Meta<typeof NotFoundCard>;

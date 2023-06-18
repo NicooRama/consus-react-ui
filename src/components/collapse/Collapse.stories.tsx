@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {Collapse} from './Collapse';
 
 const meta: any = {
-    title: 'Collapse',
+    title: 'Commons/Collapse',
     component: Collapse,
     tags: ['autodocs'],
 } satisfies Meta<typeof Collapse>;

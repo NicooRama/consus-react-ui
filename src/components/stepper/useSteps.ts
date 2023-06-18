@@ -4,7 +4,9 @@ import { Step } from "./step.interface";
 //TODO: mejorar, permitir navegacion hacia adelante cuando estas en edit mode (Manejarlo con dirty)
 export const useSteps = (initialSteps: Step[], {
     initialNumberStep = 1,
+    //@ts-ignore
     onBack = (activeStep: number) => {},
+    //@ts-ignore
     onNext = (activeStep: number) => {},
 } = {}) => {
     const [steps, setSteps] = useState(initialSteps);

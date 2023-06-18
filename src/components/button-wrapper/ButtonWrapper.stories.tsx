@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {ButtonWrapper} from './ButtonWrapper';
 
 const meta: any = {
-    title: 'ButtonWrapper',
+    title: 'Button/ButtonWrapper',
     component: ButtonWrapper,
     tags: ['autodocs'],
 } satisfies Meta<typeof ButtonWrapper>;

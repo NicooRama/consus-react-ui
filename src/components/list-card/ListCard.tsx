@@ -1,20 +1,22 @@
 import React, { ReactElement } from 'react'
 import { ActiveIndicator } from '../active-indicator/ActiveIndicator'
 import { Card } from '../card/Card'
+import styled from "styled-components";
 
-export const styles = () => ({
-  padding: 0,
-  display: 'flex',
+const StyledCard = styled(Card)`
+  padding: 0;
+  display: flex;
 
-  '.card-content': {
-    padding: '24px 24px 22px 16px',
-    width: '98%',
-  },
+  .card-content {
+    padding: 24px 24px 22px 16px;
+    width: 98%;
+  }
 
-  '&.clickeable': {
-    cursor: 'pointer',
-  },
-})
+  &.clickeable {
+    cursor: pointer;
+  }
+
+`
 
 export interface ListCardProps {
   children: ReactElement | string
@@ -34,11 +36,11 @@ export const ListCard: React.FC<ListCardProps> = ({
   const handleClick = onClick || (() => {})
 
   return (
-    <Card className={`${className} ${!!onClick ? 'clickeable' : ''}`} {...props}>
+    <StyledCard className={`${className} ${!!onClick ? 'clickeable' : ''}`} {...props}>
       <ActiveIndicator active={active} />
       <div onClick={handleClick} className={'card-content'} role={'button'}>
         <div>{children}</div>
       </div>
-    </Card>
+    </StyledCard>
   )
 }

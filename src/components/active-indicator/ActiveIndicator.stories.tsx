@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {ActiveIndicator} from './ActiveIndicator';
 
 const meta: any = {
-    title: 'ActiveIndicator',
+    title: 'Commons/ActiveIndicator',
     component: ActiveIndicator,
     tags: ['autodocs'],
     decorators: [

@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {CircleImage} from './CircleImage';
 
 const meta: any = {
-    title: 'CircleImage',
+    title: 'Image/CircleImage',
     component: CircleImage,
     tags: ['autodocs'],
 } satisfies Meta<typeof CircleImage>;

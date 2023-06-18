@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {ResultMessage} from './ResultMessage';
 
 const meta: any = {
-    title: 'ResultMessage',
+    title: 'Commons/ResultMessage',
     component: ResultMessage,
     tags: ['autodocs'],
 } satisfies Meta<typeof ResultMessage>;

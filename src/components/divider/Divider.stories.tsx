@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {Divider} from './Divider';
 
 const meta: any = {
-    title: 'Divider',
+    title: 'Commons/Divider',
     component: Divider,
     tags: ['autodocs'],
     decorators: [

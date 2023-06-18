@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {Loader} from './Loader';
 
 const meta: any = {
-    title: 'Loader',
+    title: 'Loader/Loader',
     component: Loader,
     tags: ['autodocs'],
 } satisfies Meta<typeof Loader>;

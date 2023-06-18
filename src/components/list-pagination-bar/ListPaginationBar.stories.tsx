@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {ListPaginationBar} from './ListPaginationBar';
 
 const meta: any = {
-    title: 'ListPaginationBar',
+    title: 'Pagination/ListPaginationBar',
     component: ListPaginationBar,
     tags: ['autodocs'],
 } satisfies Meta<typeof ListPaginationBar>;

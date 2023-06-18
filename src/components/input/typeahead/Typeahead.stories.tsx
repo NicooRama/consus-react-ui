@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useDebounce } from '../../../hooks/useDebounce.ts'
 
 const meta: any = {
-  title: 'Typeahead',
+  title: 'Input/Typeahead',
   component: Typeahead,
   tags: ['autodocs'],
 } satisfies Meta<typeof Typeahead>

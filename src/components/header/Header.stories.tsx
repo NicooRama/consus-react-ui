@@ -3,7 +3,7 @@ import {Header} from './Header';
 import {routerDecorator} from "../../storybook.utils.tsx";
 
 const meta: any = {
-    title: 'Header',
+    title: 'Commons/Header',
     component: Header,
     tags: ['autodocs'],
     decorators: [routerDecorator]

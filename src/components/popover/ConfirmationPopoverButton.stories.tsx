@@ -3,7 +3,7 @@ import {ConfirmationPopoverButton} from './ConfirmationPopoverButton';
 import {PopoverStorybookDecorator} from "./popover.storybookDecorator.tsx";
 
 const meta: any = {
-    title: 'ConfirmationPopoverButton',
+    title: 'Popover/ConfirmationPopoverButton',
     component: ConfirmationPopoverButton,
     tags: ['autodocs'],
     decorators: [PopoverStorybookDecorator]

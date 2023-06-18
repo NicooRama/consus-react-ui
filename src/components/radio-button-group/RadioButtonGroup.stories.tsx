@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {RadioButtonGroup} from './RadioButtonGroup';
 
 const meta: any = {
-    title: 'RadioButtonGroup',
+    title: 'RadioButton/RadioButtonGroup',
     component: RadioButtonGroup,
     tags: ['autodocs'],
 } satisfies Meta<typeof RadioButtonGroup>;

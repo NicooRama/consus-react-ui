@@ -3,7 +3,7 @@ import {Select} from './Select';
 import {makeControlForObjectArray} from "../../storybook.utils.tsx";
 
 const meta: any = {
-    title: 'Select',
+    title: 'Commons/Select',
     component: Select,
     tags: ['autodocs'],
 } satisfies Meta<typeof Select>;
