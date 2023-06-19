@@ -1,4 +1,4 @@
-import {DroppablePanel} from "./DroppablePanel;
+import {DroppablePanel} from "./DroppablePanel";
 import {render} from "../../../../test/test.utils";
 
 describe('<DroppablePanel />', () => {
