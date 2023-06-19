@@ -1,5 +1,5 @@
-import {SkeletonCircleImage} from "./SkeletonCircleImage.tsx";
-import {render} from "../../../../test/test.utils.tsx";
+import {SkeletonCircleImage} from "./SkeletonCircleImage";
+import {render} from "../../../../test/test.utils";
 
 describe('<SkeletonCircleImage />', () => {
     it('renders <SkeletonCircleImage /> successfully', () => {

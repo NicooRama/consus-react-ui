@@ -1,8 +1,8 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {ToggleButton} from './ToggleButton';
-import {makeControlForObjectArray} from "../../storybook.utils.tsx";
+import {makeControlForObjectArray} from "../../storybook.utils";
 import {faEye, faEyeSlash} from "@fortawesome/free-solid-svg-icons";
-import {icons} from "../icon/icons.ts";
+import {icons} from "../icon/icons";
 
 const meta: any = {
     title: 'Button/ToggleButton',

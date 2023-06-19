@@ -1,6 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {Select} from './Select';
-import {makeControlForObjectArray} from "../../storybook.utils.tsx";
+import {makeControlForObjectArray} from "../../storybook.utils";
 
 const meta: any = {
     title: 'Commons/Select',

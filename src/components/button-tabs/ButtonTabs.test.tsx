@@ -1,5 +1,5 @@
-import {ButtonTabs} from "./ButtonTabs.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {ButtonTabs} from "./ButtonTabs";
+import {render} from "../../../test/test.utils";
 import {screen} from "@testing-library/react";
 
 describe('<ButtonTabs />', () => {

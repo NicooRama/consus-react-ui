@@ -1,5 +1,5 @@
-import {Collapse} from "./Collapse.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Collapse} from "./Collapse";
+import {render} from "../../../test/test.utils";
 
 describe('<Collapse />', () => {
     it('renders <Collapse /> successfully', () => {

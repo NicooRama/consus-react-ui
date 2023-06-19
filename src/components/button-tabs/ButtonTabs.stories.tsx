@@ -1,6 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {ButtonTabs} from './ButtonTabs';
-import {makeControlForObjectArray, makeControlForRender} from "../../storybook.utils.tsx";
+import {makeControlForObjectArray, makeControlForRender} from "../../storybook.utils";
 
 const meta: any = {
     title: 'Button/ButtonTabs',

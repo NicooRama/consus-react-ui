@@ -1,6 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react';
-import {SkeletonCircleImage} from './SkeletonCircleImage.tsx';
-import {disableDummyArgTypes} from "../../../storybook.utils.tsx";
+import {SkeletonCircleImage} from './SkeletonCircleImage';
+import {disableDummyArgTypes} from "../../../storybook.utils";
 
 const meta: any = {
     title: 'Skeletons/SkeletonCircleImage',

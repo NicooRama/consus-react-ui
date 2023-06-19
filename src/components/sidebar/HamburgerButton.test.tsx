@@ -1,5 +1,5 @@
-import {render} from "../../../test/test.utils.tsx";
-import {HamburgerButton} from "./HamburgerButton.tsx";
+import {render} from "../../../test/test.utils";
+import {HamburgerButton} from "./HamburgerButton";
 
 describe('<HamburgerButton />', () => {
     it('renders <HamburgerButton /> successfully', () => {

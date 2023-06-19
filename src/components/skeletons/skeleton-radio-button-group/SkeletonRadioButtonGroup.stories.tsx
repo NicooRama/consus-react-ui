@@ -1,6 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react';
-import {SkeletonRadioButtonGroup} from './SkeletonRadioButtonGroup.tsx';
-import {disableDummyArgTypes} from "../../../storybook.utils.tsx";
+import {SkeletonRadioButtonGroup} from './SkeletonRadioButtonGroup';
+import {disableDummyArgTypes} from "../../../storybook.utils";
 
 const meta: any = {
     title: 'Skeletons/SkeletonRadioButtonGroup',

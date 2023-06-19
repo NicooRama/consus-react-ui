@@ -2,7 +2,7 @@ import React from "react"
 import {Checkbox} from "../checkbox/Checkbox";
 import {useEffect, useState} from "react";
 import {normalizeDisplay} from "@consus/js-utils";
-import {ConsusRender} from "../../types";
+import {ConsusRender} from "../../utils/types";
 
 import {mobileMediaQuery} from "../../styles/common";
 import styled from "styled-components";

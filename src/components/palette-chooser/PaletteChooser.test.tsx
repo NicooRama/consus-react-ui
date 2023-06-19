@@ -1,5 +1,5 @@
-import { PaletteChooser } from './PaletteChooser.tsx'
-import { render } from '../../../test/test.utils.tsx'
+import { PaletteChooser } from './PaletteChooser'
+import { render } from '../../../test/test.utils'
 
 describe('<PaletteChooser />', () => {
   it('renders <PaletteChooser /> successfully', () => {

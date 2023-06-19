@@ -2,7 +2,7 @@ import React from 'react'
 
 import { inputStyles } from './input.styles'
 import styled from 'styled-components'
-import {Spacing} from "../../types.ts";
+import {Spacing} from "../../utils/types";
 
 const Component = styled.input<{ size: Spacing }>`
   ${({ theme, size }) => inputStyles(size, theme)};

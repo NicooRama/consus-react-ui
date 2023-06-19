@@ -1,5 +1,5 @@
-import {RadioButton} from "./RadioButton.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {RadioButton} from "./RadioButton";
+import {render} from "../../../test/test.utils";
 
 describe('<RadioButton />', () => {
     it('renders <RadioButton /> successfully', () => {

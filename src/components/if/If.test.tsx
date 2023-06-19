@@ -1,5 +1,5 @@
-import {If} from "./If.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {If} from "./If";
+import {render} from "../../../test/test.utils";
 
 describe('<If />', () => {
     it('renders <If /> successfully', () => {

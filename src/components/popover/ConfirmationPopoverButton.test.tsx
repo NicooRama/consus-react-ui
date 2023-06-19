@@ -1,5 +1,5 @@
-import {ConfirmationPopoverButton} from "./ConfirmationPopoverButton.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {ConfirmationPopoverButton} from "./ConfirmationPopoverButton";
+import {render} from "../../../test/test.utils";
 
 describe('<ConfirmationPopoverButton />', () => {
     it('renders <ConfirmationPopoverButton /> successfully', () => {

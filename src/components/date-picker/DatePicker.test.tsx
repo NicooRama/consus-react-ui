@@ -1,5 +1,5 @@
-import {DatePicker} from "./DatePicker.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {DatePicker} from "./DatePicker";
+import {render} from "../../../test/test.utils";
 import {screen} from "@testing-library/react";
 
 describe('<DatePicker />', () => {

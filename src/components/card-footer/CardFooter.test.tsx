@@ -1,5 +1,5 @@
-import { CardFooter } from './CardFooter.tsx'
-import {renderWithRouter} from '../../../test/test.utils.tsx'
+import { CardFooter } from './CardFooter'
+import {renderWithRouter} from '../../../test/test.utils'
 
 describe('<CardFooter />', () => {
   it('renders <CardFooter /> successfully', () => {

@@ -1,6 +1,6 @@
-import { LeftSidebar } from './LeftSidebar.tsx'
-import { renderWithRouter } from '../../../test/test.utils.tsx'
-import {icons} from "../icon/icons.ts";
+import { LeftSidebar } from './LeftSidebar'
+import { renderWithRouter } from '../../../test/test.utils'
+import {icons} from "../icon/icons";
 
 describe('<LeftSidebar />', () => {
   it('renders <LeftSidebar /> successfully', () => {

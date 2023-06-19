@@ -1,5 +1,5 @@
-import {SubstractButton} from "./SubstractButton.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {SubstractButton} from "./SubstractButton";
+import {render} from "../../../test/test.utils";
 
 describe('<SubstractButton />', () => {
     it('renders <SubstractButton /> successfully', () => {
@@ -7,4 +7,3 @@ describe('<SubstractButton />', () => {
         expect(getByTestId('substract-button')).toBeInTheDocument();
     });
 });
-    

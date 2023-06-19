@@ -1,5 +1,5 @@
-import { PlusPopoverButtonForm } from './PlusPopoverButtonForm.tsx'
-import { render } from '../../../test/test.utils.tsx'
+import { PlusPopoverButtonForm } from './PlusPopoverButtonForm'
+import { render } from '../../../test/test.utils'
 import {screen} from "@testing-library/react";
 
 describe('<PlusPopoverButtonForm />', () => {

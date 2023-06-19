@@ -1,5 +1,5 @@
-import {ModalHeader} from "./ModalHeader.tsx";
-import {render} from "../../../../test/test.utils.tsx";
+import {ModalHeader} from "./ModalHeader";
+import {render} from "../../../../test/test.utils";
 
 describe('<ModalHeader />', () => {
     it('renders <ModalHeader /> successfully', () => {

@@ -7,7 +7,7 @@ import {Text} from "../text/Text";
 import {faTrashAlt} from "@fortawesome/free-regular-svg-icons";
 import {IconButton} from '../icon-button/IconButton';
 import styled from "styled-components";
-import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper.tsx";
+import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
 
 const PopoverContentContainer = styled.div`
   background-color: white;

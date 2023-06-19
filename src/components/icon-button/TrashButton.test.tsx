@@ -1,5 +1,5 @@
-import {TrashButton} from "./TrashButton.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {TrashButton} from "./TrashButton";
+import {render} from "../../../test/test.utils";
 
 describe('<TrashButton />', () => {
     it('renders <TrashButton /> successfully', () => {
@@ -7,4 +7,3 @@ describe('<TrashButton />', () => {
         expect(getByTestId('trash-button')).toBeInTheDocument();
     });
 });
-    

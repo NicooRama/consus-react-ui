@@ -1,5 +1,5 @@
-import { Header } from './Header.tsx'
-import { renderWithRouter } from '../../../test/test.utils.tsx'
+import { Header } from './Header'
+import { renderWithRouter } from '../../../test/test.utils'
 import { screen } from '@testing-library/react'
 
 describe('<Header />', () => {

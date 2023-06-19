@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { Icon } from './Icon'
-import { IconIndex, icons } from './icons.ts'
+import { IconIndex, icons } from './icons'
 import styled from 'styled-components'
 import { Text } from '../text/Text'
 

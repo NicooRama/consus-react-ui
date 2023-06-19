@@ -1,5 +1,5 @@
-import {Tag} from "./Tag.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Tag} from "./Tag";
+import {render} from "../../../test/test.utils";
 
 describe('<Tag />', () => {
     it('renders <Tag /> successfully', () => {

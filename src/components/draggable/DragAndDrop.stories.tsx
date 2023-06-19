@@ -1,11 +1,11 @@
 import type {Meta, StoryObj} from '@storybook/react';
-import {DroppablePanel} from "./droppable-panel/DroppablePanel.tsx";
+import {DroppablePanel} from "./droppable-panel/DroppablePanel";
 import {useState} from "react";
 import styled from "styled-components";
-import {Card} from "../card/Card.tsx";
-import {Button} from "../button/Button.tsx";
-import {DraggableCard} from "./draggable-card/DraggableCard.tsx";
-import {Text} from "../text/Text.tsx";
+import {Card} from "../card/Card";
+import {Button} from "../button/Button";
+import {DraggableCard} from "./draggable-card/DraggableCard";
+import {Text} from "../text/Text";
 
 const meta: any = {
     title: 'Drag and Drop/DragAndDrop',

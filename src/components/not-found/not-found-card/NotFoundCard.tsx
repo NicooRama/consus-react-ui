@@ -1,7 +1,7 @@
 import React from "react"
 import styled from "styled-components";
-import {Card} from "../../card/Card.tsx";
-import {NotFound, NotFoundProps} from "../NotFound.tsx";
+import {Card} from "../../card/Card";
+import {NotFound, NotFoundProps} from "../NotFound";
 
 const StyledCard = styled(Card)`
   & > div {

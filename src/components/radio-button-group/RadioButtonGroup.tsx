@@ -1,5 +1,5 @@
 import React from 'react'
-import { ConsusRender } from '../../types'
+import { ConsusRender } from '../../utils/types'
 import { RadioButton } from '../radio-button/RadioButton'
 import { normalizeDisplay } from '@consus/js-utils'
 import { mobileMediaQuery } from '../../styles/common'

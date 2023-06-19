@@ -1,5 +1,5 @@
-import {LoaderWrapper} from "./LoaderWrapper.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {LoaderWrapper} from "./LoaderWrapper";
+import {render} from "../../../test/test.utils";
 
 describe('<LoaderWrapper />', () => {
     it('renders <LoaderWrapper /> successfully', () => {

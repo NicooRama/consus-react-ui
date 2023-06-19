@@ -1,5 +1,5 @@
-import {InteractiveButton} from "./InteractiveButton.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {InteractiveButton} from "./InteractiveButton";
+import {render} from "../../../test/test.utils";
 import {faCoffee} from "@fortawesome/free-solid-svg-icons";
 
 describe('<InteractiveButton />', () => {

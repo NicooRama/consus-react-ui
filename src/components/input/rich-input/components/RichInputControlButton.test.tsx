@@ -1,6 +1,6 @@
-import {RichInputControlButton} from "./RichInputControlButton.tsx";
-import {render} from "../../../../../test/test.utils.tsx";
-import {icons} from "../../../icon/icons.ts";
+import {RichInputControlButton} from "./RichInputControlButton";
+import {render} from "../../../../../test/test.utils";
+import {icons} from "../../../icon/icons";
 
 describe('<RichInputControlButton />', () => {
     it('renders <RichInputControlButton /> successfully', () => {

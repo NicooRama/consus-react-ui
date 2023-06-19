@@ -1,5 +1,5 @@
-import { ToggleButton } from './ToggleButton.tsx'
-import { render } from '../../../test/test.utils.tsx'
+import { ToggleButton } from './ToggleButton'
+import { render } from '../../../test/test.utils'
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 
 describe('<ToggleButton />', () => {

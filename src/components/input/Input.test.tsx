@@ -1,5 +1,5 @@
-import {Input} from "./Input.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Input} from "./Input";
+import {render} from "../../../test/test.utils";
 
 describe('<Input />', () => {
     it('renders <Input /> successfully', () => {
@@ -7,4 +7,3 @@ describe('<Input />', () => {
         expect(getByTestId('input')).toBeInTheDocument();
     });
 });
-    

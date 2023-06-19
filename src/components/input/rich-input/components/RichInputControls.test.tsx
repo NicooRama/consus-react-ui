@@ -1,5 +1,5 @@
-import { RichInputControls } from './RichInputControls.tsx'
-import { render } from '../../../../../test/test.utils.tsx'
+import { RichInputControls } from './RichInputControls'
+import { render } from '../../../../../test/test.utils'
 import { EditorState } from 'draft-js'
 
 describe('<RichInputControls />', () => {

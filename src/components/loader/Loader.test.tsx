@@ -1,5 +1,5 @@
-import {Loader} from "./Loader.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Loader} from "./Loader";
+import {render} from "../../../test/test.utils";
 
 describe('<Loader />', () => {
     it('renders <Loader /> successfully', () => {
@@ -7,4 +7,3 @@ describe('<Loader />', () => {
         expect(getByTestId('loader')).toBeInTheDocument();
     });
 });
-    

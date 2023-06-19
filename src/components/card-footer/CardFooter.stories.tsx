@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { CardFooter } from './CardFooter'
-import { routerDecorator } from '../../storybook.utils.tsx'
+import { routerDecorator } from '../../storybook.utils'
 
 const meta: any = {
   title: 'Card/CardFooter',

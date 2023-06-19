@@ -1,5 +1,5 @@
-import {SkeletonLoader} from "./SkeletonLoader.tsx";
-import {render} from "../../../../test/test.utils.tsx";
+import {SkeletonLoader} from "./SkeletonLoader";
+import {render} from "../../../../test/test.utils";
 
 describe('<SkeletonLoader />', () => {
     it('renders <SkeletonLoader /> successfully', () => {

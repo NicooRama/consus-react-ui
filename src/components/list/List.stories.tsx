@@ -1,6 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {List} from './List';
-import {ListCard} from "../list-card/ListCard.tsx";
+import {ListCard} from "../list-card/ListCard";
 
 const meta: any = {
     title: 'List/List',

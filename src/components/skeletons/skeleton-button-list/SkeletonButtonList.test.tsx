@@ -1,5 +1,5 @@
-import {SkeletonButtonList} from "./SkeletonButtonList.tsx";
-import {render} from "../../../../test/test.utils.tsx";
+import {SkeletonButtonList} from "./SkeletonButtonList";
+import {render} from "../../../../test/test.utils";
 
 describe('<SkeletonButtonList />', () => {
     it('renders <SkeletonButtonList /> successfully', () => {

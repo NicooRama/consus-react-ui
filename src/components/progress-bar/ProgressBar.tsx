@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import React from 'react';
 import {ThemeColorIndex} from "../../styles/theme.interface";
-import {getIn} from "../../utils/utils.ts";
+import {getIn} from "../../utils/utils";
 
 const Container = styled.div`
   height: 8px;

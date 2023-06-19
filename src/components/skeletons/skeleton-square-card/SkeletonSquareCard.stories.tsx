@@ -1,6 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react';
-import {SkeletonSquareCard} from './SkeletonSquareCard.tsx';
-import {disableDummyArgTypes} from "../../../storybook.utils.tsx";
+import {SkeletonSquareCard} from './SkeletonSquareCard';
+import {disableDummyArgTypes} from "../../../storybook.utils";
 
 const meta: any = {
     title: 'Skeletons/SkeletonSquareCard',

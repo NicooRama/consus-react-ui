@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { ConsusRender } from '../../types'
+import { ConsusRender } from '../../utils/types'
 import { ThemeColorIndex } from '../../styles/theme.interface'
 import { normalizeDisplay } from '@consus/js-utils'
 import { Tag } from '../tag/Tag'

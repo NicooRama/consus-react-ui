@@ -1,6 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react';
-import {SkeletonPagination} from './SkeletonPagination.tsx';
-import {disableDummyArgTypes} from "../../../storybook.utils.tsx";
+import {SkeletonPagination} from './SkeletonPagination';
+import {disableDummyArgTypes} from "../../../storybook.utils";
 
 const meta: any = {
     title: 'Skeletons/SkeletonPagination',

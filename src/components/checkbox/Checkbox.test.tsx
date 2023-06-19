@@ -1,5 +1,5 @@
-import {Checkbox} from "./Checkbox.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Checkbox} from "./Checkbox";
+import {render} from "../../../test/test.utils";
 import {screen} from '@testing-library/react';
 
 describe('<Checkbox />', () => {

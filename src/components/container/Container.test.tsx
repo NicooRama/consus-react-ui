@@ -1,5 +1,5 @@
-import {Container} from "./Container.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Container} from "./Container";
+import {render} from "../../../test/test.utils";
 
 describe('<Container />', () => {
     it('renders <Container /> successfully', () => {

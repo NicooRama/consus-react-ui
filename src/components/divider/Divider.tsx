@@ -2,7 +2,7 @@ import React from 'react'
 
 import { ThemeColorIndex } from '../../styles/theme.interface'
 import styled, { css } from 'styled-components'
-import { getIn } from '../../utils/utils.ts'
+import { getIn } from '../../utils/utils'
 
 export type DividerOrientation = 'horizontal' | 'vertical'
 

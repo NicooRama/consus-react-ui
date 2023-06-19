@@ -1,5 +1,5 @@
-import {Divider} from "./Divider.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Divider} from "./Divider";
+import {render} from "../../../test/test.utils";
 
 describe('<Divider />', () => {
     it('renders <Divider /> successfully', () => {
@@ -7,4 +7,3 @@ describe('<Divider />', () => {
         expect(getByTestId('divider')).toBeInTheDocument();
     });
 });
-    

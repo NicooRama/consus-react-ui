@@ -1,5 +1,5 @@
-import {OptionSelector} from "./OptionSelector.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {OptionSelector} from "./OptionSelector";
+import {render} from "../../../test/test.utils";
 
 describe('<OptionSelector />', () => {
     it('renders <OptionSelector /> successfully', () => {

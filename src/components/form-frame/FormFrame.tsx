@@ -3,7 +3,7 @@ import styled from 'styled-components'
 import { ThemeColorIndex } from '../../styles/theme.interface'
 import { Card } from '../card/Card'
 import { Icon } from '../icon/Icon'
-import { getIn } from '../../utils/utils.ts'
+import { getIn } from '../../utils/utils'
 
 const Container = styled.div`
   position: relative;

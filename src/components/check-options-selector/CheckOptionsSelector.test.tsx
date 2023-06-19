@@ -1,5 +1,5 @@
-import {CheckOptionsSelector} from "./CheckOptionsSelector.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {CheckOptionsSelector} from "./CheckOptionsSelector";
+import {render} from "../../../test/test.utils";
 import {screen} from '@testing-library/react';
 
 describe('<CheckOptionsSelector />', () => {

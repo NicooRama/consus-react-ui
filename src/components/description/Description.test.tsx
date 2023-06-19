@@ -1,5 +1,5 @@
-import {Description} from "./Description.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Description} from "./Description";
+import {render} from "../../../test/test.utils";
 
 describe('<Description />', () => {
     it('renders <Description /> successfully', () => {

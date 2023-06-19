@@ -1,5 +1,5 @@
 import {createGlobalStyle} from "styled-components";
-import {mobileMediaQuery} from "../../styles/common.ts";
+import {mobileMediaQuery} from "../../styles/common";
 
 export const ModalGlobalStyles = createGlobalStyle`
   .ReactModal__Overlay {
@@ -11,7 +11,7 @@ export const ModalGlobalStyles = createGlobalStyle`
     max-height: 85vh;
     width: fit-content;
     margin: 0 auto;
-    ${({ theme }) => `
+    ${({ theme }: any) => `
       inset: ${theme.spacing.md}px !important;
     `}
   }

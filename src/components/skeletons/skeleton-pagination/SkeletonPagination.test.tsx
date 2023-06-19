@@ -1,5 +1,5 @@
-import {SkeletonPagination} from "./SkeletonPagination.tsx";
-import {render} from "../../../../test/test.utils.tsx";
+import {SkeletonPagination} from "./SkeletonPagination";
+import {render} from "../../../../test/test.utils";
 
 describe('<SkeletonPagination />', () => {
     it('renders <SkeletonPagination /> successfully', () => {

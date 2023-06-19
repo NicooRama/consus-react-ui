@@ -1,7 +1,7 @@
 import React from "react"
 import styled from "styled-components";
 import {SkeletonPagination} from '../skeleton-pagination/SkeletonPagination';
-import {SkeletonCardList} from '../skeleton-card-list/SkeletonCardList.tsx';
+import {SkeletonCardList} from '../skeleton-card-list/SkeletonCardList';
 import {SkeletonInput} from '../skeleton-input/SkeletonInput';
 
 const Container = styled.div`

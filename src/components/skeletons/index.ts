@@ -14,6 +14,6 @@ export {SkeletonRadioButtonGroup as SkeletonCheckOptionsSelector} from './skelet
 export {skeletonBackgroundAnimation, skeletonBackgroundLoading, skeletonBorderAnimation, borderSkeletonLoading} from './skeleton.animations';
 export {SkeletonList} from './skeleton-list/SkeletonList';
 
-import {SkeletonCardList} from "./skeleton-card-list/SkeletonCardList.tsx";
+import {SkeletonCardList} from "./skeleton-card-list/SkeletonCardList";
 export {SkeletonCardList as CardListSkeleton}
 export {SkeletonCardList}

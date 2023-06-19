@@ -4,7 +4,7 @@ import styled from "styled-components";
 
 const Component = styled.div`
     height: auto;
-    background-color: white;
+    background-color: transparent;
     width: 4px;
     margin-left: 4px;
     margin-bottom: 4px;

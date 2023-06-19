@@ -1,5 +1,5 @@
 import { useState } from "react";
-import {useOriginalDimensions} from "./useOriginalDimensions.ts";
+import {useOriginalDimensions} from "./useOriginalDimensions";
 
 export const useRemoveElementHandler = (onRemove: (() => any) | undefined) => {
     const [removing, setRemoving] = useState(false);

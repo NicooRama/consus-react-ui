@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import styled from "styled-components";
 import {normalizeDisplay} from "@consus/js-utils";
 import { Button } from '../button/Button';
-import {ConsusRender} from "../../types";
+import {ConsusRender} from "../../utils/types";
 
 const Container = styled.div`
   display: flex;

@@ -1,5 +1,5 @@
-import {InteractiveRemoveButton} from "./InteractiveRemoveButton.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {InteractiveRemoveButton} from "./InteractiveRemoveButton";
+import {render} from "../../../test/test.utils";
 
 describe('<InteractiveRemoveButton />', () => {
     it('renders <InteractiveRemoveButton /> successfully', () => {

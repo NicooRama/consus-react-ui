@@ -1,5 +1,5 @@
-import {ProgressBar} from "./ProgressBar.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {ProgressBar} from "./ProgressBar";
+import {render} from "../../../test/test.utils";
 
 describe('<ProgressBar />', () => {
     it('renders <ProgressBar /> successfully', () => {

@@ -1,5 +1,5 @@
-import {ActiveIndicator} from "./ActiveIndicator.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {ActiveIndicator} from "./ActiveIndicator";
+import {render} from "../../../test/test.utils";
 
 describe('<ActiveIndicator />', () => {
     it('renders <ActiveIndicator /> successfully', () => {
@@ -7,4 +7,4 @@ describe('<ActiveIndicator />', () => {
         expect(getByTestId('active-indicator')).toBeInTheDocument();
     });
 });
-    
+

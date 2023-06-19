@@ -1,6 +1,6 @@
 import {screen} from '@testing-library/react';
 import {List} from "./List";
-import {render} from "../../../test/test.utils.tsx";
+import {render} from "../../../test/test.utils";
 
 describe('<List />', () => {
     it('renders string items successfully', () => {

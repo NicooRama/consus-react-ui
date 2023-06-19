@@ -151,7 +151,7 @@ export {useDebounce} from './hooks/useDebounce';
 
 export {Image} from './components/image/Image';
 export {CircleImage} from './components/circle-image/CircleImage';
-export {Table} from './components/table/Table';
+export {Table, TableContainer} from './components/table/Table';
 
 export {ApiPageContainer, EntityCardsList, entityCardsListStyles, entityDetailStyles, EntityDetails, skeletonEntityDetailStyles, NewLink} from './components/apiList.layout';
 
@@ -160,3 +160,4 @@ export {useFocus} from './hooks/useFocus';
 export {useQueryParams, useQueryParamValue, useQueryParamArrayValue} from './hooks/router.hooks';
 export {useRemoveElementHandler} from './hooks/useRemoveElementHandler';
 export {queryParamsObjectToString, getUpdatedQueryParams} from './utils/router.utils';
+export type {Size, Spacing as SpacingType, Weight, ConsusRender} from './utils/types';

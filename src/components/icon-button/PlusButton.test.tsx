@@ -1,5 +1,5 @@
-import {PlusButton} from "./PlusButton.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {PlusButton} from "./PlusButton";
+import {render} from "../../../test/test.utils";
 
 describe('<PlusButton />', () => {
     it('renders <PlusButton /> successfully', () => {
@@ -7,4 +7,3 @@ describe('<PlusButton />', () => {
         expect(getByTestId('plus-button')).toBeInTheDocument();
     });
 });
-    

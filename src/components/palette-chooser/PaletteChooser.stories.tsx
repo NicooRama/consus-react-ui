@@ -1,6 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {PaletteChooser} from './PaletteChooser';
-import {Text} from "../text/Text.tsx";
+import {Text} from "../text/Text";
 
 const meta: any = {
     title: 'Utils/PaletteChooser',

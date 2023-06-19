@@ -6,27 +6,27 @@ export const DatePickerGlobalStyles = createGlobalStyle`
   }
 
   .react-datepicker {
-    border-color: ${({ theme }) => theme.colors.border};
+    border-color: ${({ theme }: any) => theme.colors.border};
   }
 
   .react-datepicker-wrapper > div > input {
     max-width: -moz-available;
     max-width: -webkit-fill-available;
     width: 100%;
-    padding: ${({ theme }) => theme.spacing.sm}px;
-    border: ${({ theme }) => theme.border};
-    border-color: ${({ theme }) => theme.colors.inputs.border};
-    border-radius: ${({ theme }) => theme.inputs.borderRadius}px;
+    padding: ${({ theme }: any) => theme.spacing.sm}px;
+    border: ${({ theme }: any) => theme.border};
+    border-color: ${({ theme }: any) => theme.colors.inputs.border};
+    border-radius: ${({ theme }: any) => theme.inputs.borderRadius}px;
     line-height: 0;
   }
 
   .react-datepicker__header {
-    border-color: ${({ theme }) => theme.colors.border};
-    background-color: ${({ theme }) => theme.colors.inputs.disabled};
+    border-color: ${({ theme }: any) => theme.colors.border};
+    background-color: ${({ theme }: any) => theme.colors.inputs.disabled};
   }
 
   .react-datepicker__month-container .react-datepicker__header {
-    border-color: ${({ theme }) => theme.colors.border};
+    border-color: ${({ theme }: any) => theme.colors.border};
   }
 
   .react-datepicker__current-month {
@@ -39,21 +39,21 @@ export const DatePickerGlobalStyles = createGlobalStyle`
 
   .react-datepicker__day--selected,
   .react-datepicker__day--keyboard-selected {
-    background-color: ${({ theme }) => theme.colors.primary.normal};
-    color: ${({ theme }) => theme.colors.calendarText};
-    transition-duration: ${({ theme }) => theme.transitionDuration};
+    background-color: ${({ theme }: any) => theme.colors.primary.normal};
+    color: ${({ theme }: any) => theme.colors.calendarText};
+    transition-duration: ${({ theme }: any) => theme.transitionDuration};
 
     &:hover {
-      background-color: ${({ theme }) => theme.colors.primary.darken};
+      background-color: ${({ theme }: any) => theme.colors.primary.darken};
     }
   }
 
   .react-datepicker__time-container {
-    border-color: ${({ theme }) => theme.colors.border};
+    border-color: ${({ theme }: any) => theme.colors.border};
 
     .react-datepicker__time {
       .react-datepicker__header.react-datepicker__header--time {
-        border-color: ${({ theme }) => theme.colors.border};
+        border-color: ${({ theme }: any) => theme.colors.border};
       }
 
       .react-datepicker__time-box {
@@ -62,12 +62,12 @@ export const DatePickerGlobalStyles = createGlobalStyle`
             height: auto;
 
             &.react-datepicker__time-list-item--selected {
-              background-color: ${({ theme }) => theme.colors.primary.normal};
-              color: ${({ theme }) => theme.colors.calendarText};
+              background-color: ${({ theme }: any) => theme.colors.primary.normal};
+              color: ${({ theme }: any) => theme.colors.calendarText};
               transition-duration: 0.2s;
 
               &:hover {
-                background-color: ${({ theme }) => theme.colors.primary.darken};
+                background-color: ${({ theme }: any) => theme.colors.primary.darken};
               }
             }
           }
@@ -77,18 +77,18 @@ export const DatePickerGlobalStyles = createGlobalStyle`
   }
 
   .react-datepicker__day--in-selecting-range {
-    background-color: ${({ theme }) => theme.colors.primary.dark};
+    background-color: ${({ theme }: any) => theme.colors.primary.dark};
     opacity: 0.5;
-    color: ${({ theme }) => theme.colors.calendarText};
+    color: ${({ theme }: any) => theme.colors.calendarText};
 
     &:not(.react-datepicker__day--in-range) {
-      background-color: ${({ theme }) => theme.colors.primary.darken};
+      background-color: ${({ theme }: any) => theme.colors.primary.darken};
     }
   }
 
   .react-datepicker__day--in-range:not(.react-datepicker__day--selected) {
-    background-color: ${({ theme }) => theme.colors.primary.dark};
+    background-color: ${({ theme }: any) => theme.colors.primary.dark};
     opacity: 0.5;
-    color: ${({ theme }) => theme.colors.calendarText};
+    color: ${({ theme }: any) => theme.colors.calendarText};
   }
 `;

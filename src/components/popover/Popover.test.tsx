@@ -1,5 +1,5 @@
-import {Popover} from "./Popover.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Popover} from "./Popover";
+import {render} from "../../../test/test.utils";
 import {screen} from "@testing-library/react";
 
 describe('<Popover />', () => {

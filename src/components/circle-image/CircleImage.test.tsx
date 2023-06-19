@@ -1,5 +1,5 @@
-import {render} from "../../../test/test.utils.tsx";
-import {CircleImage} from "./CircleImage.tsx";
+import {render} from "../../../test/test.utils";
+import {CircleImage} from "./CircleImage";
 
 describe('<CircleImage />', () => {
     it('renders <CircleImage /> successfully', () => {

@@ -1,7 +1,7 @@
 import React from "react"
 import {ReactElement} from "react";
 import styled from "styled-components";
-import {Card} from "../../card/Card.tsx";
+import {Card} from "../../card/Card";
 
 const StyledCard = styled(Card)`
     cursor: grab;

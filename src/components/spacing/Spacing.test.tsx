@@ -1,5 +1,5 @@
-import {Spacing} from "./Spacing.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Spacing} from "./Spacing";
+import {render} from "../../../test/test.utils";
 
 describe('<Spacing />', () => {
     it('renders <Spacing /> successfully', () => {
@@ -7,4 +7,3 @@ describe('<Spacing />', () => {
         expect(getByTestId('spacing')).toBeInTheDocument();
     });
 });
-    

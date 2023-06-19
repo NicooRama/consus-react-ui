@@ -1,6 +1,6 @@
 import React from 'react'
 import { ConsusTheme, ThemeColorIndex } from '../../styles/theme.interface'
-import { getIn } from '../../utils/utils.ts'
+import { getIn } from '../../utils/utils'
 import styled, { useTheme } from 'styled-components'
 
 export interface IconInterface {

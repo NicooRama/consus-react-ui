@@ -5,7 +5,7 @@ import { adjustHue, lighten } from 'polished'
 import styled, {css} from 'styled-components'
 
 import { mobileMediaQuery } from '../../styles/common'
-import { getIn } from '../../utils/utils.ts'
+import { getIn } from '../../utils/utils'
 
 
 const Component = styled.button<{ color: ThemeColorIndex; tag: any, variant: ButtonVariant }>`
@@ -105,6 +105,7 @@ export interface ButtonProps {
   disabled?: boolean
   variant?: ButtonVariant
   tag?: 'button' | 'span' | any
+  [props: string]: any;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -128,6 +129,7 @@ export const Button: React.FC<ButtonProps> = ({
       onClick={handleClick}
       type={'button'}
       tag={tag}
+      as={tag}
       variant={variant}
       {...props}
     >

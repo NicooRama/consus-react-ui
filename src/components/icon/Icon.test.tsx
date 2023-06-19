@@ -1,6 +1,6 @@
-import {Icon} from "./Icon.tsx";
-import {render} from "../../../test/test.utils.tsx";
-import {icons} from "./icons.ts";
+import {Icon} from "./Icon";
+import {render} from "../../../test/test.utils";
+import {icons} from "./icons";
 
 describe('<Icon />', () => {
     it('renders <Icon /> successfully', () => {

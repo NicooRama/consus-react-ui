@@ -1,5 +1,5 @@
-import {NavigationPanel} from "./NavigationPanel.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {NavigationPanel} from "./NavigationPanel";
+import {render} from "../../../test/test.utils";
 
 describe('<NavigationPanel />', () => {
     it('renders <NavigationPanel /> successfully', () => {

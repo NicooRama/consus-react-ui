@@ -1,5 +1,5 @@
-import {ListPaginationBar} from "./ListPaginationBar.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {ListPaginationBar} from "./ListPaginationBar";
+import {render} from "../../../test/test.utils";
 
 describe('<ListPaginationBar />', () => {
     it('renders <ListPaginationBar /> successfully', () => {

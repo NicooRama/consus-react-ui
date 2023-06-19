@@ -1,5 +1,5 @@
-import {ButtonWrapper} from "./ButtonWrapper.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {ButtonWrapper} from "./ButtonWrapper";
+import {render} from "../../../test/test.utils";
 import {screen} from "@testing-library/react";
 
 describe('<ButtonWrapper />', () => {

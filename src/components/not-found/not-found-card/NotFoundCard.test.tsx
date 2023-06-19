@@ -1,5 +1,5 @@
-import {NotFoundCard} from "./NotFoundCard.tsx";
-import {render} from "../../../../test/test.utils.tsx";
+import {NotFoundCard} from "./NotFoundCard";
+import {render} from "../../../../test/test.utils";
 
 describe('<NotFoundCard />', () => {
     it('renders <NotFoundCard /> successfully', () => {

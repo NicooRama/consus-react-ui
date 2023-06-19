@@ -2,7 +2,7 @@ import React from "react"
 import {ThemeColorIndex} from "../../styles/theme.interface";
 import {ReactElement} from "react";
 import { lighten, darken } from "polished";
-import {getIn} from "../../utils/utils.ts";
+import {getIn} from "../../utils/utils";
 import styled from "styled-components";
 
 

@@ -1,6 +1,6 @@
-import { TopSidebar } from './TopSidebar.tsx'
-import { renderWithRouter } from '../../../test/test.utils.tsx'
-import { icons } from '../icon/icons.ts'
+import { TopSidebar } from './TopSidebar'
+import { renderWithRouter } from '../../../test/test.utils'
+import { icons } from '../icon/icons'
 
 describe('<TopSidebar />', () => {
   it('renders <TopSidebar /> successfully', () => {

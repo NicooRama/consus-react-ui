@@ -4,7 +4,7 @@ import { ToggleButton } from '../../icon-button/ToggleButton'
 import { mobileMediaQuery } from '../../../styles/common'
 import { faEye, faEyeSlash } from '@fortawesome/free-regular-svg-icons'
 import { BaseInput, BaseInputProps } from '../BaseInput'
-import { useToggle } from '../../../hooks/useToggle.ts'
+import { useToggle } from '../../../hooks/useToggle'
 
 const Container = styled.div`
   position: relative;

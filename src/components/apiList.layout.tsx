@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import styled, {css} from "styled-components";
-import {mobileMediaQuery} from "../styles/common.ts";
-import {List} from "./list/List.tsx";
+import {mobileMediaQuery} from "../styles/common";
+import {List} from "./list/List";
 
 export const ApiPageContainer = styled.div`
   display: grid;

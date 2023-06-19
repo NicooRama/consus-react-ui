@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { Typeahead } from './Typeahead'
 import { useEffect, useState } from 'react'
-import { useDebounce } from '../../../hooks/useDebounce.ts'
+import { useDebounce } from '../../../hooks/useDebounce'
 
 const meta: any = {
   title: 'Input/Typeahead',

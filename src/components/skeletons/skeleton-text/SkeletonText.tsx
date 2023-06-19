@@ -1,7 +1,7 @@
 import styled from "styled-components";
 import {skeletonBackgroundAnimation} from "../skeleton.animations";
 import {FontSize} from "../../../styles/theme.interface";
-import {toDimension} from "../skeleton.utils.ts";
+import {toDimension} from "../skeleton.utils";
 
 export interface SkeletonTextProps {
   width?: string;

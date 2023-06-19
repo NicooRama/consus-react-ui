@@ -10,28 +10,28 @@ const commonColors = css`
 `;
 export const ToastGlobalStyles = createGlobalStyle`
   .Toast-class {
-    ${({ theme }) => `
+    ${({ theme }: any) => `
       border-radius: ${theme.borderRadius};
       box-shadow: 0 0 12px #000;
     `}
 
     &.Toastify__toast--error {
-      background-color: ${({ theme }) => theme.colors.error.normal};
+      background-color: ${({ theme }: any) => theme.colors.error.normal};
       ${commonColors};
     }
 
     &.Toastify__toast--success {
-      background-color: ${({ theme }) => theme.colors.success.dark};
+      background-color: ${({ theme }: any) => theme.colors.success.dark};
       ${commonColors};
     }
 
     &.Toastify__toast--info {
-      background-color: ${({ theme }) => theme.colors.info.dark};
+      background-color: ${({ theme }: any) => theme.colors.info.dark};
       ${commonColors};
     }
 
     &.Toastify__toast--warning {
-      background-color: ${({ theme }) => theme.colors.warn.dark};
+      background-color: ${({ theme }: any) => theme.colors.warn.dark};
       ${commonColors};
     }
 

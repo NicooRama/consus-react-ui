@@ -1,5 +1,5 @@
 import {css} from "styled-components";
-import {ConsusTheme} from "../../styles/theme.interface.ts";
+import {ConsusTheme} from "../../styles/theme.interface";
 
 export const optionsStyles = (theme: ConsusTheme) => css`
   border: solid 1px ${theme.colors.inputs.border};

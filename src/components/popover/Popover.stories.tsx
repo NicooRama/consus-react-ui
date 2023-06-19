@@ -1,6 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {Popover} from './Popover';
-import {PopoverStorybookDecorator} from "./popover.storybookDecorator.tsx";
+import {PopoverStorybookDecorator} from "./popover.storybookDecorator";
 
 const meta: any = {
     title: 'Popover/Popover',

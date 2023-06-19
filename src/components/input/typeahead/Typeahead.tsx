@@ -3,7 +3,7 @@ import {Typeahead as ReactTypeahead, AsyncTypeahead} from 'react-bootstrap-typea
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 
 import {inputStyles} from "../input.styles";
-import {Spacing} from "../../../types";
+import {Spacing} from "../../../utils/types";
 import {optionsStyles, optionStyles} from "../../select/optionsStyles";
 import {opacify} from "polished";
 import {typeaheadConfig} from "./typeahead.config";

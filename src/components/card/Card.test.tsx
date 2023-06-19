@@ -1,5 +1,5 @@
-import {render} from "../../../test/test.utils.tsx";
-import {Card} from "./Card.tsx";
+import {render} from "../../../test/test.utils";
+import {Card} from "./Card";
 
 describe('<Card />', () => {
     it('renders <Card /> successfully', () => {

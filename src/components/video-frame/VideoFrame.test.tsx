@@ -1,5 +1,5 @@
-import {VideoFrame} from "./VideoFrame.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {VideoFrame} from "./VideoFrame";
+import {render} from "../../../test/test.utils";
 
 describe('<VideoFrame />', () => {
     it('renders <VideoFrame /> successfully', () => {

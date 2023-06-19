@@ -1,5 +1,5 @@
-import {SkeletonRadioButtonGroup} from "./SkeletonRadioButtonGroup.tsx";
-import {render} from "../../../../test/test.utils.tsx";
+import {SkeletonRadioButtonGroup} from "./SkeletonRadioButtonGroup";
+import {render} from "../../../../test/test.utils";
 
 describe('<SkeletonRadioButtonGroup />', () => {
     it('renders <SkeletonRadioButtonGroup /> successfully', () => {

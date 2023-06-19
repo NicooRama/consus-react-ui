@@ -1,5 +1,5 @@
-import {PopoverHeader} from "./PopoverHeader.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {PopoverHeader} from "./PopoverHeader";
+import {render} from "../../../test/test.utils";
 
 describe('<PopoverHeader />', () => {
     it('renders <PopoverHeader /> successfully', () => {

@@ -1,5 +1,5 @@
-import {DraggableCard} from "./DraggableCard.tsx";
-import {render} from "../../../../test/test.utils.tsx";
+import {DraggableCard} from "./DraggableCard";
+import {render} from "../../../../test/test.utils";
 
 describe('<DraggableCard />', () => {
     it('renders <DraggableCard /> successfully', () => {

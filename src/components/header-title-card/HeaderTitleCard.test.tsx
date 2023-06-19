@@ -1,5 +1,5 @@
-import {HeaderTitleCard} from "./HeaderTitleCard.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {HeaderTitleCard} from "./HeaderTitleCard";
+import {render} from "../../../test/test.utils";
 
 describe('<HeaderTitleCard />', () => {
     it('renders <HeaderTitleCard /> successfully', () => {

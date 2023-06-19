@@ -1,6 +1,6 @@
-import { Sidebar } from './Sidebar.tsx'
-import { renderWithRouter } from '../../../test/test.utils.tsx'
-import {icons} from "../icon/icons.ts";
+import { Sidebar } from './Sidebar'
+import { renderWithRouter } from '../../../test/test.utils'
+import {icons} from "../icon/icons";
 
 describe('<Sidebar />', () => {
   it('renders <Sidebar /> successfully', () => {

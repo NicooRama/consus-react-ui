@@ -1,5 +1,5 @@
-import {NotFound} from "./NotFound.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {NotFound} from "./NotFound";
+import {render} from "../../../test/test.utils";
 
 describe('<NotFound />', () => {
     it('renders <NotFound /> successfully', () => {

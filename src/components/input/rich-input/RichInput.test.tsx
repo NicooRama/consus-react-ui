@@ -1,5 +1,5 @@
-import {RichInput} from "./RichInput.tsx";
-import {render} from "../../../../test/test.utils.tsx";
+import {RichInput} from "./RichInput";
+import {render} from "../../../../test/test.utils";
 
 describe('<RichInput />', () => {
     it('renders <RichInput /> successfully', () => {

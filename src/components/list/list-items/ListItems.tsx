@@ -1,7 +1,7 @@
 import React from "react"
 import {css} from "styled-components";
 import styled from "styled-components";
-import {Spacing} from "../../../types.ts";
+import {Spacing} from "../../../utils/types";
 
 const styles = (theme: any, spacing: Spacing) => css`
   margin: 0;

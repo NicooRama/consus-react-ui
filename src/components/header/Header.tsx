@@ -2,7 +2,7 @@ import React from "react"
 import {Link} from "react-router-dom";
 import styled from "styled-components";
 
-const Navbar = styled('navbar')`
+const Navbar = styled.div`
   background-color: #343a40;
   position: sticky;
   padding-top: ${({ theme }) => theme.spacing.sm}px;

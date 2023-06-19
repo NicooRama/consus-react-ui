@@ -1,5 +1,5 @@
 import type {Meta, StoryObj} from '@storybook/react';
-import {NotFoundCard} from './NotFoundCard.tsx';
+import {NotFoundCard} from './NotFoundCard';
 
 const meta: any = {
     title: 'Layout/NotFoundCard',

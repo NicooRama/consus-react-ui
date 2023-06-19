@@ -1,5 +1,5 @@
-import {MinusButton} from "./MinusButton.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {MinusButton} from "./MinusButton";
+import {render} from "../../../test/test.utils";
 
 describe('<MinusButton />', () => {
     it('renders <MinusButton /> successfully', () => {
@@ -7,4 +7,3 @@ describe('<MinusButton />', () => {
         expect(getByTestId('minus-button')).toBeInTheDocument();
     });
 });
-    

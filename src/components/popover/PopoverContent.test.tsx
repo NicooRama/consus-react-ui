@@ -1,5 +1,5 @@
-import {PopoverContent} from "./PopoverContent.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {PopoverContent} from "./PopoverContent";
+import {render} from "../../../test/test.utils";
 
 describe('<PopoverContent />', () => {
     it('renders <PopoverContent /> successfully', () => {

@@ -1,5 +1,5 @@
-import {Typeahead} from "./Typeahead.tsx";
-import {render} from "../../../../test/test.utils.tsx";
+import {Typeahead} from "./Typeahead";
+import {render} from "../../../../test/test.utils";
 
 describe('<Typeahead />', () => {
     it('renders <Typeahead /> successfully', () => {

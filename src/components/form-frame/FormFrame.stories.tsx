@@ -1,6 +1,6 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {FormFrame} from './FormFrame';
-import {fontAwesomeToIcon} from "../icon/icon.utils.ts";
+import {fontAwesomeToIcon} from "../icon/icon.utils";
 import {faUser} from "@fortawesome/free-solid-svg-icons";
 
 const meta: any = {

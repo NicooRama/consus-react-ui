@@ -1,5 +1,5 @@
-import {IconButton} from "./IconButton.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {IconButton} from "./IconButton";
+import {render} from "../../../test/test.utils";
 import {faCoffee} from "@fortawesome/free-solid-svg-icons";
 import {screen} from "@testing-library/react";
 

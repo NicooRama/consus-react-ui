@@ -1,5 +1,5 @@
-import { Switch } from './Switch.tsx'
-import { render } from '../../../test/test.utils.tsx'
+import { Switch } from './Switch'
+import { render } from '../../../test/test.utils'
 
 describe('<Switch />', () => {
   it('renders <Switch /> successfully', () => {

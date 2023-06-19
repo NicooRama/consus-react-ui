@@ -1,7 +1,7 @@
-import {FormFrame} from "./FormFrame.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {FormFrame} from "./FormFrame";
+import {render} from "../../../test/test.utils";
 import {screen} from "@testing-library/react";
-import {fontAwesomeToIcon} from "../icon/icon.utils.ts";
+import {fontAwesomeToIcon} from "../icon/icon.utils";
 import {faUser} from "@fortawesome/free-solid-svg-icons";
 
 describe('<FormFrame />', () => {

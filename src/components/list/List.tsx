@@ -1,8 +1,8 @@
 import {normalizeDisplay, StrUtils} from "@consus/js-utils";
-import {ConsusRender, Spacing} from "../../types";
+import {ConsusRender, Spacing} from "../../utils/types";
 import {LoaderWrapper} from "../loader-wrapper/LoaderWrapper";
 import React, {ReactElement, useEffect, useState} from "react";
-import {ListPaginationBar, ListPaginationBarProps} from "../list-pagination-bar/ListPaginationBar.tsx";
+import {ListPaginationBar, ListPaginationBarProps} from "../list-pagination-bar/ListPaginationBar";
 import styled from "styled-components";
 
 const ListContent = styled.div<{spacing: Spacing}>`

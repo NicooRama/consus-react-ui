@@ -1,8 +1,8 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {Sidebar} from './Sidebar';
-import {routerDecorator} from "../../storybook.utils.tsx";
+import {routerDecorator} from "../../storybook.utils";
 import {SidebarProvider} from "./SidebarContext";
-import {icons} from "../icon/icons.ts";
+import {icons} from "../icon/icons";
 import {faCoffee} from "@fortawesome/free-solid-svg-icons";
 
 const meta: any = {

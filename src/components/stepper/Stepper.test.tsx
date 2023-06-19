@@ -1,5 +1,5 @@
-import {Stepper} from "./Stepper.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Stepper} from "./Stepper";
+import {render} from "../../../test/test.utils";
 
 describe('<Stepper />', () => {
     it('renders <Stepper /> successfully', () => {

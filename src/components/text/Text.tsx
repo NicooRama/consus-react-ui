@@ -1,7 +1,7 @@
 import React from 'react'
-import { Size, Weight } from '../../types'
+import { Size, Weight } from '../../utils/types'
 import { ThemeColorIndex } from '../../styles/theme.interface'
-import { getIn } from '../../utils/utils.ts'
+import { getIn } from '../../utils/utils'
 import styled from 'styled-components'
 
 type TextColor = 'fade' | 'solid'

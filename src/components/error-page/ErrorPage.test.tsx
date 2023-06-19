@@ -1,5 +1,5 @@
-import {ErrorPage} from "./ErrorPage.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {ErrorPage} from "./ErrorPage";
+import {render} from "../../../test/test.utils";
 
 describe('<ErrorPage />', () => {
     it('renders <ErrorPage /> successfully', () => {

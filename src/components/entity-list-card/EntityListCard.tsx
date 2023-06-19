@@ -59,7 +59,7 @@ export interface EntityListCardProps {
     confirmationRemoveMessage?: string;
     onClickRemove?: (event: any) => void;
     className?: string;
-
+    [props: string]: any;
     }
 
 export const EntityListCard: React.FC<EntityListCardProps> = ({

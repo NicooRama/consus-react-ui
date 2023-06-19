@@ -1,5 +1,5 @@
-import {DroppablePanel} from "./DroppablePanel.tsx";
-import {render} from "../../../../test/test.utils.tsx";
+import {DroppablePanel} from "./DroppablePanel;
+import {render} from "../../../../test/test.utils";
 
 describe('<DroppablePanel />', () => {
     it('renders <DroppablePanel /> successfully', () => {

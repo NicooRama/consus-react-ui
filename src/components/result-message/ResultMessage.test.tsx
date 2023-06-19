@@ -1,5 +1,5 @@
-import {ResultMessage} from "./ResultMessage.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {ResultMessage} from "./ResultMessage";
+import {render} from "../../../test/test.utils";
 
 describe('<ResultMessage />', () => {
     it('renders <ResultMessage /> successfully', () => {

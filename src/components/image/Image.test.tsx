@@ -1,5 +1,5 @@
-import {Image} from "./Image.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Image} from "./Image";
+import {render} from "../../../test/test.utils";
 
 describe('<Image />', () => {
     it('renders <Image /> successfully', () => {

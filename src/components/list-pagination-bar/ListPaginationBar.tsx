@@ -2,7 +2,7 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { useEffect, useState } from 'react'
 import { PaginationUtils } from '@consus/js-utils'
-import { PaginationBar } from '../pagination-bar/PaginationBar.tsx'
+import { PaginationBar } from '../pagination-bar/PaginationBar'
 
 export interface ListPaginationBarProps {
   items: any[]
@@ -11,6 +11,7 @@ export interface ListPaginationBarProps {
   pageSize?: number
   className?: string
   hideNavigators?: boolean
+  [props: string]: any;
 }
 
 export const ListPaginationBar: React.FC<ListPaginationBarProps> = ({

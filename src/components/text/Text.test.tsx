@@ -1,5 +1,5 @@
-import {Text} from "./Text.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Text} from "./Text";
+import {render} from "../../../test/test.utils";
 
 describe('<Text />', () => {
     it('renders <Text /> successfully', () => {

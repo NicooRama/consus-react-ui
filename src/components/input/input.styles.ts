@@ -1,5 +1,5 @@
 import { ConsusTheme } from '../../styles/theme.interface'
-import { Spacing } from '../../types.ts'
+import { Spacing } from '../../utils/types'
 import { css } from 'styled-components'
 
 export const inputStyles = (size: Spacing, theme: ConsusTheme) => css`

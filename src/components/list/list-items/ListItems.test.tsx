@@ -1,5 +1,5 @@
-import {ListItems} from "./ListItems.tsx";
-import {render} from "../../../../test/test.utils.tsx";
+import {ListItems} from "./ListItems";
+import {render} from "../../../../test/test.utils";
 
 describe('<ListItems />', () => {
     it('renders <ListItems /> successfully', () => {

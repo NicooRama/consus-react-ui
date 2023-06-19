@@ -1,5 +1,5 @@
 import type { StoryObj } from '@storybook/react'
-import { Button } from '../button/Button.tsx'
+import { Button } from '../button/Button'
 import styled from 'styled-components'
 import {toastContainerConfig} from "./toastContainerConfig";
 import {ToastContainer, toast} from "react-toastify";

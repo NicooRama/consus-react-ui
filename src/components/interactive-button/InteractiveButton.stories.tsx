@@ -1,7 +1,7 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {InteractiveButton} from './InteractiveButton';
-import {makeControlForObjectArray} from "../../storybook.utils.tsx";
-import {icons} from "../icon/icons.ts";
+import {makeControlForObjectArray} from "../../storybook.utils";
+import {icons} from "../icon/icons";
 
 const meta: any = {
     title: 'Button/InteractiveButton',

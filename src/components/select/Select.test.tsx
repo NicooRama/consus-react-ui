@@ -1,6 +1,6 @@
 import {Select} from "./Select";
 import {screen} from '@testing-library/react';
-import {render} from "../../../test/test.utils.tsx";
+import {render} from "../../../test/test.utils";
 
 describe('<Select />', () => {
     it('renders select with strings successfully', async () => {

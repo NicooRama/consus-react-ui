@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import {skeletonBorderAnimation} from "../skeleton.animations";
-import {toDimension} from "../skeleton.utils.ts";
+import {toDimension} from "../skeleton.utils";
 
 export interface SkeletonCardProps {
   theme?: any,

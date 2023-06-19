@@ -1,6 +1,6 @@
 import styled from "styled-components";
 import {skeletonBackgroundAnimation} from "../skeleton.animations";
-import {toDimension} from "../skeleton.utils.ts";
+import {toDimension} from "../skeleton.utils";
 
 export interface SkeletonSquareProps {
   width?: string;

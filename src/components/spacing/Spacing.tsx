@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import {Spacing as SpacingType} from "../../types";
+import {Spacing as SpacingType} from "../../utils/types";
 
 export interface SpacingProps {
     spacing?: SpacingType,

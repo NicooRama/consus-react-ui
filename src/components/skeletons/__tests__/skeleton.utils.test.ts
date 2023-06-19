@@ -1,4 +1,4 @@
-import { toDimension } from '../skeleton.utils.ts'
+import { toDimension } from '../skeleton.utils'
 
 describe('skeleton.utils', () => {
   describe('toDimension', () => {

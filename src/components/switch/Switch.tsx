@@ -1,7 +1,7 @@
 import React from 'react'
 import styled, {keyframes} from 'styled-components'
 import RcSwitch from 'rc-switch'
-import {toDimension} from '../skeletons/skeleton.utils.ts'
+import {toDimension} from '../skeletons/skeleton.utils'
 
 const switchPrefixCls = 'rc-switch'
 const duration = '0.3s'

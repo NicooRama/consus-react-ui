@@ -1,5 +1,5 @@
-import {Badge} from "./Badge.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Badge} from "./Badge";
+import {render} from "../../../test/test.utils";
 
 describe('<Badge />', () => {
     it('renders <Badge /> successfully', () => {

@@ -1,5 +1,5 @@
-import {SelectEntityCard} from "./SelectEntityCard.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {SelectEntityCard} from "./SelectEntityCard";
+import {render} from "../../../test/test.utils";
 
 describe('<SelectEntityCard />', () => {
     it('renders <SelectEntityCard /> successfully', () => {

@@ -1,8 +1,8 @@
 import React from "react"
 import styled from "styled-components";
-import {Container} from "../../container/Container.tsx";
-import {mobileMediaQuery} from "../../../styles/common.ts";
-import {NotFound, NotFoundProps} from "../NotFound.tsx";
+import {Container} from "../../container/Container";
+import {mobileMediaQuery} from "../../../styles/common";
+import {NotFound, NotFoundProps} from "../NotFound";
 
 const StyledContainer = styled(Container)`
   margin-top: ${({theme}: any) => theme.spacing.xlg * 4}px;

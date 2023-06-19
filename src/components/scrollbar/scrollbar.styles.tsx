@@ -13,11 +13,11 @@ export const ScrollbarStyles = createGlobalStyle`
   }
 
   *::-webkit-scrollbar-thumb {
-    background: ${({ theme }) => theme.colors.primary.normal};
+    background: ${({ theme }: any) => theme.colors.primary.normal};
     border-radius: 5px;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background: ${({ theme }) => darken(0.1, theme.colors.primary.normal)};
+    background: ${({ theme }: any) => darken(0.1, theme.colors.primary.normal)};
   }
 `

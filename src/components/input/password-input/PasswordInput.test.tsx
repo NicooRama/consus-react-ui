@@ -1,5 +1,5 @@
-import {PasswordInput} from "./PasswordInput.tsx";
-import {render} from "../../../../test/test.utils.tsx";
+import {PasswordInput} from "./PasswordInput";
+import {render} from "../../../../test/test.utils";
 
 describe('<PasswordInput />', () => {
     it('renders <PasswordInput /> successfully', () => {

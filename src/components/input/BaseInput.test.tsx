@@ -1,5 +1,5 @@
-import {BaseInput} from "./BaseInput.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {BaseInput} from "./BaseInput";
+import {render} from "../../../test/test.utils";
 
 describe('<BaseInput />', () => {
     it('renders <BaseInput /> successfully', () => {
@@ -7,4 +7,3 @@ describe('<BaseInput />', () => {
         expect(getByTestId('base-input')).toBeInTheDocument();
     });
 });
-    

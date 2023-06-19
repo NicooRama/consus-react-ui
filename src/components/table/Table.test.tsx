@@ -1,5 +1,5 @@
-import {Table} from "./Table.tsx";
-import {render} from "../../../test/test.utils.tsx";
+import {Table} from "./Table";
+import {render} from "../../../test/test.utils";
 
 describe('<Table />', () => {
     it('renders <Table /> successfully', () => {

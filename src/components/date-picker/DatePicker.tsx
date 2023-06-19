@@ -14,6 +14,7 @@ export interface DatePickerProps {
   showTimeSelect?: boolean
   selectsStart?: boolean
   selectsEnd?: boolean
+  [props: string]: any;
 }
 
 export const DatePicker: React.FC<DatePickerProps> = ({ onChange, inline = true, ...props }) => {
