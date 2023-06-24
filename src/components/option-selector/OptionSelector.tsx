@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import styled from "styled-components";
 import {normalizeDisplay} from "@consus/js-utils";
-import { Button } from '../button/Button';
+import {Button} from '../button/Button';
 import {ConsusRender} from "../../utils/types";
 
 const Container = styled.div`
@@ -17,7 +17,8 @@ export interface OptionSelectorProps {
     onChange: (option: any) => void;
     comparator?: (option: any) => boolean;
     render?: ConsusRender,
-    }
+    [props: string]: any;
+}
 
 /**
  * @param options
@@ -28,13 +29,14 @@ export interface OptionSelectorProps {
  * @constructor
  */
 export const OptionSelector: React.FC<OptionSelectorProps> = ({
-                                   options = [],
-                                   selected,
-                                   onChange = () => {},
-                                   comparator,
-                                   render,
-                                   ...props
-                               }) => {
+                                                                  options = [],
+                                                                  selected,
+                                                                  onChange = () => {
+                                                                  },
+                                                                  comparator,
+                                                                  render,
+                                                                  ...props
+                                                              }) => {
     const [innerSelected, setInnerSelected] = useState(selected);
 
     comparator = comparator || ((option: any) => innerSelected === option);
