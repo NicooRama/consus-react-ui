@@ -19,11 +19,19 @@ export default defineConfig((configEnv) => ({
     lib: {
       entry: resolve('src', 'index.ts'),
       name: 'ReactViteLibrary',
-      formats: ['es', 'umd'],
+      formats: ['cjs', 'umd'],
       fileName: (format) => `consus-react-ui.${format}.js`,
     },
     rollupOptions: {
       external: [...Object.keys(packageJson.peerDependencies)],
+      output: {
+        interop: 'auto',
+        exports: 'named',
+        globals: {
+          react: 'React',
+          'styled-components': 'styled',
+        },
+      },
     },
   },
 }))
