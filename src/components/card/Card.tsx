@@ -15,6 +15,7 @@ const Component = styled.div`
 export interface CardProps {
     children: ReactElement | ReactElement[] | string | any
     className?: string
+    [props: string]: any
 }
 
 export const Card: React.FC<CardProps> = ({ children, className = '', ...props }) => {
