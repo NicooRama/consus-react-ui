@@ -4,7 +4,7 @@ import {FontSize} from "../../../styles/theme.interface";
 import {toDimension} from "../skeleton.utils";
 
 export interface SkeletonTextProps {
-  width?: string;
+  width?: string | number;
   size?: FontSize;
 }
 

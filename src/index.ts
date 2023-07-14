@@ -160,4 +160,17 @@ export {useFocus} from './hooks/useFocus';
 export {useQueryParams, useQueryParamValue, useQueryParamArrayValue} from './hooks/router.hooks';
 export {useRemoveElementHandler} from './hooks/useRemoveElementHandler';
 export {queryParamsObjectToString, getUpdatedQueryParams} from './utils/router.utils';
+
+export {ActionsPanel} from './components/actions-panel/ActionsPanel';
+
+export {ButtonsPanel} from './components/buttons-panel/ButtonsPanel';
+export {ButtonsPanelSkeleton} from './components/buttons-panel/buttons-panel-skeleton/ButtonsPanelSkeleton';
+
+export {DetailsHeader} from './components/details-header/DetailsHeader';
+export {DetailsHeaderSkeleton} from './components/details-header/details-header-skeleton/DetailsHeaderSkeleton';
+
+export {DetailsTitleHeader} from './components/details-title-header/DetailsTitleHeader';
+export {DetailsTitleHeaderSkeleton} from './components/details-title-header/details-title-header-skeleton/DetailsTitleHeaderSkeleton';
+
+
 export type {Size, Spacing as SpacingType, Weight, ConsusRender} from './utils/types';
