@@ -171,6 +171,6 @@ export {DetailsHeaderSkeleton} from './components/details-header/details-header-
 
 export {DetailsTitleHeader} from './components/details-title-header/DetailsTitleHeader';
 export {DetailsTitleHeaderSkeleton} from './components/details-title-header/details-title-header-skeleton/DetailsTitleHeaderSkeleton';
-
+export {InfoCard} from './components/info-card/InfoCard';
 
 export type {Size, Spacing as SpacingType, Weight, ConsusRender} from './utils/types';
