@@ -2,6 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import {InteractiveButton} from './InteractiveButton';
 import {makeControlForObjectArray} from "../../storybook.utils";
 import {icons} from "../icon/icons";
+import {faCheckCircle} from "@fortawesome/free-regular-svg-icons";
 
 const meta: any = {
     title: 'Button/InteractiveButton',
@@ -15,6 +16,6 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
     args: {
         onCorner: false,
-        icon: makeControlForObjectArray(Object.values(icons), '3')
+        icon: faCheckCircle,
     },
 };

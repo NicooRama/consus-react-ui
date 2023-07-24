@@ -15,6 +15,7 @@
     "lint": "eslint 'src/**/*.{js,jsx,ts,tsx}'",
     "lint:fix": "eslint --fix 'src/**/*.{jsx,ts,tsx}'",
     "format": "prettier --write src//**/*.{ts,tsx,css} --config ./.prettierrc",
+    "unsafe:publish": "git add . && git commit -m \"unsafe publish\" && npm version patch && git push origin master && npm publish --access public",
     "prepublishOnly": "npm run build",
     "prepare": "husky install"
   },
