@@ -173,7 +173,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
                                 active,
                                 ...props
                             }) => {
-        const {opened, close} = useSidebar();
+    const {opened, close} = useSidebar();
 
     return (<Nav  open={opened} {...props}>
         <Content  className={opened ? 'open' : ''}>

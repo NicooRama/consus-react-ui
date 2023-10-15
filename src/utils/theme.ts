@@ -156,5 +156,10 @@ export const theme: any = {
         x2: 64,
         x3: 96,
         x4: 128,
+    },
+    breakpoints: {
+        mobile: {
+            max: 991,
+        }
     }
 }
