@@ -174,3 +174,7 @@ export {DetailsTitleHeaderSkeleton} from './components/details-title-header/deta
 export {InfoCard} from './components/info-card/InfoCard';
 
 export type {Size, Spacing as SpacingType, Weight, ConsusRender} from './utils/types';
+
+export {FlexContainer} from './components/CssComponents/FlexContainer/FlexContainer';
+export {GridContainer} from './components/CssComponents/GridContainer/GridContainer';
+
