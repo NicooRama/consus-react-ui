@@ -1,4 +1,5 @@
-import {makeGridLines, parseMeasure} from "../css.utils";
+import {makeGridLines} from "../css.utils";
+import {parseMeasure} from "../utils/parseMeasure";
 
 describe('css.utils', () => {
     describe('parseMeasure', () => {
