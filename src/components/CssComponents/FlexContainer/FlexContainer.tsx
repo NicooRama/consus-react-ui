@@ -1,6 +1,6 @@
 import React from 'react';
 import styled, {css} from 'styled-components';
-import {commonCss, containerCss, growConditional} from "../css";
+import {commonCss, containerCss, growConditional, shrinkConditional} from "../css";
 import {CommonStyleProps, ContainerStyleProps} from "../css.interface";
 import {mobileStyles} from "../mobile.styles";
 
@@ -39,6 +39,7 @@ const customCss = ({
       flex-direction: ${props.direction};
       flex-wrap: ${props.wrap};
       ${growConditional(normalizedProps)};
+      ${shrinkConditional(normalizedProps)};
     `
 }
 

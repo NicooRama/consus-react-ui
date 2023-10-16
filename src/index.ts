@@ -177,4 +177,7 @@ export type {Size, Spacing as SpacingType, Weight, ConsusRender} from './utils/t
 
 export {FlexContainer} from './components/CssComponents/FlexContainer/FlexContainer';
 export {GridContainer} from './components/CssComponents/GridContainer/GridContainer';
+export {NormalContainer} from './components/CssComponents/NormalContainer/NormalContainer';
 
+export {useSingleValueFilter} from './hooks/filter.hooks';
+export {useLoadingOnRemove} from './hooks/useLoadingOnRemove';

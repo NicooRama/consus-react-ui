@@ -2,6 +2,7 @@ import type {Decorator, Preview} from "@storybook/react";
 import {theme} from "../src/utils/theme";
 import {ThemeProvider} from "styled-components";
 import {ConsusGlobalStyles} from "../src/components/global-styles/ConsusGlobalStyles";
+import {disableDummyArgTypes} from "../src/storybook.utils";
 
 const preview: Preview = {
     parameters: {
@@ -12,6 +13,9 @@ const preview: Preview = {
                 date: /Date$/,
             },
         },
+    },
+    argTypes: {
+        ...disableDummyArgTypes
     },
 };
 

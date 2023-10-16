@@ -1,10 +1,18 @@
 import {css} from "styled-components";
-import {parseMeasure} from "./css.utils";
+import {parseMeasure} from "./utils/parseMeasure";
+
 export const rightConditional = ({right}: any) =>
     right &&
     css`
       margin-left: auto;
     `
+
+export const centerConditional = ({center}: any) =>
+    center &&
+    css`
+      margin: 0 auto;
+    `
+;
 
 export const alignConditional = ({align}: any) =>
     align &&
@@ -74,6 +82,7 @@ export const commonCss = (defaults = {}) => (props: any) => {
       ${marginCss(normalizedProps)}
 
       ${rightConditional(normalizedProps)}
+      ${centerConditional(normalizedProps)}
       ${spanGridColumnConditional(normalizedProps)}
     `
 }
