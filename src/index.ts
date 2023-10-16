@@ -181,3 +181,6 @@ export {NormalContainer} from './components/CssComponents/NormalContainer/Normal
 
 export {useSingleValueFilter} from './hooks/filter.hooks';
 export {useLoadingOnRemove} from './hooks/useLoadingOnRemove';
+export {InteractiveButtonsPanel, interactiveButtonsPanelParentStyles} from './components/interactive-buttons-panel/InteractiveButtonsPanel';
+export {InteractiveRemovePopover} from './components/interactive-remove-popover/InteractiveRemovePopover';
+
