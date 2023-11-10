@@ -12,6 +12,10 @@ export const DatePickerGlobalStyles = createGlobalStyle`
     border-color: ${({ theme }: any) => theme.colors.border};
   }
 
+  .react-datepicker-wrapper {
+    width: 100%;
+  }
+  
   .react-datepicker-wrapper > div > input {
     max-width: -moz-available;
     max-width: -webkit-fill-available;
