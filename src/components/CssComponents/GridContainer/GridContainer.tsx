@@ -38,8 +38,16 @@ const customCss = ({
       ${containerCss(normalizedProps)}
       grid-template-columns: ${makeGridLines(normalizedProps.columns)};
       grid-template-rows: ${makeGridLines(normalizedProps.rows)};
-      row-gap: ${parseMeasure(normalizedProps.theme, normalizedProps.rowGap)};
-      column-gap: ${parseMeasure(normalizedProps.theme, normalizedProps.columnGap)};
+      ${({rowGap}: any) =>
+              rowGap &&
+              css`
+                row-gap: ${parseMeasure(normalizedProps.theme, normalizedProps.rowGap)};
+              `}
+      ${({columnGap}: any) =>
+              columnGap &&
+              css`
+                row-gap: ${parseMeasure(normalizedProps.theme, normalizedProps.columnGap)};
+              `}
     `
 }
 
