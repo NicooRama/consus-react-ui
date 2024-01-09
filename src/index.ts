@@ -179,6 +179,7 @@ export {BackofficeTable} from './components/backoffice/BackofficeTable/Backoffic
 export {BackofficeTagList} from './components/backoffice/BackofficeTagList/BackofficeTagList';
 export {BackofficeTableHead} from './components/backoffice/BackofficeTable/BackofficeTableHead/BackofficeTableHead';
 export {BackofficeTableBody} from './components/backoffice/BackofficeTable/BackofficeTableBody/BackofficeTableBody';
+export {BackofficeFilterPanel, BackofficeContainer, BackofficeFooter} from './components/backoffice/backoffice.layout';
 
 export {FlexContainer} from './components/CssComponents/FlexContainer/FlexContainer';
 export {GridContainer} from './components/CssComponents/GridContainer/GridContainer';
