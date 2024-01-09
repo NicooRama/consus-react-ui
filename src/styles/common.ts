@@ -1,1 +1,1 @@
-export const mobileMediaQuery = '@media (max-width: 991px)';
+export const mobileMediaQuery = ({theme}: any) => `@media (max-width: ${theme.breakpoints.mobile.max}px)`;

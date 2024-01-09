@@ -1,5 +1,4 @@
 import React from 'react'
-import 'react-datepicker/dist/react-datepicker.css'
 import DatePickerLib from 'react-datepicker'
 import { configDatePicker, datePickerCustomOptions } from './datePickerConfig'
 

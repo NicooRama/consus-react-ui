@@ -236,4 +236,9 @@ export interface ConsusTheme {
         x3: number,
         x4: number,
     }
+    breakpoints: {
+        mobile: {
+            max: number,
+        }
+    }
 }

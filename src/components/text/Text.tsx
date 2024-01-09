@@ -1,28 +1,39 @@
 import React from 'react'
 import { Size, Weight } from '../../utils/types'
 import { ThemeColorIndex } from '../../styles/theme.interface'
-import { getIn } from '../../utils/utils'
 import styled from 'styled-components'
+import {parseColor, parseFontSize, parseFontWeight} from "../CssComponents/css.utils";
+import {commonCss} from "../CssComponents/css";
+import {CommonStyleProps} from "../CssComponents/css.interface";
 
 type TextColor = 'fade' | 'solid'
 
 type Tag = 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div' | 'span'
 
-export interface TextProps {
+export interface TextProps extends CommonStyleProps{
   tag?: Tag
   size?: Size
   weight?: Weight
   color?: TextColor | ThemeColorIndex
   className?: string
-  children: any
-  [props: string]: any
+  textAlign?: string;
+  uppercase?: boolean;
+  underline?: boolean;
+  children: any;
+  [props: string]: any;
 }
 
-const Component = styled.div<{ color: TextColor | ThemeColorIndex; size: Size; weight: Weight }>`
+
+const Component = styled.div<TextProps>`
   margin: 0;
-  font-size: ${({theme, size}) => theme.font.size[size]}px;
-  font-weight: ${({theme, weight}) => theme.font.weight[weight]};
-  color: ${({theme, color}) => getIn(theme.colors, color === 'fade' || color === 'solid' ? `typographic.${color}` : color)};
+  font-size: ${({theme, size}) => parseFontSize(theme, size as Size)};
+  text-align: ${({textAlign}) => textAlign || 'left'};
+  font-weight: ${({theme, weight}) => parseFontWeight(theme, weight as Weight)};
+  color: ${({theme, color}) => parseColor(theme, color as ThemeColorIndex)};
+  text-transform: ${({uppercase}) => uppercase ? 'uppercase' : 'none'};
+  text-decoration: ${({underline}) => underline ? 'underline' : 'none'};
+
+  ${commonCss((props: any) => props)};
 `
 
 export const Text: React.FC<TextProps> = ({

@@ -1,14 +1,21 @@
 import {createGlobalStyle} from "styled-components";
-
+import pickerStyles from 'react-datepicker/dist/react-datepicker.css?inline'
 export const DatePickerGlobalStyles = createGlobalStyle`
+  ${pickerStyles}
+  
   .react-datepicker-popper {
     z-index: 20;
   }
 
   .react-datepicker {
+    display: inline-flex;
     border-color: ${({ theme }: any) => theme.colors.border};
   }
 
+  .react-datepicker-wrapper {
+    width: 100%;
+  }
+  
   .react-datepicker-wrapper > div > input {
     max-width: -moz-available;
     max-width: -webkit-fill-available;
@@ -24,7 +31,7 @@ export const DatePickerGlobalStyles = createGlobalStyle`
     border-color: ${({ theme }: any) => theme.colors.border};
     background-color: ${({ theme }: any) => theme.colors.inputs.disabled};
   }
-
+  
   .react-datepicker__month-container .react-datepicker__header {
     border-color: ${({ theme }: any) => theme.colors.border};
   }

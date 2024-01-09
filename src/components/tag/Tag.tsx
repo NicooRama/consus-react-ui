@@ -1,12 +1,12 @@
 import React from "react"
 import {ThemeColorIndex} from "../../styles/theme.interface";
 import {ReactElement} from "react";
-import { lighten, darken } from "polished";
+import {lighten, darken} from "polished";
 import {getIn} from "../../utils/utils";
 import styled from "styled-components";
 
 
-const StyledButton = styled.button<{color: ThemeColorIndex}>`
+const StyledButton = styled.button<{ color: ThemeColorIndex }>`
   background-color: ${({theme, color}) => getIn(theme.colors, color)};
   color: white;
   border-radius: 4px;
@@ -44,22 +44,23 @@ export interface TagProps {
     className?: string;
     active?: boolean;
     onClick?: (value: any) => void;
-    }
+}
 
 export const Tag: React.FC<TagProps> = ({
-                        color = 'tag',
-                        children,
-                        className = "",
-                        active = false,
-                        onClick,
-                        ...props
-                    }) => {
+                                            color = 'tag',
+                                            children,
+                                            className = "",
+                                            active = false,
+                                            onClick,
+                                            ...props
+                                        }) => {
     className = `tag ${className} ${!!onClick ? 'clickeable' : ' '} ${active ? 'active' : ''}`;
-    const handleClick = !!onClick ? onClick : () => {};
+    const handleClick = !!onClick ? onClick : () => {
+    };
     return <StyledButton type={'button'}
                          color={color}
-                   className={className}
-                   onClick={handleClick} {...props}>
+                         className={className}
+                         onClick={handleClick} {...props}>
         {children}
     </StyledButton>
 };

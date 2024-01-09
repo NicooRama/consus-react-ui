@@ -3,6 +3,7 @@ import { ThemeColorIndex} from '../../styles/theme.interface';
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {ButtonWrapper} from "../button-wrapper/ButtonWrapper";
 import styled from "styled-components";
+import {getIn} from "../../utils/utils";
 
 const StyledButtonWrapper = styled(ButtonWrapper)<{color: ThemeColorIndex}>`
   z-index: 1;
@@ -18,11 +19,11 @@ const StyledButtonWrapper = styled(ButtonWrapper)<{color: ThemeColorIndex}>`
   }
 
   &:hover path {
-    ${({ color, theme }) => `fill: ${theme.colors[color]};`}
+    ${({ color, theme }) => `fill: ${getIn(theme.colors, color)};`}
   }
 
   &.active path {
-    ${({ color, theme }) => `fill: ${theme.colors[color]};`}
+    ${({ color, theme }) => `fill: ${getIn(theme.colors, color)};`}
   }
 
   &.on-corner {
@@ -51,7 +52,7 @@ export const InteractiveButton: React.FC<InteractiveButtonProps> = ({
                                       ...props
                                   }) => {
     return (
-        <StyledButtonWrapper className={`${!!onCorner ? 'on-corner' : ''} ${active ? 'active' : ''} ${className}`} onClick={onClick}>
+        <StyledButtonWrapper className={`${!!onCorner ? 'on-corner' : ''} ${active ? 'active' : ''} ${className}`} onClick={onClick} color={color}>
             <FontAwesomeIcon icon={icon} {...props}/>
         </StyledButtonWrapper>
     )

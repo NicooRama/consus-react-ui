@@ -24,6 +24,14 @@ export default defineConfig((configEnv) => ({
     },
     rollupOptions: {
       external: [...Object.keys(packageJson.peerDependencies)],
+      output: {
+        interop: 'auto',
+        exports: 'named',
+        globals: {
+          react: 'React',
+          'styled-components': 'styled',
+        },
+      },
     },
   },
 }))
