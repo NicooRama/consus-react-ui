@@ -161,3 +161,8 @@ export {useQueryParams, useQueryParamValue, useQueryParamArrayValue} from './hoo
 export {useRemoveElementHandler} from './hooks/useRemoveElementHandler';
 export {queryParamsObjectToString, getUpdatedQueryParams} from './utils/router.utils';
 export type {Size, Spacing as SpacingType, Weight, ConsusRender} from './utils/types';
+
+export {BackofficeTable} from './components/backoffice/BackofficeTable/BackofficeTable';
+export {BackofficeTagList} from './components/backoffice/BackofficeTagList/BackofficeTagList';
+export {BackofficeTableHead} from './components/backoffice/BackofficeTable/BackofficeTableHead/BackofficeTableHead';
+export {BackofficeTableBody} from './components/backoffice/BackofficeTable/BackofficeTableBody/BackofficeTableBody';

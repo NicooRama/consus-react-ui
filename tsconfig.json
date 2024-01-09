@@ -19,7 +19,8 @@
     "declarationMap": true,
     "baseUrl": ".",
     "paths": {
-      "consus-react-ui": [ "src/component/index.ts" ]
+      "consus-react-ui": [ "src/component/index.ts" ],
+      "@test/*": ["./test/*"]
     },
     "typeRoots": [
       "node_modules/@types",
