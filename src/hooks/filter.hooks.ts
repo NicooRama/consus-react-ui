@@ -10,6 +10,7 @@ const onSingleValueFilterChange = (filterKey: string,
                                           history: any,
 ) => {
     return (filterEntity: any) => {
+        //TODO: no funciona para strings
         const updatedQueryParams = {...queryParams};
         if (updatedQueryParams[filterKey] !== filterEntity[filterValueAccessor]) {
             updatedQueryParams[filterKey] = filterEntity[filterValueAccessor];
@@ -37,6 +38,7 @@ export const useSingleValueFilter = <T>(
     const selected = entities.find((entity) => entity[filterValueAccessor] === selectedStringValue);
     const queryParams = useQueryParams();
 
+    //TODO: este callback deberia devolver el valor y listo
     const onChange = useCallback(() => {
         return onSingleValueFilterChange(filterKey, filterValueAccessor, unselectEnabled, queryParams, history);
     }, [queryParams])
