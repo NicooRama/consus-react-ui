@@ -1,6 +1,7 @@
-import {Card, mobileMediaQuery, Text} from '@consus/react-ui';
-
 import styled from 'styled-components';
+import {mobileMediaQuery} from "../../styles/common";
+import {Card} from "../card/Card";
+import {Text} from '../text/Text';
 
 const StyledCard = styled(Card)`
   width: fill-available;
