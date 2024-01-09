@@ -3,7 +3,7 @@ import { BackofficeTable } from './BackofficeTable';
 import {backofficeTableColumns, backofficeTableData} from "../backoffice.examples";
 
 const meta: any = {
-    title: 'BackofficeTable',
+    title: 'Backoffice/BackofficeTable',
     component: BackofficeTable,
     tags: ['autodocs'],
 } satisfies Meta<typeof BackofficeTable>;

@@ -2,7 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react';
 import { BackofficeTagList } from './BackofficeTagList';
 
 const meta: any = {
-    title: 'BackofficeTagList',
+    title: 'Backoffice/BackofficeTagList',
     component: BackofficeTagList,
     tags: ['autodocs'],
 } satisfies Meta<typeof BackofficeTagList>;
