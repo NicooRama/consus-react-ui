@@ -52,6 +52,7 @@ export const Objects: Story = {
     args: {
         options: objectOptions,
         render: 'description',
+        onChange: (selecteds: any[]) => console.log(selecteds),
     },
     argTypes:  {
         selecteds: {

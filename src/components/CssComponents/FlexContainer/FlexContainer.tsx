@@ -20,7 +20,7 @@ interface StyleProps extends CommonStyleProps, ContainerStyleProps {
     grow?: number,
 }
 
-interface FlexContainerProps extends StyleProps {
+export interface FlexContainerProps extends StyleProps {
     mobile?: StyleProps
 }
 

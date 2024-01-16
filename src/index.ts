@@ -173,7 +173,7 @@ export {DetailsTitleHeader} from './components/details-title-header/DetailsTitle
 export {DetailsTitleHeaderSkeleton} from './components/details-title-header/details-title-header-skeleton/DetailsTitleHeaderSkeleton';
 export {InfoCard} from './components/info-card/InfoCard';
 
-export type {Size, Spacing as SpacingType, Weight, ConsusRender} from './utils/types';
+export type {Size, Spacing as SpacingType, Weight, ConsusRender, ComparatorFn} from './utils/types';
 
 export {BackofficeTable} from './components/backoffice/BackofficeTable/BackofficeTable';
 export {BackofficeTagList} from './components/backoffice/BackofficeTagList/BackofficeTagList';
@@ -192,3 +192,11 @@ export {InteractiveRemovePopover} from './components/interactive-remove-popover/
 
 export {EmptyMessageCard} from './components/empty-message-card/EmptyMessageCard';
 export {GuardedRoute} from './components/guarded-route/GuardedRoute';
+
+export {useSelectOption} from './hooks/useSelectOption';
+export {useSelectOptions} from './hooks/useSelectOptions';
+export {OptionsSliderContainer} from './components/options-slider/OptionsSliderContainer';
+export {CheckOptionsSlider} from './components/options-slider/CheckOptionsSlider/CheckOptionsSlider';
+export {RadioOptionsSlider} from './components/options-slider/RadioOptionsSlider/RadioOptionsSlider';
+
+export type {OptionsSliderRender} from './components/options-slider/optionsSlider.types';
