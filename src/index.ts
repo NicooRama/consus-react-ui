@@ -100,6 +100,7 @@ export {
     skeletonBackgroundLoading,
     skeletonBackgroundAnimation,
     borderSkeletonLoading,
+    SkeletonRadioButtonGroup,
     SkeletonList
 } from './components/skeletons'
 
