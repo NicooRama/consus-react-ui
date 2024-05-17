@@ -6,7 +6,6 @@ const meta: any = {
     title: 'Commons/ActionsPanel',
     component: ActionsPanel,
     tags: ['autodocs'],
-    decorators: [routerDecorator]
 } satisfies Meta<typeof ActionsPanel>;
 
 export default meta;
@@ -19,4 +18,5 @@ export const Primary: Story = {
         confirmationMessage: '¿Está seguro que desea eliminar esto?',
         onRemove: async () => {},
     },
+    decorators: [routerDecorator]
 };

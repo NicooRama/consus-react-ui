@@ -2,17 +2,18 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { CardFooter } from './CardFooter'
 import { routerDecorator } from '../../storybook.utils'
 
-const meta: any = {
-  title: 'Card/CardFooter',
-  component: CardFooter,
-  decorators: [
-    routerDecorator,
-    (Story: any) => (
+const decorators = [
+  routerDecorator,
+  (Story: any) => (
       <div style={{ paddingTop: 120 }}>
         <Story />
       </div>
-    ),
-  ],
+  ),
+]
+
+const meta: any = {
+  title: 'Card/CardFooter',
+  component: CardFooter,
   tags: ['autodocs'],
 } satisfies Meta<typeof CardFooter>
 
@@ -29,4 +30,5 @@ export const Primary: Story = {
     actionText: 'Ver detalle',
     showActionButton: false,
   },
+  decorators
 }

@@ -5,11 +5,6 @@ const meta: any = {
     title: 'Commons/InteractiveButtonsPanel',
     component: InteractiveButtonsPanel,
     tags: ['autodocs'],
-    decorators: [
-        (Story) => <div style={{width: 50, height: 50, position: 'relative'}}>
-            <Story />
-        </div>
-    ]
 } satisfies Meta<typeof InteractiveButtonsPanel>;
 
 export default meta;
@@ -22,4 +17,9 @@ export const Primary: Story = {
         onAcceptRemove: () => console.log('clicked'),
         onEditClick: () => console.log('clicked'),
     },
+    decorators: [
+        (Story: any) => <div style={{width: 50, height: 50, position: 'relative'}}>
+            <Story />
+        </div>
+    ]
 };

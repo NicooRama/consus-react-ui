@@ -3,7 +3,7 @@ import {RadioOptionsSlider} from './RadioOptionsSlider';
 import {OptionsSliderRender} from "../optionsSlider.types";
 
 const meta: any = {
-    title: 'RadioOptionsSlider',
+    title: 'Commons/RadioOptionsSlider',
     component: RadioOptionsSlider,
     tags: ['autodocs'],
 } satisfies Meta<typeof RadioOptionsSlider>;

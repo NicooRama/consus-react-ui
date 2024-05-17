@@ -5,11 +5,6 @@ const meta: any = {
     title: 'Commons/ActiveIndicator',
     component: ActiveIndicator,
     tags: ['autodocs'],
-    decorators: [
-        (Story) => <div style={{height: 50, width: 25, display: 'flex'}}>
-            <Story />
-        </div>
-    ]
 } satisfies Meta<typeof ActiveIndicator>;
 
 export default meta;
@@ -19,4 +14,9 @@ export const Primary: Story = {
     args: {
         active: true,
     },
+    decorators: [
+        (Story: any) => <div style={{height: 50, width: 25, display: 'flex'}}>
+            <Story />
+        </div>
+    ]
 };

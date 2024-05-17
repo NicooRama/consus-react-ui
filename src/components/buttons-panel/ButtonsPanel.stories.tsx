@@ -6,7 +6,6 @@ const meta: any = {
     title: 'Commons/ButtonsPanel',
     component: ButtonsPanel,
     tags: ['autodocs'],
-    decorators: [routerDecorator]
 } satisfies Meta<typeof ButtonsPanel>;
 
 export default meta;
@@ -19,4 +18,5 @@ export const Primary: Story = {
         confirmationText: '¿Está seguro que desea eliminar esto?',
         onRemoveConfirmation: async () => {},
     },
+    decorators: [routerDecorator]
 };

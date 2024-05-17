@@ -37,6 +37,7 @@ const EditorContainer = styled.div<{ hidePlaceholder: boolean }>`
         display: none;
       }
     `}
+  
   .RichEditor-blockquote {
     border-left: 5px solid #eee;
     color: #666;

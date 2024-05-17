@@ -1,17 +1,18 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {Divider} from './Divider';
 
+const decorators = [
+    (Story: any) => (
+<div style={{display: 'flex', height: 100}}>
+    <Story />
+</div>
+)
+]
+
 const meta: any = {
     title: 'Commons/Divider',
     component: Divider,
     tags: ['autodocs'],
-    decorators: [
-        (Story) => (
-            <div style={{display: 'flex', height: 100}}>
-                <Story />
-            </div>
-        )
-    ]
 } satisfies Meta<typeof Divider>;
 
 export default meta;
@@ -25,5 +26,6 @@ export const Primary: Story = {
 export const Vertical: Story = {
     args: {
         orientation: 'vertical'
-    }
+    },
+    decorators
 }

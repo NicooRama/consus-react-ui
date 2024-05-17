@@ -73,5 +73,6 @@ export const Primary: Story = {
             options: [...centerButtonsArg.map(x => x.id), 'Nothing...'],
             control: { type: 'select' },
         },
-    }
+    },
+    decorators: [routerDecorator]
 };

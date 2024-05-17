@@ -5,7 +5,6 @@ import {routerDecorator} from "../../storybook.utils";
 const meta: any = {
     title: 'Details/DetailsHeader/DetailsHeader',
     component: DetailsHeader,
-    decorators: [routerDecorator],
     tags: ['autodocs'],
 } satisfies Meta<typeof DetailsHeader>;
 
@@ -15,4 +14,5 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
     args: {
     },
+    decorators: [routerDecorator],
 };

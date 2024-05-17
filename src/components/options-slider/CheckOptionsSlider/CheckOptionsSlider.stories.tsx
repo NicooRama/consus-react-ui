@@ -3,7 +3,7 @@ import { CheckOptionsSlider } from './CheckOptionsSlider';
 import {OptionsSliderRender} from "../optionsSlider.types";
 
 const meta: any = {
-    title: 'CheckOptionsSlider',
+    title: 'Commons/CheckOptionsSlider',
     component: CheckOptionsSlider,
     tags: ['autodocs'],
 } satisfies Meta<typeof CheckOptionsSlider>;

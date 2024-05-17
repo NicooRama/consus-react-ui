@@ -6,31 +6,35 @@ import styled from "styled-components";
 import {getIn} from "../../utils/utils";
 
 const StyledButtonWrapper = styled(ButtonWrapper)<{color: ThemeColorIndex}>`
-  z-index: 1;
-  background: white;
-  border-radius: 50px;
-  font-size: 22px;
-  cursor: pointer;
-  transition-duration: 0.15s;
+    z-index: 1;
+    background: white;
+    border-radius: 50px;
+    font-size: 22px;
+    cursor: pointer;
+    transition-duration: 0.15s;
 
-  path {
-    transition: 0.3s;
-    fill: #0000004f;
-  }
+    svg {
+        display: flex;
+    }
 
-  &:hover path {
-    ${({ color, theme }) => `fill: ${getIn(theme.colors, color)};`}
-  }
+    path {
+        transition: 0.3s;
+        fill: #0000004f;
+    }
 
-  &.active path {
-    ${({ color, theme }) => `fill: ${getIn(theme.colors, color)};`}
-  }
+    &:hover path {
+        ${({color, theme}) => `fill: ${getIn(theme.colors, color)};`}
+    }
 
-  &.on-corner {
-    position: absolute;
-    right: -10px;
-    top: -10px;
-  }
+    &.active path {
+        ${({color, theme}) => `fill: ${getIn(theme.colors, color)};`}
+    }
+
+    &.on-corner {
+        position: absolute;
+        right: -10px;
+        top: -10px;
+    }
 `;
 
 export interface InteractiveButtonProps {
