@@ -123,3 +123,19 @@ export const WithExternalButton: Story = {
         ]
     }
 };
+
+export const WithCustomButton: Story = {
+    decorators,
+    args: {
+        ...Primary.args,
+        topButtons: [
+            {
+                id: 'custom',
+                render: <button onClick={() => alert('Custom button clicked')}>
+                            Custom button
+                        </button>,
+                type: 'custom'
+            }
+        ]
+    }
+};
