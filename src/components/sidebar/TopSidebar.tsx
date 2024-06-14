@@ -59,6 +59,10 @@ const BarLink = styled(Link)`
 
     .link-label {
         color: ${({theme}: any) => textColor(theme)};
+        
+        ${mobileMediaQuery} {
+            display: none;
+        }
     }
 
     .link-icon {
@@ -96,7 +100,11 @@ const ButtonsContainer = styled.div`
     button {
         &.with-children {
             ${mobileMediaQuery} {
+                padding: ${({theme}: any) => `${theme.spacing.sm - 2}px`};
                 width: auto;
+                .children {
+                    display: none;
+                }
             }       
         }
     }
@@ -163,7 +171,7 @@ export const TopSidebar: React.FC<TopSidebarProps> = ({
             </IconButton>
         ),], [
             'link', (button: SidebarButton) => (
-                <BarLink to={button.to} key={button.id}>
+                <BarLink to={button.to} key={button.id} title={button.label}>
                     <Icon
                         icon={button.icon as IconInterface}
                         width={16}
