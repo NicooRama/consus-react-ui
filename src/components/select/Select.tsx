@@ -12,6 +12,7 @@ import styled from 'styled-components'
 // fix
 
 const Container = styled.div<{ minHeight: number }>`
+  display: flex;
   position: relative;
   width: -webkit-fill-available;
   width: -moz-available;

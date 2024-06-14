@@ -47,6 +47,7 @@ const BarLink = styled(Link)`
     display: flex;
     gap: ${({theme}: any) => theme.spacing.xs}px;
     text-decoration: none;
+    flex-shrink: 0;
     padding: ${({theme}: any) => theme.spacing.sm}px;
     border: 1px solid ${({theme}: any) => textColor(theme)};
     border-radius: ${({theme}: any) => theme.borderRadius}px;
@@ -85,6 +86,7 @@ const ButtonsContainer = styled.div`
     margin-left: auto;
     display: flex;
     gap: ${({theme}: any) => theme.spacing.sm}px;
+    align-items: center;
 `
 
 export const TopSidebar: React.FC<TopSidebarProps> = ({

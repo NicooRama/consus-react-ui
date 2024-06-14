@@ -4,6 +4,7 @@ import {routerDecorator} from "../../storybook.utils";
 import {icons} from "../icon/icons";
 import {faCoffee} from "@fortawesome/free-solid-svg-icons";
 import {SidebarProvider} from "./SidebarContext";
+import {Select} from "../select/Select";
 
 const decorators = [
     routerDecorator,
@@ -131,11 +132,23 @@ export const WithCustomButton: Story = {
         topButtons: [
             {
                 id: 'custom',
-                render: <button onClick={() => alert('Custom button clicked')}>
-                            Custom button
-                        </button>,
+                render: <Select items={['ES', 'EN', 'LATAM']} selected={undefined} onChange={(value: string) => console.log(value)}/>,
                 type: 'custom'
-            }
+            },
+            {
+                id: 'signIn',
+                label: 'Sign in',
+                to: '/ingresar',
+                icon: icons.user,
+                type: 'link'
+            },
+            {
+                id: 'signUp',
+                label: 'Sign up',
+                to: '/registrarse',
+                icon: icons.signUp,
+                type: 'link'
+            },
         ]
     }
 };
