@@ -9,6 +9,7 @@ import {Text} from '../text/Text'
 import {Icon, IconInterface} from '../icon/Icon'
 import {icons} from '../icon/icons'
 import {IconButton} from '../icon-button/IconButton'
+import {mobileMediaQuery} from "../../styles/common";
 
 const Container = styled.div`
     display: flex;
@@ -21,6 +22,10 @@ const Container = styled.div`
     width: -moz-available;
     width: -webkit-fill-available;
     z-index: 20;
+    
+    button {
+        flex-shrink: 0;
+    }
 `
 
 const Dummy = styled.div`
@@ -87,6 +92,14 @@ const ButtonsContainer = styled.div`
     display: flex;
     gap: ${({theme}: any) => theme.spacing.sm}px;
     align-items: center;
+    
+    button {
+        &.with-children {
+            ${mobileMediaQuery} {
+                width: auto;
+            }       
+        }
+    }
 `
 
 export const TopSidebar: React.FC<TopSidebarProps> = ({

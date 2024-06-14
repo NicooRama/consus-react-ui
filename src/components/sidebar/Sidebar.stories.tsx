@@ -115,6 +115,11 @@ export const WithExternalButton: Story = {
         ...Primary.args,
         topButtons: [
             {
+                id: 'custom',
+                render: <Select items={['ES', 'EN', 'LATAM']} selected={undefined} onChange={(value: string) => console.log(value)}/>,
+                type: 'custom'
+            },
+            {
                 id: 'donation',
                 label: 'Ayudame con un cafecito',
                 to: 'https://cafecito.app/poke-collection',
