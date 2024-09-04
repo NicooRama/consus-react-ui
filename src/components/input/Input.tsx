@@ -4,9 +4,8 @@ import { PasswordInput } from './password-input/PasswordInput'
 
 export type InputProps = BaseInputProps
 export const Input: React.FC<InputProps> = ({
-                          type,
                           ...props
                       }: BaseInputProps) => {
-    if(type === 'password') return <PasswordInput {...props} />
+    if(props.type === 'password') return <PasswordInput {...props} />
     return <BaseInput {...props} />
 };

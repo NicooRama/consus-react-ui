@@ -12,6 +12,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {
     args: {
-        value: "I'm a Input"
+        value: "I'm a Input",
     },
 };
