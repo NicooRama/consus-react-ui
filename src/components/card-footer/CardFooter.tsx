@@ -36,7 +36,7 @@ export interface CardFooterProps {
     actionText?: string;
     showActionButton?: boolean;
     className?: string;
-    children: any;
+    children?: any;
     }
 
 export const CardFooter: React.FC<CardFooterProps> = ({
