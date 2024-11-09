@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { CardFooter } from './CardFooter'
 import { routerDecorator } from '../../storybook.utils'
+import { faCopy } from '@fortawesome/free-regular-svg-icons';
+import {IconButton} from "../icon-button/IconButton";
 
 const decorators = [
   routerDecorator,
@@ -25,10 +27,32 @@ export const Primary: Story = {
     editLink: '/editar',
     editTitle: 'Editar',
     removeTitle: 'Eliminar entidad',
-    showRemoveButton: false,
+    showRemoveButton: true,
     confirmationRemoveMessage: '¿Estas seguro que queres eliminar la entidad?',
     actionText: 'Ver detalle',
-    showActionButton: false,
+    showActionButton: true,
+  },
+  decorators
+}
+
+export const WithChildren: Story = {
+  args: {
+    editLink: '/editar',
+    editTitle: 'Editar',
+    removeTitle: 'Eliminar entidad',
+    showRemoveButton: true,
+    confirmationRemoveMessage: '¿Estas seguro que queres eliminar la entidad?',
+    actionText: 'Ver detalle',
+    showActionButton: true,
+    children: <IconButton
+        circle
+        color="info.normal"
+        icon={faCopy}
+        onClick={() => {}}
+        variant="secondary"
+        title={'Copiar'}
+        className={'remove-button'}
+    />
   },
   decorators
 }

@@ -21,6 +21,7 @@ const ButtonsContainer = styled.div`
   margin-left: auto;
   display: flex;
   gap: ${({theme}: any) => theme.spacing.xs}px;
+  align-items: center;
 `
 
 export interface CardFooterProps {
@@ -35,6 +36,7 @@ export interface CardFooterProps {
     actionText?: string;
     showActionButton?: boolean;
     className?: string;
+    children: any;
     }
 
 export const CardFooter: React.FC<CardFooterProps> = ({
@@ -49,6 +51,7 @@ export const CardFooter: React.FC<CardFooterProps> = ({
                                showRemoveButton = true,
                                showEditButton = true,
                                className = "",
+                               children,
                                ...props
                            }) => {
 
@@ -73,7 +76,8 @@ export const CardFooter: React.FC<CardFooterProps> = ({
                 </Button>
             )
         }
-        <ButtonsContainer >
+        <ButtonsContainer>
+            {children}
             {
                 showEditButton && <Link to={editLink}>
                     <EditButton circle
