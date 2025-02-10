@@ -3,8 +3,8 @@ import {skeletonBackgroundAnimation} from "../skeleton.animations";
 import {toDimension} from "../skeleton.utils";
 
 export interface SkeletonButtonProps {
-  width?: string;
-  height?: string;
+  width?: string | number;
+  height?: string | number;
 }
 
 export const SkeletonButton = styled.div<SkeletonButtonProps>`

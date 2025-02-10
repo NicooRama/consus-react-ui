@@ -1,15 +1,16 @@
 import React from 'react'
 import styled from 'styled-components'
-import {HamburgerButton} from './HamburgerButton'
-import {useSidebar} from './SidebarContext'
-import {SidebarButton, SidebarButtonType} from './sidebar.interfaces'
+import {HamburgerButton} from '../HamburgerButton'
+import {useSidebar} from '../SidebarContext'
+import {SidebarButton, SidebarButtonType} from '../sidebar.interfaces'
 import {Link} from 'react-router-dom'
-import {ConsusTheme} from '../../styles/theme.interface'
-import {Text} from '../text/Text'
-import {Icon, IconInterface} from '../icon/Icon'
-import {icons} from '../icon/icons'
-import {IconButton} from '../icon-button/IconButton'
-import {mobileMediaQuery} from "../../styles/common";
+import {ConsusTheme} from '../../../styles/theme.interface'
+import {Text} from '../../text/Text'
+import {Icon, IconInterface} from '../../icon/Icon'
+import {icons} from '../../icon/icons'
+import {IconButton} from '../../icon-button/IconButton'
+import {mobileMediaQuery} from "../../../styles/common";
+import {TopSidebarLoading} from "./TopSidebarLoading";
 
 const Container = styled.div`
     display: flex;
@@ -22,7 +23,7 @@ const Container = styled.div`
     width: -moz-available;
     width: -webkit-fill-available;
     z-index: 20;
-    
+
     button {
         flex-shrink: 0;
     }
@@ -41,6 +42,7 @@ export interface TopSidebarProps {
     signUpLink?: string
     logoutText?: string
     logoutLink?: string
+    loading?: boolean;
 }
 
 const textColor = (theme: ConsusTheme) => theme.colors.bar.text.normal
@@ -59,7 +61,7 @@ const BarLink = styled(Link)`
 
     .link-label {
         color: ${({theme}: any) => textColor(theme)};
-        
+
         ${mobileMediaQuery} {
             display: none;
         }
@@ -96,16 +98,17 @@ const ButtonsContainer = styled.div`
     display: flex;
     gap: ${({theme}: any) => theme.spacing.sm}px;
     align-items: center;
-    
+
     button {
         &.with-children {
             ${mobileMediaQuery} {
                 padding: ${({theme}: any) => `${theme.spacing.sm - 2}px`};
                 width: auto;
+
                 .children {
                     display: none;
                 }
-            }       
+            }
         }
     }
 `
@@ -119,6 +122,7 @@ export const TopSidebar: React.FC<TopSidebarProps> = ({
                                                           signInLink = '/sign-in',
                                                           signUpLink = '/sign-up',
                                                           logoutLink = '/logout',
+                                                          loading = false,
                                                           ...props
                                                       }) => {
     const {open} = useSidebar()
@@ -195,7 +199,7 @@ export const TopSidebar: React.FC<TopSidebarProps> = ({
             <Container>
                 <HamburgerButton onClick={open}/>
                 <ButtonsContainer>
-                    {topButtons.map((button) => {
+                    {loading ? <TopSidebarLoading quantity={topButtons.length || 0}/> : topButtons.map((button) => {
                         const render = renderMap.get(button.type || '');
                         return render ? render(button) : undefined;
                     })}

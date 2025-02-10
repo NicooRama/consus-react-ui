@@ -1,6 +1,6 @@
 import React from "react"
 
-import {TopSidebar, TopSidebarProps} from "./TopSidebar";
+import {TopSidebar, TopSidebarProps} from "./TopSidebar/TopSidebar";
 import {LeftSidebar, LeftSidebarProps} from "./LeftSidebar";
 
 export const Sidebar: React.FC<TopSidebarProps & LeftSidebarProps> = ({
@@ -14,6 +14,7 @@ export const Sidebar: React.FC<TopSidebarProps & LeftSidebarProps> = ({
                             signUpText,
                             logoutText,
                             logoutLink,
+                            loading,
                             ...props
                         }) => {
     return (<div {...props}>
@@ -25,6 +26,7 @@ export const Sidebar: React.FC<TopSidebarProps & LeftSidebarProps> = ({
                     signUpText={signUpText}
                     logoutText={logoutText}
                     logoutLink={logoutLink}
+                    loading={loading}
         />
         <LeftSidebar sections={sections} active={active}/>
     </div>)

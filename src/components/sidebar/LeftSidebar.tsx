@@ -13,7 +13,7 @@ import {SidebarButton} from "./sidebar.interfaces";
 export interface LeftSidebarProps {
     sections: SidebarSection[];
     active?: string;
-    }
+}
 
 interface SidebarSection {
     title?: string;
@@ -29,178 +29,179 @@ const backgroundHover = (theme: ConsusTheme) => theme.colors.sidebar.background.
 const backgroundPressed = (theme: ConsusTheme) => theme.colors.sidebar.background.pressed
 
 const SectionDivider = styled(Divider)`
-  &.section-divider {
-    border-color: ${({theme}: any) => backgroundHover(theme)};
-  }
+    &.section-divider {
+        border-color: ${({theme}: any) => backgroundHover(theme)};
+    }
 `
 
 const Section = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xxs}px;
-  flex-direction: column;
-  padding-top: ${({theme}: any) => theme.spacing.xs}px;
-  padding-bottom: ${({theme}: any) => theme.spacing.xs}px;
+    display: flex;
+    gap: ${({theme}: any) => theme.spacing.xxs}px;
+    flex-direction: column;
+    padding-top: ${({theme}: any) => theme.spacing.xs}px;
+    padding-bottom: ${({theme}: any) => theme.spacing.xs}px;
 `
 
 const SectionTitle = styled(Text)`
-  &.section-title {
-    color: ${({theme}: any) => textColor(theme)}
-  }
+    &.section-title {
+        color: ${({theme}: any) => textColor(theme)}
+    }
 
-  padding-left: ${({theme}: any) => theme.spacing.sm}px;
-  padding-right: ${({theme}: any) => theme.spacing.sm}px;
-  padding-top: ${({theme}: any) => theme.spacing.xs}px;
-  padding-bottom: ${({theme}: any) => theme.spacing.xs}px;
+    padding-left: ${({theme}: any) => theme.spacing.sm}px;
+    padding-right: ${({theme}: any) => theme.spacing.sm}px;
+    padding-top: ${({theme}: any) => theme.spacing.xs}px;
+    padding-bottom: ${({theme}: any) => theme.spacing.xs}px;
 
 `
 
 const SidebarLink = styled(Link)<{ active: boolean }>`
-  display: flex;
-  text-decoration: none;
-  color: ${({theme}: any) => textColor(theme)};
-  align-items: center;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  padding: ${({theme}: any) => theme.spacing.sm}px;
-  border-radius: ${({theme}: any) => theme.borderRadius}px;
-  min-width: 120px;
+    display: flex;
+    text-decoration: none;
+    color: ${({theme}: any) => textColor(theme)};
+    align-items: center;
+    gap: ${({theme}: any) => theme.spacing.xs}px;
+    padding: ${({theme}: any) => theme.spacing.sm}px;
+    border-radius: ${({theme}: any) => theme.borderRadius}px;
+    min-width: 120px;
 
-  ${({theme, active}: any) => active && css`
-    background-color: ${activeBackgroundColor(theme)};
+    ${({theme, active}: any) => active && css`
+        background-color: ${activeBackgroundColor(theme)};
 
-    .button-label {
-      color: ${activeTextColor(theme)} !important;
+        .button-label {
+            color: ${activeTextColor(theme)} !important;
+        }
+
+        .sidebar-icon {
+            path {
+                fill: ${activeTextColor(theme)};
+            }
+        }
+    `}
+    &:active {
+        background-color: ${({theme}: any) => backgroundPressed(theme)};
     }
 
-    .sidebar-icon {
-      path {
-        fill: ${activeTextColor(theme)};
-      }
-    }
-  `}
-  &:active {
-    background-color: ${({theme}: any) => backgroundPressed(theme)};
-  }
+    &:hover {
+        transition-duration: 0.2s;
+        background-color: ${({theme}: any) => backgroundHover(theme)};
 
-  &:hover {
-    transition-duration: 0.2s;
-    background-color: ${({theme}: any) => backgroundHover(theme)};
+        .sidebar-icon {
+            path {
+                fill: ${({theme}: any) => textHover(theme)};
+            }
+        }
 
-    .sidebar-icon {
-      path {
-        fill: ${({theme}: any) => textHover(theme)};
-      }
+        .button-label {
+            color: ${({theme}: any) => textHover(theme)};
+        }
     }
-
-    .button-label {
-      color: ${({theme}: any) => textHover(theme)};
-    }
-  }
 `
 
 const ButtonLabel = styled(Text)`
-  &.button-label {
-    color: ${({theme}: any) => textColor(theme)};
-  }
+    &.button-label {
+        color: ${({theme}: any) => textColor(theme)};
+    }
 `
 
 const StyledIcon = styled(Icon as any)`
-  &.sidebar-icon {
-    path {
-      fill: ${({theme}: any) => textColor(theme)}
+    &.sidebar-icon {
+        path {
+            fill: ${({theme}: any) => textColor(theme)}
+        }
     }
-  }
 `
 
 const Nav = styled.nav<{ open: boolean }>`
-  width: ${({open}: any) => open ? '100%' : 'auto'};
-  opacity: 1;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
+    width: ${({open}: any) => open ? '100%' : 'auto'};
+    opacity: 1;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
 `
 
 const Overlay = styled.div<{ open: boolean }>`
-  background-color: rgba(0, 0, 0, 0.4);
-  width: 100%;
-  height: 100%;
-  position: ${({open}: any) => open ? 'fixed' : 'absolute'};
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 21;
+    background-color: rgba(0, 0, 0, 0.4);
+    width: 100%;
+    height: 100%;
+    position: ${({open}: any) => open ? 'fixed' : 'absolute'};
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 21;
 `
 
 const Content = styled.div`
-  position: fixed;
-  z-index: 22;
-  background-color: ${({theme}: any) => backgroundColor(theme)};
-  overflow-y: auto;
-  height: 100%;
-  width: 0;
-  transition-duration: 0.25s;
+    position: fixed;
+    z-index: 22;
+    background-color: ${({theme}: any) => backgroundColor(theme)};
+    overflow-y: auto;
+    height: 100%;
+    width: 0;
+    transition-duration: 0.25s;
 
-  &.open {
-    width: 200px;
-    padding-top: ${({theme}: any) => theme.spacing.xs}px;
-    padding-left: ${({theme}: any) => theme.spacing.xs}px;
-    padding-right: ${({theme}: any) => theme.spacing.xs}px;
-    border-right: 1px solid ${({theme}: any) => backgroundHover(theme)};
-  }
+    &.open {
+        width: 200px;
+        padding-top: ${({theme}: any) => theme.spacing.xs}px;
+        padding-left: ${({theme}: any) => theme.spacing.xs}px;
+        padding-right: ${({theme}: any) => theme.spacing.xs}px;
+        border-right: 1px solid ${({theme}: any) => backgroundHover(theme)};
+    }
 
-  ::-webkit-scrollbar {
-    width: 4px;
-    height: 4px
-  }
+    ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px
+    }
 
-  ::-webkit-scrollbar-track {
-    box-shadow: none;
-    border-radius: ${({theme}: any) => theme.borderRadius}px;
-  }
+    ::-webkit-scrollbar-track {
+        box-shadow: none;
+        border-radius: ${({theme}: any) => theme.borderRadius}px;
+    }
 
-  ::-webkit-scrollbar-thumb {
-    background: ${({theme}: any) => textColor(theme)};
-    border-radius: ${({theme}: any) => theme.borderRadius}px;
-  }
+    ::-webkit-scrollbar-thumb {
+        background: ${({theme}: any) => textColor(theme)};
+        border-radius: ${({theme}: any) => theme.borderRadius}px;
+    }
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: ${({theme}: any) => activeTextColor(theme)};
-  }
+    ::-webkit-scrollbar-thumb:hover {
+        background: ${({theme}: any) => activeTextColor(theme)};
+    }
 `
 
 export const LeftSidebar: React.FC<LeftSidebarProps> = ({
-                                sections,
-                                active,
-                                ...props
-                            }) => {
+                                                            sections,
+                                                            active,
+                                                            ...props
+                                                        }) => {
     const {opened, close} = useSidebar();
 
-    return (<Nav  open={opened} {...props}>
-        <Content  className={opened ? 'open' : ''}>
+    return (<Nav open={opened} {...props}>
+        <Content className={opened ? 'open' : ''}>
             <HamburgerButton onClick={close}/>
             {
                 sections.filter(section => section.buttons.length > 0)
                     .map((section, i) => (
                         <div key={section.title || `section-${i}`}>
-                            <Section >
+                            <Section>
                                 {
                                     section.title &&
-                                    <SectionTitle className={'section-title'}  size={'xxs'}
+                                    <SectionTitle className={'section-title'} size={'xxs'}
                                                   weight={'semiBold'}>{section.title}</SectionTitle>
                                 }
                                 {
                                     section.buttons.map((button) => (
-                                        <SidebarLink to={button.to}  active={button.id === active}
+                                        <SidebarLink to={button.to} active={button.id === active}
                                                      key={button.id}>
-                                            <StyledIcon icon={button.icon} width={16} height={16}                                                         className={'sidebar-icon'}/>
-                                            <ButtonLabel size={'xs'}  className={'button-label'}>
+                                            <StyledIcon icon={button.icon} width={16} height={16}
+                                                        className={'sidebar-icon'}/>
+                                            <ButtonLabel size={'xs'} className={'button-label'}>
                                                 {button.label}
                                             </ButtonLabel>
                                         </SidebarLink>
                                     ))
                                 }
                             </Section>
-                            {i !== sections.length - 1 && <SectionDivider className={'section-divider'} />}
+                            {i !== sections.length - 1 && <SectionDivider className={'section-divider'}/>}
                         </div>
                     ))
             }
