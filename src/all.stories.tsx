@@ -296,6 +296,22 @@ import * as AllToast from "./components/toast/Toast.stories";
 import * as AllVideoFrame from "./components/video-frame/VideoFrame.stories";
 import {VideoFrame} from "./components/video-frame/VideoFrame";
 
+import * as AllSmartImage from "./components/smart-image/SmartImage.stories";
+import {SmartImage} from "./components/smart-image/SmartImage";
+
+import * as AllSelectableCard from "./components/selectable-card/SelectableCard.stories";
+import {SelectableCard} from "./components/selectable-card/SelectableCard";
+
+import * as AllOptionImageCard from "./components/option-image-card/OptionImageCard.stories";
+import {OptionImageCard} from "./components/option-image-card/OptionImageCard";
+
+import * as AllWithTooltip from "./components/with-tooltip/WithTooltip.stories";
+import {WithTooltip} from "./components/with-tooltip/WithTooltip";
+
+import * as AllSearchInput from "./components/input/search-input/SearchInput.stories";
+import {SearchInput} from "./components/input/search-input/SearchInput";
+
+
 const Generic = () => <div></div>;
 
 const meta: Meta<typeof Generic> = {
@@ -401,6 +417,8 @@ const storiesToRender = [
     [AllButtonsPanelSkeleton, ButtonsPanelSkeleton],
     [AllCard, Card],
     [AllCardFooter, CardFooter],
+    [AllSelectableCard, SelectableCard],
+    [AllOptionImageCard, OptionImageCard],
     [AllCheckOptionsSelector, CheckOptionsSelector],
     [AllCheckbox, Checkbox],
     [AllCircleImage, CircleImage],
@@ -432,6 +450,7 @@ const storiesToRender = [
     [AllImage, Image],
     [AllInfoCard, InfoCard],
     [AllInput, Input],
+    [AllSearchInput, SearchInput],
     [AllInteractiveButton, InteractiveButton],
     [AllInteractiveButtonsPanel, InteractiveButtonsPanel],
     [AllInteractiveRemoveButton, InteractiveRemoveButton],
@@ -486,6 +505,8 @@ const storiesToRender = [
     [AllText, Text],
     [AllToast, Generic, {name: 'Toast'}],
     [AllVideoFrame, VideoFrame],
+    [AllSmartImage, SmartImage],
+    [AllWithTooltip, WithTooltip],
 ]
 
 export const All: Story = {

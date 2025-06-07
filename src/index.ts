@@ -201,3 +201,9 @@ export {CheckOptionsSlider} from './components/options-slider/CheckOptionsSlider
 export {RadioOptionsSlider} from './components/options-slider/RadioOptionsSlider/RadioOptionsSlider';
 
 export type {OptionsSliderRender} from './components/options-slider/optionsSlider.types';
+
+export {SearchInput} from './components/input/search-input/SearchInput';
+export {SelectableCard} from './components/selectable-card/SelectableCard';
+export {OptionImageCard} from './components/option-image-card/OptionImageCard';
+export {WithTooltip} from './components/with-tooltip/WithTooltip';
+export {FadeInAnimation} from './components/fade-in-animation/FadeInAnimation';

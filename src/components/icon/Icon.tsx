@@ -17,6 +17,7 @@ export interface IconProps {
   height?: number
   title?: string
   color?: ThemeColorIndex
+  [props: string]: any
 }
 
 const Component = styled.svg<{ color: ThemeColorIndex, fill?: string }>`

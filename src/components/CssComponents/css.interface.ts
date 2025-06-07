@@ -10,5 +10,6 @@ export interface CommonStyleProps {
 
 export interface ContainerStyleProps {
     align?: string,
+    justify?: string,
     gap?: Spacing,
 }

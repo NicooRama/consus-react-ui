@@ -28,7 +28,7 @@ const styles = (size: Spacing, theme: ConsusTheme) => css`
         }
       
         .rbt-input-hint {
-            // width: auto !important
+            width: auto !important;
         }
       
         .rbt-close {

@@ -20,6 +20,12 @@ export const alignConditional = ({align}: any) =>
       align-items: ${align};
     `
 
+export const justifyConditional = ({justify}: any) =>
+    justify &&
+    css`
+      justify-content: ${justify};
+    `
+
 export const shrinkConditional = ({shrink}: any) =>
     shrink &&
     css`
@@ -68,6 +74,7 @@ export const containerCss = (defaults = {}) => (props: any) => {
     return css`
       ${gapCss(normalizedProps)};
       ${alignConditional(normalizedProps)};
+      ${justifyConditional(normalizedProps)};
     `
 }
 
