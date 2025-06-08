@@ -207,3 +207,4 @@ export {SelectableCard} from './components/selectable-card/SelectableCard';
 export {OptionImageCard} from './components/option-image-card/OptionImageCard';
 export {WithTooltip} from './components/with-tooltip/WithTooltip';
 export {FadeInAnimation} from './components/fade-in-animation/FadeInAnimation';
+export {SmartImage} from './components/smart-image/SmartImage';
