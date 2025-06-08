@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import styled from 'styled-components';
-import PlaceholderImage from './imagePlaceholder.svg';
+import { PlaceholderImage } from './PlaceholderImage';
 
 const Container = styled.div`
 `
@@ -11,10 +11,15 @@ interface Dimensions {
     height: string | number;
 }
 
-const Placeholder = styled.img<{ width?: string | number, height?: string | number }>`
+const defaultDimensions = {
+    width: 125,
+    height: 125
+}
+
+const StyledPlaceholderImage = styled(PlaceholderImage)<{ width?: string | number, height?: string | number }>`
     display: flex;
-    width: ${({ width }) => width || 125}px;
-    height: ${({ height }) => height || 125}px;
+    width: ${({ width }) => width || defaultDimensions.width}px;
+    height: ${({ height }) => height || defaultDimensions.height}px;
     filter: opacity(0.3);
     transform: scale(0.7);
     object-fit: contain;
@@ -22,8 +27,8 @@ const Placeholder = styled.img<{ width?: string | number, height?: string | numb
 
 const Image = styled.img<{ width?: string | number, height?: string | number }>`
     display: flex;
-    width: ${({ width }) => width || 125}px;
-    height: ${({ height }) => height || 125}px;
+    width: ${({ width }) => width || defaultDimensions.width}px;
+    height: ${({ height }) => height || defaultDimensions.height}px;
     object-fit: scale-down;
 `;
 
@@ -34,7 +39,7 @@ export interface SmartImageProps {
     [key: string]: any;
 }
 
-export const SmartImage = ({ placeholderImage = PlaceholderImage, dimensions,  ...props }: SmartImageProps) => {
+export const SmartImage = ({ placeholder: Placeholder = StyledPlaceholderImage, dimensions, ...props }: SmartImageProps) => {
     const [imgError, setImgError] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const dataTestId = props['data-testid'] || 'smart-image';
@@ -52,11 +57,12 @@ export const SmartImage = ({ placeholderImage = PlaceholderImage, dimensions,  .
     };
 
     if (imgError || isLoading) {
-        return <Placeholder src={placeholderImage}
-            width={dimensions?.width}
-            height={dimensions?.height} 
+        return <Placeholder
+            width={dimensions?.width || defaultDimensions.width}
+            height={dimensions?.height || defaultDimensions.height}
             data-testid={dataTestId}
-            {...props} />;
+            {...props}
+        />;
     }
 
 
