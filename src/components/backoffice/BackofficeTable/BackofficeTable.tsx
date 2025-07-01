@@ -3,7 +3,7 @@ import {useTable} from "react-table";
 import styled from 'styled-components';
 import {BackofficeTableHead} from "./BackofficeTableHead/BackofficeTableHead";
 import {BackofficeTableBody} from "./BackofficeTableBody/BackofficeTableBody";
-import {TableContainer} from "../../table/Table";
+import {TableContainer} from "../../simple-table/SimpleTable";
 
 const StyledTableContainer = styled(TableContainer)`
   background-color: white;

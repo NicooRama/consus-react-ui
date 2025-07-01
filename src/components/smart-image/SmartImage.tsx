@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import styled from 'styled-components';
 import { PlaceholderImage } from './PlaceholderImage';
@@ -16,7 +16,7 @@ const defaultDimensions = {
     height: 125
 }
 
-const StyledPlaceholderImage = styled(PlaceholderImage)<{ width?: string | number, height?: string | number }>`
+const StyledPlaceholderImage = styled(PlaceholderImage) <{ width?: string | number, height?: string | number }>`
     display: flex;
     width: ${({ width }) => width || defaultDimensions.width}px;
     height: ${({ height }) => height || defaultDimensions.height}px;
@@ -41,9 +41,14 @@ export interface SmartImageProps {
 
 export const SmartImage = ({ placeholder: Placeholder = StyledPlaceholderImage, dimensions, ...props }: SmartImageProps) => {
     const [imgError, setImgError] = useState(false);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
     const dataTestId = props['data-testid'] || 'smart-image';
     delete props['data-testid'];
+
+    useEffect(() => {
+        setImgError(false);
+        setIsLoading(true);
+    }, [props.src]);
 
     const handleError = () => {
         setImgError(true);
@@ -56,7 +61,13 @@ export const SmartImage = ({ placeholder: Placeholder = StyledPlaceholderImage, 
         setIsLoading(false);
     };
 
-    if (imgError || isLoading) {
+    const ImageComponent = <Image width={dimensions?.width}
+        height={dimensions?.height}
+        onError={handleError}
+        onLoad={handleLoad}
+        {...props} />
+
+    if (imgError || isLoading || !props.src) {
         return <Placeholder
             width={dimensions?.width || defaultDimensions.width}
             height={dimensions?.height || defaultDimensions.height}
@@ -68,10 +79,6 @@ export const SmartImage = ({ placeholder: Placeholder = StyledPlaceholderImage, 
 
     return (<Container data-testid={dataTestId}
         {...props}>
-        <Image width={dimensions?.width}
-            height={dimensions?.height}
-            onError={handleError}
-            onLoad={handleLoad}
-            {...props} />
+        {ImageComponent}
     </Container>)
 };

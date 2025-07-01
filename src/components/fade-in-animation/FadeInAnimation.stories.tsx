@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { FadeInAnimation } from './FadeInAnimation';
 
 const meta: any = {
-    title: 'FadeInAnimation',
+    title: 'Animations/FadeInAnimation',
     component: FadeInAnimation,
     tags: ['autodocs'],
     decorators: [

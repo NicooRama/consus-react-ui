@@ -152,7 +152,7 @@ export {useDebounce} from './hooks/useDebounce';
 
 export {Image} from './components/image/Image';
 export {CircleImage} from './components/circle-image/CircleImage';
-export {Table, TableContainer} from './components/table/Table';
+export {SimpleTable, TableContainer} from './components/simple-table/SimpleTable';
 
 export {ApiPageContainer, EntityCardsList, entityCardsListStyles, entityDetailStyles, EntityDetails, skeletonEntityDetailStyles, NewLink} from './components/apiList.layout';
 
@@ -208,3 +208,9 @@ export {OptionImageCard} from './components/option-image-card/OptionImageCard';
 export {WithTooltip} from './components/with-tooltip/WithTooltip';
 export {FadeInAnimation} from './components/fade-in-animation/FadeInAnimation';
 export {SmartImage} from './components/smart-image/SmartImage';
+
+export {Table} from './components/Table/Table';
+export {TableCell} from './components/Table/TableCell/TableCell';
+export {TableCellHeader} from './components/Table/TableCellHeader/TableCellHeader';
+export {SortOrder} from './components/Table/SortOrder/SortOrder';
+export {TableLoader} from './components/Table/TableLoader';

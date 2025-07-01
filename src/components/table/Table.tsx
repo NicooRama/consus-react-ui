@@ -1,96 +1,206 @@
-import { ReactElement } from 'react'
-import styled from 'styled-components'
-import { Text } from '../text/Text'
+"use client";
 
-export const TableContainer = styled.div`
-  width: 100%;
-  overflow: auto;
+import React, { useEffect, useMemo, useState } from "react";
+import {
+	Row,
+	SortingState,
+	flexRender,
+	getCoreRowModel,
+	getExpandedRowModel,
+	useReactTable,
+} from "@tanstack/react-table";
 
-  table {
+import { useTableDimensions } from "./useTableDimensions";
+import { TableLoader } from "./TableLoader";
+import { Text } from "../text/Text";
+import { SortOrderType } from "./SortOrder/SortOrder";
+import { TableCellHeader } from "./TableCellHeader/TableCellHeader";
+import { TableCell } from "./TableCell/TableCell";
+import styled from "styled-components";
+
+export interface TableProps {
+	messages: any;
+	data: any[];
+	columns: any[];
+	loading?: boolean;
+	lockLeftColumn?: boolean;
+	lockRightColumn?: boolean;
+	hideHeader?: boolean;
+	loadingHeight?: number;
+	onSortingChange?: (sortingState: SortingState) => Promise<void> | void;
+	renderExpandedRowComponent?: (props: { row: Row<any> }) => React.ReactElement;
+	className?: string;
+	allowRowSelection?: boolean;
+	onRowSelectionChange?: (selectedRows: object) => void;
+	selectRowProperty?: string;
+	emptyElementsText?: string;
+}
+
+const StyledTable = styled.table`
+    width: 100%;
+    overflow: auto;
+    background-color: white;
     border: 1px solid ${({ theme }: any) => theme.colors.border};
     border-radius: ${({ theme }: any) => theme.borderRadius}px;
     border-collapse: separate;
     border-spacing: 0;
-    width: 100%;
 
-    th,
-    td {
-      border-bottom: ${({ theme }: any) => theme.border};
-      border-right: ${({ theme }: any) => theme.border};
-
-      &:last-of-type {
-        border-right: 0;
-      }
-    }
-
-    td.borderless {
-      border: 0;
-    }
-
-    td.td-left {
-      text-align: left;
-    }
-
-    td.border-left {
-      border-left: ${({ theme }: any) => theme.border};
-    }
-
-    thead {
-      th {
-        padding: ${({ theme }: any) => theme.spacing.md}px;
-        text-align: center;
-
-        p {
-          font-weight: 600;
-        }
-      }
-    }
-
-    tbody {
-      tr {
+    tr:last-child {
         td {
-          text-align: center;
-          padding: ${({ theme }: any) => theme.spacing.sm}px
-            ${({ theme }: any) => theme.spacing.md}px;
-
-          &:first-of-type {
-            text-align: left;
-          }
+            border-bottom: none;
         }
-
-        &:last-of-type {
-          td {
-            border-bottom: 0;
-          }
-        }
-      }
     }
-  }
+
+    td, th {
+        border-right: 1px solid ${({ theme }: any) => theme.colors.border};
+
+        &:last-child {
+            border-right: none;
+        }
+    }
 `
 
-interface Props {
-  headers: {
-    title: string
-  }[]
-  children: ReactElement
-  className?: string
-}
+const TextNotFound = styled.td`
+    text-align: center;
+    padding: ${({ theme }: any) => theme.spacing.lg}px;
+`
 
-export const Table = ({ headers, children, className = '', ...props }: Props) => {
-  return (
-    <TableContainer className={className} {...props}>
-      <table>
-        <thead>
-          {headers.map((header, i) => (
-            <th key={i}>
-              <Text size={'xs'} className={'th-title'}>
-                {header.title}
-              </Text>
-            </th>
-          ))}
-        </thead>
-        {children || <tbody></tbody>}
-      </table>
-    </TableContainer>
-  )
-}
+const sortingStatus = (sorting: SortingState, accessorKey: string): SortOrderType => {
+	const sort = sorting.find((s) => s.id === accessorKey);
+	if (!sort) return "default";
+	return sort?.desc ? "desc" : "asc";
+};
+
+export const Table = ({
+	data,
+	columns,
+	loading = false,
+	loadingHeight,
+	hideHeader = false,
+	allowRowSelection,
+	renderExpandedRowComponent,
+	onSortingChange,
+	onRowSelectionChange,
+	selectRowProperty,
+    emptyElementsText = "No hay elementos para mostrar",
+}: TableProps) => {
+	const [sorting, setSorting] = useState<SortingState>([]);
+	const [rowSelection, setRowSelection] = React.useState({});
+
+	const { ref, height: tbodyHeight } = useTableDimensions(data);
+	const expandable = !!renderExpandedRowComponent;
+	const getRowCanExpand = () => expandable;
+
+	const table = useReactTable({
+		data,
+		columns,
+		getRowCanExpand,
+		state: {
+			sorting,
+			rowSelection,
+		},
+		manualSorting: true,
+		getCoreRowModel: getCoreRowModel(),
+		getExpandedRowModel: getExpandedRowModel(),
+		onSortingChange: setSorting,
+		enableRowSelection: allowRowSelection,
+		onRowSelectionChange: setRowSelection,
+		getRowId: (row) => row[selectRowProperty || "id"],
+	});
+
+	useEffect(() => {
+		onSortingChange && onSortingChange(sorting);
+	}, [sorting]);
+
+	useEffect(() => {
+		onRowSelectionChange && onRowSelectionChange(rowSelection);
+	}, [rowSelection]);
+
+	const rowModel = useMemo(() => table.getRowModel(), [data, columns]);
+
+	const headers = table.getFlatHeaders();
+
+	return (
+		<div>
+			<StyledTable>
+				{!hideHeader && (
+					<thead>
+						<tr>
+							{headers.map((header, i) => {
+								// @ts-ignore
+								const { enableSorting, align } = header.column.columnDef;
+                                console.log(enableSorting, align)
+								return (
+									<TableCellHeader
+										key={header.id}
+										enableSorting={enableSorting}
+										align={align}
+										sortType={sortingStatus(
+											sorting,
+											// @ts-ignore
+											header.column.columnDef.accessorKey ||
+												header.column.columnDef.id
+										)}
+										onClick={
+											enableSorting
+												? header.column.getToggleSortingHandler()
+												: () => {}
+										}
+									>
+										{flexRender(
+											header.column.columnDef.header,
+											header.getContext()
+										)}
+									</TableCellHeader>
+								);
+							})}
+						</tr>
+					</thead>
+				)}
+				<tbody ref={ref}>
+					{loading ? (
+						<TableLoader height={loadingHeight || tbodyHeight} />
+					) : rowModel?.rows.length === 0 ? (
+						<tr>
+							<TextNotFound colSpan={headers.length}>
+								<Text size='xs' textAlign='center' color='fade'>
+									{emptyElementsText}
+								</Text>
+							</TextNotFound>
+						</tr>
+					) : (
+						rowModel?.rows.map((row, rowIndex) => (
+							<React.Fragment key={row.id}>
+								<tr>
+									{row.getVisibleCells().map((cell, cellIndex) => {
+										const meta: any =
+											cell.column.columnDef.meta || (() => ({}));
+										// @ts-ignore
+										const align = cell.column.columnDef.align;
+										// @ts-ignore
+										const verticalAlign = cell.column.columnDef.verticalAlign;
+										return (
+											<TableCell
+												key={cell.id}
+												{...meta(cell)}
+												verticalAlign={verticalAlign}
+												align={align}
+											>
+												{flexRender(
+													cell.column.columnDef.cell,
+													cell.getContext()
+												)}
+											</TableCell>
+										);
+									})}
+								</tr>
+
+								{row.getIsExpanded() && renderExpandedRowComponent?.({ row })}
+							</React.Fragment>
+						))
+					)}
+				</tbody>
+			</StyledTable>
+		</div>
+	);
+};
