@@ -34,7 +34,7 @@ export interface TableProps {
 	onRowSelectionChange?: (selectedRows: object) => void;
 	selectRowProperty?: string;
 	emptyElementsText?: string;
-	initialState?: any;
+	initialSorting?: SortingState;
 }
 
 const StyledTable = styled.table`
@@ -84,9 +84,9 @@ export const Table = ({
 	onRowSelectionChange,
 	selectRowProperty,
     emptyElementsText = "No hay elementos para mostrar",
-    initialState = {},
+    initialSorting = [],
 }: TableProps) => {
-	const [sorting, setSorting] = useState<SortingState>([]);
+	const [sorting, setSorting] = useState<SortingState>(initialSorting || []);
 	const [rowSelection, setRowSelection] = React.useState({});
 
 	const { ref, height: tbodyHeight } = useTableDimensions(data);
@@ -108,7 +108,6 @@ export const Table = ({
 		enableRowSelection: allowRowSelection,
 		onRowSelectionChange: setRowSelection,
 		getRowId: (row) => row[selectRowProperty || "id"],
-		initialState,
 	});
 
 	useEffect(() => {
