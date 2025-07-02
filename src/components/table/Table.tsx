@@ -121,7 +121,7 @@ export const Table = ({
 	const headers = table.getFlatHeaders();
 
 	return (
-		<div>
+		<div data-testid={'table'}>
 			<StyledTable>
 				{!hideHeader && (
 					<thead>

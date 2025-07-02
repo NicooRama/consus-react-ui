@@ -1,6 +1,5 @@
 import { SortOrder } from "../SortOrder";
-import {render} from "@test/test.utils";
-
+import {render} from "../../../../../test/test.utils";
 describe('<SortOrder />', () => {
     it('renders <SortOrder /> successfully', () => {
         const {getByTestId} = render(<SortOrder data-testid={'sort-order'}/>)
