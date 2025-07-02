@@ -34,6 +34,7 @@ export interface TableProps {
 	onRowSelectionChange?: (selectedRows: object) => void;
 	selectRowProperty?: string;
 	emptyElementsText?: string;
+	initialState?: any;
 }
 
 const StyledTable = styled.table`
@@ -83,6 +84,7 @@ export const Table = ({
 	onRowSelectionChange,
 	selectRowProperty,
     emptyElementsText = "No hay elementos para mostrar",
+    initialState = {},
 }: TableProps) => {
 	const [sorting, setSorting] = useState<SortingState>([]);
 	const [rowSelection, setRowSelection] = React.useState({});
@@ -106,6 +108,7 @@ export const Table = ({
 		enableRowSelection: allowRowSelection,
 		onRowSelectionChange: setRowSelection,
 		getRowId: (row) => row[selectRowProperty || "id"],
+		initialState,
 	});
 
 	useEffect(() => {
@@ -129,7 +132,6 @@ export const Table = ({
 							{headers.map((header, i) => {
 								// @ts-ignore
 								const { enableSorting, align } = header.column.columnDef;
-                                console.log(enableSorting, align)
 								return (
 									<TableCellHeader
 										key={header.id}
