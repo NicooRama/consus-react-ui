@@ -3,9 +3,13 @@ import styled, { css } from "styled-components";
 import { Text } from "../../text/Text";
 import { SortOrder, SortOrderType } from "../SortOrder/SortOrder";
 
+const Th = styled.th<{ width?: string }>`
+    border-bottom: 1px solid ${({ theme }: any) => theme.colors.border};
+    width: ${({ width }) => width};
+`;
+
 const ThContent = styled.div<{ align: "left" | "center" | "right" }>`
 	align-items: center;
-	border-bottom: 1px solid ${({ theme }: any) => theme.colors.border};
 	display: flex;
 	padding: ${({ theme }: any) => theme.spacing.sm}px;
 	text-align: left;
@@ -48,10 +52,13 @@ export const TableCellHeader = ({
 	enableSorting,
 	sortType: sort,
 	align = 'left',
+	width,
 	...props
 }: TableCellHeaderProps) => {
+
+	console.log(props);
 	return (
-		<th data-testid={"tableCellHeader"} align={align} {...props}>
+		<Th data-testid={"tableCellHeader"} align={align} width={width} {...props}>
 			<ThContent align={align}>
 				<Text size='sm' weight='semiBold'>
 					{children}
@@ -62,6 +69,6 @@ export const TableCellHeader = ({
 					</SortContainer>
 				)}
 			</ThContent>
-		</th>
+		</Th>
 	);
 };

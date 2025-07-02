@@ -130,7 +130,7 @@ export const Table = ({
 						<tr>
 							{headers.map((header, i) => {
 								// @ts-ignore
-								const { enableSorting, align } = header.column.columnDef;
+								const { enableSorting, align, width } = header.column.columnDef;
 								return (
 									<TableCellHeader
 										key={header.id}
@@ -147,6 +147,7 @@ export const Table = ({
 												? header.column.getToggleSortingHandler()
 												: () => {}
 										}
+										width={width}
 									>
 										{flexRender(
 											header.column.columnDef.header,

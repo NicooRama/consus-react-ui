@@ -38,6 +38,8 @@ export const columnsWithSorting = [
         header: "Nombre",
         cell: (info) => info.getValue(),
         enableSorting: true,
+        // @ts-ignore
+        width: '50%'
     }),
     columnHelper.accessor("lastName", {
         header: "Apellido",
@@ -65,7 +67,7 @@ export const columnsWithSorting = [
         enableSorting: true,
     }),
     columnHelper.accessor('updatedAt', {
-        header: "Fecha de actualización",
+        header: "Fecha de actualización con header largo para probar",
         cell: (info) => info.getValue(),
         enableSorting: true,
     }),
