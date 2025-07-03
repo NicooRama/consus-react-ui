@@ -181,12 +181,15 @@ export const Table = ({
 										const align = cell.column.columnDef.align;
 										// @ts-ignore
 										const verticalAlign = cell.column.columnDef.verticalAlign;
+										// @ts-ignore
+										const className = cell.column.columnDef.className;
 										return (
 											<TableCell
 												key={cell.id}
 												{...meta(cell)}
 												verticalAlign={verticalAlign}
 												align={align}
+												className={className}
 											>
 												{flexRender(
 													cell.column.columnDef.cell,

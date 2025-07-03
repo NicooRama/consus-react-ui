@@ -26,11 +26,12 @@ export interface TableCellProps {
     children: React.ReactNode;
     align?: Align;
     verticalAlign?: VerticalAlign;
+    className?: string;
 }
 
-export const TableCell = ({ align = 'left', verticalAlign = 'middle', children, ...props }: TableCellProps) => {
+export const TableCell = ({ align = 'left', verticalAlign = 'middle', children, className = '', ...props }: TableCellProps) => {
     return (
-        <Td align={align} verticalAlign={verticalAlign} {...props}>
+        <Td align={align} verticalAlign={verticalAlign} className={className} {...props}>
             {children}
         </Td>
     )
