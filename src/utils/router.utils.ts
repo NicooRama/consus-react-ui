@@ -1,12 +1,12 @@
 import {ObjectUtils} from "@consus/js-utils";
 
-export const queryParamsObjectToString = (queryParams: any, overridePage = true) => {
+export const queryParamsObjectToString = (queryParams: any, resetPage = true) => {
     if(ObjectUtils.isObjectEmpty(queryParams)) {
         return ''
     }
 
-    if(overridePage) {
-        delete queryParams.page;
+    if(resetPage) {
+        delete queryParams.pageNumber;
     }
 
     const queryParamsString = Object.keys(queryParams).map((key) => `${key}=${queryParams[key]}`).join('&');
