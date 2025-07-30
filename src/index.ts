@@ -214,3 +214,5 @@ export {TableCell} from './components/Table/TableCell/TableCell';
 export {TableCellHeader} from './components/Table/TableCellHeader/TableCellHeader';
 export {SortOrder} from './components/Table/SortOrder/SortOrder';
 export {TableLoader} from './components/Table/TableLoader';
+
+export {InteractiveCheckIcon} from './components/selectable-card/InteractiveCheckIcon/InteractiveCheckIcon';

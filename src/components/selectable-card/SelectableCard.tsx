@@ -1,11 +1,8 @@
 import React from 'react';
 
-
-import styled, {css} from 'styled-components';
-import {faCheckCircle} from "@fortawesome/free-solid-svg-icons";
-import {Card} from '../card/Card';
-import {Icon} from '../icon/Icon';
-import {fontAwesomeToIcon} from '../icon/icon.utils';
+import styled, { css } from 'styled-components';
+import { Card } from '../card/Card';
+import { InteractiveCheckIcon } from './InteractiveCheckIcon/InteractiveCheckIcon';
 
 const boxShadow = css`
     transition: box-shadow 0.3s ease;
@@ -34,21 +31,6 @@ const StyledCard = styled(Card)<{ active: boolean, minWidth: number }>`
     }
 `
 
-const CheckIcon = styled(Icon)<{active: boolean}>`
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    
-    opacity: 0;
-    transform: scale(0.8);
-    transition: all 0.3s ease;
-
-    ${({active}: any) => active && css`
-        opacity: 1;
-        transform: scale(1);
-    `}
-`
-
 export interface SelectableCardProps {
     active: boolean;
     children: React.ReactNode;
@@ -60,7 +42,7 @@ export const SelectableCard = ({active, children, ...props}:SelectableCardProps)
     return (<StyledCard data-testid={"selectable-card"}
                         active={active}
         {...props}>
-        <CheckIcon active={active} icon={fontAwesomeToIcon(faCheckCircle)} color={'primary.normal'}/>
+        <InteractiveCheckIcon active={active}/>
         {children}
     </StyledCard>)
 };
