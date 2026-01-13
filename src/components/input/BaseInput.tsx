@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { inputStyles } from './input.styles'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 import {Spacing} from "../../utils/types";
 
 const Component = styled.input<{ size: Spacing }>`
@@ -16,7 +16,8 @@ export interface BaseInputProps {
   onTextChange?: (value: string) => void
   selectOnFocus?: boolean
   size?: Spacing
-  tag?: 'input' | 'textarea'
+  tag?: 'input' | 'textarea',
+  rightIcon?: React.ReactNode,
 
   [props: string]: any
 }
