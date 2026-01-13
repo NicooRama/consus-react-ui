@@ -13,6 +13,7 @@ const Container = styled.div`
     margin: 0;
 
     a {
+      box-sizing: content-box;
       display: block;
       padding: ${({theme}) => theme.spacing.xs}px;
       min-width: 18px;

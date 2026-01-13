@@ -9,7 +9,6 @@ import {StrUtils} from "@consus/js-utils";
 import styled, {useTheme} from "styled-components";
 
 const Container = styled.div`
-    background-color: white;
 `
 
 export interface PopoverProps {

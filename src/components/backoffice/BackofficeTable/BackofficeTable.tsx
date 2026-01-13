@@ -4,18 +4,23 @@ import styled from 'styled-components';
 import {BackofficeTableHead} from "./BackofficeTableHead/BackofficeTableHead";
 import {BackofficeTableBody} from "./BackofficeTableBody/BackofficeTableBody";
 import {TableContainer} from "../../simple-table/SimpleTable";
+import { Row } from "@tanstack/react-table";
 
 const StyledTableContainer = styled(TableContainer)`
+`
+
+const Table = styled.table`
   background-color: white;
 `
 
 export interface BackofficeTableProps {
     data: any[];
     columns: any[];
+    onRowClick?: (values: any, row: Row<any>) => void;
     "data-testid"?: string;
 }
 
-export const BackofficeTable = ({data, columns, ...props}:BackofficeTableProps) => {
+export const BackofficeTable = ({data, columns, onRowClick, ...props}:BackofficeTableProps) => {
     const {
         getTableProps,
         getTableBodyProps,
@@ -30,9 +35,9 @@ export const BackofficeTable = ({data, columns, ...props}:BackofficeTableProps) 
     )
 
     return (<StyledTableContainer data-testid={'backoffice-table'} {...props}>
-        <table {...getTableProps()}>
+        <Table {...getTableProps()}>
             <BackofficeTableHead headerGroups={headerGroups}/>
-            <BackofficeTableBody rows={rows} prepareRow={prepareRow} tableBodyProps={getTableBodyProps()}/>
-        </table>
+            <BackofficeTableBody rows={rows} prepareRow={prepareRow} tableBodyProps={getTableBodyProps()} onRowClick={onRowClick}/>
+        </Table>
     </StyledTableContainer>)
 };

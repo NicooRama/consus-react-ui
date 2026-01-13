@@ -14,6 +14,7 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
     args: {
         data: backofficeTableData,
-        columns: backofficeTableColumns
+        columns: backofficeTableColumns,
+        onRowClick: (values: any, row: any) => {console.log(values, row)}
     },
 };
