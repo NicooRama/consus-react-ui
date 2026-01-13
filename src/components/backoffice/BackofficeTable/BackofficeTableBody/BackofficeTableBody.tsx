@@ -21,7 +21,7 @@ export interface BackofficeTableBodyProps {
     prepareRow: any;
     tableBodyProps: any;
     "data-testid"?: string;
-    onRowClick: (values: any, row: Row<any>) => void;
+    onRowClick?: (values: any, row: Row<any>) => void;
 }
 
 export const BackofficeTableBody = ({rows, prepareRow, tableBodyProps, onRowClick, ...props}: BackofficeTableBodyProps) => {
