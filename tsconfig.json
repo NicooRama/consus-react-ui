@@ -19,12 +19,11 @@
     "declarationMap": true,
     "baseUrl": ".",
     "paths": {
-      "consus-react-ui": [ "src/component/index.ts" ],
+      "consus-react-ui": [ "src/index.ts" ],
       "@test/*": ["./test/*"]
     },
     "typeRoots": [
-      "node_modules/@types",
-      "src/component/index.d.ts"
+      "node_modules/@types"
     ]
   },
   "include": ["src"],

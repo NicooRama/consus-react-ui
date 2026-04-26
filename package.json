@@ -22,11 +22,19 @@
   "files": [
     "dist"
   ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/consus-react-ui.es.js",
-      "require": "./dist/consus-react-ui.umd.js"
-    }
+      "require": "./dist/consus-react-ui.umd.js",
+      "default": "./dist/consus-react-ui.es.js"
+    },
+    "./styles.css": "./dist/style.css",
+    "./dist/style.css": "./dist/style.css",
+    "./package.json": "./package.json"
   },
   "main": "./dist/consus-react-ui.umd.js",
   "module": "./dist/consus-react-ui.es.js",
