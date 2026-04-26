@@ -36,9 +36,9 @@ export const Info: Story = {
     },
 };
 
-export const Warn: Story = {
+export const Warning: Story = {
     args: {
         ...Primary.args,
-        variant: 'warn'
+        variant: 'warning'
     },
 };

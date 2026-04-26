@@ -56,7 +56,7 @@ export const HeaderTitleCard: React.FC<HeaderTitleCardProps> = ({
             }
         </TitleContainer>
         {
-            showBadge && <Badge className={'active-badge'} color={active ? 'success.dark' : 'error.normal'}>
+            showBadge && <Badge variant={active ? 'success' : 'error'}>
                 {active ? 'ACTIVO' : 'INACTIVO'}
             </Badge>
         }

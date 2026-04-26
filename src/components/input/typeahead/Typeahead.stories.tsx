@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { Typeahead } from './Typeahead'
 import { useEffect, useState } from 'react'
 import { useDebounce } from '../../../hooks/useDebounce'
+import { Icon } from '../../icon/Icon'
+import { fontAwesomeToIcon } from '../../icon/icon.utils'
+import { faSearch, faTag } from '@fortawesome/free-solid-svg-icons'
 
 const meta: any = {
   title: 'Input/Typeahead',
@@ -81,6 +84,93 @@ export const ControlledSort = {
     id: 'typeahead',
   },
   argTypes,
+}
+
+const fruitOptions = ['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry']
+
+export const WithLabel: Story = {
+  args: {
+    label: 'Fruit',
+    placeholder: 'Pick one',
+    options: fruitOptions,
+  },
+}
+
+export const Required: Story = {
+  args: {
+    label: 'Fruit',
+    required: true,
+    placeholder: 'Pick one',
+    options: fruitOptions,
+  },
+}
+
+export const WithHelperText: Story = {
+  args: {
+    label: 'Fruit',
+    helperText: 'Start typing to filter the list',
+    placeholder: 'Pick one',
+    options: fruitOptions,
+  },
+}
+
+export const WithError: Story = {
+  args: {
+    label: 'Fruit',
+    errorText: 'You must pick a fruit',
+    placeholder: 'Pick one',
+    options: fruitOptions,
+  },
+}
+
+export const Disabled: Story = {
+  args: {
+    label: 'Fruit',
+    disabled: true,
+    placeholder: 'Pick one',
+    options: fruitOptions,
+  },
+}
+
+export const WithLeftIcon: Story = {
+  args: {
+    label: 'Search fruit',
+    placeholder: 'Pick one',
+    options: fruitOptions,
+    leftIcon: <Icon icon={fontAwesomeToIcon(faSearch)} color={'gray.darken'} />,
+  },
+}
+
+export const WithRightIcon: Story = {
+  args: {
+    label: 'Tag',
+    placeholder: 'Pick one',
+    options: fruitOptions,
+    rightIcon: <Icon icon={fontAwesomeToIcon(faTag)} color={'gray.darken'} />,
+  },
+}
+
+export const SizeSmall: Story = {
+  args: { label: 'Small', size: 'sm', options: fruitOptions, placeholder: 'sm' },
+}
+
+export const SizeMedium: Story = {
+  args: { label: 'Medium', size: 'md', options: fruitOptions, placeholder: 'md' },
+}
+
+export const SizeLarge: Story = {
+  args: { label: 'Large', size: 'lg', options: fruitOptions, placeholder: 'lg' },
+}
+
+export const FullChrome: Story = {
+  args: {
+    label: 'Fruit',
+    required: true,
+    helperText: 'Try typing "ap"',
+    placeholder: 'Pick one',
+    options: fruitOptions,
+    leftIcon: <Icon icon={fontAwesomeToIcon(faSearch)} color={'gray.darken'} />,
+  },
 }
 
 export const Async = {

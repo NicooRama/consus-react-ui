@@ -3,34 +3,35 @@ import {Typeahead as ReactTypeahead, AsyncTypeahead} from 'react-bootstrap-typea
 import 'react-bootstrap-typeahead/css/Typeahead.css';
 
 import {inputStyles} from "../input.styles";
-import {Spacing} from "../../../utils/types";
 import {optionsStyles, optionStyles} from "../../select/optionsStyles";
 import {opacify} from "polished";
 import {typeaheadConfig} from "./typeahead.config";
-import React, {ChangeEvent, useEffect, useState} from 'react';
+import React, {ChangeEvent, ReactNode, useEffect, useId, useState} from 'react';
 import {StrUtils, sortPrioritizingStart} from '@consus/js-utils';
 import styled, {css} from "styled-components";
+import {InputFrame} from "../InputFrame";
+import {InputSize} from "../Input";
 
-const styles = (size: Spacing, theme: ConsusTheme) => css`
+const styles = (size: InputSize, theme: ConsusTheme) => css`
   input {
     ${inputStyles(size, theme)}
   }
-  
+
     .rbt-input-multi {
         ${inputStyles(size, theme)}
         input {
             height: ${(theme.spacing[size] * 2) - 3}px;
         }
-      
+
         .rbt-input-main {
             margin: 0;
             padding-left: ${theme.spacing.xxs}px !important;
         }
-      
+
         .rbt-input-hint {
             width: auto !important;
         }
-      
+
         .rbt-close {
             padding: 0;
             background-color: transparent;
@@ -38,31 +39,27 @@ const styles = (size: Spacing, theme: ConsusTheme) => css`
             padding-right: 7px;
             cursor: pointer;
         }
-      
+
         .rbt-token {
             background-color: ${opacify(0.5, theme.colors.primary.normal)};
             color: ${theme.colors.text};
             font-size: ${theme.font.size.xs}px;
             padding-top: 2px;
             padding-bottom: 2px;
-          
+
             .rbt-token-label {
                 padding: 0;
             }
         }
-      
+
         .rbt-token-active {
             background-color: ${opacify(0.5, theme.colors.primary.normal)};
         }
     }
-  
-    .rbt-input-hint {
-      
-    }
-  
+
     .rbt-menu {
       ${optionsStyles(theme)}
-      
+
       a {
         ${optionStyles(theme)};
         width: auto;
@@ -71,11 +68,11 @@ const styles = (size: Spacing, theme: ConsusTheme) => css`
         text-decoration: none;
         color: ${theme.colors.typographic.solid};
         cursor: pointer;
-        
+
         .rbt-highlight-text {
           background-color: transparent;
         }
-        
+
         &.active {
             background-color: ${theme.colors.primary.normal};
         }
@@ -92,41 +89,62 @@ const styles = (size: Spacing, theme: ConsusTheme) => css`
     padding: 0;
     border: none;
     cursor: pointer
-    
   }
-
 `
 
-export interface TypeaheadProps{
+export interface TypeaheadProps {
     controlledSort?: boolean,
     type?: 'normal' | 'async',
     loading?: boolean;
     resultsPerPage?: number;
     options: any[];
 
+    label?: string;
+    helperText?: string;
+    errorText?: string;
+    leftIcon?: ReactNode;
+    rightIcon?: ReactNode;
+    required?: boolean;
+    size?: InputSize;
+    disabled?: boolean;
+    id?: string;
+
     [props: string]: any;
 }
 
 const StyledReactTypeahead = styled(ReactTypeahead)`
-    ${({size, theme}: any) => styles(size, theme)}
+    ${({$size, theme}: any) => styles($size, theme)}
 `
 
 const StyledAsyncTypeahead = styled(AsyncTypeahead)`
-    ${({size, theme}: any) => styles(size, theme)}
+    ${({$size, theme}: any) => styles($size, theme)}
 `
 
 export const Typeahead: React.FC<TypeaheadProps> = ({
-                              size = 'sm',
-                              options,
-                              onInputChange,
-                              controlledSort = false,
-                              type = 'normal',
-                              loading = false,
-                              resultsPerPage,
-                              onPaginate = () => {},
-                              ...props
-                          }) => {
-    const Component = type === 'normal' ? StyledReactTypeahead : StyledAsyncTypeahead;
+    size = 'sm',
+    options,
+    onInputChange,
+    controlledSort = false,
+    type = 'normal',
+    loading = false,
+    resultsPerPage,
+    onPaginate = () => {},
+    label,
+    helperText,
+    errorText,
+    leftIcon,
+    rightIcon,
+    required = false,
+    disabled,
+    id,
+    ...props
+}) => {
+    const Component: any = type === 'normal' ? StyledReactTypeahead : StyledAsyncTypeahead;
+    const reactId = useId();
+    const inputId = id ?? `typeahead-${reactId}`;
+    const helperId = `${inputId}-helper`;
+    const hasError = !!errorText;
+    const helperContent = errorText ?? helperText;
 
     const [sortedOptions, setSortedOptions] = useState<any[]>([]);
 
@@ -149,26 +167,50 @@ export const Typeahead: React.FC<TypeaheadProps> = ({
         sortedOptions.sort(sortPrioritizingStart(searchText, props.labelKey as any))
     }
 
+    const inputProps = {
+        ...(props.inputProps || {}),
+        required,
+        'aria-required': required || undefined,
+        'aria-invalid': hasError || undefined,
+        'aria-describedby': helperContent ? helperId : undefined,
+    };
+
     return (
-        //@ts-ignore
-        <Component
-            id={props.id || 'typeahead'}
-            size={size}
-            isLoading={loading}
-            {...typeaheadConfig}
-            clearButton={true}
-            options={controlledSort ? sortedOptions : options}
-            // @ts-ignore
-            onInputChange={setNormalizedSearchText}
-            onSearch={() => {
-            }}
-            onPaginate={onPaginate}
-            // @ts-ignore
-            maxResults={resultsPerPage - 1}
-            // @ts-ignore
-            minLength={2}
-            // @ts-ignore
-            paginate
-            useCache={false}
-            {...props}/>)
+        <InputFrame
+            label={label}
+            helperText={helperText}
+            errorText={errorText}
+            leftIcon={leftIcon}
+            rightIcon={rightIcon}
+            required={required}
+            disabled={disabled}
+            htmlFor={inputId}
+            helperId={helperId}
+        >
+            {/*@ts-ignore*/}
+            <Component
+                id={inputId}
+                $size={size}
+                size={size === 'md' ? undefined : size}
+                isLoading={loading}
+                disabled={disabled}
+                {...typeaheadConfig}
+                clearButton={true}
+                options={controlledSort ? sortedOptions : options}
+                // @ts-ignore
+                onInputChange={setNormalizedSearchText}
+                onSearch={() => {}}
+                onPaginate={onPaginate}
+                // @ts-ignore
+                maxResults={resultsPerPage - 1}
+                // @ts-ignore
+                minLength={2}
+                // @ts-ignore
+                paginate
+                useCache={false}
+                {...props}
+                inputProps={inputProps}
+            />
+        </InputFrame>
+    )
 };

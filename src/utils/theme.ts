@@ -120,6 +120,18 @@ export const theme: any = {
         border: 'hsla(158, 0%, 81%, 1)',
         boxShadow: '#ced4da'
     },
+    input: {
+        radius: 4,
+        border: '#BDBDBD',
+        borderFocus: '#2563EB',
+        borderError: '#DC2626',
+        bg: '#FFFFFF',
+        textColor: '#000000',
+        placeholder: '#797979',
+        disabled: '#F2F2F2',
+        helper: '#6B7280',
+    },
+    //OLD:
     inputs: {
         borderRadius: 4,
     },
