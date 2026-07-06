@@ -1,6 +1,6 @@
 {
   "name": "@consus/react-ui",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "private": false,
   "type": "module",
   "description": "Modern rebuild of the Consus React component library — TypeScript, styled-components v6, first-class IDE autocomplete.",
@@ -46,9 +46,15 @@
     "styled-components": "^6.0.0"
   },
   "peerDependenciesMeta": {
-    "react-router-dom": { "optional": true },
-    "react-toastify": { "optional": true },
-    "react-tooltip": { "optional": true }
+    "react-router-dom": {
+      "optional": true
+    },
+    "react-toastify": {
+      "optional": true
+    },
+    "react-tooltip": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
