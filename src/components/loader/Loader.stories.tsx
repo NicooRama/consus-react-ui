@@ -1,0 +1,14 @@
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Loader } from './Loader'
+
+const meta = {
+  title: 'Components/Loader',
+  component: Loader,
+} satisfies Meta<typeof Loader>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Default: Story = {}
+export const Large: Story = { args: { size: 72 } }
+export const NotCentered: Story = { args: { center: false } }
