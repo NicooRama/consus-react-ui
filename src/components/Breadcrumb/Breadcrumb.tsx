@@ -1,5 +1,8 @@
-import { FlexContainer, fontAwesomeToIcon, Icon, Text } from "@consus/react-ui";
 import { Fragment } from "react";
+import { FlexContainer } from "../CssComponents/FlexContainer/FlexContainer";
+import { Text } from "../text/Text";
+import { Icon } from "../icon/Icon";
+import { fontAwesomeToIcon } from "../icon/icon.utils";
 import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 import styled from "styled-components";
