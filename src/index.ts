@@ -93,6 +93,7 @@ export { SelectEntityCard } from './components/select-entity-card/SelectEntityCa
 export { ListCard } from './components/list-card/ListCard'
 export { SelectableCard } from './components/selectable-card/SelectableCard'
 export { OptionImageCard } from './components/option-image-card/OptionImageCard'
+export { Breadcrumb } from './components/Breadcrumb/Breadcrumb'
 
 /* --------------------------------------------------------------- Inputs & controls */
 export { Input, InputRightIconContainer } from './components/input/Input'

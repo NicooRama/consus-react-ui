@@ -1,49 +1,66 @@
-import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import styled from 'styled-components'
+import styled, {css} from "styled-components";
+import React from "react";
 
-import type { ThemeColorIndex } from '../../styles/theme.interface'
-import { Text } from '../text/Text'
+const Container = styled.div<{variant: BadgeVariant}>`
+    display: flex;
+    padding: 6px 12px;
+    border-radius: 56px;
+    font-size: 14px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    background-color: ${({theme}) => theme.colors.primary.lightest};
+    color: ${({theme}) => theme.colors.primary.dark};
 
-export type BadgeVariant = 'primary' | 'success' | 'error' | 'warning' | 'info'
-
-/** Theme colour-scale keys the badge variants map onto. */
-type ScaleKey = 'primary' | 'success' | 'error' | 'warn' | 'info'
-
-const variantToThemeKey: Record<BadgeVariant, ScaleKey> = {
-  primary: 'primary',
-  success: 'success',
-  error: 'error',
-  warning: 'warn',
-  info: 'info',
-}
-
-export interface BadgeProps extends ComponentPropsWithoutRef<'div'> {
-  variant?: BadgeVariant
-  children?: ReactNode
-}
-
-const Container = styled.div.withConfig({
-  shouldForwardProp: (prop) => prop !== '$variant',
-})<{ $variant: ScaleKey }>`
-  display: flex;
-  background-color: ${({ theme, $variant }) => theme.colors[$variant].lightest};
-  border: 1px solid ${({ theme, $variant }) => theme.colors[$variant].light};
-  border-radius: ${({ theme }) => theme.borderRadius}px;
-  width: fit-content;
-  padding: 4px 8px;
+    ${({variant}: any) =>
+            variant === 'information' &&
+            css`
+            background-color: ${({theme}) => theme.colors.info.lightest};
+            color: ${({theme}) => theme.colors.info.dark};
+            `}
+    
+    ${({variant}: any) =>
+            variant === 'success' &&
+            css`
+                background-color: ${({theme}) => theme.colors.success.lightest};
+                color: ${({theme}) => theme.colors.success.dark};
+            `}
+    
+    ${({variant}: any) =>
+            variant === 'pending' &&
+            css`
+                background-color: ${({theme}) => theme.colors.warn.lightest};
+                color: ${({theme}) => theme.colors.warn.dark};
+            `}
+    
+    ${({variant}: any) =>
+            variant === 'warning' &&
+            css`
+                background-color: ${({theme}) => theme.colors.warn.lightest};
+                color: ${({theme}) => theme.colors.warn.dark};
+            `}
+    
+    ${({variant}: any) =>
+            variant === 'error' &&
+            css`
+                background-color: ${({theme}) => theme.colors.error.lightest};
+                color: ${({theme}) => theme.colors.error.dark};
+            `}
 `
 
-export const Badge = forwardRef<HTMLDivElement, BadgeProps>(function Badge(
-  { children, variant = 'primary', ...props },
-  ref,
-) {
-  const themeKey = variantToThemeKey[variant]
-  const textColor: ThemeColorIndex = `${themeKey}.darken`
-  return (
-    <Container ref={ref} data-testid="badge" $variant={themeKey} {...props}>
-      <Text size="xs" weight="semiBold" color={textColor}>
-        {children}
-      </Text>
-    </Container>
-  )
-})
+export type BadgeVariant = 'default' | 'information' | 'pending' | 'success' | 'warning' | 'error';
+
+export interface BadgeProps {
+    children: string;
+    variant?: BadgeVariant;
+}
+
+export const Badge = ({children, variant = 'default'}: BadgeProps) => {
+
+    return (
+        <Container variant={variant}>
+            {children}
+        </Container>
+    )
+}

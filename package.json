@@ -35,7 +35,8 @@
     "build-storybook": "storybook build",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
-    "publish:fast": "npm version patch && npm run build && npm publish --access public"
+    "fast:push": "git add . && git commit -m \"chore: fast push\" && git push",
+    "publish:fast": "npm run fast:push && npm version patch && npm run build && npm publish --access public"
   },
   "peerDependencies": {
     "react": "^18.3.0 || ^19.0.0",
