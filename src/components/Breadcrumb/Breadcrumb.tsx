@@ -33,7 +33,7 @@ export const Breadcrumb = ({items = [], title, showTitle = true}: BreadcrumbProp
                             <Text size={'xs'}>
                                 <StyledLink to={item.link}>{item.label}</StyledLink>
                             </Text>
-                            <Icon icon={fontAwesomeToIcon(faChevronRight)} width={10} height={10} color={'gray.lighten'}/>
+                            <Icon icon={fontAwesomeToIcon(faChevronRight)} width={10} height={10} color={'breadcrumb.iconColor'}/>
                         </Fragment>
                     ))
                 }

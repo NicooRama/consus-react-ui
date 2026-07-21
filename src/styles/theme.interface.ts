@@ -48,6 +48,10 @@ export interface ConsusColors {
     background: string
   }
 
+  breadcrumb: {
+    iconColor: string
+  }
+
   sidebar: {
     background: {
       normal: string
@@ -174,6 +178,7 @@ export type ThemeColorIndex =
   | 'typographic.solid'
   | 'typographic.fade'
   | 'card.background'
+  | `breadcrumb.${keyof ConsusColors['breadcrumb']}`
   | `sidebar.background.${keyof ConsusColors['sidebar']['background']}`
   | `sidebar.text.${keyof ConsusColors['sidebar']['text']}`
   | `bar.background.${keyof ConsusColors['bar']['background']}`

@@ -73,6 +73,8 @@ export const consusTheme = {
 
     card: { background: '#ffffff' },
 
+    breadcrumb: { iconColor: '#eef1f6' }, // gray.lighten
+
     sidebar: {
       background: { normal: '#123f7b', hover: '#1856a6', active: '#1f6fd6', pressed: '#0b2e59' },
       text: { normal: '#d6e5f8', hover: '#ffffff', active: '#ffffff' },

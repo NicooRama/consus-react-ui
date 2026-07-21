@@ -25,10 +25,26 @@ export interface ButtonProps extends Omit<ComponentPropsWithoutRef<'button'>, 'c
 
 interface SizeMetrics {
   fontSize: number
-  padY: number
   padX: number
-  lineHeight: number
+  height: number
 }
+
+/**
+ * Field content line box, matching the equivalently-sized `Input`/`Select`
+ * (see `Select`'s `minHeight`).
+ */
+const FIELD_CONTENT_HEIGHT = 16
+
+/**
+ * Outer height per size, mirroring the input model:
+ * `content line + 2×vertical padding + 2×1px border`, where the vertical
+ * padding token is `spacing[size]` (`sm`→8, `md`→12, `lg`→16) — exactly what
+ * `Input` and `Select` use. The button renders `border-box` with a 2px border,
+ * so that border is absorbed into this height and the outer size stays
+ * identical to a same-size `Input`/`Select`.
+ */
+const fieldHeight = (theme: ConsusTheme, size: ButtonSize): number =>
+  FIELD_CONTENT_HEIGHT + theme.spacing[size] * 2 + 2
 
 /** Resolve size metrics from theme tokens. `md` matches the historical default look. */
 const getSize = (theme: ConsusTheme, size: ButtonSize): SizeMetrics => {
@@ -36,24 +52,21 @@ const getSize = (theme: ConsusTheme, size: ButtonSize): SizeMetrics => {
     case 'sm':
       return {
         fontSize: theme.font.size.xs,
-        padY: theme.spacing.xxs,
         padX: theme.spacing.sm,
-        lineHeight: theme.spacing.md,
+        height: fieldHeight(theme, size),
       }
     case 'lg':
       return {
         fontSize: theme.font.size.md,
-        padY: theme.spacing.sm,
         padX: theme.spacing.lg,
-        lineHeight: theme.spacing.xlg,
+        height: fieldHeight(theme, size),
       }
     case 'md':
     default:
       return {
         fontSize: theme.font.size.sm,
-        padY: theme.spacing.xs,
         padX: theme.spacing.sm,
-        lineHeight: theme.spacing.sm * 2,
+        height: fieldHeight(theme, size),
       }
   }
 }
@@ -65,15 +78,18 @@ const StyledButton = styled.button<{
   $isButtonTag: boolean
 }>`
   display: block;
+  box-sizing: border-box;
   width: ${({ $isButtonTag }) => ($isButtonTag ? 'auto' : 'fit-content')};
+  height: ${({ theme, $size }) => getSize(theme, $size).height}px;
   user-select: none;
-  line-height: ${({ theme, $size }) => getSize(theme, $size).lineHeight}px;
+  /* Fill the content box (height − 2×2px border) so the label centres vertically. */
+  line-height: ${({ theme, $size }) => getSize(theme, $size).height - 4}px;
   font-size: ${({ theme, $size }) => getSize(theme, $size).fontSize}px;
   font-weight: ${({ theme }) => theme.font.weight.semiBold};
   border: 2px solid ${({ theme, $color }) => resolveColor(theme, $color)};
   border-radius: ${({ theme }) => theme.borderRadius}px;
   outline: none;
-  padding: ${({ theme, $size }) => `${getSize(theme, $size).padY}px ${getSize(theme, $size).padX}px`};
+  padding: ${({ theme, $size }) => `0 ${getSize(theme, $size).padX}px`};
   cursor: pointer;
   transition-duration: ${({ theme }) => theme.transitionDuration};
 
@@ -105,13 +121,11 @@ const StyledButton = styled.button<{
       }
     `}
 
-  ${({ theme, $color, $variant, $size }) =>
+  ${({ theme, $color, $variant }) =>
     $variant === 'secondary' &&
     css`
       background: transparent;
       color: ${resolveColor(theme, $color)};
-      padding-top: ${getSize(theme, $size).padY - 1}px;
-      padding-bottom: ${getSize(theme, $size).padY - 1}px;
 
       &:hover,
       &.active {
