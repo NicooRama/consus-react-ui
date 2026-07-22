@@ -48,9 +48,6 @@ const styles = (size: InputSize, theme: ConsusTheme) => css`
 
   .rbt-input-multi {
     ${inputStyles(size, theme)}
-    input {
-      height: ${theme.spacing[size] * 2 - 3}px;
-    }
 
     .rbt-input-main {
       margin: 0;
@@ -161,7 +158,7 @@ const StyledAsyncTypeahead = styled(AsyncTypeahead)<{ $size: InputSize }>`
 `
 
 export function Typeahead<T extends TypeaheadOption = TypeaheadOption>({
-  size = 'sm',
+  size = 'md',
   options,
   onInputChange,
   controlledSort = false,

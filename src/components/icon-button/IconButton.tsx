@@ -5,11 +5,12 @@ import type { IconProp } from '@fortawesome/fontawesome-svg-core'
 
 import type { ThemeColorIndex } from '../../styles/theme.interface'
 import { mobileMediaQuery } from '../../styles/common'
-import { Button, type ButtonVariant } from '../button/Button'
+import { Button, type ButtonVariant, type ButtonSize } from '../button/Button'
 
 export interface IconButtonProps extends Omit<ComponentPropsWithoutRef<'button'>, 'color'> {
   /** FontAwesome icon to render. */
   icon: IconProp
+  size?: ButtonSize
   color?: ThemeColorIndex
   variant?: ButtonVariant
   /** Compact size. */
