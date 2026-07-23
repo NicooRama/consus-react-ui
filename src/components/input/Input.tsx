@@ -27,7 +27,7 @@ export interface InputProps extends Omit<BaseInputProps, 'size' | 'onChange'> {
   /** Emit the unmasked raw value instead of the masked display value. */
   rawValue?: boolean
   id?: string
-  type?: 'text' | 'email' | 'password'
+  type?: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url'
   value?: string
   defaultValue?: string
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void

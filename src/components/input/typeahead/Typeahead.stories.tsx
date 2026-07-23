@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useEffect, useState } from 'react'
 
 import { Typeahead, type TypeaheadOption } from './Typeahead'
+import { TypeaheadMenuWithImages } from './TypeaheadMenuWithImages/TypeaheadMenuWithImages'
 import { useDebounce } from '../../../hooks/useDebounce'
 import { Icon } from '../../icon/Icon'
 import { fontAwesomeToIcon } from '../../icon/icon.utils'
@@ -279,6 +280,40 @@ export const FullChrome: Story = {
         leftIcon={<Icon icon={fontAwesomeToIcon(faSearch)} color="gray.darken" />}
         selected={selected}
         onChange={setSelected}
+      />
+    )
+  },
+}
+
+const imageOptions = [
+  { id: 'apple', name: 'Apple', image: 'https://picsum.photos/seed/apple/125' },
+  { id: 'banana', name: 'Banana', image: 'https://picsum.photos/seed/banana/125' },
+  { id: 'cherry', name: 'Cherry', image: 'https://picsum.photos/seed/cherry/125' },
+  { id: 'date', name: 'Date', image: 'https://picsum.photos/seed/date/125' },
+  { id: 'elderberry', name: 'Elderberry', image: 'https://picsum.photos/seed/elderberry/125' },
+]
+
+export const WithImageMenu: Story = {
+  render: () => {
+    const [selected, setSelected] = useState<TypeaheadOption[]>([])
+    return (
+      <Typeahead
+        label="Fruit"
+        placeholder="Pick one"
+        labelKey="name"
+        minLength={0}
+        options={imageOptions}
+        selected={selected}
+        onChange={setSelected}
+        renderMenu={(results, menuProps) => (
+          <TypeaheadMenuWithImages
+            {...menuProps}
+            results={results as typeof imageOptions}
+            idProp="id"
+            imageProp="image"
+            textProp="name"
+          />
+        )}
       />
     )
   },
