@@ -6,6 +6,7 @@ import { faChevronDown } from '@fortawesome/free-solid-svg-icons'
 import type { ConsusRender, Spacing } from '../../utils/types'
 import type { InputSize } from '../input/Input'
 import { ButtonWrapper } from '../button-wrapper/ButtonWrapper'
+import { resolveFieldSize } from '../input/input.styles'
 import { optionsStyles, optionStyles } from './optionsStyles'
 
 export interface SelectProps<T = unknown> {
@@ -69,9 +70,12 @@ const Container = styled.div.withConfig({
     position: relative;
     color: ${({ theme }) => theme.colors.typographic.solid};
     box-sizing: content-box;
-    padding: ${({ theme, $size }) => theme.spacing[$size]}px;
+    padding: ${({ theme, $size }) => {
+      const { paddingY, paddingX } = resolveFieldSize(theme, $size)
+      return `${paddingY}px ${paddingX}px`
+    }};
     padding-right: 35px;
-    font-size: ${({ theme }) => theme.font.size.xs}px;
+    font-size: ${({ theme, $size }) => resolveFieldSize(theme, $size).fontSize}px;
     display: flex;
     align-items: center;
     min-height: ${({ minHeight }) => minHeight}px;

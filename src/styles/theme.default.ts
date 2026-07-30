@@ -103,6 +103,29 @@ export const consusTheme = {
 
   inputs: { borderRadius: 6 },
 
+  /**
+   * Field-control sizing, decoupled from `spacing`. `input`/`select` and
+   * `button` carry their own per-size tokens. `paddingY` is intentionally
+   * identical between `input` and `button` at each size, so a button and a
+   * same-size input/select share the exact same outer height
+   * (`fieldContentHeight + 2×paddingY + 2px` → sm 34px, md 42px, lg 50px).
+   */
+  fieldContentHeight: 16,
+  input: {
+    sizes: {
+      sm: { paddingY: 8, paddingX: 8, fontSize: 12 },
+      md: { paddingY: 12, paddingX: 12, fontSize: 14 },
+      lg: { paddingY: 16, paddingX: 16, fontSize: 16 },
+    },
+  },
+  button: {
+    sizes: {
+      sm: { paddingY: 8, paddingX: 8, fontSize: 12 },
+      md: { paddingY: 12, paddingX: 8, fontSize: 14 },
+      lg: { paddingY: 16, paddingX: 16, fontSize: 16 },
+    },
+  },
+
   boxShadow: '0 2px 6px rgba(0, 0, 0, 0.08)',
   transitionDuration: '0.2s',
   border: '1px solid #dde2ea',

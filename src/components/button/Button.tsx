@@ -2,7 +2,7 @@ import { forwardRef, type ComponentPropsWithoutRef, type ElementType, type React
 import styled, { css } from 'styled-components'
 import { adjustHue, lighten } from 'polished'
 
-import type { ConsusTheme, ThemeColorIndex } from '../../styles/theme.interface'
+import type { ConsusTheme, FieldSizeTokens, ThemeColorIndex } from '../../styles/theme.interface'
 import { mobileMediaQuery } from '../../styles/common'
 import { resolveColor } from '../../utils/theme.utils'
 
@@ -23,53 +23,30 @@ export interface ButtonProps extends Omit<ComponentPropsWithoutRef<'button'>, 'c
   children?: ReactNode
 }
 
-interface SizeMetrics {
-  fontSize: number
-  padX: number
-  height: number
-}
-
 /**
- * Field content line box, matching the equivalently-sized `Input`/`Select`
- * (see `Select`'s `minHeight`).
+ * Resolve the button's padding + font tokens from the dedicated
+ * `theme.button.sizes` map (decoupled from `spacing`). Falls back to a
+ * `spacing`/`font`-derived shape — the historical default look — only when a
+ * consumer theme omits the tokens.
  */
-const FIELD_CONTENT_HEIGHT = 16
-
-/**
- * Outer height per size, mirroring the input model:
- * `content line + 2×vertical padding + 2×1px border`, where the vertical
- * padding token is `spacing[size]` (`sm`→8, `md`→12, `lg`→16) — exactly what
- * `Input` and `Select` use. The button renders `border-box` with a 2px border,
- * so that border is absorbed into this height and the outer size stays
- * identical to a same-size `Input`/`Select`.
- */
-const fieldHeight = (theme: ConsusTheme, size: ButtonSize): number =>
-  FIELD_CONTENT_HEIGHT + theme.spacing[size] * 2 + 2
-
-/** Resolve size metrics from theme tokens. `md` matches the historical default look. */
-const getSize = (theme: ConsusTheme, size: ButtonSize): SizeMetrics => {
-  switch (size) {
-    case 'sm':
-      return {
-        fontSize: theme.font.size.xs,
-        padX: theme.spacing.sm,
-        height: fieldHeight(theme, size),
-      }
-    case 'lg':
-      return {
-        fontSize: theme.font.size.md,
-        padX: theme.spacing.lg,
-        height: fieldHeight(theme, size),
-      }
-    case 'md':
-    default:
-      return {
-        fontSize: theme.font.size.sm,
-        padX: theme.spacing.sm,
-        height: fieldHeight(theme, size),
-      }
+const resolveButtonSize = (theme: ConsusTheme, size: ButtonSize): FieldSizeTokens => {
+  const tokens = theme.button?.sizes?.[size]
+  if (tokens) return tokens
+  return {
+    paddingY: theme.spacing[size],
+    paddingX: size === 'lg' ? theme.spacing.lg : theme.spacing.sm,
+    fontSize: size === 'sm' ? theme.font.size.xs : size === 'lg' ? theme.font.size.md : theme.font.size.sm,
   }
 }
+
+/**
+ * Outer height per size: `fieldContentHeight + 2×paddingY + 2px border`. The
+ * button renders `border-box` with a 2px border absorbed into this height, so
+ * its outer size stays identical to a same-size `Input`/`Select` — which share
+ * the same `fieldContentHeight` and, in the shipped theme, the same `paddingY`.
+ */
+const buttonHeight = (theme: ConsusTheme, size: ButtonSize): number =>
+  theme.fieldContentHeight + resolveButtonSize(theme, size).paddingY * 2 + 2
 
 const StyledButton = styled.button<{
   $color: ThemeColorIndex
@@ -80,16 +57,16 @@ const StyledButton = styled.button<{
   display: block;
   box-sizing: border-box;
   width: ${({ $isButtonTag }) => ($isButtonTag ? 'auto' : 'fit-content')};
-  height: ${({ theme, $size }) => getSize(theme, $size).height}px;
+  height: ${({ theme, $size }) => buttonHeight(theme, $size)}px;
   user-select: none;
   /* Fill the content box (height − 2×2px border) so the label centres vertically. */
-  line-height: ${({ theme, $size }) => getSize(theme, $size).height - 4}px;
-  font-size: ${({ theme, $size }) => getSize(theme, $size).fontSize}px;
+  line-height: ${({ theme, $size }) => buttonHeight(theme, $size) - 4}px;
+  font-size: ${({ theme, $size }) => resolveButtonSize(theme, $size).fontSize}px;
   font-weight: ${({ theme }) => theme.font.weight.semiBold};
   border: 2px solid ${({ theme, $color }) => resolveColor(theme, $color)};
   border-radius: ${({ theme }) => theme.borderRadius}px;
   outline: none;
-  padding: ${({ theme, $size }) => `0 ${getSize(theme, $size).padX}px`};
+  padding: ${({ theme, $size }) => `0 ${resolveButtonSize(theme, $size).paddingX}px`};
   cursor: pointer;
   transition-duration: ${({ theme }) => theme.transitionDuration};
 

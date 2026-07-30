@@ -94,6 +94,32 @@ export interface ConsusColors {
   boxShadow: string
 }
 
+/**
+ * Per-size chrome tokens for a field control (`Input`, `Select`, `Button`),
+ * fully decoupled from `spacing`.
+ *
+ * `paddingY` is the primary driver of a control's outer height, which is built
+ * as `fieldContentHeight + 2×paddingY + 2px border`. Two same-size controls
+ * therefore line up in height exactly when their `paddingY` agrees — which is
+ * why the shipped theme uses identical `paddingY` values for `input` and
+ * `button` at every size.
+ */
+export interface FieldSizeTokens {
+  /** Vertical padding, in px. Drives the control's outer height. */
+  paddingY: number
+  /** Horizontal padding, in px. */
+  paddingX: number
+  /** Font size, in px. */
+  fontSize: number
+}
+
+/** Per-size token map for a field control. */
+export interface FieldSizes {
+  sm: FieldSizeTokens
+  md: FieldSizeTokens
+  lg: FieldSizeTokens
+}
+
 export interface ConsusTheme {
   colors: ConsusColors
   font: {
@@ -134,7 +160,27 @@ export interface ConsusTheme {
     placeholder?: string
     disabled?: string
     radius?: number
+    /**
+     * Per-size padding + font tokens for `Input`/`Select`, decoupled from
+     * `spacing`. When absent, components fall back to `spacing[size]`.
+     */
+    sizes?: FieldSizes
   }
+  /** `Button` sizing tokens, decoupled from `spacing`. */
+  button?: {
+    /**
+     * Per-size padding + font tokens for `Button`. `paddingY` is matched to
+     * `input.sizes[size].paddingY` so a button lines up in height with a
+     * same-size input. When absent, components fall back to `spacing`.
+     */
+    sizes?: FieldSizes
+  }
+  /**
+   * Shared content line-box height (px) for field controls. The outer height of
+   * an `Input`/`Select`/`Button` is `fieldContentHeight + 2×paddingY + 2px`.
+   * Keeping it shared is what lets same-size controls match in height.
+   */
+  fieldContentHeight: number
   boxShadow: string
   transitionDuration: string
   border: string
@@ -186,6 +232,8 @@ export type ThemeColorIndex =
   | `inputs.${keyof ConsusColors['inputs']}`
 
 export type FontSize = keyof ConsusTheme['font']['size']
+
+export type FieldControlSize = keyof FieldSizes
 
 /**
  * Module augmentation — the single most important declaration for editor support.
