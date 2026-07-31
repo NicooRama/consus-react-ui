@@ -1,6 +1,6 @@
 import styled, {css} from "styled-components";
 
-const Container = styled.div<{variant: BadgeVariant}>`
+const Container = styled.div<{variant: BadgeVariant; size: BadgeSize}>`
     display: flex;
     padding: 6px 12px;
     border-radius: 56px;
@@ -11,6 +11,13 @@ const Container = styled.div<{variant: BadgeVariant}>`
     text-transform: uppercase;
     background-color: ${({theme}) => theme.colors.primary.lightest};
     color: ${({theme}) => theme.colors.primary.dark};
+
+    ${({size}: any) =>
+            size === 'xs' &&
+            css`
+                padding: 4px 8px;
+                font-size: 12px;
+            `}
 
     ${({variant}: any) =>
             variant === 'information' &&
@@ -50,15 +57,17 @@ const Container = styled.div<{variant: BadgeVariant}>`
 
 export type BadgeVariant = 'default' | 'information' | 'pending' | 'success' | 'warning' | 'error';
 
+export type BadgeSize = 'xs' | 'sm';
+
 export interface BadgeProps {
     children: string;
     variant?: BadgeVariant;
+    size?: BadgeSize;
 }
 
-export const Badge = ({children, variant = 'default'}: BadgeProps) => {
-
+export const Badge = ({children, variant = 'default', size = 'sm'}: BadgeProps) => {
     return (
-        <Container variant={variant}>
+        <Container variant={variant} size={size}>
             {children}
         </Container>
     )
