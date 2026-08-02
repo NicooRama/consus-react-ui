@@ -1,7 +1,7 @@
-import { useState, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import styled from 'styled-components'
+import { useState, type ComponentPropsWithoutRef, type ReactNode, forwardRef, type ComponentRef } from 'react'
 import { Link } from 'react-router-dom'
 import { faTrashAlt } from '@fortawesome/free-regular-svg-icons'
+import { cx } from '../../utils/cx'
 
 import { Loader } from '../loader/Loader'
 import { Button } from '../button/Button'
@@ -23,20 +23,17 @@ export interface CardFooterProps extends ComponentPropsWithoutRef<'div'> {
   children?: ReactNode
 }
 
-const Container = styled.div`
-  display: flex;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-  padding: ${({ theme }) => theme.spacing.xs}px ${({ theme }) => theme.spacing.lg}px;
-  background-color: ${({ theme }) => theme.colors.gray.lightest};
-  border-top: ${({ theme }) => theme.border};
-`
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-card-footer-container', className)} {...props} />
+  },
+)
 
-const ButtonsContainer = styled.div`
-  margin-left: auto;
-  display: flex;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-  align-items: center;
-`
+const ButtonsContainer = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function ButtonsContainer({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-card-footer-buttons-container', className)} {...props} />
+  },
+)
 
 export const CardFooter = ({
   onActionClick,
@@ -82,7 +79,7 @@ export const CardFooter = ({
             {({ onClick }) => (
               <IconButton
                 circle
-                color="error.normal"
+                intent="danger"
                 icon={faTrashAlt}
                 onClick={onClick}
                 variant="secondary"

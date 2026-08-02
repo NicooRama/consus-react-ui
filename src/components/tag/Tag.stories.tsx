@@ -13,4 +13,4 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 export const Clickeable: Story = { args: { onClick: () => {} } }
 export const Active: Story = { args: { active: true, onClick: () => {} } }
-export const Colored: Story = { args: { color: 'success.normal' } }
+export const Colored: Story = { args: { intent: 'success' } }

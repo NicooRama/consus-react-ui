@@ -1,44 +1,14 @@
-import { type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import styled from 'styled-components'
+import { type ComponentPropsWithoutRef, type ReactNode, forwardRef, type ComponentRef } from 'react'
+import { cx } from '../../utils/cx'
 
 import type { ConsusRender } from '../../utils/types'
 import { RadioButton } from '../radio-button/RadioButton'
-import { mobileMediaQuery } from '../../styles/common'
 
-const Container = styled.div`
-  display: flex;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-  flex-wrap: wrap;
-
-  .radio-container {
-    color: black;
-    border: ${({ theme }) => theme.border};
-    border-radius: ${({ theme }) => theme.borderRadius}px;
-    padding-top: ${({ theme }) => theme.spacing.sm - 1.5}px;
-    padding-bottom: ${({ theme }) => theme.spacing.sm - 1.5}px;
-    padding-left: ${({ theme }) => theme.spacing.sm}px;
-    padding-right: ${({ theme }) => theme.spacing.lg}px;
-
-    &:focus:not(.disabled) {
-      border-color: ${({ theme }) => theme.colors.primary.normal};
-    }
-
-    &.disabled {
-      background-color: ${({ theme }) => theme.colors.inputs.disabled};
-      cursor: default;
-    }
-
-    &.disabled:not(.checked) {
-      .box {
-        background-color: ${({ theme }) => theme.colors.inputs.disabled};
-      }
-    }
-
-    ${mobileMediaQuery} {
-      width: 100%;
-    }
-  }
-`
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-radio-button-group-container', className)} {...props} />
+  },
+)
 
 /** Turn a `ConsusRender` (key string or fn) into a render function. */
 function normalizeDisplay<T>(render: ConsusRender<T> | undefined): (item: T) => ReactNode {

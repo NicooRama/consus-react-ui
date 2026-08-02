@@ -12,8 +12,8 @@ import {
   type RowSelectionState,
   type SortingState,
 } from '@tanstack/react-table'
-import styled from 'styled-components'
 
+import { cx } from '../../utils/cx'
 import { useTableDimensions } from './useTableDimensions'
 import { TableLoader } from './TableLoader'
 import { Text } from '../text/Text'
@@ -61,35 +61,18 @@ export interface TableProps<TData> {
   initialSorting?: SortingState
 }
 
-const StyledTable = styled.table`
-  width: 100%;
-  overflow: auto;
-  background-color: white;
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.borderRadius}px;
-  border-collapse: separate;
-  border-spacing: 0;
-
-  tr:last-child {
-    td {
-      border-bottom: none;
-    }
-  }
-
-  td,
-  th {
-    border-right: 1px solid ${({ theme }) => theme.colors.border};
-
-    &:last-child {
-      border-right: none;
-    }
-  }
-`
-
-const TextNotFound = styled.td`
-  text-align: center;
-  padding: ${({ theme }) => theme.spacing.lg}px;
-`
+/*
+ * `border-collapse: separate` + `border-spacing: 0` en vez de `collapse`: es lo
+ * que permite que el `border-radius` del contenedor recorte las celdas. Con
+ * `collapse` los bordes de las celdas se fusionan y desbordan las esquinas.
+ */
+const TABLE_CLASS = cx(
+  'w-full overflow-auto border-separate border-spacing-0',
+  'rounded-md border border-line-muted bg-surface',
+  '[&_tr:last-child_td]:border-b-0',
+  '[&_td]:border-r [&_th]:border-r [&_td]:border-line-muted [&_th]:border-line-muted',
+  '[&_td:last-child]:border-r-0 [&_th:last-child]:border-r-0',
+)
 
 const sortingStatus = (sorting: SortingState, accessorKey: string): SortOrderType => {
   const sort = sorting.find((s) => s.id === accessorKey)
@@ -157,7 +140,7 @@ export const Table = <TData,>({
 
   return (
     <div data-testid="table" className={className}>
-      <StyledTable>
+      <table className={TABLE_CLASS}>
         {!hideHeader && (
           <thead>
             <tr>
@@ -192,11 +175,11 @@ export const Table = <TData,>({
             <TableLoader height={loadingHeight || tbodyHeight} />
           ) : rowModel?.rows.length === 0 ? (
             <tr>
-              <TextNotFound colSpan={headers.length}>
+              <td colSpan={headers.length} className="p-4 text-center">
                 <Text size="xs" textAlign="center" color="fade">
                   {emptyElementsText}
                 </Text>
-              </TextNotFound>
+              </td>
             </tr>
           ) : (
             rowModel?.rows.map((row) => (
@@ -224,7 +207,7 @@ export const Table = <TData,>({
             ))
           )}
         </tbody>
-      </StyledTable>
+      </table>
     </div>
   )
 }

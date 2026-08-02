@@ -1,0 +1,28 @@
+/**
+ * Estilos base del documento.
+ *
+ * Antes vivían en `GlobalStyles` (`createGlobalStyle`). Ahora son CSS plano:
+ * como los valores del theme son custom properties, no hace falta que un
+ * componente de React los interpole en runtime.
+ */
+
+@layer base {
+  body {
+    background-color: var(--consus-bg-canvas);
+    font-family: var(--consus-font-sans);
+    color: var(--consus-fg-default);
+  }
+
+  /*
+   * Los controles de formulario NO heredan `font-family` del documento: caen a
+   * la fuente del user-agent. Se los vuelve a suscribir explícitamente para que
+   * Button/Input/Select/Typeahead/textarea usen la fuente del sistema de diseño.
+   */
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}

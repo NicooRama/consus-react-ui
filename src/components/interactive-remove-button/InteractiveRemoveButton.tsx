@@ -10,7 +10,7 @@ export const InteractiveRemoveButton = ({
   ...props
 }: InteractiveRemoveButtonProps) => (
   <InteractiveButton
-    color="error.normal"
+    intent="danger"
     icon={faTimesCircle}
     className={className}
     {...props}

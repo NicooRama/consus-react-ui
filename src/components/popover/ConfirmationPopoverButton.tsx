@@ -1,7 +1,7 @@
-import { useState, type MouseEvent, type ReactNode } from 'react'
-import styled from 'styled-components'
+import { useState, type MouseEvent, type ReactNode, forwardRef, type ComponentRef, type ComponentPropsWithoutRef } from 'react'
 import { faTrashAlt } from '@fortawesome/free-regular-svg-icons'
 import type { PopoverPosition } from 'react-tiny-popover'
+import { cx } from '../../utils/cx'
 
 import { Popover } from './Popover'
 import { Button } from '../button/Button'
@@ -22,21 +22,11 @@ export interface ConfirmationPopoverButtonProps {
   className?: string
 }
 
-const PopoverContentContainer = styled.div`
-  background-color: white;
-  display: grid;
-  grid-gap: ${({ theme }) => theme.spacing.sm}px;
-
-  .buttons-panel {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-gap: ${({ theme }) => theme.spacing.xs}px;
-
-    button {
-      width: 100%;
-    }
-  }
-`
+const PopoverContentContainer = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function PopoverContentContainer({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-confirmation-popover-button-popover-content-container', className)} {...props} />
+  },
+)
 
 /** A trigger that opens a confirmation popover with cancel/accept actions. */
 export const ConfirmationPopoverButton = ({
@@ -73,10 +63,10 @@ export const ConfirmationPopoverButton = ({
     <PopoverContentContainer className={className}>
       <Text size="xs">{message}</Text>
       <div className="buttons-panel">
-        <Button color="gray.darken" variant="tertiary" onClick={handleCancel} disabled={isCanceling}>
+        <Button intent="neutral" variant="tertiary" onClick={handleCancel} disabled={isCanceling}>
           Cancelar
         </Button>
-        <Button color="error.normal" onClick={handleAccept} disabled={isAccepting}>
+        <Button intent="danger" onClick={handleAccept} disabled={isAccepting}>
           Eliminar
         </Button>
       </div>
@@ -98,7 +88,7 @@ export const ConfirmationPopoverButton = ({
         {children ? (
           children({ onClick })
         ) : (
-          <IconButton circle color="error.normal" icon={faTrashAlt} onClick={onClick} variant="secondary" />
+          <IconButton circle intent="danger" icon={faTrashAlt} onClick={onClick} variant="secondary" />
         )}
       </span>
     </Popover>

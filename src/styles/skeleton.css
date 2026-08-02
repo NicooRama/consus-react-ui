@@ -1,0 +1,55 @@
+/**
+ * Animación de carga de los `Skeleton*`.
+ *
+ * Vive en CSS y no en `keyframes` de styled-components porque no depende de
+ * ninguna prop: es la misma animación para los 13 skeletons. Lo único dinámico
+ * (ancho, alto) va por `style` inline en cada componente.
+ *
+ * `prefers-reduced-motion` la detiene: un shimmer que late indefinidamente es
+ * justo el tipo de movimiento que WCAG 2.3.3 pide poder desactivar.
+ */
+
+@layer components {
+  @keyframes consus-skeleton-bg {
+    from {
+      background-color: var(--consus-skeleton-from);
+    }
+    to {
+      background-color: var(--consus-skeleton-to);
+    }
+  }
+
+  @keyframes consus-skeleton-border {
+    from {
+      border-color: var(--consus-skeleton-from);
+    }
+    to {
+      border-color: var(--consus-skeleton-to);
+    }
+  }
+
+  .consus-skeleton,
+  .consus-skeleton-border {
+    opacity: 0.7;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+
+  .consus-skeleton {
+    animation-name: consus-skeleton-bg;
+  }
+
+  .consus-skeleton-border {
+    animation-name: consus-skeleton-border;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .consus-skeleton,
+    .consus-skeleton-border {
+      animation: none;
+      background-color: var(--consus-skeleton-from);
+    }
+  }
+}

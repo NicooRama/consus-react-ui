@@ -1,21 +1,18 @@
-import { GlobalStyles } from './globals.styles'
-import { DatePickerGlobalStyles } from '../components/date-picker/DatePickerGlobalStyles'
-import { TypeaheadGlobalStyles } from '../components/input/typeahead/typeahead.styles'
-import { ToastGlobalStyles } from '../components/toast/ToastGlobalStyles'
-import { ModalGlobalStyles } from '../components/modal/modal.styles'
-
 /**
- * Aggregated global styles for a Consus app. Mount once, inside a `ThemeProvider`.
+ * @deprecated No hace nada desde v5. Se mantiene para que las apps existentes
+ * sigan compilando sin cambios.
  *
- * Composes the base body styles plus the global-style fragments required by the
- * third-party-backed components (date-picker, typeahead, toast, modal).
+ * Todos los estilos globales — base del documento, y los temas de
+ * `react-datepicker`, `react-bootstrap-typeahead`, `react-toastify` y
+ * `react-modal` — viajan ahora en la hoja compilada:
+ *
+ *     import '@consus/react-ui/styles.css'
+ *
+ * Ese import ya era obligatorio en v5 porque los design tokens viven ahí, así
+ * que no hay nada extra que hacer. Devolver `null` en vez de eliminar el export
+ * mantiene la promesa de drop-in: quien tenga `<ConsusGlobalStyles />` montado
+ * no necesita tocar nada.
+ *
+ * Se elimina en v6.
  */
-export const ConsusGlobalStyles = () => (
-  <>
-    <GlobalStyles />
-    <ModalGlobalStyles />
-    <DatePickerGlobalStyles />
-    <TypeaheadGlobalStyles />
-    <ToastGlobalStyles />
-  </>
-)
+export const ConsusGlobalStyles = (): null => null

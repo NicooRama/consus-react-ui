@@ -4,7 +4,7 @@ import { ProgressBar } from './ProgressBar'
 const meta = {
   title: 'Components/ProgressBar',
   component: ProgressBar,
-  args: { color: 'primary.normal', completed: 50 },
+  args: { intent: 'brand', completed: 50 },
   render: (args) => (
     <div style={{ width: 300 }}>
       <ProgressBar {...args} />
@@ -16,5 +16,5 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Half: Story = {}
-export const Full: Story = { args: { completed: 100, color: 'success.normal' } }
-export const Overflow: Story = { args: { completed: 150, color: 'error.normal' } }
+export const Full: Story = { args: { completed: 100, intent: 'success' } }
+export const Overflow: Story = { args: { completed: 150, intent: 'danger' } }

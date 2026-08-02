@@ -1,140 +1,78 @@
-import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled, { css } from 'styled-components'
+import {
+  forwardRef,
+  type ComponentPropsWithoutRef,
+  type ComponentProps,
+  type ComponentRef,
+} from 'react'
 
-import type { ConsusTheme } from '../../styles/theme.interface'
-import { mobileMediaQuery } from '../../styles/common'
+import { cx } from '../../utils/cx'
 import { Text } from '../text/Text'
 
 export type StepStatus = 'actual' | 'completed' | 'uncompleted'
 export type StepAlignment = 'start' | 'center' | 'end'
 
-const Container = styled.div<{ $alignment: StepAlignment }>`
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: ${({ $alignment }) => $alignment};
-  position: relative;
-`
+const Content = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Content({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-step-content', className)} {...props} />
+  },
+)
 
-const Content = styled.div`
-  display: flex;
-  gap: ${({ theme }) => theme.spacing.xxs}px;
-  flex-direction: column;
-  align-items: center;
-`
+const Title = forwardRef<ComponentRef<typeof Text>, ComponentProps<typeof Text>>(function Title(
+  { className = '', ...props },
+  ref,
+) {
+  return <Text ref={ref} className={cx('consus-step-title', className)} {...props} />
+})
 
-const circleSize = 40
+const CIRCLE_SIZE = 40
 
-const NumberCircle = styled(Text)<{ $status: StepStatus; $clickeable: boolean }>`
-  background-color: ${({ theme, $status }) =>
-    $status === 'completed' || $status === 'actual'
-      ? theme.colors.primary.normal
-      : theme.colors.inputs.disabled};
-  border-radius: ${circleSize * 2}px;
-  height: ${circleSize}px;
-  width: ${circleSize}px;
-  display: flex;
-  place-items: center;
-  place-content: center;
+/**
+ * Color de la línea que une los pasos.
+ *
+ * La regla no es "completado = azul": depende de la alineación, porque con
+ * `center` cada paso dibuja DOS mitades y la del paso actual se pinta distinto a
+ * izquierda y a derecha. Por eso sigue siendo una función y no un mapa de clases.
+ */
+const dividerColor = (status: StepStatus, alignment: StepAlignment, second: boolean): string => {
+  const brand = 'var(--consus-bg-brand-solid)'
+  const muted = 'var(--consus-bg-disabled)'
 
-  ${({ $clickeable }) =>
-    $clickeable &&
-    css`
-      cursor: pointer;
-    `}
-`
-
-const calculateBorderColor = (
-  theme: ConsusTheme,
-  status: StepStatus,
-  alignment: StepAlignment,
-  second: boolean,
-): string => {
-  if (alignment === 'end' && (status === 'actual' || status === 'completed')) {
-    return theme.colors.primary.normal
-  }
+  if (alignment === 'end') return status === 'uncompleted' ? muted : brand
   if (alignment === 'center') {
-    if (status === 'completed') {
-      return theme.colors.primary.normal
-    } else if (status === 'actual') {
-      return second ? theme.colors.inputs.disabled : theme.colors.primary.normal
-    }
-    return theme.colors.inputs.disabled
+    if (status === 'completed') return brand
+    if (status === 'actual') return second ? muted : brand
+    return muted
   }
-  if (alignment === 'start') {
-    if (status === 'actual') {
-      return theme.colors.inputs.disabled
-    } else {
-      return theme.colors.primary.normal
-    }
-  }
-  return theme.colors.inputs.disabled
+  if (alignment === 'start') return status === 'actual' ? muted : brand
+  return muted
 }
 
-const StepDivider = styled.div<{
-  $alignment: StepAlignment
-  $status: StepStatus
-  $second?: boolean
-}>`
-  width: ${({ $alignment, $status }) =>
-    $alignment === 'center' && $status === 'actual' ? '50%' : '100%'};
-  height: 1px;
+const ALIGN: Record<StepAlignment, string> = {
+  start: 'items-start',
+  center: 'items-center',
+  end: 'items-end',
+}
 
-  border-bottom: 1px solid
-    ${({ theme, $status, $alignment, $second }) =>
-      calculateBorderColor(theme, $status, $alignment, !!$second)};
+interface StepDividerProps {
+  alignment: StepAlignment
+  status: StepStatus
+  second?: boolean
+}
 
-  position: absolute;
-  top: 20px;
-  z-index: -1;
-
-  ${({ theme, $status, $alignment, $second }) =>
-    $second &&
-    css`
-      border-bottom: 1px solid ${calculateBorderColor(theme, $status, $alignment, !!$second)};
-    `}
-
-  ${({ $alignment, $second }) =>
-    $alignment === 'center' &&
-    !$second &&
-    css`
-      margin-right: auto;
-      display: flex;
-      align-self: start;
-    `}
-
-  ${({ $alignment, $second }) =>
-    $alignment === 'center' &&
-    $second &&
-    css`
-      margin-left: auto;
-      display: flex;
-      align-self: end;
-    `}
-
-  ${({ $alignment }) =>
-    $alignment === 'start' &&
-    css`
-      margin-left: ${circleSize}px;
-      width: calc(100% - ${circleSize}px);
-    `}
-  ${({ $alignment }) =>
-    $alignment === 'end' &&
-    css`
-      margin-right: ${circleSize}px;
-      width: calc(100% - ${circleSize}px);
-    `}
-`
-
-const Title = styled(Text)`
-  padding-left: ${({ theme }) => theme.spacing.xs}px;
-  padding-right: ${({ theme }) => theme.spacing.xs}px;
-  text-align: center;
-
-  ${mobileMediaQuery} {
-    display: none;
-  }
-`
+const StepDivider = ({ alignment, status, second = false }: StepDividerProps) => (
+  <div
+    aria-hidden="true"
+    className={cx(
+      'absolute top-5 -z-1 h-px',
+      alignment === 'center' && status === 'actual' ? 'w-1/2' : 'w-full',
+      alignment === 'center' && !second && 'me-auto flex self-start',
+      alignment === 'center' && second && 'ms-auto flex self-end',
+      alignment === 'start' && 'ms-[var(--step-circle)] w-[calc(100%-var(--step-circle))]',
+      alignment === 'end' && 'me-[var(--step-circle)] w-[calc(100%-var(--step-circle))]',
+    )}
+    style={{ borderBottom: `1px solid ${dividerColor(status, alignment, second)}` }}
+  />
+)
 
 export interface StepProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onClick'> {
   title: string
@@ -145,27 +83,44 @@ export interface StepProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onClic
 }
 
 export const Step = forwardRef<HTMLDivElement, StepProps>(function Step(
-  { title, number, alignment, status, onClick, ...props },
+  { title, number, alignment, status, onClick, className = '', style, ...props },
   ref,
 ) {
+  const done = status === 'completed' || status === 'actual'
+
   return (
-    <Container ref={ref} $alignment={alignment} {...props}>
+    <div
+      ref={ref}
+      className={cx('relative flex w-full flex-col', ALIGN[alignment], className)}
+      style={{ ['--step-circle' as string]: `${CIRCLE_SIZE}px`, ...style }}
+      {...props}
+    >
       <Content>
-        <NumberCircle
+        {/*
+         * El número es decorativo: el paso actual lo comunica `aria-current` en
+         * el título, no el color del círculo — que sería color como único medio.
+         */}
+        <Text
           size="md"
           weight="semiBold"
-          $status={status}
+          aria-hidden="true"
           onClick={onClick}
-          $clickeable={!!onClick}
+          className={cx(
+            'flex size-10 place-content-center place-items-center rounded-full',
+            done ? 'bg-brand-solid text-fg-on-solid' : 'bg-disabled text-fg-muted',
+            onClick && 'cursor-pointer',
+          )}
         >
           {number}
-        </NumberCircle>
-        <Title size="xs">{title}</Title>
+        </Text>
+        <Title size="xs" aria-current={status === 'actual' ? 'step' : undefined}>
+          {title}
+        </Title>
       </Content>
-      <StepDivider $alignment={alignment} $status={status} />
+      <StepDivider alignment={alignment} status={status} />
       {alignment === 'center' && status === 'actual' && (
-        <StepDivider $alignment={alignment} $status={status} $second />
+        <StepDivider alignment={alignment} status={status} second />
       )}
-    </Container>
+    </div>
   )
 })

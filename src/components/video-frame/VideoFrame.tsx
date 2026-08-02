@@ -6,11 +6,6 @@ import {
   useState,
   type ComponentPropsWithoutRef,
 } from 'react'
-import styled from 'styled-components'
-
-const IFrame = styled.iframe`
-  max-height: 100%;
-`
 
 export interface VideoFrameProps
   extends Omit<ComponentPropsWithoutRef<'iframe'>, 'src' | 'title'> {
@@ -62,8 +57,8 @@ export const VideoFrame = forwardRef<HTMLIFrameElement, VideoFrameProps>(functio
   )
 
   return (
-    <IFrame
-      className={`embed-responsive-item ${className}`.trim()}
+    <iframe
+      className={`embed-responsive-item max-h-full ${className}`.trim()}
       src={normalizeUrl ? urlNormalizer(videoUrl) : videoUrl}
       ref={setRefs}
       title="video"

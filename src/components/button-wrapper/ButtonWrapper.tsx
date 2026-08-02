@@ -1,37 +1,32 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import styled from 'styled-components'
+
+import { cx } from '../../utils/cx'
 
 export interface ButtonWrapperProps extends ComponentPropsWithoutRef<'button'> {
-  /** Stretch to full width and inherit text alignment from the parent. */
+  /** Ocupa todo el ancho y hereda la alineación de texto del padre. */
   inherit?: boolean
   children?: ReactNode
 }
 
-const StyledButton = styled.button`
-  padding: 0;
-  border: none;
-  background-color: transparent;
-  outline: none;
-  cursor: pointer;
-
-  &.inherit {
-    width: 100%;
-    text-align: inherit;
-  }
-`
-
-/** An unstyled `<button>` — useful when you need button semantics without button chrome. */
+/** Un  sin chrome — para cuando hace falta la semántica de botón y nada más. */
 export const ButtonWrapper = forwardRef<HTMLButtonElement, ButtonWrapperProps>(
-  function ButtonWrapper({ children, className = '', inherit = false, type = 'button', ...props }, ref) {
+  function ButtonWrapper(
+    { children, className = '', inherit = false, type = 'button', ...props },
+    ref,
+  ) {
     return (
-      <StyledButton
+      <button
         ref={ref}
         type={type}
-        className={`${className} ${inherit ? 'inherit' : ''}`.trim()}
+        className={cx(
+          'cursor-pointer border-none bg-transparent p-0',
+          inherit && 'inherit w-full text-inherit',
+          className,
+        )}
         {...props}
       >
         {children}
-      </StyledButton>
+      </button>
     )
   },
 )

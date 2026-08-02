@@ -1,0 +1,52 @@
+/**
+ * Tema de `react-toastify`.
+ *
+ * Apunta a las clases que declara `toastContainerConfig` (`Toast-class`). Es CSS
+ * scopeado sobre markup de terceros, así que no puede expresarse con utilities
+ * de Tailwind: las utilities solo aplican a elementos que uno mismo renderiza.
+ */
+
+.Toast-class {
+  border-radius: var(--consus-radius-md);
+  box-shadow: var(--consus-shadow-3);
+}
+
+.Toast-class button {
+  opacity: 1;
+}
+
+/*
+ * Los cuatro intents usan el par `solid` / `fg-on-solid`, validado ≥4.5:1 en
+ * ambos modos. v4 mezclaba escalas (`error.normal` pero `success.dark`) y pintaba
+ * el texto en `white` fijo.
+ */
+.Toast-class.Toastify__toast--error {
+  background-color: var(--consus-bg-danger-solid);
+  color: var(--consus-fg-on-solid);
+}
+
+.Toast-class.Toastify__toast--success {
+  background-color: var(--consus-bg-success-solid);
+  color: var(--consus-fg-on-solid);
+}
+
+.Toast-class.Toastify__toast--info {
+  background-color: var(--consus-bg-info-solid);
+  color: var(--consus-fg-on-solid);
+}
+
+.Toast-class.Toastify__toast--warning {
+  background-color: var(--consus-bg-warning-solid);
+  color: var(--consus-fg-on-solid);
+}
+
+.Toast-class[class*='Toastify__toast--'] svg path {
+  fill: currentcolor;
+}
+
+.Toast-body-class {
+  align-items: center;
+  font-size: var(--consus-text-sm);
+  line-height: normal;
+  letter-spacing: normal;
+}

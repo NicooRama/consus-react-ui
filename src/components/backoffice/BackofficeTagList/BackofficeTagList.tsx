@@ -1,13 +1,9 @@
-import styled from 'styled-components'
-
 import { TagList, type TagListProps } from '../../tag-list/TagList'
+import { cx } from '../../../utils/cx'
 
 export type BackofficeTagListProps<T = unknown> = TagListProps<T>
 
-/**
- * A {@link TagList} centred within its container. The generic call signature is
- * preserved via the cast so consumers keep full item typing/autocomplete.
- */
-export const BackofficeTagList = styled(TagList)`
-  justify-content: center;
-` as typeof TagList
+/** Un {@link TagList} centrado en su contenedor. */
+export const BackofficeTagList = <T,>({ className = '', ...props }: TagListProps<T>) => (
+  <TagList<T> className={cx('justify-center', className)} {...props} />
+)

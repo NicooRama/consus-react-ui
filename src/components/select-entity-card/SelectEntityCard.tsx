@@ -1,25 +1,15 @@
-import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef, type ComponentProps } from 'react'
+import { cx } from '../../utils/cx'
 
-import { mobileMediaQuery } from '../../styles/common'
 import { Card } from '../card/Card'
 import { Text } from '../text/Text'
 
-const StyledCard = styled(Card)`
-  &.select-entity-card {
-    display: flex;
-    height: 200px;
-
-    ${mobileMediaQuery} {
-      height: -moz-available;
-      height: -webkit-fill-available;
-    }
-  }
-
-  .select-description {
-    margin: auto;
-  }
-`
+const StyledCard = forwardRef<
+  ComponentRef<typeof Card>,
+  ComponentProps<typeof Card>
+>(function StyledCard({ className = '', ...props }, ref) {
+  return <Card ref={ref} className={cx('consus-select-entity-card-styled-card', className)} {...props} />
+})
 
 export interface SelectEntityCardProps extends ComponentPropsWithoutRef<'div'> {
   text: string

@@ -195,7 +195,7 @@ export const WithLeftIcon: Story = {
         label="Search fruit"
         placeholder="Pick one"
         options={fruitOptions}
-        leftIcon={<Icon icon={fontAwesomeToIcon(faSearch)} color="gray.darken" />}
+        leftIcon={<Icon icon={fontAwesomeToIcon(faSearch)} intent="neutral" />}
         selected={selected}
         onChange={setSelected}
       />
@@ -211,7 +211,7 @@ export const WithRightIcon: Story = {
         label="Tag"
         placeholder="Pick one"
         options={fruitOptions}
-        rightIcon={<Icon icon={fontAwesomeToIcon(faTag)} color="gray.darken" />}
+        rightIcon={<Icon icon={fontAwesomeToIcon(faTag)} intent="neutral" />}
         selected={selected}
         onChange={setSelected}
       />
@@ -277,7 +277,7 @@ export const FullChrome: Story = {
         helperText='Try typing "ap"'
         placeholder="Pick one"
         options={fruitOptions}
-        leftIcon={<Icon icon={fontAwesomeToIcon(faSearch)} color="gray.darken" />}
+        leftIcon={<Icon icon={fontAwesomeToIcon(faSearch)} intent="neutral" />}
         selected={selected}
         onChange={setSelected}
       />

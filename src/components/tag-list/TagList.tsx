@@ -1,19 +1,13 @@
 import { useEffect, useState, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import styled from 'styled-components'
 
 import type { ConsusRender } from '../../utils/types'
-import type { ThemeColorIndex } from '../../styles/theme.interface'
-import { Tag } from '../tag/Tag'
 
-const Container = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-`
+import { Tag, type TagIntent } from '../tag/Tag'
+import { cx } from '../../utils/cx'
 
 export interface TagListProps<T = unknown>
   extends Omit<ComponentPropsWithoutRef<'div'>, 'color' | 'onChange'> {
-  color?: ThemeColorIndex
+  intent?: TagIntent
   items: T[]
   render?: ConsusRender<T>
   onChange?: (item: T | null) => void
@@ -35,7 +29,7 @@ const normalizeDisplay =
   }
 
 export const TagList = <T,>({
-  color = 'tag',
+  intent,
   items,
   render,
   onChange,
@@ -64,11 +58,11 @@ export const TagList = <T,>({
   }
 
   return (
-    <Container className={`tag-list ${className}`.trim()} {...props}>
+    <div className={cx('tag-list flex flex-wrap gap-1', className)} role="list" {...props}>
       {items.map((item, key) => (
         <Tag
           key={key}
-          color={color}
+          intent={intent}
           className={conditionalClassName(item, key)}
           onClick={handleClick(item)}
           active={isOptionSelected(item)}
@@ -76,6 +70,6 @@ export const TagList = <T,>({
           {normalizedRender(item)}
         </Tag>
       ))}
-    </Container>
+    </div>
   )
 }

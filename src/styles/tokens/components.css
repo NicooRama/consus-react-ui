@@ -1,0 +1,73 @@
+/**
+ * TIER 3 — TOKENS DE COMPONENTE
+ *
+ * Solo existe un token acá cuando hay una *decisión de diseño local* que un
+ * consumidor podría querer cambiar sin tocar el resto del sistema. Un alias 1:1
+ * sin decisión detrás sobra y se omite.
+ *
+ * No se redefinen en dark: apuntan a semánticas, que ya se invirtieron.
+ */
+
+:root {
+  /* ── Field controls (Button / Input / Select) ────────────────
+     La alineación Button↔Input dejaba de depender de que `paddingY` coincidiera
+     por convención entre `theme.input.sizes` y `theme.button.sizes` — frágil:
+     un consumidor que redefiniera uno rompía la alineación en silencio.
+     Ahora comparten literalmente el mismo token de altura. */
+  --consus-control-h-sm: 34px;
+  --consus-control-h-md: 42px;
+  --consus-control-h-lg: 50px;
+
+  --consus-button-px-sm: 12px;
+  --consus-button-px-md: 16px;
+  --consus-button-px-lg: 20px;
+  --consus-button-gap: 8px;
+  --consus-button-radius: var(--consus-radius-md);
+
+  --consus-field-px: 12px;
+  --consus-field-bg: var(--consus-bg-surface);
+  --consus-field-border: var(--consus-border-default);
+  --consus-field-border-hover: var(--consus-border-strong);
+  --consus-field-border-focus: var(--consus-focus-ring-color);
+  --consus-field-border-invalid: var(--consus-bg-danger-solid);
+  --consus-field-placeholder: var(--consus-fg-subtle);
+  --consus-field-radius: var(--consus-radius-md);
+  --consus-field-icon-inset: 12px;
+  --consus-field-icon-size: 16px;
+
+  /* ── Selection controls (Checkbox / Radio / Switch) ──────────
+     16px era el tamaño del checkbox actual (17px) — por debajo del mínimo de
+     24×24 de WCAG 2.2 · 2.5.8. `md` pasa a 20px + área táctil expandida a 44px
+     vía pseudo-elemento, que es lo que satisface el criterio sin agrandar el dibujo. */
+  --consus-control-sm: 16px;
+  --consus-control-md: 20px;
+  --consus-control-lg: 24px;
+  --consus-control-radius: var(--consus-radius-sm);
+
+  --consus-switch-track-w: 40px;
+  --consus-switch-track-h: 24px;
+  --consus-switch-thumb: 20px;
+
+  /* ── Badge / Tag ─────────────────────────────────────────── */
+  --consus-badge-px: 8px;
+  --consus-badge-py: 2px;
+  --consus-badge-radius: var(--consus-radius-full);
+
+  /* ── Tooltip ─────────────────────────────────────────────── */
+  --consus-tooltip-bg: var(--consus-bg-inverse);
+  --consus-tooltip-fg: var(--consus-fg-inverse);
+  --consus-tooltip-max-w: 260px;
+
+  /* ── Skeleton ────────────────────────────────────────────────
+     v4 animaba entre `hsl(200,20%,70%)` y `hsl(200,20%,95%)` hardcodeados: en
+     dark mode el shimmer quedaba como dos bloques de luz sobre fondo oscuro.
+     Apuntando a semánticos, la animación se invierte sola. */
+  --consus-skeleton-from: var(--consus-border-default);
+  --consus-skeleton-to: var(--consus-bg-surface-sunken);
+
+  /* ── Card ────────────────────────────────────────────────── */
+  --consus-card-bg: var(--consus-bg-surface);
+  --consus-card-border: var(--consus-border-muted);
+  --consus-card-radius: var(--consus-radius-lg);
+  --consus-card-shadow: var(--consus-shadow-1);
+}

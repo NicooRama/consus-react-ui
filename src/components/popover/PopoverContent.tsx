@@ -1,27 +1,25 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import styled from 'styled-components'
+
+import { cx } from '../../utils/cx'
 
 export interface PopoverContentProps extends ComponentPropsWithoutRef<'div'> {
   children?: ReactNode
 }
 
-const Container = styled.div`
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-bottom-right-radius: ${({ theme }) => theme.borderRadius}px;
-  border-bottom-left-radius: ${({ theme }) => theme.borderRadius}px;
-  border-top: 0;
-  padding: ${({ theme }) => theme.spacing.sm}px;
-  font-size: ${({ theme }) => theme.font.size.xxs}px;
-  background-color: white;
-`
-
-/** The body of a {@link Popover}, rendered below its header. */
+/** Cuerpo de un {@link Popover}, debajo de su encabezado. */
 export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
-  function PopoverContent({ children, ...props }, ref) {
+  function PopoverContent({ children, className = '', ...props }, ref) {
     return (
-      <Container ref={ref} {...props}>
+      <div
+        ref={ref}
+        className={cx(
+          'rounded-b-md border border-t-0 border-line bg-surface-raised p-2 text-xxs text-fg',
+          className,
+        )}
+        {...props}
+      >
         {children}
-      </Container>
+      </div>
     )
   },
 )

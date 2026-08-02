@@ -1,46 +1,44 @@
-import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef, type ComponentProps } from 'react'
+import { cx } from '../../utils/cx'
 
 import { NavigationButtonsContainer } from './NavigationButtonsContainer'
 import { Button } from '../button/Button'
 import { Text } from '../text/Text'
 import { LoaderWrapper } from '../loader-wrapper/LoaderWrapper'
-import { mobileMediaQuery } from '../../styles/common'
 
-const Container = styled.div`
-  margin-bottom: ${({ theme }) => theme.spacing.lg}px;
-`
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-navigation-panel-container', className)} {...props} />
+  },
+)
 
-const PrevButton = styled(Button)`
-  width: fit-content;
+const PrevButton = forwardRef<
+  ComponentRef<typeof Button>,
+  ComponentProps<typeof Button>
+>(function PrevButton({ className = '', ...props }, ref) {
+  return <Button ref={ref} className={cx('consus-navigation-panel-prev-button', className)} {...props} />
+})
 
-  ${mobileMediaQuery} {
-    width: 100%;
-  }
-`
+const StepsText = forwardRef<
+  ComponentRef<typeof Text>,
+  ComponentProps<typeof Text>
+>(function StepsText({ className = '', ...props }, ref) {
+  return <Text ref={ref} className={cx('consus-navigation-panel-steps-text', className)} {...props} />
+})
 
-const StepsText = styled(Text)`
-  width: 100%;
-  text-align: center;
-`
+const NextButton = forwardRef<
+  ComponentRef<typeof Button>,
+  ComponentProps<typeof Button>
+>(function NextButton({ className = '', ...props }, ref) {
+  return <Button ref={ref} className={cx('consus-navigation-panel-next-button', className)} {...props} />
+})
 
-const NextButton = styled(Button)`
-  width: fit-content;
-  justify-self: end;
-
-  ${mobileMediaQuery} {
-    width: 100%;
-  }
-`
-
-const StyledLoaderWrapper = styled(LoaderWrapper)`
-  width: fit-content;
-  margin-left: auto;
-
-  ${mobileMediaQuery} {
-    width: 100%;
-  }
-`
+const StyledLoaderWrapper = forwardRef<
+  ComponentRef<typeof LoaderWrapper>,
+  ComponentProps<typeof LoaderWrapper>
+>(function StyledLoaderWrapper({ className = '', ...props }, ref) {
+  return <LoaderWrapper ref={ref} className={cx('consus-navigation-panel-styled-loader-wrapper', className)} {...props} />
+})
 
 export interface NavigationPanelProps extends ComponentPropsWithoutRef<'div'> {
   showPrev?: boolean

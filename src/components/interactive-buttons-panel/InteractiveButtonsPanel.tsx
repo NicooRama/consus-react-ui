@@ -1,32 +1,30 @@
-import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled, { css } from 'styled-components'
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef } from 'react'
 import { faEdit } from '@fortawesome/free-solid-svg-icons'
+import { cx } from '../../utils/cx'
 
 import { InteractiveButton } from '../interactive-button/InteractiveButton'
 import { InteractiveRemovePopover } from '../interactive-remove-popover/InteractiveRemovePopover'
 
-const Container = styled.div`
-  opacity: 0;
-  position: absolute;
-  right: -10px;
-  top: -10px;
-  z-index: 1;
-  display: flex;
-  align-items: flex-start;
-  gap: ${({ theme }) => theme.spacing.xxs}px;
-`
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-interactive-buttons-panel-container', className)} {...props} />
+  },
+)
 
-/** Styles for the parent element so the panel fades in on hover. */
-export const interactiveButtonsPanelParentStyles = css`
-  position: relative;
-
-  &:hover {
-    .interactive-buttons-panel {
-      transition-duration: 0.5s;
-      opacity: 1;
-    }
-  }
-`
+/**
+ * Clase a aplicar en el elemento PADRE para que el panel aparezca al hacer hover.
+ *
+ * Era un fragmento `css` de styled-components, que solo servía interpolado
+ * dentro de otro bloque styled. Ahora es un nombre de clase: funciona con
+ * `className`, con `cx()`, y con cualquier motor de estilos del consumidor.
+ *
+ * ```tsx
+ * <div className={interactiveButtonsPanelParentStyles}>
+ *   <InteractiveButtonsPanel … />
+ * </div>
+ * ```
+ */
+export const interactiveButtonsPanelParentStyles = 'consus-interactive-buttons-panel-parent'
 
 export interface InteractiveButtonsPanelProps extends ComponentPropsWithoutRef<'div'> {
   showRemove: boolean

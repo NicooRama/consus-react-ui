@@ -1,72 +1,43 @@
 import { forwardRef, useState, type ComponentPropsWithoutRef } from 'react'
-import styled, { css } from 'styled-components'
 
-import { mobileMediaQuery } from '../../styles/common'
+import { cx } from '../../utils/cx'
 
 export interface ImageProps extends ComponentPropsWithoutRef<'div'> {
   src: string | undefined
   alt: string
-  /** Optional placeholder image URL shown while the image is loading. */
+  /** Imagen que se muestra mientras carga la real. */
   placeholder?: string
 }
 
-const Container = styled.div`
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.borderRadius}px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: ${({ theme }) => theme.spacing.xxs}px;
-  width: 100%;
-  height: 100%;
-  background-color: white;
-
-  ${mobileMediaQuery} {
-    max-height: 200px;
-  }
-`
-
-const StyledImage = styled.img.withConfig({
-  shouldForwardProp: (prop) => prop !== '$placeholder',
-})<{ $placeholder?: string | false }>`
-  max-width: 100%;
-  max-height: 100%;
-  ${({ $placeholder }) =>
-    $placeholder &&
-    css`
-      background: url(${$placeholder}) no-repeat;
-    `}
-  background-position: center;
-  background-size: contain;
-  object-fit: contain;
-  min-width: 80%;
-  min-height: 80%;
-`
-
 export const Image = forwardRef<HTMLDivElement, ImageProps>(function Image(
-  { src, alt, placeholder, ...props },
+  { src, alt, placeholder, className = '', ...props },
   ref,
 ) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
-  const onLoadFinish = () => {
-    setLoading(false)
-  }
-
-  const onError = () => {
-    setError(true)
-  }
-
   return (
-    <Container ref={ref} {...props}>
-      <StyledImage
+    <div
+      ref={ref}
+      className={cx(
+        'flex h-full w-full items-center justify-center rounded-md border border-line',
+        'bg-surface p-0.5 max-mobile:max-h-[200px]',
+        className,
+      )}
+      {...props}
+    >
+      <img
         src={src}
+        // Si la imagen falló, el `alt` se vacía: describir algo que no se ve
+        // solo agrega ruido, y un alt vacío la marca como decorativa.
         alt={!error ? alt : ''}
-        $placeholder={loading && placeholder}
-        onLoad={onLoadFinish}
-        onError={onError}
+        onLoad={() => setLoading(false)}
+        onError={() => setError(true)}
+        className="max-h-full min-h-[80%] max-w-full min-w-[80%] bg-contain bg-center bg-no-repeat object-contain"
+        style={
+          loading && placeholder ? { backgroundImage: `url(${placeholder})` } : undefined
+        }
       />
-    </Container>
+    </div>
   )
 })

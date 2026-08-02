@@ -1,21 +1,28 @@
-import { Fragment } from "react";
+import { Fragment, type ComponentProps } from "react";
 import { FlexContainer } from "../CssComponents/FlexContainer/FlexContainer";
 import { Text } from "../text/Text";
 import { Icon } from "../icon/Icon";
 import { fontAwesomeToIcon } from "../icon/icon.utils";
 import { faChevronRight } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
-import styled from "styled-components";
+import { cx } from "../../utils/cx";
 
 
-const StyledLink = styled(Link)`
-    text-decoration: none;
-    color: ${({theme}: any) => theme.colors.primary.darkest};
-
-    &:hover {
-        text-decoration: underline;
-    }
-`
+/**
+ * Enlace de la miga de pan.
+ *
+ * El subrayado solo al hover era la única señal de que es un enlace, y
+ * desaparece para quien navega por teclado: ahora también aparece con foco.
+ */
+const StyledLink = ({ className = '', ...props }: ComponentProps<typeof Link>) => (
+  <Link
+    className={cx(
+      'text-brand-fg no-underline hover:underline focus-visible:underline',
+      className,
+    )}
+    {...props}
+  />
+)
 
 export interface BreadcrumbProps {
     items?: { link: string, label: string }[];
@@ -33,7 +40,7 @@ export const Breadcrumb = ({items = [], title, showTitle = true}: BreadcrumbProp
                             <Text size={'xs'}>
                                 <StyledLink to={item.link}>{item.label}</StyledLink>
                             </Text>
-                            <Icon icon={fontAwesomeToIcon(faChevronRight)} width={10} height={10} color={'breadcrumb.iconColor'}/>
+                            <Icon icon={fontAwesomeToIcon(faChevronRight)} width={10} height={10} intent='neutral'/>
                         </Fragment>
                     ))
                 }

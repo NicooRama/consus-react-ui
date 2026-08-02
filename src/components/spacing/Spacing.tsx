@@ -1,14 +1,29 @@
-import styled from 'styled-components'
-import type { Spacing as SpacingToken } from '../../utils/types'
+import { forwardRef, type ComponentPropsWithoutRef } from 'react'
 
-export interface SpacingProps {
-  /** Vertical gap to add below, using a `theme.spacing` token. Defaults to `sm`. */
+import type { Spacing as SpacingToken } from '../../utils/types'
+import { parseMeasure } from '../../styles/css/style.utils'
+
+export interface SpacingProps extends ComponentPropsWithoutRef<'div'> {
+  /** Separación vertical a agregar debajo. Default `sm`. */
   spacing?: SpacingToken
 }
 
-/** A vertical spacer sized from the theme spacing scale. */
-export const Spacing = styled.div.withConfig({
-  shouldForwardProp: (prop) => prop !== 'spacing',
-})<SpacingProps>`
-  margin-bottom: ${({ theme, spacing = 'sm' }) => theme.spacing[spacing]}px;
-`
+/**
+ * Espaciador vertical.
+ *
+ * Es puramente de layout, así que va `aria-hidden`: un `<div>` vacío en el árbol
+ * de accesibilidad no aporta nada.
+ */
+export const Spacing = forwardRef<HTMLDivElement, SpacingProps>(function Spacing(
+  { spacing = 'sm', style, ...props },
+  ref,
+) {
+  return (
+    <div
+      ref={ref}
+      aria-hidden="true"
+      style={{ marginBottom: parseMeasure(spacing), ...style }}
+      {...props}
+    />
+  )
+})

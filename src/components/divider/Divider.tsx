@@ -1,44 +1,40 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled, { css } from 'styled-components'
 
-import type { ThemeColorIndex } from '../../styles/theme.interface'
-import { resolveColor } from '../../utils/theme.utils'
+import type { ConsusIntent } from '../../utils/types'
+import { INTENT_BORDER } from '../../styles/intent'
+import { cx } from '../../utils/cx'
 
 export type DividerOrientation = 'horizontal' | 'vertical'
 
 export interface DividerProps extends ComponentPropsWithoutRef<'div'> {
-  /** Theme colour token for the divider line. Defaults to `"border"`. */
-  color?: ThemeColorIndex
-  /** Line orientation. Defaults to `"horizontal"`. */
+  /** Intención semántica. Sin especificar usa el borde neutro del sistema. */
+  intent?: ConsusIntent
   orientation?: DividerOrientation
 }
 
-const StyledDivider = styled.div<{
-  $color: ThemeColorIndex
-  $orientation: DividerOrientation
-}>`
-  ${({ theme, $orientation, $color }) =>
-    $orientation === 'horizontal'
-      ? css`
-          border-bottom: 1px solid ${resolveColor(theme, $color)};
-          width: 100%;
-        `
-      : css`
-          border-left: 1px solid ${resolveColor(theme, $color)};
-          height: auto;
-        `}
-`
-
+/**
+ * Separador visual.
+ *
+ * `role="separator"` con `aria-orientation`: sin eso es un `<div>` vacío que el
+ * lector de pantalla ignora, y se pierde la señal de que hay un corte entre
+ * secciones.
+ */
 export const Divider = forwardRef<HTMLDivElement, DividerProps>(function Divider(
-  { className = '', color = 'border', orientation = 'horizontal', ...props },
+  { className = '', intent, orientation = 'horizontal', ...props },
   ref,
 ) {
+  const isHorizontal = orientation === 'horizontal'
+
   return (
-    <StyledDivider
+    <div
       ref={ref}
-      className={className}
-      $color={color}
-      $orientation={orientation}
+      role="separator"
+      aria-orientation={orientation}
+      className={cx(
+        isHorizontal ? 'w-full border-b' : 'h-auto border-l',
+        intent ? INTENT_BORDER[intent] : 'border-line',
+        className,
+      )}
       {...props}
     />
   )
@@ -51,9 +47,8 @@ export const VerticalDivider = forwardRef<HTMLDivElement, DividerProps>(function
   return <Divider ref={ref} orientation="vertical" {...props} />
 })
 
-export const HorizontalDivider = forwardRef<HTMLDivElement, DividerProps>(function HorizontalDivider(
-  props,
-  ref,
-) {
-  return <Divider ref={ref} orientation="horizontal" {...props} />
-})
+export const HorizontalDivider = forwardRef<HTMLDivElement, DividerProps>(
+  function HorizontalDivider(props, ref) {
+    return <Divider ref={ref} orientation="horizontal" {...props} />
+  },
+)

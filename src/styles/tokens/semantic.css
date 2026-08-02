@@ -1,0 +1,352 @@
+/**
+ * TIER 2 — SEMÁNTICAS
+ *
+ * La capa que los componentes SÍ consumen. Describe *para qué sirve* un color,
+ * no *qué color es*. Es la única capa que se invierte entre light y dark.
+ *
+ * Contrato: light y dark exponen EXACTAMENTE las mismas claves. Un token que
+ * exista en uno y falte en el otro produce un `var()` sin valor — que en CSS
+ * falla en silencio. `tokens.contract.test.ts` verifica la paridad.
+ *
+ * Vive en `:root` / `[data-theme='dark']` y NO en `@theme`, porque `@theme`
+ * solo admite declaraciones top-level (no se puede anidar en un selector).
+ * El puente hacia las utilities de Tailwind está en `theme.css`, con
+ * `@theme inline` — que es lo que permite que el override por modo funcione.
+ *
+ * Cada intent expone las mismas 8 claves. Ese contrato uniforme es lo que hace
+ * que `intent` sea intercambiable en cualquier componente sin CSS condicional.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* ── Superficies ─────────────────────────────────────────── */
+  --consus-bg-canvas: var(--consus-neutral-100);
+  --consus-bg-surface: var(--consus-neutral-0);
+  --consus-bg-surface-raised: var(--consus-neutral-0);
+  --consus-bg-surface-sunken: var(--consus-neutral-50);
+  --consus-bg-overlay: rgb(16 24 40 / 0.48);
+  --consus-bg-inverse: var(--consus-neutral-900);
+
+  /* ── Contenido ───────────────────────────────────────────── */
+  --consus-fg-default: var(--consus-neutral-800);
+  --consus-fg-muted: var(--consus-neutral-600);
+  --consus-fg-subtle: var(--consus-neutral-500);
+  --consus-fg-on-solid: var(--consus-neutral-0);
+  --consus-fg-disabled: var(--consus-neutral-400);
+  --consus-fg-inverse: var(--consus-neutral-50);
+
+  /* ── Bordes ──────────────────────────────────────────────── */
+  --consus-border-default: var(--consus-neutral-300);
+  --consus-border-muted: var(--consus-neutral-200);
+  --consus-border-strong: var(--consus-neutral-400);
+  --consus-border-disabled: var(--consus-neutral-200);
+
+  /* ── Deshabilitado ───────────────────────────────────────── */
+  /* Tokens explícitos, NO `opacity: .5` — que daba ~2.3:1 y fallaba 1.4.11. */
+  --consus-bg-disabled: var(--consus-neutral-100);
+
+  /* ── Foco ─────────────────────────────────────────────────────
+     Solo el COLOR es semántico. El grosor y el offset no cambian entre modos,
+     así que viven en Tier 1 (`primitives.css`): un valor que no se invierte no
+     pertenece a esta capa. */
+  --consus-focus-ring-color: var(--consus-brand-600);
+
+  /* ── Intent: brand ───────────────────────────────────────── */
+  --consus-bg-brand-solid: var(--consus-brand-600);
+  --consus-bg-brand-solid-hover: var(--consus-brand-700);
+  --consus-bg-brand-solid-active: var(--consus-brand-800);
+  --consus-bg-brand-soft: var(--consus-brand-100);
+  --consus-bg-brand-soft-hover: var(--consus-brand-200);
+  --consus-bg-brand-plain-hover: var(--consus-brand-50);
+  --consus-fg-brand: var(--consus-brand-700);
+  --consus-border-brand: var(--consus-brand-300);
+
+  /* ── Intent: neutral ─────────────────────────────────────── */
+  --consus-bg-neutral-solid: var(--consus-neutral-600);
+  --consus-bg-neutral-solid-hover: var(--consus-neutral-700);
+  --consus-bg-neutral-solid-active: var(--consus-neutral-800);
+  --consus-bg-neutral-soft: var(--consus-neutral-200);
+  --consus-bg-neutral-soft-hover: var(--consus-neutral-300);
+  --consus-bg-neutral-plain-hover: var(--consus-neutral-100);
+  --consus-fg-neutral: var(--consus-neutral-700);
+  --consus-border-neutral: var(--consus-neutral-300);
+
+  /* ── Intent: success ─────────────────────────────────────── */
+  --consus-bg-success-solid: var(--consus-success-600);
+  --consus-bg-success-solid-hover: var(--consus-success-700);
+  --consus-bg-success-solid-active: var(--consus-success-800);
+  --consus-bg-success-soft: var(--consus-success-100);
+  --consus-bg-success-soft-hover: var(--consus-success-200);
+  --consus-bg-success-plain-hover: var(--consus-success-50);
+  --consus-fg-success: var(--consus-success-700);
+  --consus-border-success: var(--consus-success-300);
+
+  /* ── Intent: warning ─────────────────────────────────────── */
+  --consus-bg-warning-solid: var(--consus-warning-600);
+  --consus-bg-warning-solid-hover: var(--consus-warning-700);
+  --consus-bg-warning-solid-active: var(--consus-warning-800);
+  --consus-bg-warning-soft: var(--consus-warning-100);
+  --consus-bg-warning-soft-hover: var(--consus-warning-200);
+  --consus-bg-warning-plain-hover: var(--consus-warning-50);
+  --consus-fg-warning: var(--consus-warning-800);
+  --consus-border-warning: var(--consus-warning-300);
+
+  /* ── Intent: danger ──────────────────────────────────────── */
+  --consus-bg-danger-solid: var(--consus-danger-600);
+  --consus-bg-danger-solid-hover: var(--consus-danger-700);
+  --consus-bg-danger-solid-active: var(--consus-danger-800);
+  --consus-bg-danger-soft: var(--consus-danger-100);
+  --consus-bg-danger-soft-hover: var(--consus-danger-200);
+  --consus-bg-danger-plain-hover: var(--consus-danger-50);
+  --consus-fg-danger: var(--consus-danger-700);
+  --consus-border-danger: var(--consus-danger-300);
+
+  /* ── Intent: info ────────────────────────────────────────── */
+  --consus-bg-info-solid: var(--consus-info-600);
+  --consus-bg-info-solid-hover: var(--consus-info-700);
+  --consus-bg-info-solid-active: var(--consus-info-800);
+  --consus-bg-info-soft: var(--consus-info-100);
+  --consus-bg-info-soft-hover: var(--consus-info-200);
+  --consus-bg-info-plain-hover: var(--consus-info-50);
+  --consus-fg-info: var(--consus-info-800);
+  --consus-border-info: var(--consus-info-300);
+
+  /* ── Chrome de navegación ─────────────────────────────────────
+     El sidebar y el header son superficies de marca: no siguen bg-surface, sino
+     su propia escala. Tenerlos como semánticos es lo que les permite invertir —
+     antes leían la rampa azul directo, que por definición NO cambia con el modo. */
+  --consus-nav-bg: var(--consus-brand-800);
+  --consus-nav-bg-hover: var(--consus-brand-700);
+  --consus-nav-bg-active: var(--consus-brand-600);
+  --consus-nav-bg-pressed: var(--consus-brand-900);
+  --consus-nav-fg: var(--consus-brand-100);
+  --consus-nav-fg-hover: var(--consus-neutral-0);
+  --consus-nav-fg-active: var(--consus-neutral-0);
+
+  /* ── Elevación ───────────────────────────────────────────── */
+  --consus-shadow-0: none;
+  --consus-shadow-1: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.1);
+  --consus-shadow-2: 0 2px 4px rgb(16 24 40 / 0.06), 0 4px 8px rgb(16 24 40 / 0.08);
+  --consus-shadow-3: 0 4px 8px rgb(16 24 40 / 0.06), 0 12px 24px rgb(16 24 40 / 0.1);
+  --consus-shadow-4: 0 8px 16px rgb(16 24 40 / 0.08), 0 24px 48px rgb(16 24 40 / 0.14);
+}
+
+/**
+ * ── DARK ──────────────────────────────────────────────────────
+ *
+ * Tres reglas de inversión, ninguna de las cuales podría cumplir un `darken()`
+ * calculado (que es lo que hace la librería hoy en 21 call-sites):
+ *
+ *  1. La elevación deja de marcarse con sombra y pasa a marcarse con luminosidad
+ *     creciente de la superficie (900 → 800 → 700). Una sombra sobre negro no se ve.
+ *  2. Los `solid` BAJAN uno o dos pasos (600 → 500). El mismo azul contra fondo
+ *     oscuro se percibe más saturado y vibra.
+ *  3. Los `soft` dejan de ser tintes claros — un {100} sobre fondo oscuro es un
+ *     bloque de luz que quema — y pasan a ser el color de intent con alfa vía
+ *     `color-mix()`, heredando la superficie sobre la que estén.
+ */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --consus-bg-canvas: var(--consus-neutral-950);
+  --consus-bg-surface: var(--consus-neutral-900);
+  --consus-bg-surface-raised: var(--consus-neutral-800);
+  --consus-bg-surface-sunken: var(--consus-neutral-950);
+  --consus-bg-overlay: rgb(0 0 0 / 0.7);
+  --consus-bg-inverse: var(--consus-neutral-50);
+
+  --consus-fg-default: var(--consus-neutral-100);
+  --consus-fg-muted: var(--consus-neutral-400);
+  --consus-fg-subtle: var(--consus-neutral-500);
+  --consus-fg-on-solid: var(--consus-neutral-0);
+  --consus-fg-disabled: var(--consus-neutral-600);
+  --consus-fg-inverse: var(--consus-neutral-900);
+
+  --consus-border-default: var(--consus-neutral-700);
+  --consus-border-muted: var(--consus-neutral-800);
+  --consus-border-strong: var(--consus-neutral-600);
+  --consus-border-disabled: var(--consus-neutral-800);
+
+  --consus-bg-disabled: var(--consus-neutral-800);
+
+  --consus-focus-ring-color: var(--consus-brand-400);
+
+  --consus-bg-brand-solid: var(--consus-brand-500);
+  --consus-bg-brand-solid-hover: var(--consus-brand-400);
+  --consus-bg-brand-solid-active: var(--consus-brand-300);
+  --consus-bg-brand-soft: color-mix(in oklab, var(--consus-brand-500) 18%, transparent);
+  --consus-bg-brand-soft-hover: color-mix(in oklab, var(--consus-brand-500) 26%, transparent);
+  --consus-bg-brand-plain-hover: color-mix(in oklab, var(--consus-brand-500) 12%, transparent);
+  --consus-fg-brand: var(--consus-brand-300);
+  --consus-border-brand: color-mix(in oklab, var(--consus-brand-500) 40%, transparent);
+
+  --consus-bg-neutral-solid: var(--consus-neutral-600);
+  --consus-bg-neutral-solid-hover: var(--consus-neutral-500);
+  --consus-bg-neutral-solid-active: var(--consus-neutral-400);
+  --consus-bg-neutral-soft: color-mix(in oklab, var(--consus-neutral-400) 18%, transparent);
+  --consus-bg-neutral-soft-hover: color-mix(in oklab, var(--consus-neutral-400) 26%, transparent);
+  --consus-bg-neutral-plain-hover: color-mix(in oklab, var(--consus-neutral-400) 12%, transparent);
+  --consus-fg-neutral: var(--consus-neutral-300);
+  --consus-border-neutral: color-mix(in oklab, var(--consus-neutral-400) 40%, transparent);
+
+  --consus-bg-success-solid: var(--consus-success-500);
+  --consus-bg-success-solid-hover: var(--consus-success-400);
+  --consus-bg-success-solid-active: var(--consus-success-300);
+  --consus-bg-success-soft: color-mix(in oklab, var(--consus-success-500) 18%, transparent);
+  --consus-bg-success-soft-hover: color-mix(in oklab, var(--consus-success-500) 26%, transparent);
+  --consus-bg-success-plain-hover: color-mix(in oklab, var(--consus-success-500) 12%, transparent);
+  --consus-fg-success: var(--consus-success-300);
+  --consus-border-success: color-mix(in oklab, var(--consus-success-500) 40%, transparent);
+
+  --consus-bg-warning-solid: var(--consus-warning-500);
+  --consus-bg-warning-solid-hover: var(--consus-warning-400);
+  --consus-bg-warning-solid-active: var(--consus-warning-300);
+  --consus-bg-warning-soft: color-mix(in oklab, var(--consus-warning-500) 18%, transparent);
+  --consus-bg-warning-soft-hover: color-mix(in oklab, var(--consus-warning-500) 26%, transparent);
+  --consus-bg-warning-plain-hover: color-mix(in oklab, var(--consus-warning-500) 12%, transparent);
+  --consus-fg-warning: var(--consus-warning-300);
+  --consus-border-warning: color-mix(in oklab, var(--consus-warning-500) 40%, transparent);
+
+  --consus-bg-danger-solid: var(--consus-danger-500);
+  --consus-bg-danger-solid-hover: var(--consus-danger-400);
+  --consus-bg-danger-solid-active: var(--consus-danger-300);
+  --consus-bg-danger-soft: color-mix(in oklab, var(--consus-danger-500) 18%, transparent);
+  --consus-bg-danger-soft-hover: color-mix(in oklab, var(--consus-danger-500) 26%, transparent);
+  --consus-bg-danger-plain-hover: color-mix(in oklab, var(--consus-danger-500) 12%, transparent);
+  --consus-fg-danger: var(--consus-danger-300);
+  --consus-border-danger: color-mix(in oklab, var(--consus-danger-500) 40%, transparent);
+
+  --consus-bg-info-solid: var(--consus-info-500);
+  --consus-bg-info-solid-hover: var(--consus-info-400);
+  --consus-bg-info-solid-active: var(--consus-info-300);
+  --consus-bg-info-soft: color-mix(in oklab, var(--consus-info-500) 18%, transparent);
+  --consus-bg-info-soft-hover: color-mix(in oklab, var(--consus-info-500) 26%, transparent);
+  --consus-bg-info-plain-hover: color-mix(in oklab, var(--consus-info-500) 12%, transparent);
+  --consus-fg-info: var(--consus-info-300);
+  --consus-border-info: color-mix(in oklab, var(--consus-info-500) 40%, transparent);
+
+  /* Sombra + borde interior luminoso: sobre fondo oscuro la sombra sola no separa. */
+
+  /* En oscuro el chrome deja de ser azul saturado y pasa a la escala de
+     superficie: un bloque de marca a pantalla completa sobre fondo negro pesa
+     demasiado. El acento queda solo en el item activo. */
+  --consus-nav-bg: var(--consus-neutral-900);
+  --consus-nav-bg-hover: var(--consus-neutral-800);
+  --consus-nav-bg-active: var(--consus-brand-600);
+  --consus-nav-bg-pressed: var(--consus-neutral-950);
+  --consus-nav-fg: var(--consus-neutral-300);
+  --consus-nav-fg-hover: var(--consus-neutral-0);
+  --consus-nav-fg-active: var(--consus-neutral-0);
+
+  --consus-shadow-0: none;
+  --consus-shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.04);
+  --consus-shadow-2: 0 2px 6px rgb(0 0 0 / 0.48), inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  --consus-shadow-3: 0 8px 20px rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  --consus-shadow-4: 0 16px 40px rgb(0 0 0 / 0.62), inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+
+/**
+ * Dark por preferencia del sistema. `:not([data-theme])` hace que una elección
+ * explícita del usuario siempre gane sobre la preferencia del SO.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) {
+    color-scheme: dark;
+
+    --consus-bg-canvas: var(--consus-neutral-950);
+    --consus-bg-surface: var(--consus-neutral-900);
+    --consus-bg-surface-raised: var(--consus-neutral-800);
+    --consus-bg-surface-sunken: var(--consus-neutral-950);
+    --consus-bg-overlay: rgb(0 0 0 / 0.7);
+    --consus-bg-inverse: var(--consus-neutral-50);
+
+    --consus-fg-default: var(--consus-neutral-100);
+    --consus-fg-muted: var(--consus-neutral-400);
+    --consus-fg-subtle: var(--consus-neutral-500);
+    --consus-fg-on-solid: var(--consus-neutral-0);
+    --consus-fg-disabled: var(--consus-neutral-600);
+    --consus-fg-inverse: var(--consus-neutral-900);
+
+    --consus-border-default: var(--consus-neutral-700);
+    --consus-border-muted: var(--consus-neutral-800);
+    --consus-border-strong: var(--consus-neutral-600);
+    --consus-border-disabled: var(--consus-neutral-800);
+
+    --consus-bg-disabled: var(--consus-neutral-800);
+    --consus-focus-ring-color: var(--consus-brand-400);
+
+    --consus-bg-brand-solid: var(--consus-brand-500);
+    --consus-bg-brand-solid-hover: var(--consus-brand-400);
+    --consus-bg-brand-solid-active: var(--consus-brand-300);
+    --consus-bg-brand-soft: color-mix(in oklab, var(--consus-brand-500) 18%, transparent);
+    --consus-bg-brand-soft-hover: color-mix(in oklab, var(--consus-brand-500) 26%, transparent);
+    --consus-bg-brand-plain-hover: color-mix(in oklab, var(--consus-brand-500) 12%, transparent);
+    --consus-fg-brand: var(--consus-brand-300);
+    --consus-border-brand: color-mix(in oklab, var(--consus-brand-500) 40%, transparent);
+
+    --consus-bg-neutral-solid: var(--consus-neutral-600);
+    --consus-bg-neutral-solid-hover: var(--consus-neutral-500);
+    --consus-bg-neutral-solid-active: var(--consus-neutral-400);
+    --consus-bg-neutral-soft: color-mix(in oklab, var(--consus-neutral-400) 18%, transparent);
+    --consus-bg-neutral-soft-hover: color-mix(in oklab, var(--consus-neutral-400) 26%, transparent);
+    --consus-bg-neutral-plain-hover: color-mix(in oklab, var(--consus-neutral-400) 12%, transparent);
+    --consus-fg-neutral: var(--consus-neutral-300);
+    --consus-border-neutral: color-mix(in oklab, var(--consus-neutral-400) 40%, transparent);
+
+    --consus-bg-success-solid: var(--consus-success-500);
+    --consus-bg-success-solid-hover: var(--consus-success-400);
+    --consus-bg-success-solid-active: var(--consus-success-300);
+    --consus-bg-success-soft: color-mix(in oklab, var(--consus-success-500) 18%, transparent);
+    --consus-bg-success-soft-hover: color-mix(in oklab, var(--consus-success-500) 26%, transparent);
+    --consus-bg-success-plain-hover: color-mix(in oklab, var(--consus-success-500) 12%, transparent);
+    --consus-fg-success: var(--consus-success-300);
+    --consus-border-success: color-mix(in oklab, var(--consus-success-500) 40%, transparent);
+
+    --consus-bg-warning-solid: var(--consus-warning-500);
+    --consus-bg-warning-solid-hover: var(--consus-warning-400);
+    --consus-bg-warning-solid-active: var(--consus-warning-300);
+    --consus-bg-warning-soft: color-mix(in oklab, var(--consus-warning-500) 18%, transparent);
+    --consus-bg-warning-soft-hover: color-mix(in oklab, var(--consus-warning-500) 26%, transparent);
+    --consus-bg-warning-plain-hover: color-mix(in oklab, var(--consus-warning-500) 12%, transparent);
+    --consus-fg-warning: var(--consus-warning-300);
+    --consus-border-warning: color-mix(in oklab, var(--consus-warning-500) 40%, transparent);
+
+    --consus-bg-danger-solid: var(--consus-danger-500);
+    --consus-bg-danger-solid-hover: var(--consus-danger-400);
+    --consus-bg-danger-solid-active: var(--consus-danger-300);
+    --consus-bg-danger-soft: color-mix(in oklab, var(--consus-danger-500) 18%, transparent);
+    --consus-bg-danger-soft-hover: color-mix(in oklab, var(--consus-danger-500) 26%, transparent);
+    --consus-bg-danger-plain-hover: color-mix(in oklab, var(--consus-danger-500) 12%, transparent);
+    --consus-fg-danger: var(--consus-danger-300);
+    --consus-border-danger: color-mix(in oklab, var(--consus-danger-500) 40%, transparent);
+
+    --consus-bg-info-solid: var(--consus-info-500);
+    --consus-bg-info-solid-hover: var(--consus-info-400);
+    --consus-bg-info-solid-active: var(--consus-info-300);
+    --consus-bg-info-soft: color-mix(in oklab, var(--consus-info-500) 18%, transparent);
+    --consus-bg-info-soft-hover: color-mix(in oklab, var(--consus-info-500) 26%, transparent);
+    --consus-bg-info-plain-hover: color-mix(in oklab, var(--consus-info-500) 12%, transparent);
+    --consus-fg-info: var(--consus-info-300);
+    --consus-border-info: color-mix(in oklab, var(--consus-info-500) 40%, transparent);
+
+
+    /* En oscuro el chrome deja de ser azul saturado y pasa a la escala de
+       superficie: un bloque de marca a pantalla completa sobre fondo negro pesa
+       demasiado. El acento queda solo en el item activo. */
+    --consus-nav-bg: var(--consus-neutral-900);
+    --consus-nav-bg-hover: var(--consus-neutral-800);
+    --consus-nav-bg-active: var(--consus-brand-600);
+    --consus-nav-bg-pressed: var(--consus-neutral-950);
+    --consus-nav-fg: var(--consus-neutral-300);
+    --consus-nav-fg-hover: var(--consus-neutral-0);
+    --consus-nav-fg-active: var(--consus-neutral-0);
+
+    --consus-shadow-0: none;
+    --consus-shadow-1: 0 1px 2px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.04);
+    --consus-shadow-2: 0 2px 6px rgb(0 0 0 / 0.48), inset 0 0 0 1px rgb(255 255 255 / 0.05);
+    --consus-shadow-3: 0 8px 20px rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.06);
+    --consus-shadow-4: 0 16px 40px rgb(0 0 0 / 0.62), inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  }
+}

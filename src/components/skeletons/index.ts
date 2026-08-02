@@ -27,12 +27,19 @@ export {
   SkeletonRadioButtonGroup as SkeletonCheckOptionsSelector,
   type SkeletonRadioButtonGroupProps,
 } from './skeleton-radio-button-group/SkeletonRadioButtonGroup'
-export {
-  skeletonBackgroundAnimation,
-  skeletonBackgroundLoading,
-  skeletonBorderAnimation,
-  borderSkeletonLoading,
-} from './skeleton.animations'
+/**
+ * @deprecated Los mixins de animación eran fragmentos de styled-components.
+ * Desde v5 la animación vive en CSS: aplicá la clase `consus-skeleton` (fondo) o
+ * `consus-skeleton-border` (borde), que además respetan `prefers-reduced-motion`
+ * y usan tokens, así que se invierten en dark mode.
+ *
+ * Se exportan como los nombres de clase para no romper imports existentes.
+ * Se eliminan en v6.
+ */
+export const skeletonBackgroundAnimation = 'consus-skeleton'
+export const skeletonBorderAnimation = 'consus-skeleton-border'
+export const skeletonBackgroundLoading = 'consus-skeleton-bg'
+export const borderSkeletonLoading = 'consus-skeleton-border'
 export { SkeletonList, type SkeletonListProps } from './skeleton-list/SkeletonList'
 
 export {

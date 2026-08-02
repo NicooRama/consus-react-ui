@@ -1,7 +1,7 @@
-import { forwardRef, type MouseEvent, type ReactNode } from 'react'
-import styled from 'styled-components'
+import { forwardRef, type MouseEvent, type ReactNode, type ComponentRef, type ComponentPropsWithoutRef, type ComponentProps } from 'react'
 import { Link } from 'react-router-dom'
 import type { IconProp } from '@fortawesome/fontawesome-svg-core'
+import { cx } from '../../../utils/cx'
 
 import { HamburgerButton } from '../HamburgerButton'
 import { useSidebar } from '../SidebarContext'
@@ -10,29 +10,19 @@ import { Text } from '../../text/Text'
 import { Icon, type IconInterface } from '../../icon/Icon'
 import { icons } from '../../icon/icons'
 import { IconButton } from '../../icon-button/IconButton'
-import { mobileMediaQuery } from '../../../styles/common'
 import { TopSidebarLoading } from './TopSidebarLoading'
 
-const Container = styled.div`
-  display: flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.sm}px;
-  background-color: ${({ theme }) => theme.colors.sidebar.background.normal};
-  padding: ${({ theme }) => theme.spacing.xs}px;
-  padding-right: ${({ theme }) => theme.spacing.xs + theme.spacing.sm}px;
-  position: fixed;
-  width: -moz-available;
-  width: -webkit-fill-available;
-  z-index: 20;
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-top-sidebar-container', className)} {...props} />
+  },
+)
 
-  button {
-    flex-shrink: 0;
-  }
-`
-
-const Dummy = styled.div`
-  height: 60px;
-`
+const Dummy = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Dummy({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-top-sidebar-dummy', className)} {...props} />
+  },
+)
 
 export interface TopSidebarProps {
   isLoggedIn?: boolean
@@ -46,68 +36,18 @@ export interface TopSidebarProps {
   loading?: boolean
 }
 
-const BarLink = styled(Link)`
-  display: flex;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-  text-decoration: none;
-  flex-shrink: 0;
-  padding: ${({ theme }) => theme.spacing.sm}px;
-  border: 1px solid ${({ theme }) => theme.colors.bar.text.normal};
-  border-radius: ${({ theme }) => theme.borderRadius}px;
+const BarLink = forwardRef<
+  ComponentRef<typeof Link>,
+  ComponentProps<typeof Link>
+>(function BarLink({ className = '', ...props }, ref) {
+  return <Link ref={ref} className={cx('consus-top-sidebar-bar-link', className)} {...props} />
+})
 
-  .link-label {
-    color: ${({ theme }) => theme.colors.bar.text.normal};
-
-    ${mobileMediaQuery} {
-      display: none;
-    }
-  }
-
-  .link-icon {
-    path {
-      fill: ${({ theme }) => theme.colors.bar.text.normal};
-    }
-  }
-
-  &:active {
-    background-color: ${({ theme }) => theme.colors.bar.background.pressed};
-  }
-
-  &:hover {
-    background-color: ${({ theme }) => theme.colors.bar.background.hover};
-    border-color: ${({ theme }) => theme.colors.bar.background.hover};
-
-    .link-label {
-      color: ${({ theme }) => theme.colors.bar.text.hover};
-    }
-
-    .link-icon {
-      path {
-        fill: ${({ theme }) => theme.colors.bar.text.hover};
-      }
-    }
-  }
-`
-
-const ButtonsContainer = styled.div`
-  margin-left: auto;
-  display: flex;
-  gap: ${({ theme }) => theme.spacing.sm}px;
-  align-items: center;
-
-  button {
-    &.with-children {
-      ${mobileMediaQuery} {
-        padding: ${({ theme }) => `${theme.spacing.sm - 2}px`};
-        width: auto;
-
-        .children {
-          display: none;
-        }
-      }
-    }
-  }
-`
+const ButtonsContainer = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function ButtonsContainer({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-top-sidebar-buttons-container', className)} {...props} />
+  },
+)
 
 export const TopSidebar = forwardRef<HTMLDivElement, TopSidebarProps>(function TopSidebar(
   {
@@ -124,7 +64,7 @@ export const TopSidebar = forwardRef<HTMLDivElement, TopSidebarProps>(function T
   },
   ref,
 ) {
-  const { open } = useSidebar()
+  const { opened, open } = useSidebar()
 
   const resolvedButtons: SidebarButton[] =
     topButtons ||
@@ -197,7 +137,8 @@ export const TopSidebar = forwardRef<HTMLDivElement, TopSidebarProps>(function T
   return (
     <div ref={ref} {...props}>
       <Container>
-        <HamburgerButton onClick={open} />
+        {/* Solo en mobile: en escritorio el sidebar es persistente. */}
+        <HamburgerButton expanded={opened} onClick={open} label="Abrir menú" className="lg:hidden" />
         <ButtonsContainer>
           {loading ? (
             <TopSidebarLoading quantity={resolvedButtons.length || 0} />

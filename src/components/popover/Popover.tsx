@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactElement, ReactNode } from 'react'
-import styled, { useTheme } from 'styled-components'
 import {
   ArrowContainer,
   Popover as ReactPopover,
@@ -7,10 +6,9 @@ import {
   type PopoverState,
 } from 'react-tiny-popover'
 
+import { resolveToken } from '../../theming/resolveToken'
 import { PopoverHeader } from './PopoverHeader'
 import { PopoverContent } from './PopoverContent'
-
-const Container = styled.div``
 
 const isString = (value: unknown): value is string => typeof value === 'string'
 
@@ -45,10 +43,10 @@ export const Popover = ({
   contentStyles = {},
   ...props
 }: PopoverProps) => {
-  const theme = useTheme()
-
   const renderContent = ({ position, childRect, popoverRect }: PopoverState) => {
-    const color = theme.colors.border
+    // El color de la flecha lo consume react-tiny-popover como valor JS, no como
+    // CSS: hay que resolverlo a un color real, no a un var().
+    const color = resolveToken('border-default') || '#dde2ea'
     const arrowStyle: CSSProperties = position === 'bottom' ? { top: '1px' } : {}
 
     return (
@@ -62,7 +60,7 @@ export const Popover = ({
         className="popover-arrow-container"
         arrowClassName="popover-arrow"
       >
-        <Container className={className}>
+        <div className={className}>
           {isString(header) ? (
             <PopoverHeader onClose={onClose}>{header}</PopoverHeader>
           ) : (
@@ -71,7 +69,7 @@ export const Popover = ({
           <PopoverContent className="popover-content" style={contentStyles}>
             {content}
           </PopoverContent>
-        </Container>
+        </div>
       </ArrowContainer>
     )
   }

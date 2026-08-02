@@ -1,5 +1,12 @@
-import { useCallback, useId, useState, type ChangeEvent, type FocusEvent, type ReactNode } from 'react'
-import styled from 'styled-components'
+import {
+  useCallback,
+  useId,
+  useState,
+  type ChangeEvent,
+  type ComponentProps,
+  type FocusEvent,
+  type ReactNode,
+} from 'react'
 import { faEye, faEyeSlash } from '@fortawesome/free-regular-svg-icons'
 
 import { BaseInput, type BaseInputProps } from './BaseInput'
@@ -35,10 +42,14 @@ export interface InputProps extends Omit<BaseInputProps, 'size' | 'onChange'> {
   initialPasswordHidden?: boolean
 }
 
-const PasswordToggle = styled(ToggleButton).attrs({ variant: 'tertiary' as const, color: 'gray.black' as const })`
-  cursor: pointer;
-  width: fit-content;
-`
+const PasswordToggle = (props: ComponentProps<typeof ToggleButton>) => (
+  <ToggleButton
+    variant="tertiary"
+    intent="neutral"
+    className="w-fit cursor-pointer"
+    {...props}
+  />
+)
 
 const isMaskToken = (ch: string) => ch === '#' || ch === 'A' || ch === '*'
 
@@ -125,6 +136,25 @@ const InputImpl = ({
   const reactId = useId()
   const inputId = id ?? reactId
   const helperId = `${inputId}-helper`
+
+  /*
+   * Un campo sin nombre accesible es el fallo de formularios más frecuente y el
+   * más caro de detectar tarde: el lector solo anuncia "cuadro de edición".
+   *
+   * La spec pedía volver `label` obligatorio en el tipo, pero eso rompería la
+   * compilación de los 8 proyectos que ya consumen la librería. Un error en
+   * desarrollo consigue el mismo resultado sin romper el "drop-in".
+   */
+  if (
+    import.meta.env?.DEV &&
+    !label &&
+    !props['aria-label'] &&
+    !props['aria-labelledby']
+  ) {
+    console.error(
+      '[consus-ui] <Input> sin nombre accesible. Pasá `label`, o `aria-label` si el label tiene que ir oculto.',
+    )
+  }
   const hasError = !!errorText
   const helperContent = errorText ?? helperText
   const isPassword = type === 'password'

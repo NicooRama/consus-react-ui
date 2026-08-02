@@ -1,68 +1,57 @@
 import type { ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import type { IconProp } from '@fortawesome/fontawesome-svg-core'
 
-import type { ThemeColorIndex } from '../../styles/theme.interface'
-import { resolveColor } from '../../utils/theme.utils'
+import type { ConsusIntent } from '../../utils/types'
 import { ButtonWrapper } from '../button-wrapper/ButtonWrapper'
-
-const StyledButtonWrapper = styled(ButtonWrapper)<{ $color: ThemeColorIndex }>`
-  z-index: 1;
-  background: white;
-  border-radius: 50px;
-  font-size: 22px;
-  cursor: pointer;
-  transition-duration: 0.15s;
-
-  svg {
-    display: flex;
-  }
-
-  path {
-    transition: 0.3s;
-    fill: #0000004f;
-  }
-
-  &:hover path {
-    fill: ${({ $color, theme }) => resolveColor(theme, $color)};
-  }
-
-  &.active path {
-    fill: ${({ $color, theme }) => resolveColor(theme, $color)};
-  }
-
-  &.on-corner {
-    position: absolute;
-    right: -10px;
-    top: -10px;
-  }
-`
+import { INTENT_ACTIVE_FILL, INTENT_HOVER_FILL } from '../../styles/intent'
+import { cx } from '../../utils/cx'
 
 export interface InteractiveButtonProps
   extends Omit<ComponentPropsWithoutRef<'button'>, 'color'> {
-  /** FontAwesome icon to render. */
+  /** Icono de FontAwesome a renderizar. */
   icon: IconProp
   active?: boolean
-  color?: ThemeColorIndex
-  /** Position the button in the top-right corner (absolutely positioned). */
+  intent?: ConsusIntent
+  /** Posiciona el botón en la esquina superior derecha. */
   onCorner?: boolean
 }
 
-/** An unstyled circular button wrapping a FontAwesome icon that fills with `color` on hover/active. */
+/**
+ * Botón circular sin chrome que se colorea al hover o al estar activo.
+ *
+ * El color del icono sale de un mapa de clases por intent. En v4 era un token
+ * arbitrario (), lo que permitía combinaciones sin
+ * contraste garantizado.
+ *
+ * Al ser solo-icono necesita `aria-label`; `aria-pressed` comunica el estado.
+ */
 export const InteractiveButton = ({
   icon,
-  color = 'primary.normal',
+  intent = 'brand',
   onCorner = false,
   active = false,
   className = '',
+  style,
   ...props
 }: InteractiveButtonProps) => (
-  <StyledButtonWrapper
-    className={`${onCorner ? 'on-corner' : ''} ${active ? 'active' : ''} ${className}`.trim()}
-    $color={color}
+  <ButtonWrapper
+    aria-pressed={active}
+    className={cx(
+      'z-1 rounded-full bg-surface text-[22px]',
+      'transition-[color] duration-[var(--consus-dur-fast)] touch-target',
+      '[&_svg]:flex [&_path]:transition-[fill] [&_path]:duration-[var(--consus-dur-slow)]',
+      '[&_path]:fill-fg-subtle',
+      INTENT_HOVER_FILL[intent],
+      active && cx('active', INTENT_ACTIVE_FILL[intent]),
+      // Una sola clase de posicionamiento: `.relative` se emite después de
+      // `.absolute`, así que tenerlas juntas dejaba el botón sin posicionar.
+      onCorner ? 'on-corner absolute -top-2.5 -right-2.5' : 'relative',
+      className,
+    )}
+    style={style}
     {...props}
   >
-    <FontAwesomeIcon icon={icon} />
-  </StyledButtonWrapper>
+    <FontAwesomeIcon icon={icon} aria-hidden="true" />
+  </ButtonWrapper>
 )

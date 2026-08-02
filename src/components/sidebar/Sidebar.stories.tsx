@@ -74,6 +74,7 @@ export const WithExternalButton: Story = {
         icon: icons.check,
         render: (
           <Select
+            aria-label="Idioma"
             items={['ES', 'EN', 'LATAM']}
             selected={undefined}
             onChange={(value) => console.log(value)}
@@ -103,6 +104,7 @@ export const WithCustomButton: Story = {
         icon: icons.check,
         render: (
           <Select
+            aria-label="Idioma"
             items={['ES', 'EN', 'LATAM']}
             selected={undefined}
             onChange={(value) => console.log(value)}

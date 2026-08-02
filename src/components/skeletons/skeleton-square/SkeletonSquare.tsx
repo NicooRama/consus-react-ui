@@ -1,19 +1,24 @@
-import styled from 'styled-components'
-import { skeletonBackgroundAnimation } from '../skeleton.animations'
+import { forwardRef, type ComponentPropsWithoutRef } from 'react'
+
+import { cx } from '../../../utils/cx'
 import { toDimension } from '../skeleton.utils'
 
-export interface SkeletonSquareProps {
+export interface SkeletonSquareProps
+  extends Omit<ComponentPropsWithoutRef<'div'>, 'width' | 'height'> {
   width?: string | number
   height?: string | number
 }
 
-const STYLE_PROPS = new Set(['width', 'height'])
-
-export const SkeletonSquare = styled.div.withConfig({
-  shouldForwardProp: (prop) => !STYLE_PROPS.has(prop),
-})<SkeletonSquareProps>`
-  ${skeletonBackgroundAnimation};
-  border-radius: ${({ theme }) => theme.borderRadius}px;
-  width: ${({ width = '100%' }) => toDimension(width)};
-  height: ${({ height = '100%' }) => toDimension(height)};
-`
+export const SkeletonSquare = forwardRef<HTMLDivElement, SkeletonSquareProps>(
+  function SkeletonSquare({ width = '100%', height = '100%', className = '', style, ...props }, ref) {
+    return (
+      <div
+        ref={ref}
+        aria-hidden="true"
+        className={cx('consus-skeleton rounded-md', className)}
+        style={{ width: toDimension(width), height: toDimension(height), ...style }}
+        {...props}
+      />
+    )
+  },
+)

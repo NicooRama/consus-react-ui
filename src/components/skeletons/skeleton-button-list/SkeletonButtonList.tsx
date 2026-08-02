@@ -1,12 +1,7 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
-import { SkeletonButton } from '../skeleton-button/SkeletonButton'
 
-const Container = styled.div`
-  display: flex;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-  flex-wrap: wrap;
-`
+import { cx } from '../../../utils/cx'
+import { SkeletonButton } from '../skeleton-button/SkeletonButton'
 
 export interface SkeletonButtonListProps extends ComponentPropsWithoutRef<'div'> {
   quantity: number
@@ -20,11 +15,11 @@ export const SkeletonButtonList = forwardRef<HTMLDivElement, SkeletonButtonListP
     ref,
   ) {
     return (
-      <Container ref={ref} className={className} {...props}>
+      <div ref={ref} className={cx('flex flex-wrap gap-1', className)} {...props}>
         {Array.from(Array(quantity).keys()).map((index) => (
           <SkeletonButton key={`skeletonButtonList-${index}`} width={width} height={height} />
         ))}
-      </Container>
+      </div>
     )
   },
 )

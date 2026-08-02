@@ -6,7 +6,7 @@ import { icons } from './icons'
 const meta = {
   title: 'Media/Icon',
   component: Icon,
-  args: { icon: icons.check, width: 32, height: 32, color: 'primary.normal' },
+  args: { icon: icons.check, width: 32, height: 32, intent: 'brand' },
 } satisfies Meta<typeof Icon>
 
 export default meta
@@ -19,7 +19,7 @@ export const Gallery: Story = {
     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
       {Object.entries(icons).map(([name, def]) => (
         <div key={name} style={{ textAlign: 'center', width: 64 }}>
-          <Icon icon={def} width={28} height={28} color="gray.darken" />
+          <Icon icon={def} width={28} height={28} intent="neutral" />
           <div style={{ fontSize: 10 }}>{name}</div>
         </div>
       ))}

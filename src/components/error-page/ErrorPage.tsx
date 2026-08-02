@@ -1,18 +1,15 @@
-import styled from 'styled-components'
+import { forwardRef, type ComponentRef, type ComponentProps } from 'react'
+import { cx } from '../../utils/cx'
 
 import { NotFound } from '../not-found/NotFound'
 import errorImg from './error.jpg'
 
-export const StyledNotFound = styled(NotFound)`
-  img {
-    filter: grayscale(100%);
-    margin-bottom: ${({ theme }) => theme.spacing.lg}px;
-  }
-
-  button {
-    margin-top: ${({ theme }) => theme.spacing.lg}px;
-  }
-`
+export const StyledNotFound = forwardRef<
+  ComponentRef<typeof NotFound>,
+  ComponentProps<typeof NotFound>
+>(function StyledNotFound({ className = '', ...props }, ref) {
+  return <NotFound ref={ref} className={cx('consus-error-page-styled-not-found', className)} {...props} />
+})
 
 export interface ErrorPageProps {
   onClick: () => void

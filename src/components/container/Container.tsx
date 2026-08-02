@@ -1,24 +1,18 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import styled from 'styled-components'
+
+import { cx } from '../../utils/cx'
 
 export interface ContainerProps extends ComponentPropsWithoutRef<'div'> {
   children?: ReactNode
 }
-
-const StyledContainer = styled.div`
-  max-width: 1128px;
-  padding-left: ${({ theme }) => theme.spacing.md}px;
-  padding-right: ${({ theme }) => theme.spacing.md}px;
-  margin: ${({ theme }) => theme.spacing.md}px auto;
-`
 
 export const Container = forwardRef<HTMLDivElement, ContainerProps>(function Container(
   { children, className = '', ...props },
   ref,
 ) {
   return (
-    <StyledContainer ref={ref} className={className} {...props}>
+    <div ref={ref} className={cx('mx-auto my-3 max-w-[1128px] px-3', className)} {...props}>
       {children}
-    </StyledContainer>
+    </div>
   )
 })

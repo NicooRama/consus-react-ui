@@ -1,8 +1,9 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import styled, { css } from 'styled-components'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faArrowDown, faArrowUp, faSort } from '@fortawesome/free-solid-svg-icons'
 
-import { Text } from '../../text/Text'
-import { SortOrder, type SortOrderType } from '../SortOrder/SortOrder'
+import { cx } from '../../../utils/cx'
+import type { SortOrderType } from '../SortOrder/SortOrder'
 
 export type TableCellHeaderAlign = 'left' | 'center' | 'right'
 
@@ -16,59 +17,100 @@ export interface TableCellHeaderProps
   width?: string
 }
 
-const Th = styled.th<{ $width?: string }>`
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
-  width: ${({ $width }) => $width};
-`
+const ALIGN: Record<TableCellHeaderAlign, string> = {
+  left: 'justify-start text-left',
+  center: 'justify-center text-center',
+  right: 'justify-end text-right',
+}
 
-const ThContent = styled.div<{ $align: TableCellHeaderAlign }>`
-  align-items: center;
-  display: flex;
-  padding: ${({ theme }) => theme.spacing.sm}px;
-  text-align: left;
-  gap: ${({ theme }) => theme.spacing.xxs}px;
+/** `aria-sort` solo es válido en la columna que está ordenando ahora mismo. */
+const ARIA_SORT: Record<SortOrderType, 'ascending' | 'descending' | 'none'> = {
+  asc: 'ascending',
+  desc: 'descending',
+  default: 'none',
+}
 
-  ${({ $align }) => {
-    if ($align === 'left') {
-      return css`
-        justify-content: flex-start;
-      `
-    }
-    if ($align === 'center') {
-      return css`
-        justify-content: center;
-      `
-    }
-    if ($align === 'right') {
-      return css`
-        justify-content: flex-end;
-      `
-    }
-  }}
-`
+const SORT_ICON = { asc: faArrowUp, desc: faArrowDown, default: faSort } as const
 
-const SortContainer = styled.span`
-  margin-left: ${({ theme }) => theme.spacing.xs}px;
-`
+/** Se anuncia junto al nombre de la columna para que el orden actual sea audible. */
+const SORT_LABEL: Record<SortOrderType, string> = {
+  asc: 'ordenado ascendente',
+  desc: 'ordenado descendente',
+  default: 'sin ordenar',
+}
 
+/**
+ * Celda de encabezado.
+ *
+ * ─── Qué se arregló ──────────────────────────────────────────────────────────
+ *  · Faltaba `scope="col"`: sin eso el lector no puede asociar cada celda con el
+ *    encabezado de su columna, que es lo único que hace navegable una tabla.
+ *  · Faltaba `aria-sort`: no había forma de saber por qué columna está ordenado.
+ *  · El `onClick` vivía en el `<th>`. Un `th` no es focusable, así que ordenar
+ *    era imposible por teclado salvo por el rebote accidental del click desde el
+ *    `IconButton` que había adentro.
+ *  · Ese `IconButton` ahora es un icono decorativo dentro del botón de orden:
+ *    un `<button>` dentro de otro `<button>` es HTML inválido.
+ */
 export const TableCellHeader = forwardRef<HTMLTableCellElement, TableCellHeaderProps>(
   function TableCellHeader(
-    { children, enableSorting, sortType: sort, align = 'left', width, focus, ...props },
+    {
+      children,
+      enableSorting,
+      sortType = 'default',
+      align = 'left',
+      width,
+      focus: _focus,
+      className = '',
+      onClick,
+      ...props
+    },
     ref,
   ) {
+    const content = (
+      <>
+        <span className="text-sm font-semibold">{children}</span>
+        {enableSorting && (
+          <>
+            <FontAwesomeIcon
+              icon={SORT_ICON[sortType]}
+              aria-hidden="true"
+              className={cx('ms-1 size-3', sortType === 'default' ? 'text-fg-subtle' : 'text-brand-fg')}
+            />
+            <span className="sr-only">({SORT_LABEL[sortType]})</span>
+          </>
+        )}
+      </>
+    )
+
     return (
-      <Th ref={ref} data-testid="tableCellHeader" $width={width} {...props}>
-        <ThContent $align={align}>
-          <Text size="sm" weight="semiBold">
-            {children}
-          </Text>
-          {enableSorting && (
-            <SortContainer>
-              <SortOrder sort={sort} />
-            </SortContainer>
-          )}
-        </ThContent>
-      </Th>
+      <th
+        ref={ref}
+        scope="col"
+        data-testid="tableCellHeader"
+        // `aria-sort` se declara solo en la columna activa: ponerlo en todas
+        // haría que el lector anuncie "sin ordenar" en cada encabezado.
+        aria-sort={enableSorting && sortType !== 'default' ? ARIA_SORT[sortType] : undefined}
+        style={width ? { width } : undefined}
+        className={cx('border-b border-line-muted', className)}
+        {...props}
+      >
+        {enableSorting ? (
+          <button
+            type="button"
+            onClick={onClick as unknown as React.MouseEventHandler<HTMLButtonElement>}
+            className={cx(
+              'flex w-full cursor-pointer items-center gap-0.5 p-2 text-fg',
+              'transition-colors duration-[var(--consus-dur-fast)] hover:bg-neutral-plain-hover',
+              ALIGN[align],
+            )}
+          >
+            {content}
+          </button>
+        ) : (
+          <div className={cx('flex items-center gap-0.5 p-2', ALIGN[align])}>{content}</div>
+        )}
+      </th>
     )
   },
 )

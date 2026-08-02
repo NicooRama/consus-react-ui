@@ -1,60 +1,22 @@
-import { type ComponentPropsWithoutRef, type MouseEvent, type ReactNode } from 'react'
-import styled from 'styled-components'
+import { type ComponentPropsWithoutRef, type MouseEvent, type ReactNode, forwardRef, type ComponentRef, type ComponentProps } from 'react'
+import { cx } from '../../utils/cx'
 
-import { mobileMediaQuery } from '../../styles/common'
 import { ConfirmationPopoverButton } from '../popover/ConfirmationPopoverButton'
 import { TrashButton } from '../icon-button/TrashButton'
 import { ListCard } from '../list-card/ListCard'
 
-const Container = styled(ListCard)`
-  cursor: pointer;
+const Container = forwardRef<
+  ComponentRef<typeof ListCard>,
+  ComponentProps<typeof ListCard>
+>(function Container({ className = '', ...props }, ref) {
+  return <ListCard ref={ref} className={cx('consus-entity-list-card-container', className)} {...props} />
+})
 
-  &:hover {
-    & > div {
-      .confirmation-popover {
-        .entity-delete-button {
-          visibility: visible;
-          opacity: 1;
-        }
-      }
-    }
-  }
-`
-
-const Content = styled.div`
-  min-height: 38px;
-  display: flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.sm}px;
-
-  .confirmation-popover {
-    margin-left: auto;
-
-    .entity-delete-button {
-      height: fit-content;
-      visibility: hidden;
-      opacity: 0;
-      transition: visibility 0s, opacity 0.4s linear;
-
-      &.circle {
-        padding-top: ${({ theme }) => theme.spacing.sm - 1}px;
-        padding-bottom: ${({ theme }) => theme.spacing.sm - 1}px;
-        padding-left: ${({ theme }) => theme.spacing.sm}px;
-        padding-right: ${({ theme }) => theme.spacing.sm}px;
-      }
-
-      &:focus {
-        visibility: visible;
-        opacity: 1;
-      }
-
-      ${mobileMediaQuery} {
-        visibility: hidden;
-        opacity: 1;
-      }
-    }
-  }
-`
+const Content = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Content({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-entity-list-card-content', className)} {...props} />
+  },
+)
 
 export interface EntityListCardProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onClick'> {
   children: ReactNode

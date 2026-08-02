@@ -1,174 +1,117 @@
-import { type ComponentPropsWithoutRef, type KeyboardEvent, type MouseEvent } from 'react'
-import styled, { keyframes } from 'styled-components'
-import RcSwitch from 'rc-switch'
+import {
+  forwardRef,
+  useId,
+  type ChangeEvent,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from 'react'
 
-const switchPrefixCls = 'rc-switch'
-const duration = '0.3s'
-
-/** Coerce a numeric/numeric-string dimension into a `px` string. */
-const toDimension = (value: string | number): string =>
-  typeof value === 'number' || !isNaN(Number(value)) ? `${value}px` : value
-
-const rcSwitchOn = keyframes`
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.25);
-  }
-  100% {
-    transform: scale(1.1);
-  }
-`
-
-const rcSwitchOff = keyframes`
-  0% {
-    transform: scale(1.1);
-  }
-  100% {
-    transform: scale(1);
-  }
-`
-
-const height = 42
-
-const Container = styled.div<{ $width: number }>`
-  .${switchPrefixCls} {
-    position: relative;
-    display: inline-block;
-    box-sizing: border-box;
-    width: ${({ $width }) => toDimension($width)};
-    height: ${height}px;
-    line-height: 20px;
-    vertical-align: middle;
-    border-radius: 4px 4px;
-    border: 2px solid ${({ theme }) => theme.colors.primary.normal};
-    background-color: transparent;
-    cursor: pointer;
-    transition: all ${duration} cubic-bezier(0.35, 0, 0.25, 1);
-    overflow: hidden;
-    padding: 1px ${({ theme }) => theme.spacing.xs}px;
-
-    &-inner-checked,
-    &-inner-unchecked {
-      color: ${({ theme }) => theme.colors.primary.normal};
-      font-size: ${({ theme }) => theme.font.size.sm}px;
-      font-weight: ${({ theme }) => theme.font.weight.bold};
-      position: absolute;
-      top: ${Math.abs(height - 32)}px;
-      transition: left ${duration} cubic-bezier(0.35, 0, 0.25, 1);
-    }
-
-    &-inner-checked {
-      left: calc(6px - ${({ $width }) => $width - 30}px);
-    }
-
-    &-inner-unchecked {
-      left: 30px;
-    }
-
-    &:after {
-      position: absolute;
-      width: ${({ theme }) => theme.font.size.sm}px;
-      height: ${({ theme }) => theme.font.size.sm}px;
-      left: 8px;
-      top: ${Math.abs(height - 32)}px;
-      border-radius: 4px;
-      background-color: ${({ theme }) => theme.colors.primary.normal};
-      content: ' ';
-      cursor: pointer;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.26);
-      transform: scale(1);
-      transition: left ${duration} cubic-bezier(0.35, 0, 0.25, 1);
-      animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1);
-      animation-duration: ${duration};
-      animation-name: ${rcSwitchOff};
-    }
-
-    &:hover:after {
-      transform: scale(1.1);
-      animation-name: ${rcSwitchOn};
-    }
-
-    &:focus {
-      box-shadow: 0 0 0 2px black;
-      outline: none;
-    }
-
-    &-checked {
-      .${switchPrefixCls}-inner-checked {
-        left: 6px;
-      }
-
-      .${switchPrefixCls}-inner-unchecked {
-        left: ${({ $width }) => $width}px;
-      }
-
-      &:after {
-        left: ${({ $width }) => $width - 28}px;
-      }
-    }
-
-    &-disabled {
-      cursor: no-drop;
-      background: #ccc;
-      border-color: #ccc;
-
-      &:after {
-        background: #9e9e9e;
-        animation-name: none;
-        cursor: no-drop;
-      }
-
-      &:hover:after {
-        transform: scale(1);
-        animation-name: none;
-      }
-    }
-
-    &-label {
-      display: inline-block;
-      line-height: 20px;
-      font-size: 14px;
-      padding-left: 10px;
-      vertical-align: middle;
-      white-space: normal;
-      pointer-events: none;
-      user-select: text;
-    }
-  }
-`
+import { cx } from '../../utils/cx'
+import type { ControlSize } from '../checkbox/Checkbox'
 
 export interface SwitchProps
-  extends Omit<ComponentPropsWithoutRef<'button'>, 'onChange' | 'onClick' | 'children'> {
-  checked: boolean
-  onChange: (value: boolean, event: MouseEvent<HTMLButtonElement> | KeyboardEvent<HTMLButtonElement>) => void
-  checkedText: string
-  unCheckedText: string
-  width?: number
+  extends Omit<ComponentPropsWithoutRef<'input'>, 'size' | 'onChange' | 'type' | 'children'> {
+  checked?: boolean
+  /**
+   * v4 pasaba `(value, event)` con el event de mouse/teclado del `<button>`.
+   * Ahora el segundo argumento es el `ChangeEvent` del input nativo.
+   */
+  onChange?: (checked: boolean, event: ChangeEvent<HTMLInputElement>) => void
+  size?: ControlSize
+  /** Etiqueta visible, a la derecha del track. */
+  children?: ReactNode
   className?: string
-  'data-testid'?: string
+
+  /**
+   * @deprecated El texto dentro del track no soporta traducción ni escalado de
+   * fuente: con una cadena larga se desborda. Usar `children`, que va afuera.
+   */
+  checkedText?: string
+  /** @deprecated Ver `checkedText`. */
+  unCheckedText?: string
+  /** @deprecated El track tiene ancho fijo por token; ya no se pasa en px. */
+  width?: number
 }
 
-export const Switch = ({
-  checked,
-  onChange,
-  checkedText,
-  unCheckedText,
-  width = 120,
-  className = '',
-  'data-testid': dataTestId,
-  ...props
-}: SwitchProps) => {
+const TEXT_SIZES: Record<ControlSize, string> = { sm: 'text-xs', md: 'text-sm', lg: 'text-md' }
+
+/**
+ * Interruptor de aplicación inmediata.
+ *
+ * ─── Por qué se fue `rc-switch` ──────────────────────────────────────────────
+ * Eran ~150 líneas de números mágicos (`Math.abs(height - 32)`,
+ * `left: calc(6px - ${width - 30}px)`) más `black`, `#ccc` y `#9e9e9e`
+ * hardcodeados que ignoraban el theme y no se invertían en dark mode. Un input
+ * nativo resuelve lo mismo y aporta foco, teclado y formulario gratis.
+ *
+ * ─── Switch vs Checkbox ──────────────────────────────────────────────────────
+ * `role="switch"` hace que el lector anuncie "activado/desactivado" en vez de
+ * "marcado/no marcado", que es la semántica correcta: un switch aplica el cambio
+ * DE INMEDIATO. Si la acción necesita un submit o una confirmación, es un
+ * `Checkbox`, no un `Switch`.
+ *
+ * No lleva `aria-checked` a mano: el input nativo ya lo deriva de `checked`, y
+ * declararlo crearía dos fuentes de verdad.
+ */
+export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
+  {
+    checked,
+    onChange,
+    size = 'md',
+    children,
+    className = '',
+    disabled,
+    id,
+    checkedText: _checkedText,
+    unCheckedText: _unCheckedText,
+    width: _width,
+    ...props
+  },
+  ref,
+) {
+  const reactId = useId()
+  const inputId = id ?? reactId
+
   return (
-    <Container $width={width} className={className} data-testid={dataTestId}>
-      <RcSwitch
+    <label
+      htmlFor={inputId}
+      className={cx(
+        'relative inline-flex items-center gap-2 touch-target',
+        TEXT_SIZES[size],
+        disabled ? 'cursor-not-allowed text-fg-disabled' : 'cursor-pointer text-fg',
+        className,
+      )}
+    >
+      <input
+        ref={ref}
+        id={inputId}
+        type="checkbox"
+        role="switch"
         checked={checked}
-        onChange={onChange}
-        checkedChildren={checkedText}
-        unCheckedChildren={unCheckedText}
+        disabled={disabled}
+        onChange={(e) => onChange?.(e.target.checked, e)}
+        className="peer sr-only"
         {...props}
       />
-    </Container>
+      <span
+        aria-hidden="true"
+        className={cx(
+          'relative shrink-0 rounded-full bg-neutral-solid',
+          'w-[var(--consus-switch-track-w)] h-[var(--consus-switch-track-h)]',
+          'transition-colors duration-[var(--consus-dur-fast)]',
+          // El thumb. `translate` lógico (`start`) para que se invierta solo en RTL.
+          "after:absolute after:top-0.5 after:start-0.5 after:content-['']",
+          'after:size-[var(--consus-switch-thumb)] after:rounded-full',
+          'after:bg-surface after:shadow-[var(--consus-shadow-1)]',
+          'after:transition-transform after:duration-[var(--consus-dur-normal)]',
+          'after:ease-[var(--consus-ease-spring)]',
+          'peer-checked:after:translate-x-[calc(var(--consus-switch-track-w)-var(--consus-switch-thumb)-4px)]',
+          'peer-[:checked:enabled]:bg-brand-solid',
+          'peer-focus-visible:focus-ring',
+          'peer-disabled:bg-disabled',
+        )}
+      />
+      {children && <span className="text-left">{children}</span>}
+    </label>
   )
-}
+})

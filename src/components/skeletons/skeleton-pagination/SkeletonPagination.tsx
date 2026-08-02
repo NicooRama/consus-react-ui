@@ -1,9 +1,18 @@
-import styled from 'styled-components'
-import { skeletonBackgroundAnimation } from '../skeleton.animations'
+import { forwardRef, type ComponentPropsWithoutRef } from 'react'
 
-export const SkeletonPagination = styled.div`
-  ${skeletonBackgroundAnimation};
-  width: 350px;
-  height: 30px;
-  border-radius: ${({ theme }) => theme.borderRadius}px;
-`
+import { cx } from '../../../utils/cx'
+
+export type SkeletonPaginationProps = ComponentPropsWithoutRef<'div'>
+
+export const SkeletonPagination = forwardRef<HTMLDivElement, SkeletonPaginationProps>(
+  function SkeletonPagination({ className = '', ...props }, ref) {
+    return (
+      <div
+        ref={ref}
+        aria-hidden="true"
+        className={cx('consus-skeleton h-[30px] w-[350px] max-w-full rounded-md', className)}
+        {...props}
+      />
+    )
+  },
+)

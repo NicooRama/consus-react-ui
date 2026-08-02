@@ -1,19 +1,13 @@
-import { forwardRef } from 'react'
-import styled from 'styled-components'
+import { forwardRef, type ComponentRef, type ComponentPropsWithoutRef } from 'react'
+import { cx } from '../../utils/cx'
 
 import { DatePicker, type DatePickerProps } from './DatePicker'
-import { mobileMediaQuery } from '../../styles/common'
 
-const Container = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-gap: ${({ theme }) => theme.spacing.md}px;
-  width: fit-content;
-
-  ${mobileMediaQuery} {
-    grid-template-columns: 1fr;
-  }
-`
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-range-date-picker-container', className)} {...props} />
+  },
+)
 
 export interface RangeDatePickerProps
   extends Omit<

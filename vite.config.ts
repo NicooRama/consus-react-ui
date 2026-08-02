@@ -3,6 +3,7 @@ import { readdirSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
 
@@ -58,6 +59,10 @@ const isExternal = (id: string): boolean => {
 export default defineConfig({
   plugins: [
     react(),
+    // Compila el CSS de Tailwind DENTRO de este build. El consumidor recibe
+    // `consus-ui.css` ya generado y no necesita instalar ni configurar Tailwind:
+    // ninguno de los 8 proyectos que hoy consumen la librería cambia su build.
+    tailwindcss(),
     dts({
       include: ['src'],
       exclude: ['**/*.stories.tsx', '**/*.test.tsx', '**/*.test.ts', 'vitest.setup.ts'],

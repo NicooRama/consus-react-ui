@@ -1,0 +1,43 @@
+/**
+ * Utilities propias de Consus.
+ *
+ * Solo va acá lo que Tailwind no cubre y que se repite en varios componentes.
+ * Todo lo demás se expresa con utilities nativas.
+ */
+
+/**
+ * Expande el área táctil a 44×44 px (WCAG 2.2 · 2.5.8) SIN alterar el layout ni
+ * el tamaño visual del control.
+ *
+ * Solo se activa en punteros gruesos: en desktop un área invisible más grande
+ * que el botón robaría clicks a lo que tenga al lado.
+ *
+ * Requiere `relative` en el host. El `size-[max(100%,44px)]` hace que los
+ * controles que ya superan 44px no se agranden.
+ */
+@utility touch-target {
+  @media (pointer: coarse) {
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+    }
+  }
+}
+
+/**
+ * Anillo de foco de la librería, como utility para los casos en que el foco vive
+ * en un elemento y el anillo tiene que dibujarse en otro — el patrón de
+ * Checkbox/Radio/Switch, donde el `<input>` real está visualmente oculto y el
+ * indicador es un hermano.
+ *
+ * Para el caso normal alcanza con el `:focus-visible` global de `index.css`.
+ */
+@utility focus-ring {
+  outline: var(--consus-focus-ring-width) solid var(--consus-focus-ring-color);
+  outline-offset: var(--consus-focus-ring-offset);
+}

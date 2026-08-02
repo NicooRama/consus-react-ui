@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useState, type MouseEvent } from 'react'
-import styled from 'styled-components'
+import { useCallback, useEffect, useState, type MouseEvent, forwardRef, type ComponentRef, type ComponentPropsWithoutRef } from 'react'
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext'
 import {
   $getSelection,
@@ -23,6 +22,7 @@ import {
   REMOVE_LIST_COMMAND,
 } from '@lexical/list'
 import { $createCodeNode, $isCodeNode } from '@lexical/code'
+import { cx } from '../../../../utils/cx'
 
 import { icons } from '../../../icon/icons'
 import { RichInputControlButton } from './RichInputControlButton'
@@ -87,15 +87,11 @@ const INLINE_STYLE_TO_FORMAT: Record<InlineStyle, TextFormatType> = {
   UNDERLINE: 'underline',
 }
 
-const Container = styled.div`
-  font-size: ${({ theme }) => theme.font.size.xs}px;
-  user-select: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-  flex-direction: row;
-  align-items: baseline;
-`
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-rich-input-controls-container', className)} {...props} />
+  },
+)
 
 /** Lexical toolbar plugin: renders block/inline toggles and reflects the current selection. */
 export const RichInputControls = () => {

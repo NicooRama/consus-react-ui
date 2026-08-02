@@ -1,19 +1,24 @@
-import styled from 'styled-components'
-import { skeletonBackgroundAnimation } from '../skeleton.animations'
+import { forwardRef, type ComponentPropsWithoutRef } from 'react'
+
+import { cx } from '../../../utils/cx'
 import { toDimension } from '../skeleton.utils'
 
-export interface SkeletonButtonProps {
+export interface SkeletonButtonProps
+  extends Omit<ComponentPropsWithoutRef<'div'>, 'width' | 'height'> {
   width?: string | number
   height?: string | number
 }
 
-const STYLE_PROPS = new Set(['width', 'height'])
-
-export const SkeletonButton = styled.div.withConfig({
-  shouldForwardProp: (prop) => !STYLE_PROPS.has(prop),
-})<SkeletonButtonProps>`
-  width: ${({ width = '100%' }) => toDimension(width)};
-  ${skeletonBackgroundAnimation};
-  border-radius: ${({ theme }) => theme.borderRadius}px;
-  height: ${({ height = '40px' }) => toDimension(height)};
-`
+export const SkeletonButton = forwardRef<HTMLDivElement, SkeletonButtonProps>(
+  function SkeletonButton({ width = '100%', height = '40px', className = '', style, ...props }, ref) {
+    return (
+      <div
+        ref={ref}
+        aria-hidden="true"
+        className={cx('consus-skeleton rounded-md', className)}
+        style={{ width: toDimension(width), height: toDimension(height), ...style }}
+        {...props}
+      />
+    )
+  },
+)

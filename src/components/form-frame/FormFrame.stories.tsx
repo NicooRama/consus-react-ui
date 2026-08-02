@@ -8,7 +8,7 @@ const meta = {
   component: FormFrame,
   args: {
     icon: icons.user,
-    color: 'primary.normal',
+    intent: 'brand',
     children: 'Form content goes here.',
   },
   argTypes: {
@@ -22,5 +22,5 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const Success: Story = {
-  args: { icon: icons.check, color: 'success.normal' },
+  args: { icon: icons.check, intent: 'success' },
 }

@@ -1,34 +1,16 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
 
 export interface TableLoaderProps extends ComponentPropsWithoutRef<'tr'> {
   height?: number
 }
 
-const LoaderWrapper = styled.div`
-  width: 100%;
-  display: flex;
-  justify-content: center;
-
-  .loader {
-    width: 36px;
-    height: 36px;
-    border: 4px solid rgba(0, 0, 0, 0.1);
-    border-radius: 50%;
-    border-left-color: ${({ theme }) => theme.colors.primary.normal};
-    animation: consus-table-loader-spin 1s ease infinite;
-  }
-
-  @keyframes consus-table-loader-spin {
-    0% {
-      transform: rotate(0deg);
-    }
-    100% {
-      transform: rotate(360deg);
-    }
-  }
-`
-
+/**
+ * Fila de carga.
+ *
+ * Lleva `role="status"` con texto oculto: sin eso, quien usa lector de pantalla
+ * no tiene forma de enterarse de que la tabla está cargando — solo percibe que
+ * las filas desaparecieron.
+ */
 export const TableLoader = forwardRef<HTMLTableRowElement, TableLoaderProps>(function TableLoader(
   { height, ...props },
   ref,
@@ -36,9 +18,13 @@ export const TableLoader = forwardRef<HTMLTableRowElement, TableLoaderProps>(fun
   return (
     <tr ref={ref} data-testid="tableLoader" {...props}>
       <td colSpan={100} style={{ height: height && height > 0 ? height : undefined }}>
-        <LoaderWrapper>
-          <div className="loader" />
-        </LoaderWrapper>
+        <div role="status" className="flex w-full justify-center">
+          <div
+            aria-hidden="true"
+            className="size-9 animate-spin rounded-full border-4 border-line-muted border-l-brand-solid"
+          />
+          <span className="sr-only">Cargando</span>
+        </div>
       </td>
     </tr>
   )

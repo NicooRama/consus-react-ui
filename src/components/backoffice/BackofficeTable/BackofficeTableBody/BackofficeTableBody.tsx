@@ -1,16 +1,6 @@
 import { flexRender, type Row } from '@tanstack/react-table'
-import styled, { css } from 'styled-components'
 
-const Tr = styled.tr<{ $clickable: boolean }>`
-  ${({ theme, $clickable }) =>
-    $clickable &&
-    css`
-      &:hover {
-        cursor: pointer;
-        background-color: ${theme.colors.gray.light};
-      }
-    `}
-`
+import { cx } from '../../../../utils/cx'
 
 export interface BackofficeTableBodyProps<TData> {
   rows: Row<TData>[]
@@ -23,13 +13,14 @@ export const BackofficeTableBody = <TData,>({
   onRowClick,
   ...props
 }: BackofficeTableBodyProps<TData>) => {
+  const clickable = !!onRowClick
+
   return (
     <tbody data-testid="backoffice-table-body" {...props}>
       {rows.map((row) => (
-        <Tr
+        <tr
           key={row.id}
-          className={onRowClick ? 'row-clickable' : ''}
-          $clickable={!!onRowClick}
+          className={cx(clickable && 'row-clickable cursor-pointer hover:bg-neutral-soft')}
           onClick={() => {
             onRowClick?.(row.original, row)
           }}
@@ -37,7 +28,7 @@ export const BackofficeTableBody = <TData,>({
           {row.getVisibleCells().map((cell) => (
             <td key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
           ))}
-        </Tr>
+        </tr>
       ))}
     </tbody>
   )

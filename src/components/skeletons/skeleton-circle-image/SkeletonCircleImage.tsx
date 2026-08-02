@@ -1,19 +1,21 @@
-import styled from 'styled-components'
-import { skeletonBackgroundAnimation } from '../skeleton.animations'
+import { forwardRef, type ComponentPropsWithoutRef } from 'react'
 
-export interface SkeletonCircleImageProps {
+import { cx } from '../../../utils/cx'
+
+export interface SkeletonCircleImageProps extends ComponentPropsWithoutRef<'div'> {
   size: number
 }
 
-const STYLE_PROPS = new Set(['size'])
-
-export const SkeletonCircleImage = styled.div.withConfig({
-  shouldForwardProp: (prop) => !STYLE_PROPS.has(prop),
-})<SkeletonCircleImageProps>`
-  ${skeletonBackgroundAnimation};
-  width: ${({ size }) => size}px;
-  height: ${({ size }) => size}px;
-  min-width: ${({ size }) => size}px;
-  min-height: ${({ size }) => size}px;
-  border-radius: ${({ size }) => size * 2}px;
-`
+export const SkeletonCircleImage = forwardRef<HTMLDivElement, SkeletonCircleImageProps>(
+  function SkeletonCircleImage({ size, className = '', style, ...props }, ref) {
+    return (
+      <div
+        ref={ref}
+        aria-hidden="true"
+        className={cx('consus-skeleton shrink-0 rounded-full', className)}
+        style={{ width: size, height: size, minWidth: size, minHeight: size, ...style }}
+        {...props}
+      />
+    )
+  },
+)

@@ -1,0 +1,107 @@
+/**
+ * Estilos del wrapper de Typeahead.
+ *
+ * El chrome del input lo aporta `.consus-field` (ver `styles/field.css`), que es
+ * la MISMA definición que usan `BaseInput` y `Select`. Acá quedan solo los
+ * ajustes sobre el markup `.rbt-*` que renderiza react-bootstrap-typeahead.
+ */
+
+@layer components {
+  .consus-typeahead {
+    .rbt-input-multi {
+
+      .rbt-input-main {
+        margin: 0;
+        padding-left: var(--consus-space-1) !important;
+      }
+
+      .rbt-input-hint {
+        width: auto !important;
+      }
+
+      .rbt-close {
+        padding: 0;
+        background-color: transparent;
+        border: 0;
+        padding-right: 7px;
+        cursor: pointer;
+      }
+
+      /*
+       * Era opacify(0.5, primary.normal), que sobre un hex opaco clampea a alfa 1
+       * y devolvía el mismo azul sólido: un no-op. El resultado era colors.text
+       * (gris oscuro) sobre azul 600, ~3.2:1, por debajo de AA. El token soft es
+       * lo que el opacify intentaba conseguir, y su par con el texto está validado.
+       */
+      .rbt-token {
+        background-color: var(--consus-bg-brand-soft);
+        color: var(--consus-fg-default);
+        font-size: var(--consus-text-xs);
+        padding-top: 2px;
+        padding-bottom: 2px;
+
+        .rbt-token-label {
+          padding: 0;
+        }
+      }
+
+      .rbt-token-active {
+        background-color: var(--consus-bg-brand-soft-hover);
+      }
+    }
+
+    /* Lista de resultados. Antes reusaba los mixins `optionsStyles`/`optionStyles`
+       de `Select`; ahora que Select tiene su propio listbox, estas reglas viven
+       acá y son las únicas que estilan el menú de terceros. */
+    .rbt-menu {
+      width: inherit;
+      max-height: 152px;
+      overflow: auto;
+      margin-top: -1px;
+      margin-bottom: 2px;
+      padding-block: var(--consus-space-1);
+      border: 1px solid var(--consus-field-border);
+      border-radius: var(--consus-radius-md);
+      background-color: var(--consus-bg-surface-raised);
+      box-shadow: var(--consus-shadow-2);
+      z-index: var(--consus-z-popover);
+
+      a {
+        width: auto;
+        display: block;
+        padding: var(--consus-space-2) var(--consus-space-3);
+        font-size: var(--consus-text-sm);
+        text-align: left;
+        text-decoration: none;
+        background-color: transparent;
+        color: var(--consus-fg-default);
+        cursor: pointer;
+
+        .rbt-highlight-text {
+          background-color: transparent;
+        }
+
+        /* El par soft/fg está validado; v4 pintaba el fondo con `primary.normal`
+           y dejaba el texto oscuro encima (~3.2:1). */
+        &:hover,
+        &:focus,
+        &.active {
+          background-color: var(--consus-bg-brand-soft);
+          color: var(--consus-fg-brand);
+        }
+      }
+    }
+
+    span.sr-only.visually-hidden {
+      display: none;
+    }
+
+    div.rbt-aux > button {
+      background-color: transparent;
+      font-size: var(--consus-text-lg);
+      padding: 0;
+      border: none;
+      cursor: pointer;
+    }
+  }
+}

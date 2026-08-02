@@ -21,4 +21,4 @@ type Story = StoryObj<typeof meta>
 export const Body: Story = {}
 export const Heading: Story = { args: { tag: 'h2', size: 'xlg', weight: 'bold' } }
 export const Fade: Story = { args: { color: 'fade' } }
-export const Themed: Story = { args: { color: 'primary.normal', weight: 'semiBold' } }
+export const Themed: Story = { args: { intent: 'brand', weight: 'semiBold' } }

@@ -1,29 +1,36 @@
-import styled, { css } from 'styled-components'
 import { faCheckCircle } from '@fortawesome/free-solid-svg-icons'
 
 import { Icon, type IconProps } from '../../icon/Icon'
 import { fontAwesomeToIcon } from '../../icon/icon.utils'
+import { cx } from '../../../utils/cx'
 
 export interface InteractiveCheckIconProps extends Omit<IconProps, 'icon'> {
-  /** When `true`, the check icon fades/scales in. */
+  /** Con `true`, el check aparece con fade + escala. */
   active?: boolean
 }
 
-export const InteractiveCheckIcon = styled(Icon)
-  .withConfig({ shouldForwardProp: (prop) => prop !== 'active' })
-  .attrs({ icon: fontAwesomeToIcon(faCheckCircle), color: 'primary.normal' } as const)<InteractiveCheckIconProps>`
-  position: absolute;
-  top: 4px;
-  right: 4px;
+const checkIcon = fontAwesomeToIcon(faCheckCircle)
 
-  opacity: 0;
-  transform: scale(0.8);
-  transition: all 0.3s ease;
-
-  ${({ active }) =>
-    active &&
-    css`
-      opacity: 1;
-      transform: scale(1);
-    `}
-`
+/**
+ * Check que aparece sobre una `SelectableCard` seleccionada.
+ *
+ * Decorativo: el estado de selección lo comunica el control que lo contiene
+ * (`aria-pressed` / `aria-selected`). Anunciarlo dos veces es ruido.
+ */
+export const InteractiveCheckIcon = ({
+  active = false,
+  className = '',
+  ...props
+}: InteractiveCheckIconProps) => (
+  <Icon
+    icon={checkIcon}
+    intent="brand"
+    aria-hidden="true"
+    className={cx(
+      'absolute top-1 right-1 transition-all duration-[var(--consus-dur-slow)]',
+      active ? 'scale-100 opacity-100' : 'scale-80 opacity-0',
+      className,
+    )}
+    {...props}
+  />
+)

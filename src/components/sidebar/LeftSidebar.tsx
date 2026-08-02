@@ -1,10 +1,10 @@
-import { forwardRef } from 'react'
-import styled, { css } from 'styled-components'
+import { forwardRef, useEffect, useId, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { faAngleLeft, faAngleRight } from '@fortawesome/free-solid-svg-icons'
 
-import { Text } from '../text/Text'
+import { cx } from '../../utils/cx'
 import { Icon, type IconInterface } from '../icon/Icon'
-import { Divider } from '../divider/Divider'
+import { fontAwesomeToIcon } from '../icon/icon.utils'
 import { HamburgerButton } from './HamburgerButton'
 import { useSidebar } from './SidebarContext'
 import type { SidebarButton } from './sidebar.interfaces'
@@ -16,193 +16,165 @@ export interface SidebarSection {
 
 export interface LeftSidebarProps {
   sections: SidebarSection[]
+  /** Id del botón activo. Se comunica con `aria-current="page"`. */
   active?: string
+  /** Marca o logo, arriba de todo. */
+  brand?: ReactNode
+  /** Contenido al pie: menú de usuario, versión, etc. */
+  footer?: ReactNode
+  /** Permite colapsar a riel de iconos en escritorio. */
+  collapsible?: boolean
+  /** Nombre accesible del landmark de navegación. */
+  label?: string
+  className?: string
 }
 
-const SectionDivider = styled(Divider)`
-  &.section-divider {
-    border-color: ${({ theme }) => theme.colors.sidebar.background.hover};
-  }
-`
+const angleLeft = fontAwesomeToIcon(faAngleLeft)
+const angleRight = fontAwesomeToIcon(faAngleRight)
 
-const Section = styled.div`
-  display: flex;
-  gap: ${({ theme }) => theme.spacing.xxs}px;
-  flex-direction: column;
-  padding-top: ${({ theme }) => theme.spacing.xs}px;
-  padding-bottom: ${({ theme }) => theme.spacing.xs}px;
-`
-
-const SectionTitle = styled(Text)`
-  &.section-title {
-    color: ${({ theme }) => theme.colors.sidebar.text.normal};
-  }
-
-  padding-left: ${({ theme }) => theme.spacing.sm}px;
-  padding-right: ${({ theme }) => theme.spacing.sm}px;
-  padding-top: ${({ theme }) => theme.spacing.xs}px;
-  padding-bottom: ${({ theme }) => theme.spacing.xs}px;
-`
-
-const SidebarLink = styled(Link)<{ $active: boolean }>`
-  display: flex;
-  text-decoration: none;
-  color: ${({ theme }) => theme.colors.sidebar.text.normal};
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-  padding: ${({ theme }) => theme.spacing.sm}px;
-  border-radius: ${({ theme }) => theme.borderRadius}px;
-  min-width: 120px;
-
-  ${({ theme, $active }) =>
-    $active &&
-    css`
-      background-color: ${theme.colors.sidebar.background.active};
-
-      .button-label {
-        color: ${theme.colors.sidebar.text.active} !important;
-      }
-
-      .sidebar-icon {
-        path {
-          fill: ${theme.colors.sidebar.text.active};
-        }
-      }
-    `}
-  &:active {
-    background-color: ${({ theme }) => theme.colors.sidebar.background.pressed};
-  }
-
-  &:hover {
-    transition-duration: 0.2s;
-    background-color: ${({ theme }) => theme.colors.sidebar.background.hover};
-
-    .sidebar-icon {
-      path {
-        fill: ${({ theme }) => theme.colors.sidebar.text.hover};
-      }
-    }
-
-    .button-label {
-      color: ${({ theme }) => theme.colors.sidebar.text.hover};
-    }
-  }
-`
-
-const ButtonLabel = styled(Text)`
-  &.button-label {
-    color: ${({ theme }) => theme.colors.sidebar.text.normal};
-  }
-`
-
-const StyledIcon = styled(Icon)`
-  &.sidebar-icon {
-    path {
-      fill: ${({ theme }) => theme.colors.sidebar.text.normal};
-    }
-  }
-`
-
-const Nav = styled.nav<{ $open: boolean }>`
-  width: ${({ $open }) => ($open ? '100%' : 'auto')};
-  opacity: 1;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-`
-
-const Overlay = styled.div<{ $open: boolean }>`
-  background-color: rgba(0, 0, 0, 0.4);
-  width: 100%;
-  height: 100%;
-  position: ${({ $open }) => ($open ? 'fixed' : 'absolute')};
-  top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 21;
-`
-
-const Content = styled.div`
-  position: fixed;
-  z-index: 22;
-  background-color: ${({ theme }) => theme.colors.sidebar.background.normal};
-  overflow-y: auto;
-  height: 100%;
-  width: 0;
-  transition-duration: 0.25s;
-
-  &.open {
-    width: 200px;
-    padding-top: ${({ theme }) => theme.spacing.xs}px;
-    padding-left: ${({ theme }) => theme.spacing.xs}px;
-    padding-right: ${({ theme }) => theme.spacing.xs}px;
-    border-right: 1px solid ${({ theme }) => theme.colors.sidebar.background.hover};
-  }
-
-  ::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
-  }
-
-  ::-webkit-scrollbar-track {
-    box-shadow: none;
-    border-radius: ${({ theme }) => theme.borderRadius}px;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: ${({ theme }) => theme.colors.sidebar.text.normal};
-    border-radius: ${({ theme }) => theme.borderRadius}px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: ${({ theme }) => theme.colors.sidebar.text.active};
-  }
-`
-
+/**
+ * Navegación lateral.
+ *
+ * ─── Responsive: dos modos, un solo markup ───────────────────────────────────
+ * Debajo de `lg` es un drawer off-canvas con overlay; de `lg` para arriba es
+ * chrome persistente que puede colapsarse a riel de iconos. El estado viaja por
+ * `data-open` / `data-collapsed`, y el CSS (`styles/sidebar.css`) decide qué
+ * significa cada uno en cada breakpoint.
+ *
+ * ─── Accesibilidad ───────────────────────────────────────────────────────────
+ *   · `<nav>` con nombre: sin él, un lector anuncia "navegación" y ya — inútil
+ *     cuando hay más de un landmark de navegación en la página.
+ *   · Las secciones son listas (`<ul>`/`<li>`), así que se anuncia "lista de N".
+ *   · Escape cierra el drawer y devuelve el foco al botón de menú.
+ *   · Al abrir, el foco entra al drawer; al cerrar, vuelve al disparador. Sin
+ *     eso, quien navega por teclado queda al final del documento.
+ *   · En riel el texto se oculta VISUALMENTE, no se quita: es el nombre
+ *     accesible del enlace.
+ */
 export const LeftSidebar = forwardRef<HTMLElement, LeftSidebarProps>(function LeftSidebar(
-  { sections, active, ...props },
+  { sections, active, brand, footer, collapsible = true, label = 'Navegación principal', className = '' },
   ref,
 ) {
-  const { opened, close } = useSidebar()
+  const { opened, close, collapsed, toggleCollapsed } = useSidebar()
+  const sidebarId = useId()
+  const panelRef = useRef<HTMLElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+
+  /** Escape cierra el drawer. No aplica en escritorio, donde no hay drawer. */
+  useEffect(() => {
+    if (!opened) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        close()
+        triggerRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [opened, close])
+
+  /** Al abrir, el foco entra al panel. */
+  useEffect(() => {
+    if (!opened) return
+    panelRef.current?.querySelector<HTMLElement>('a, button')?.focus()
+  }, [opened])
+
+  const visibleSections = sections.filter((section) => section.buttons.length > 0)
 
   return (
-    <Nav ref={ref} $open={opened} {...props}>
-      <Content className={opened ? 'open' : ''}>
-        <HamburgerButton onClick={close} />
-        {sections
-          .filter((section) => section.buttons.length > 0)
-          .map((section, i) => (
-            <div key={section.title || `section-${i}`}>
-              <Section>
-                {section.title && (
-                  <SectionTitle className="section-title" size="xxs" weight="semiBold">
-                    {section.title}
-                  </SectionTitle>
-                )}
+    <>
+      <nav
+        ref={(node) => {
+          ;(panelRef as React.MutableRefObject<HTMLElement | null>).current = node
+          if (typeof ref === 'function') ref(node as HTMLElement)
+          else if (ref) ref.current = node
+        }}
+        id={sidebarId}
+        aria-label={label}
+        data-open={opened}
+        data-collapsed={collapsed}
+        className={cx('consus-sidebar', className)}
+      >
+        <div className="flex items-center gap-2 p-3">
+          <HamburgerButton
+            ref={triggerRef}
+            expanded={opened}
+            controls={sidebarId}
+            label={opened ? 'Cerrar menú' : 'Abrir menú'}
+            onClick={close}
+            className="lg:hidden"
+          />
+          {brand && <span className="consus-sidebar-brand-text min-w-0 truncate">{brand}</span>}
+        </div>
+
+        <div className="consus-scrollbar consus-scrollbar-discreet flex-1 overflow-y-auto px-2 pb-2">
+          {visibleSections.map((section, index) => (
+            <div key={section.title ?? `section-${index}`} className="mb-2">
+              {section.title && (
+                <p className="consus-sidebar-section-title m-0 px-3 py-1 text-xxs font-semibold tracking-wide uppercase opacity-70">
+                  {section.title}
+                </p>
+              )}
+              {/* Lista real: el lector anuncia cuántos items tiene la sección. */}
+              <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
                 {section.buttons.map((button) => (
-                  <SidebarLink
-                    to={button.to}
-                    $active={button.id === active}
-                    key={button.id}
-                  >
-                    <StyledIcon
-                      icon={button.icon as IconInterface}
-                      width={16}
-                      height={16}
-                      className="sidebar-icon"
-                    />
-                    <ButtonLabel size="xs" className="button-label">
-                      {button.label}
-                    </ButtonLabel>
-                  </SidebarLink>
+                  <li key={button.id}>
+                    <Link
+                      to={button.to}
+                      aria-current={button.id === active ? 'page' : undefined}
+                      onClick={close}
+                      className="consus-sidebar-link"
+                    >
+                      <Icon
+                        icon={button.icon as IconInterface}
+                        width={18}
+                        height={18}
+                        className="consus-sidebar-link-icon"
+                      />
+                      <span className="consus-sidebar-label min-w-0 truncate">{button.label}</span>
+                    </Link>
+                  </li>
                 ))}
-              </Section>
-              {i !== sections.length - 1 && <SectionDivider className="section-divider" />}
+              </ul>
             </div>
           ))}
-      </Content>
-      <Overlay onClick={close} $open={opened} />
-    </Nav>
+        </div>
+
+        {footer && <div className="border-t border-[var(--consus-nav-bg-hover)] p-3">{footer}</div>}
+
+        {collapsible && (
+          /*
+           * Solo en escritorio: en mobile el sidebar es un drawer y el riel no
+           * tiene sentido — se cierra entero.
+           */
+          <button
+            type="button"
+            onClick={toggleCollapsed}
+            aria-pressed={collapsed}
+            aria-label={collapsed ? 'Expandir menú' : 'Colapsar menú'}
+            className={cx(
+              'relative hidden cursor-pointer items-center gap-2 border-t p-3 text-xs lg:flex',
+              'border-[var(--consus-nav-bg-hover)] hover:bg-[var(--consus-nav-bg-hover)]',
+              collapsed && 'justify-center',
+            )}
+          >
+            <Icon
+              icon={collapsed ? angleRight : angleLeft}
+              width={16}
+              height={16}
+              className="consus-sidebar-link-icon"
+            />
+            <span className="consus-sidebar-label">Colapsar</span>
+          </button>
+        )}
+      </nav>
+
+      <div
+        data-open={opened}
+        onClick={close}
+        aria-hidden="true"
+        className="consus-sidebar-overlay"
+      />
+    </>
   )
 })

@@ -5,13 +5,8 @@ import {
   type MouseEvent,
   type ReactElement,
 } from 'react'
-import styled from 'styled-components'
 
 import { Card } from '../../card/Card'
-
-const StyledCard = styled(Card)`
-  cursor: grab;
-`
 
 export interface DraggableCardProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onClick'> {
   children: ReactElement | string
@@ -37,9 +32,9 @@ export const DraggableCard = forwardRef<HTMLDivElement, DraggableCardProps>(
     }
 
     return (
-      <StyledCard
+      <Card
         ref={ref}
-        className={`draggable-card ${className}`}
+        className={`draggable-card cursor-grab ${className}`.trim()}
         id={dragId}
         onDragStart={handleDragStart}
         onClick={onClick}
@@ -48,7 +43,7 @@ export const DraggableCard = forwardRef<HTMLDivElement, DraggableCardProps>(
         {...props}
       >
         {children}
-      </StyledCard>
+      </Card>
     )
   },
 )

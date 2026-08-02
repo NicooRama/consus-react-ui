@@ -1,9 +1,9 @@
-import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef, type ComponentProps } from 'react'
+import { INTENT_FG } from '../../styles/intent'
 import { faCheckCircle, faTimesCircle } from '@fortawesome/free-regular-svg-icons'
+import { cx } from '../../utils/cx'
 
-import type { ThemeColorIndex } from '../../styles/theme.interface'
-import { resolveColor } from '../../utils/theme.utils'
+import type { ConsusIntent } from '../../utils/types'
 import { fontAwesomeToIcon } from '../icon/icon.utils'
 import { Card } from '../card/Card'
 import { Icon } from '../icon/Icon'
@@ -13,62 +13,51 @@ import { Button } from '../button/Button'
 // The legacy component was built on top of `FormFrame`, which is not part of this
 // migration pass; its layout (centred card with a floating circular icon) is
 // inlined here to keep the same visuals without depending on an unported component.
-const FrameContainer = styled.div`
-  position: relative;
-  padding-top: 40px;
-`
+const FrameContainer = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function FrameContainer({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-result-message-frame-container', className)} {...props} />
+  },
+)
 
-const FrameCard = styled(Card)`
-  &.form-frame-card {
-    width: auto;
-    max-width: 425px;
-    display: block;
-    margin: 0 auto;
-    padding-top: calc(30px + ${({ theme }) => theme.spacing.md}px);
-  }
-`
+const FrameCard = forwardRef<
+  ComponentRef<typeof Card>,
+  ComponentProps<typeof Card>
+>(function FrameCard({ className = '', ...props }, ref) {
+  return <Card ref={ref} className={cx('consus-result-message-frame-card', className)} {...props} />
+})
 
-const CircleIconContainer = styled.div.withConfig({
-  shouldForwardProp: (prop) => prop !== '$color',
-})<{ $color: ThemeColorIndex }>`
-  display: flex;
-  z-index: 1;
-  justify-content: center;
-  border: ${({ theme }) => theme.border};
-  border-radius: 80px;
-  position: absolute;
-  top: 0;
-  left: calc(50% - 40px);
-  background-color: white;
-  height: 80px;
-  width: 80px;
-  min-width: 80px;
+/**
+ * Círculo con el icono, montado sobre el borde superior de la tarjeta.
+ *
+ * El color entra por `style` y el SVG lo hereda con `currentColor`: un `var()`
+ * no se resuelve dentro de un atributo de presentación de SVG, solo como
+ * propiedad CSS.
+ */
+const CircleIconContainer = ({
+  intent,
+  className = '',
+  style,
+  ...props
+}: ComponentPropsWithoutRef<'div'> & { intent: ConsusIntent }) => (
+  <div
+    aria-hidden="true"
+    className={cx(
+      'absolute top-0 left-1/2 z-1 flex size-20 min-w-20 -translate-x-1/2',
+      'items-center justify-center rounded-full border border-line bg-surface',
+      '[&_svg]:self-center [&_svg_path]:fill-current',
+      INTENT_FG[intent],
+      className,
+    )}
+    style={style}
+    {...props}
+  />
+)
 
-  svg {
-    align-self: center;
-
-    path {
-      fill: ${({ theme, $color }) => resolveColor(theme, $color)};
-    }
-  }
-`
-
-const Content = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: ${({ theme }) => theme.spacing.sm}px;
-  text-align: center;
-
-  .title,
-  .message,
-  .button-container {
-    text-align: center;
-
-    button {
-      margin: 0 auto;
-    }
-  }
-`
+const Content = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Content({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-result-message-content', className)} {...props} />
+  },
+)
 
 export interface ResultMessageProps extends ComponentPropsWithoutRef<'div'> {
   message: string
@@ -93,12 +82,12 @@ export const ResultMessage = forwardRef<HTMLDivElement, ResultMessageProps>(func
   ref,
 ) {
   const resolvedTitle = error ? errorMessage : title
-  const color: ThemeColorIndex = error ? 'error.normal' : 'success.dark'
+  const intent: ConsusIntent = error ? 'danger' : 'success'
   const icon = fontAwesomeToIcon(error ? faTimesCircle : faCheckCircle)
 
   return (
     <FrameContainer ref={ref} className={className} {...props}>
-      <CircleIconContainer className="circle-icon" $color={color}>
+      <CircleIconContainer className="circle-icon" intent={intent}>
         <Icon data-testid="icon" icon={icon} height={40} width={40} />
       </CircleIconContainer>
       <FrameCard className="form-frame-card">

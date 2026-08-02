@@ -1,0 +1,25 @@
+/**
+ * Animaciones con nombre, para componentes cuya duración o retardo depende de
+ * props (y por lo tanto va inline en `style`).
+ *
+ * Las animaciones cuyos parámetros son fijos se expresan con utilities de
+ * Tailwind (`animate-spin`) y no necesitan entrar acá.
+ */
+
+@layer components {
+  @keyframes consus-fade-in {
+    from {
+      opacity: 0;
+      translate: 40px 0;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  .consus-fade-in {
+    animation-name: consus-fade-in;
+    animation-fill-mode: both;
+  }
+}

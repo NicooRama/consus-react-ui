@@ -1,57 +1,39 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
 
-const Container = styled.div`
-  word-break: break-all;
-
-  p:first-of-type {
-    margin: 0;
-  }
-
-  p,
-  ul,
-  ol,
-  pre,
-  blockquote {
-    margin-top: ${({ theme }) => theme.spacing.xs}px;
-    margin-bottom: ${({ theme }) => theme.spacing.xs}px;
-  }
-
-  pre {
-    background-color: ${({ theme }) => theme.colors.gray.lightest};
-    padding: ${({ theme }) => theme.spacing.xs}px;
-    border-radius: ${({ theme }) => theme.borderRadius}px;
-  }
-
-  blockquote {
-    border-left: 4px solid ${({ theme }) => theme.colors.gray.lighten};
-    color: ${({ theme }) => theme.colors.gray.darken};
-    font-family: 'Hoefler Text', 'Georgia', serif;
-    font-style: italic;
-    margin-left: 0;
-    margin-right: 0;
-    padding: ${({ theme }) => theme.spacing.xs}px ${({ theme }) => theme.spacing.sm}px;
-  }
-
-  ul,
-  ol {
-    padding-left: 24px;
-
-    ul,
-    ol {
-      margin: 0;
-    }
-  }
-`
+import { cx } from '../../utils/cx'
 
 export interface DescriptionProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
-  /** HTML string rendered via `dangerouslySetInnerHTML`. */
+  /** HTML renderizado con `dangerouslySetInnerHTML`. */
   content: string
 }
 
+/**
+ * Bloque de HTML enriquecido (la salida de `RichInput`).
+ *
+ * Los estilos apuntan a markup generado dinámicamente, así que van como
+ * selectores de descendiente: no hay forma de ponerle clases a etiquetas que
+ * vienen de un string.
+ */
 export const Description = forwardRef<HTMLDivElement, DescriptionProps>(function Description(
-  { content, ...props },
+  { content, className = '', ...props },
   ref,
 ) {
-  return <Container ref={ref} dangerouslySetInnerHTML={{ __html: content }} {...props} />
+  return (
+    <div
+      ref={ref}
+      className={cx(
+        'break-all',
+        '[&_p:first-of-type]:m-0',
+        '[&_p]:my-1 [&_ul]:my-1 [&_ol]:my-1 [&_pre]:my-1 [&_blockquote]:my-1',
+        '[&_pre]:rounded-md [&_pre]:bg-surface-sunken [&_pre]:p-1',
+        '[&_blockquote]:mx-0 [&_blockquote]:border-l-4 [&_blockquote]:border-line-muted',
+        '[&_blockquote]:px-2 [&_blockquote]:py-1 [&_blockquote]:text-fg-muted [&_blockquote]:italic',
+        "[&_blockquote]:font-['Hoefler_Text','Georgia',serif]",
+        '[&_ul]:ps-6 [&_ol]:ps-6 [&_ul_ul]:m-0 [&_ol_ol]:m-0',
+        className,
+      )}
+      dangerouslySetInnerHTML={{ __html: content }}
+      {...props}
+    />
+  )
 })

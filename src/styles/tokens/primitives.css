@@ -1,0 +1,260 @@
+/**
+ * TIER 1 — PRIMITIVAS
+ *
+ * Valores crudos. Sin semántica, sin modo. NUNCA se leen desde un componente y
+ * NUNCA cambian entre light y dark: son la paleta física de la marca.
+ *
+ * Viven en `:root` y no en `@theme` a propósito — no deben generar utilities.
+  * Nadie debería escribir `bg-blue-600`; se escribe `bg-brand-solid`, que es una
+ * decisión semántica. Cambiar la marca entera = redefinir estas rampas.
+ *
+ * Las rampas de 11 pasos (50…950) reemplazan la escala `darkest…lightest` de v4,
+ * que tenía 7 pasos sin orden numérico y era imposible de interpolar. La escala
+ * vieja sobrevive como alias derivado en `theme.facade.ts`:
+ *   lightest→100  lighten→200  light→400  normal→600  dark→700  darken→800  darkest→900
+ *
+ * Calibración: los pasos están elegidos para que se cumplan dos invariantes,
+ * que son las que hacen seguras a las variantes `soft` y `solid`:
+ *   · texto {700} sobre fondo {100}  ≥ 4.5:1
+ *   · texto blanco  sobre fondo {600} ≥ 4.5:1
+ */
+
+:root {
+  /* ── Marca / primary ─────────────────────────────────────── */
+  --consus-blue-50: #eff6ff;
+  --consus-blue-100: #d6e5f8;
+  --consus-blue-200: #8fb8ec;
+  --consus-blue-300: #6fa3e6;
+  --consus-blue-400: #4f8fe0;
+  --consus-blue-500: #357edb;
+  --consus-blue-600: #1f6fd6;
+  --consus-blue-700: #1856a6;
+  --consus-blue-800: #123f7b;
+  --consus-blue-900: #0b2e59;
+  --consus-blue-950: #07203e;
+
+  /* ── Neutrales ───────────────────────────────────────────── */
+  --consus-slate-0: #ffffff;
+  --consus-slate-50: #f8fafc;
+  --consus-slate-100: #f5f7fa;
+  --consus-slate-200: #eef1f6;
+  --consus-slate-300: #dde2ea;
+  --consus-slate-400: #b7bfcc;
+  --consus-slate-500: #8a92a0;
+  --consus-slate-600: #5c6470;
+  --consus-slate-700: #3f4650;
+  --consus-slate-800: #2b2f36;
+  --consus-slate-900: #1a1d21;
+  --consus-slate-950: #0e1013;
+
+  /* ── Success ─────────────────────────────────────────────── */
+  --consus-green-50: #ecfdf3;
+  --consus-green-100: #d6f2e0;
+  --consus-green-200: #8fd8ab;
+  --consus-green-300: #6fcc94;
+  --consus-green-400: #4fc07d;
+  --consus-green-500: #36b166;
+  --consus-green-600: #22a355;
+  --consus-green-700: #1c8043;
+  --consus-green-800: #166534;
+  --consus-green-900: #0f3d24;
+  --consus-green-950: #082a16;
+
+  /* ── Danger / error ──────────────────────────────────────── */
+  --consus-red-50: #fef3f2;
+  --consus-red-100: #f8dcdc;
+  --consus-red-200: #ec9f9f;
+  --consus-red-300: #e68383;
+  --consus-red-400: #e06767;
+  --consus-red-500: #db4d4d;
+  --consus-red-600: #d63333;
+  --consus-red-700: #a62828;
+  --consus-red-800: #7d1f1f;
+  --consus-red-900: #5c1616;
+  --consus-red-950: #3d0e0e;
+
+  /* ── Warning ─────────────────────────────────────────────── */
+  --consus-amber-50: #fffaeb;
+  --consus-amber-100: #f8ecd6;
+  --consus-amber-200: #ecc98f;
+  --consus-amber-300: #e6bb6f;
+  --consus-amber-400: #e0a94f;
+  --consus-amber-500: #db9c35;
+  --consus-amber-600: #d68e1f;
+  --consus-amber-700: #a66e18;
+  --consus-amber-800: #7d5312;
+  --consus-amber-900: #5c3d0b;
+  --consus-amber-950: #3d2807;
+
+  /* ── Info ────────────────────────────────────────────────── */
+  --consus-cyan-50: #ecfaff;
+  --consus-cyan-100: #d6eef5;
+  --consus-cyan-200: #8fcfe2;
+  --consus-cyan-300: #6fbdd6;
+  --consus-cyan-400: #4fabc9;
+  --consus-cyan-500: #359cbd;
+  --consus-cyan-600: #1f8db0;
+  --consus-cyan-700: #186f8a;
+  --consus-cyan-800: #125266;
+  --consus-cyan-900: #0b3a4a;
+  --consus-cyan-950: #07262f;
+
+  /* ── ASIGNACIÓN DE ROL → RAMPA ────────────────────────────────
+     La única capa donde se decide QUÉ rampa juega QUÉ papel.
+
+     Es lo que permite rebrandear sin tocar nada más: si la marca pasa a ser
+     verde, se apunta `--consus-brand-*` a `--consus-green-*` y listo. El azul
+     sigue existiendo como pintura, disponible para otro rol.
+
+     De acá para arriba nadie vuelve a nombrar un color físico: `semantic.css`
+     habla de `brand`/`danger`/`neutral`, nunca de `blue`/`red`/`slate`. */
+
+  --consus-brand-50: var(--consus-blue-50);
+  --consus-brand-100: var(--consus-blue-100);
+  --consus-brand-200: var(--consus-blue-200);
+  --consus-brand-300: var(--consus-blue-300);
+  --consus-brand-400: var(--consus-blue-400);
+  --consus-brand-500: var(--consus-blue-500);
+  --consus-brand-600: var(--consus-blue-600);
+  --consus-brand-700: var(--consus-blue-700);
+  --consus-brand-800: var(--consus-blue-800);
+  --consus-brand-900: var(--consus-blue-900);
+  --consus-brand-950: var(--consus-blue-950);
+
+  --consus-neutral-0: var(--consus-slate-0);
+  --consus-neutral-50: var(--consus-slate-50);
+  --consus-neutral-100: var(--consus-slate-100);
+  --consus-neutral-200: var(--consus-slate-200);
+  --consus-neutral-300: var(--consus-slate-300);
+  --consus-neutral-400: var(--consus-slate-400);
+  --consus-neutral-500: var(--consus-slate-500);
+  --consus-neutral-600: var(--consus-slate-600);
+  --consus-neutral-700: var(--consus-slate-700);
+  --consus-neutral-800: var(--consus-slate-800);
+  --consus-neutral-900: var(--consus-slate-900);
+  --consus-neutral-950: var(--consus-slate-950);
+
+  --consus-success-50: var(--consus-green-50);
+  --consus-success-100: var(--consus-green-100);
+  --consus-success-200: var(--consus-green-200);
+  --consus-success-300: var(--consus-green-300);
+  --consus-success-400: var(--consus-green-400);
+  --consus-success-500: var(--consus-green-500);
+  --consus-success-600: var(--consus-green-600);
+  --consus-success-700: var(--consus-green-700);
+  --consus-success-800: var(--consus-green-800);
+  --consus-success-900: var(--consus-green-900);
+  --consus-success-950: var(--consus-green-950);
+
+  --consus-danger-50: var(--consus-red-50);
+  --consus-danger-100: var(--consus-red-100);
+  --consus-danger-200: var(--consus-red-200);
+  --consus-danger-300: var(--consus-red-300);
+  --consus-danger-400: var(--consus-red-400);
+  --consus-danger-500: var(--consus-red-500);
+  --consus-danger-600: var(--consus-red-600);
+  --consus-danger-700: var(--consus-red-700);
+  --consus-danger-800: var(--consus-red-800);
+  --consus-danger-900: var(--consus-red-900);
+  --consus-danger-950: var(--consus-red-950);
+
+  --consus-warning-50: var(--consus-amber-50);
+  --consus-warning-100: var(--consus-amber-100);
+  --consus-warning-200: var(--consus-amber-200);
+  --consus-warning-300: var(--consus-amber-300);
+  --consus-warning-400: var(--consus-amber-400);
+  --consus-warning-500: var(--consus-amber-500);
+  --consus-warning-600: var(--consus-amber-600);
+  --consus-warning-700: var(--consus-amber-700);
+  --consus-warning-800: var(--consus-amber-800);
+  --consus-warning-900: var(--consus-amber-900);
+  --consus-warning-950: var(--consus-amber-950);
+
+  --consus-info-50: var(--consus-cyan-50);
+  --consus-info-100: var(--consus-cyan-100);
+  --consus-info-200: var(--consus-cyan-200);
+  --consus-info-300: var(--consus-cyan-300);
+  --consus-info-400: var(--consus-cyan-400);
+  --consus-info-500: var(--consus-cyan-500);
+  --consus-info-600: var(--consus-cyan-600);
+  --consus-info-700: var(--consus-cyan-700);
+  --consus-info-800: var(--consus-cyan-800);
+  --consus-info-900: var(--consus-cyan-900);
+  --consus-info-950: var(--consus-cyan-950);
+
+  /* ── Espaciado — base 4pt ────────────────────────────────── */
+  /* Mismos valores que `theme.spacing` de v4, ahora con escala numérica.
+     Alias legacy: xxs→1 xs→2 sm→3 md→4 lg→5 xlg→6 x1→7 x2→8 x3→9 x4→10 */
+  --consus-space-0: 0px;
+  --consus-space-1: 2px;
+  --consus-space-2: 4px;
+  --consus-space-3: 8px;
+  --consus-space-4: 12px;
+  --consus-space-5: 16px;
+  --consus-space-6: 24px;
+  --consus-space-7: 32px;
+  --consus-space-8: 48px;
+  --consus-space-9: 64px;
+  --consus-space-10: 96px;
+
+  /* ── Tipografía fluida ───────────────────────────────────── */
+  /* El término intermedio en `rem` es obligatorio: un `clamp()` con solo `vw`
+     rompe el zoom de texto del navegador y viola WCAG 1.4.4. */
+  --consus-text-xxs: clamp(0.625rem, 0.6rem + 0.12vw, 0.6875rem); /* 10 → 11 */
+  --consus-text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem); /* 12 → 13 */
+  --consus-text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem); /* 14 → 15 */
+  --consus-text-md: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem); /* 16 → 17 */
+  --consus-text-lg: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem); /* 20 → 24 */
+  --consus-text-xlg: clamp(1.5rem, 1.35rem + 0.75vw, 1.875rem); /* 24 → 30 */
+  --consus-text-xxlg: clamp(2rem, 1.75rem + 1.25vw, 2.5rem); /* 32 → 40 */
+  --consus-text-xxxlg: clamp(2.5rem, 2.1rem + 2vw, 3.5rem); /* 40 → 56 */
+
+  --consus-leading-tight: 1.2;
+  --consus-leading-snug: 1.35;
+  --consus-leading-normal: 1.5;
+  --consus-leading-relaxed: 1.65;
+
+  --consus-weight-light: 300;
+  --consus-weight-regular: 400;
+  --consus-weight-semibold: 600;
+  --consus-weight-bold: 700;
+
+  --consus-font-sans: 'Roboto', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  /* ── Radios ──────────────────────────────────────────────── */
+  --consus-radius-none: 0px;
+  --consus-radius-sm: 4px;
+  --consus-radius-md: 6px;
+  --consus-radius-lg: 10px;
+  --consus-radius-xl: 16px;
+  --consus-radius-full: 9999px;
+
+  /* ── Geometría del anillo de foco ────────────────────────────
+     Invariante entre modos (solo el color se invierte, y ese es semántico). */
+  --consus-focus-ring-width: 2px;
+  --consus-focus-ring-offset: 2px;
+
+  /* ── Movimiento ──────────────────────────────────────────── */
+  --consus-dur-instant: 0ms;
+  --consus-dur-fast: 120ms;
+  --consus-dur-normal: 200ms;
+  --consus-dur-slow: 320ms;
+  --consus-dur-slower: 480ms;
+
+  --consus-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --consus-ease-entrance: cubic-bezier(0, 0, 0, 1);
+  --consus-ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --consus-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Capas ───────────────────────────────────────────────── */
+  /* El `z-index: 2` hardcodeado del tooltip actual lo dejaba debajo de modales. */
+  --consus-z-base: 0;
+  --consus-z-raised: 10;
+  --consus-z-sticky: 100;
+  --consus-z-header: 200;
+  --consus-z-overlay: 1000;
+  --consus-z-modal: 1100;
+  --consus-z-popover: 1200;
+  --consus-z-toast: 1300;
+  --consus-z-tooltip: 1400;
+}

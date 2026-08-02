@@ -6,9 +6,10 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react'
-import styled from 'styled-components'
 
 import type { ConsusRender, Spacing } from '../../utils/types'
+import { parseMeasure } from '../../styles/css/style.utils'
+import { cx } from '../../utils/cx'
 import { LoaderWrapper } from '../loader-wrapper/LoaderWrapper'
 import { ListPaginationBar, type ListPaginationBarProps } from '../list-pagination-bar/ListPaginationBar'
 
@@ -28,31 +29,23 @@ function normalizeDisplay<T>(render?: ConsusRender<T>): (item: T, active: boolea
 // Inlined from @consus/js-utils `StrUtils.isString`.
 const isString = (value: unknown): value is string => typeof value === 'string'
 
-const ListContent = styled.div<{ $spacing: Spacing }>`
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: ${({ theme, $spacing }) => theme.spacing[$spacing]}px;
+/**
+ * El `<ul>` interno hereda el gap por custom property: `itemSpacing` es un valor
+ * de runtime, así que no puede ser una clase estática de Tailwind.
+ */
+const ListContent = ({ spacing, children }: { spacing: Spacing; children: ReactNode }) => (
+  <div
+    className="grid grid-cols-1 gap-[var(--list-gap)] [&_ul]:gap-[var(--list-gap)]"
+    style={{ ['--list-gap' as string]: parseMeasure(spacing) }}
+  >
+    {children}
+  </div>
+)
 
-  ul {
-    grid-gap: ${({ theme, $spacing }) => theme.spacing[$spacing]}px;
-  }
-`
-
-const Container = styled.div`
-  ul {
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .button-wrapper {
-    cursor: pointer;
-    width: 100%;
-    text-align: inherit;
-  }
-`
+const CONTAINER_CLASS = cx(
+  '[&_ul]:m-0 [&_ul]:grid [&_ul]:list-none [&_ul]:grid-cols-1 [&_ul]:p-0',
+  '[&_.button-wrapper]:w-full [&_.button-wrapper]:cursor-pointer [&_.button-wrapper]:text-left',
+)
 
 export interface ListProps<T> extends Omit<ComponentPropsWithoutRef<'div'>, 'onClick'> {
   items?: T[]
@@ -107,17 +100,27 @@ export function List<T>({
   }
 
   return (
-    <Container className={className} {...props}>
+    <div className={cx(CONTAINER_CLASS, className)} {...props}>
       <LoaderWrapper loading={loading} center>
         {renderedItems.length > 0 ? (
-          <ListContent $spacing={itemSpacing}>
+          <ListContent spacing={itemSpacing}>
             <ul className={itemSpacing}>
               {renderedItems.map((item, i) => (
                 <li key={i}>
                   {onClick ? (
-                    <div role="button" onClick={() => onClick(item)} className="button-wrapper">
+                    /*
+                     * Era `<div role="button" onClick>`: un div no es enfocable
+                     * ni se activa con Enter/Espacio, así que el rol prometía
+                     * una interacción que no existía. Un `<button>` real la da.
+                     */
+                    <button
+                      type="button"
+                      onClick={() => onClick(item)}
+                      aria-current={activeItem === item || undefined}
+                      className="button-wrapper"
+                    >
                       {renderItem(item)}
-                    </div>
+                    </button>
                   ) : (
                     renderItem(item)
                   )}
@@ -132,6 +135,6 @@ export function List<T>({
           emptyMessageRender()
         )}
       </LoaderWrapper>
-    </Container>
+    </div>
   )
 }

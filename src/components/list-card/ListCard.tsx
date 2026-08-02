@@ -1,22 +1,8 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ReactElement } from 'react'
-import styled from 'styled-components'
 
 import { ActiveIndicator } from '../active-indicator/ActiveIndicator'
 import { Card } from '../card/Card'
-
-const StyledCard = styled(Card)`
-  padding: 0;
-  display: flex;
-
-  .card-content {
-    padding: 24px 24px 22px 16px;
-    width: 98%;
-  }
-
-  &.clickeable {
-    cursor: pointer;
-  }
-`
+import { cx } from '../../utils/cx'
 
 export interface ListCardProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onClick'> {
   children: ReactElement | string
@@ -26,18 +12,47 @@ export interface ListCardProps extends Omit<ComponentPropsWithoutRef<'div'>, 'on
   className?: string
 }
 
+const CONTENT_CLASS = 'card-content w-full py-6 ps-4 pe-6 text-left'
+
+/**
+ * Tarjeta de una lista, opcionalmente seleccionable.
+ *
+ * ─── Qué se arregló ──────────────────────────────────────────────────────────
+ * v4 envolvía el contenido en `<div role="button" onClick>`. Un `div` no es
+ * enfocable ni se activa con Enter/Espacio, así que la promesa de `role="button"`
+ * era falsa: la tarjeta no se podía seleccionar por teclado.
+ *
+ * Además el rol se declaraba SIEMPRE, incluso sin `onClick` — una tarjeta
+ * informativa se anunciaba como accionable.
+ *
+ * Ahora solo hay botón cuando hay handler, y es un `<button>` real con
+ * `aria-current` para comunicar cuál está activa.
+ */
 export const ListCard = forwardRef<HTMLDivElement, ListCardProps>(function ListCard(
   { children, onClick, active, className = '', clickeable, ...props },
   ref,
 ) {
-  const handleClick = onClick || (() => {})
+  const isInteractive = !!onClick
 
   return (
-    <StyledCard ref={ref} className={`${className} ${onClick ? 'clickeable' : ''}`} {...props}>
+    <Card
+      ref={ref}
+      className={cx('flex p-0', isInteractive && 'clickeable', className)}
+      {...props}
+    >
       <ActiveIndicator active={active} />
-      <div onClick={handleClick} className="card-content" role="button">
-        <div>{children}</div>
-      </div>
-    </StyledCard>
+      {isInteractive ? (
+        <button
+          type="button"
+          onClick={onClick}
+          aria-current={active || undefined}
+          className={cx(CONTENT_CLASS, 'cursor-pointer')}
+        >
+          {children}
+        </button>
+      ) : (
+        <div className={CONTENT_CLASS}>{children}</div>
+      )}
+    </Card>
   )
 })

@@ -1,13 +1,8 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
+
+import { cx } from '../../../utils/cx'
 import { SkeletonPagination } from '../skeleton-pagination/SkeletonPagination'
 import { SkeletonCard } from '../skeleton-card/SkeletonCard'
-
-const Container = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: ${({ theme }) => theme.spacing.sm}px;
-`
 
 export interface SkeletonCardListProps extends ComponentPropsWithoutRef<'div'> {
   quantity?: number
@@ -15,14 +10,14 @@ export interface SkeletonCardListProps extends ComponentPropsWithoutRef<'div'> {
 }
 
 export const SkeletonCardList = forwardRef<HTMLDivElement, SkeletonCardListProps>(
-  function SkeletonCardList({ quantity = 7, cardHeight = '100px', ...props }, ref) {
+  function SkeletonCardList({ quantity = 7, cardHeight = '100px', className = '', ...props }, ref) {
     return (
-      <Container ref={ref} {...props}>
+      <div ref={ref} className={cx('grid grid-cols-1 gap-2', className)} {...props}>
         {Array.from(Array(quantity).keys()).map((index) => (
           <SkeletonCard height={cardHeight} key={`card${index}`} />
         ))}
         <SkeletonPagination />
-      </Container>
+      </div>
     )
   },
 )

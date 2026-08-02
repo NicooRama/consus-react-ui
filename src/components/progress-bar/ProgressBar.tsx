@@ -1,39 +1,49 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
 
-import type { ThemeColorIndex } from '../../styles/theme.interface'
-import { resolveColor } from '../../utils/theme.utils'
+import type { ConsusIntent } from '../../utils/types'
+import { INTENT_BG } from '../../styles/intent'
+import { cx } from '../../utils/cx'
 
 export interface ProgressBarProps extends Omit<ComponentPropsWithoutRef<'div'>, 'color'> {
-  /** Completion percentage (0–100). Values above 100 are clamped. */
+  /** Porcentaje completado (0–100). Los valores mayores se recortan. */
   completed: number
-  /** Theme colour token for the filled portion. */
-  color: ThemeColorIndex
+  /** Intención semántica de la porción llena. */
+  intent?: ConsusIntent
+  /** Nombre accesible de la barra. */
+  label?: string
 }
 
-const Container = styled.div`
-  height: 8px;
-  background-color: ${({ theme }) => theme.colors.gray.lightest};
-  border-radius: 16px;
-`
-
-const Filler = styled.div.withConfig({
-  shouldForwardProp: (prop) => prop !== '$completed' && prop !== '$color',
-})<{ $completed: number; $color: ThemeColorIndex }>`
-  height: 100%;
-  width: ${({ $completed }) => $completed}%;
-  background-color: ${({ theme, $color }) => resolveColor(theme, $color)};
-  border-radius: inherit;
-  text-align: right;
-`
-
+/**
+ * Barra de progreso.
+ *
+ * `role="progressbar"` con `aria-valuenow`: sin eso es un par de divs que el
+ * lector de pantalla ignora, y el progreso queda como información exclusivamente
+ * visual.
+ */
 export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function ProgressBar(
-  { color, completed, ...props },
+  { intent = 'brand', completed, label, className = '', ...props },
   ref,
 ) {
+  const value = Math.min(Math.max(completed, 0), 100)
+
   return (
-    <Container ref={ref} {...props}>
-      <Filler $completed={completed <= 100 ? completed : 100} $color={color} />
-    </Container>
+    <div
+      ref={ref}
+      role="progressbar"
+      aria-valuenow={value}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-label={label}
+      className={cx('h-2 rounded-full bg-surface-sunken', className)}
+      {...props}
+    >
+      <div
+        className={cx(
+          'h-full rounded-[inherit] text-right transition-[width] duration-[var(--consus-dur-normal)]',
+          INTENT_BG[intent],
+        )}
+        style={{ width: `${value}%` }}
+      />
+    </div>
   )
 })

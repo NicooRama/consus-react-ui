@@ -1,5 +1,4 @@
-import { useCallback, useEffect, type ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
+import { useCallback, useEffect, type ComponentPropsWithoutRef, forwardRef, type ComponentRef } from 'react'
 import { LexicalComposer } from '@lexical/react/LexicalComposer'
 import { RichTextPlugin } from '@lexical/react/LexicalRichTextPlugin'
 import { ContentEditable } from '@lexical/react/LexicalContentEditable'
@@ -14,6 +13,7 @@ import { HeadingNode, QuoteNode } from '@lexical/rich-text'
 import { ListNode, ListItemNode } from '@lexical/list'
 import { CodeNode } from '@lexical/code'
 import { $generateHtmlFromNodes, $generateNodesFromDOM } from '@lexical/html'
+import { cx } from '../../../utils/cx'
 
 import { RichInputControls } from './components/RichInputControls'
 
@@ -53,80 +53,17 @@ const editorTheme = {
   },
 }
 
-const Container = styled.div`
-  background: ${({ theme }) => theme.colors.gray.white};
-  border: ${({ theme }) => theme.border};
-  border-radius: ${({ theme }) => theme.borderRadius}px;
-  font-size: ${({ theme }) => theme.font.size.xs}px;
-  padding: ${({ theme }) => theme.spacing.sm}px;
-`
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-rich-input-container', className)} {...props} />
+  },
+)
 
-const EditorContainer = styled.div`
-  position: relative;
-  border-top: ${({ theme }) => theme.border};
-  cursor: text;
-  font-size: ${({ theme }) => theme.font.size.xs}px;
-  margin-top: ${({ theme }) => theme.spacing.xs}px;
-
-  .ri-content {
-    min-height: 100px;
-    padding-top: ${({ theme }) => theme.spacing.xs}px;
-    outline: none;
-    overflow-wrap: anywhere;
-  }
-
-  .ri-placeholder {
-    position: absolute;
-    top: ${({ theme }) => theme.spacing.xs}px;
-    left: 0;
-    pointer-events: none;
-    user-select: none;
-    color: ${({ theme }) => theme.colors.inputs.placeholder};
-  }
-
-  .ri-paragraph {
-    margin: 0 0 ${({ theme }) => theme.spacing.xs}px;
-  }
-
-  .ri-bold {
-    font-weight: ${({ theme }) => theme.font.weight.bold};
-  }
-  .ri-italic {
-    font-style: italic;
-  }
-  .ri-underline {
-    text-decoration: underline;
-  }
-
-  .ri-quote {
-    border-left: 5px solid ${({ theme }) => theme.colors.gray.light};
-    color: ${({ theme }) => theme.colors.gray.darken};
-    font-style: italic;
-    margin: ${({ theme }) => theme.spacing.md}px 0;
-    padding: ${({ theme }) => theme.spacing.sm}px ${({ theme }) => theme.spacing.lg}px;
-  }
-
-  .ri-ul,
-  .ri-ol {
-    margin: 0 0 ${({ theme }) => theme.spacing.xs}px;
-    padding-left: ${({ theme }) => theme.spacing.xlg}px;
-  }
-  .ri-ul {
-    list-style: disc outside;
-  }
-  .ri-ol {
-    list-style: decimal outside;
-  }
-
-  .ri-code {
-    display: block;
-    background-color: ${({ theme }) => theme.colors.gray.lightest};
-    font-family: 'Inconsolata', 'Menlo', 'Consolas', monospace;
-    padding: ${({ theme }) => theme.spacing.sm}px;
-    border-radius: ${({ theme }) => theme.borderRadius}px;
-    white-space: pre-wrap;
-  }
-`
+const EditorContainer = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function EditorContainer({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-rich-input-editor-container', className)} {...props} />
+  },
+)
 
 /** One-shot plugin: parses the initial HTML into the editor without emitting an onChange. */
 const InitialHtmlPlugin = ({ html }: { html: string }) => {

@@ -1,17 +1,18 @@
-import { forwardRef, type ComponentPropsWithoutRef } from 'react'
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef, type ComponentProps } from 'react'
 import { Link } from 'react-router-dom'
-import styled from 'styled-components'
 import { faEdit, faEye, faTrashAlt } from '@fortawesome/free-regular-svg-icons'
+import { cx } from '../../utils/cx'
 
 import { Container } from './ButtonsPanel.layout'
 import { IconButton } from '../icon-button/IconButton'
 import { ConfirmationPopoverButton } from '../popover/ConfirmationPopoverButton'
 
-const StyledIconButton = styled(IconButton)`
-  &.circle {
-    padding: 6px 10px;
-  }
-`
+const StyledIconButton = forwardRef<
+  ComponentRef<typeof IconButton>,
+  ComponentProps<typeof IconButton>
+>(function StyledIconButton({ className = '', ...props }, ref) {
+  return <IconButton ref={ref} className={cx('consus-buttons-panel-styled-icon-button', className)} {...props} />
+})
 
 export interface ButtonsPanelProps extends ComponentPropsWithoutRef<'div'> {
   editLink: string
@@ -53,7 +54,7 @@ export const ButtonsPanel = forwardRef<HTMLDivElement, ButtonsPanelProps>(functi
         <StyledIconButton
           icon={faEdit}
           className="edit-button"
-          color="warn.dark"
+          intent="warning"
           circle
           variant="secondary"
           data-testid="edit-button"
@@ -68,7 +69,7 @@ export const ButtonsPanel = forwardRef<HTMLDivElement, ButtonsPanelProps>(functi
           {({ onClick }) => (
             <IconButton
               circle
-              color="error.normal"
+              intent="danger"
               icon={faTrashAlt}
               onClick={onClick}
               variant="secondary"

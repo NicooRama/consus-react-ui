@@ -1,5 +1,5 @@
+import type { CSSProperties } from 'react'
 import { flexRender, type HeaderGroup } from '@tanstack/react-table'
-import styled from 'styled-components'
 import { faSortDown, faSortUp } from '@fortawesome/free-solid-svg-icons'
 
 import { Icon } from '../../../icon/Icon'
@@ -17,17 +17,6 @@ export interface BackofficeColumnExtras {
 const sortDownIcon = fontAwesomeToIcon(faSortDown)
 const sortUpIcon = fontAwesomeToIcon(faSortUp)
 
-const Th = styled.th<{ $columnAlign?: string; $columnWidth?: string }>`
-  span + span {
-    margin-left: ${({ theme }) => theme.spacing.xxs}px;
-  }
-
-  &.backoffice-th {
-    width: ${({ $columnWidth }) => $columnWidth || 'auto'};
-    text-align: ${({ $columnAlign }) => $columnAlign || 'center'};
-  }
-`
-
 export interface BackofficeTableHeadProps<TData> {
   headerGroups: HeaderGroup<TData>[]
   'data-testid'?: string
@@ -44,11 +33,22 @@ export const BackofficeTableHead = <TData,>({
           const extras = header.column.columnDef as BackofficeColumnExtras
           const sorted = header.column.getIsSorted()
           return (
-            <Th
-              className="backoffice-th"
+            <th
               key={header.id}
-              $columnAlign={extras.align}
-              $columnWidth={extras.width}
+              scope="col"
+              /*
+               * `aria-sort` solo se declara en la columna que está ordenando:
+               * ponerlo en todas hace que el lector anuncie "sin ordenar" en
+               * cada encabezado.
+               */
+              aria-sort={
+                sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : undefined
+              }
+              className="backoffice-th [&>span+span]:ms-0.5"
+              style={{
+                width: extras.width ?? 'auto',
+                textAlign: (extras.align ?? 'center') as CSSProperties['textAlign'],
+              }}
             >
               <span>
                 {header.isPlaceholder
@@ -64,7 +64,7 @@ export const BackofficeTableHead = <TData,>({
                   ''
                 )}
               </span>
-            </Th>
+            </th>
           )
         })}
       </tr>

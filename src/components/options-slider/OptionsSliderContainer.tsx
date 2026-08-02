@@ -1,56 +1,71 @@
-import { type ComponentPropsWithoutRef } from 'react'
-import styled, { css } from 'styled-components'
+import { forwardRef, type ComponentPropsWithoutRef, type CSSProperties } from 'react'
 
 import type { CommonStyleProps, ContainerStyleProps } from '../../styles/css/css.interface'
-import { commonCss, containerCss } from '../../styles/css/common.css'
+import { commonStyle, containerStyle, mergeStyles } from '../../styles/css/style.utils'
 import { swiperScrollBar } from '../../styles/css.utils'
+import { cx } from '../../utils/cx'
 
 export interface OptionsSliderContainerProps
-  extends ComponentPropsWithoutRef<'div'>,
+  extends Omit<ComponentPropsWithoutRef<'div'>, 'color'>,
     CommonStyleProps,
     ContainerStyleProps {
-  /** Flex direction. Defaults to `row`. */
+  /** Dirección del flex. Default `row`. */
   direction?: string
-  /** Flex wrap. Defaults to `nowrap`. */
+  /** Wrap del flex. Default `nowrap`. */
   wrap?: string
-  /** `flex-grow` value. */
+  /** Valor de `flex-grow`. */
   grow?: number
-  /** Applies the horizontal swiper scrollbar treatment. */
+  /** Aplica el tratamiento de carrusel horizontal con barra discreta. */
   withScroll?: boolean
 }
 
-/** Styling-only props that must never reach the DOM. */
-const STYLE_PROPS = new Set<string>([
-  'withScroll',
-  'direction',
-  'wrap',
-  'grow',
-  'gap',
-  'align',
-  'justify',
-  'padding',
-  'margin',
-  'spanGridColumn',
-  'right',
-  'center',
-])
-
-export const OptionsSliderContainer = styled('div').withConfig({
-  shouldForwardProp: (prop) => !STYLE_PROPS.has(prop),
-})<OptionsSliderContainerProps>`
-  display: flex;
-  flex-direction: ${({ direction = 'row' }) => direction};
-  flex-wrap: ${({ wrap = 'nowrap' }) => wrap};
-  ${({ grow }) =>
-    grow != null &&
-    css`
-      flex-grow: ${grow};
-    `}
-  ${commonCss()}
-  ${containerCss({ gap: 'sm' })}
-  ${({ theme, withScroll }) =>
-    withScroll &&
-    css`
-      ${swiperScrollBar(theme)};
-    `}
-`
+/**
+ * Contenedor de un carrusel de opciones.
+ *
+ * Las props de layout se resuelven a un objeto `style`: aceptan valores
+ * arbitrarios en runtime (`gap={12}`, `direction="column-reverse"`), que el
+ * escaneo estático de Tailwind no puede anticipar.
+ */
+export const OptionsSliderContainer = forwardRef<HTMLDivElement, OptionsSliderContainerProps>(
+  function OptionsSliderContainer(
+    {
+      withScroll,
+      direction = 'row',
+      wrap = 'nowrap',
+      grow,
+      gap,
+      align,
+      justify,
+      padding,
+      margin,
+      spanGridColumn,
+      right,
+      center,
+      className = '',
+      style,
+      children,
+      ...props
+    },
+    ref,
+  ) {
+    return (
+      <div
+        ref={ref}
+        className={cx('flex', withScroll && swiperScrollBar(), className)}
+        style={mergeStyles(
+          {
+            flexDirection: direction as CSSProperties['flexDirection'],
+            flexWrap: wrap as CSSProperties['flexWrap'],
+            flexGrow: grow,
+          },
+          commonStyle({ padding, margin, right, center, spanGridColumn }),
+          containerStyle({ gap, align, justify }, { gap: 'sm' }),
+          style,
+        )}
+        {...props}
+      >
+        {children}
+      </div>
+    )
+  },
+)

@@ -1,4 +1,4 @@
-import styled, { css } from 'styled-components'
+import { cx } from '../../utils/cx'
 
 import { ConfirmationPopoverButton } from '../popover/ConfirmationPopoverButton'
 import { InteractiveRemoveButton } from '../interactive-remove-button/InteractiveRemoveButton'
@@ -14,18 +14,6 @@ export interface InteractiveRemovePopoverProps {
   'data-testid'?: string
 }
 
-const Container = styled.div<{ $onCorner: boolean }>`
-  ${({ $onCorner }) =>
-    $onCorner &&
-    css`
-      position: absolute;
-      right: -10px;
-      top: -9px;
-      opacity: 0;
-      z-index: 1;
-    `}
-`
-
 /** An interactive remove button that confirms removal via a popover. */
 export const InteractiveRemovePopover = ({
   onAccept,
@@ -35,10 +23,10 @@ export const InteractiveRemovePopover = ({
   'data-testid': dataTestId,
 }: InteractiveRemovePopoverProps) => {
   return (
-    <Container className={className} $onCorner={onCorner}>
+    <div className={cx(onCorner && 'absolute -top-2 -right-2.5 z-1 opacity-0', className)}>
       <ConfirmationPopoverButton message={message} onAccept={onAccept} className="interactive-remove-button">
         {({ onClick }) => <InteractiveRemoveButton onClick={onClick} data-testid={dataTestId} />}
       </ConfirmationPopoverButton>
-    </Container>
+    </div>
   )
 }

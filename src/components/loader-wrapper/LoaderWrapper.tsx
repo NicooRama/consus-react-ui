@@ -1,22 +1,16 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import styled from 'styled-components'
 
 import { Loader } from '../loader/Loader'
-
-const Container = styled.div`
-  &.center {
-    margin: 0 auto;
-  }
-`
+import { cx } from '../../utils/cx'
 
 export interface LoaderWrapperProps extends ComponentPropsWithoutRef<'div'> {
   loading: boolean
   size?: number
-  /** Shorthand that centres both the loader and the wrapper. */
+  /** Atajo que centra tanto el loader como el wrapper. */
   center?: boolean
-  /** Centre the loader spinner. */
+  /** Centra el spinner. */
   centerLoader?: boolean
-  /** Centre the wrapper element. */
+  /** Centra el elemento contenedor. */
   centerWrapper?: boolean
   children?: ReactNode
 }
@@ -38,12 +32,15 @@ export const LoaderWrapper = forwardRef<HTMLDivElement, LoaderWrapperProps>(func
   const resolvedCenterWrapper = center || centerWrapper
 
   return (
-    <Container
+    <div
       ref={ref}
-      className={`${resolvedCenterWrapper ? 'center' : ''} ${className}`.trim()}
+      // Marca la región como ocupada mientras carga: el contenido de abajo está
+      // desactualizado o ausente, y eso hay que comunicarlo.
+      aria-busy={loading || undefined}
+      className={cx(resolvedCenterWrapper && 'center mx-auto', className)}
       {...props}
     >
       {loading ? <Loader size={size} center={resolvedCenterLoader} /> : children}
-    </Container>
+    </div>
   )
 })

@@ -1,0 +1,167 @@
+/**
+ * PUENTE TAILWIND — Tier 2/3 → namespaces de `@theme`
+ *
+ * Traduce los tokens semánticos de Consus a los namespaces que Tailwind v4
+ * necesita para generar utilities (`--color-*` → `bg-*`/`text-*`/`border-*`,
+ * `--radius-*` → `rounded-*`, etc.).
+ *
+ * ─── Por qué `inline` ────────────────────────────────────────────────────────
+ * Es la pieza crítica de todo el dark mode. Sin `inline`, Tailwind resuelve el
+ * valor de la variable en `:root` y lo congela en la utility; el override de
+ * `[data-theme='dark']` nunca llega a aplicarse.
+ * Con `inline`, la utility emite `background-color: var(--consus-bg-brand-solid)`
+ * y la resolución ocurre en el punto de uso — que es donde la cascada de
+ * `[data-theme='dark']` ya cambió el valor.
+ *
+ * La doc de Tailwind lo dice explícitamente: "Without `inline`, variable
+ * resolution can fail due to CSS cascade behavior."
+ *
+ * ─── Superficie pública de override ──────────────────────────────────────────
+ * El consumidor pisa `--consus-*` (Tier 1/2/3), NO `--color-*`. Los nombres
+ * `--color-*` son detalle de implementación de Tailwind y pueden cambiar.
+ *
+ * ─── Escape hatch ────────────────────────────────────────────────────────────
+ * Cualquier token sin alias acá se usa igual con la sintaxis de valor arbitrario
+ * desde CSS var de v4:  `bg-(--consus-bg-surface-sunken)`
+ */
+
+@theme inline {
+  /* ── Superficies ─────────────────────────────────────────── */
+  --color-canvas: var(--consus-bg-canvas);
+  --color-surface: var(--consus-bg-surface);
+  --color-surface-raised: var(--consus-bg-surface-raised);
+  --color-surface-sunken: var(--consus-bg-surface-sunken);
+  --color-overlay: var(--consus-bg-overlay);
+  --color-inverse: var(--consus-bg-inverse);
+  --color-disabled: var(--consus-bg-disabled);
+
+  /* ── Contenido → text-fg, text-fg-muted, … ───────────────── */
+  --color-fg: var(--consus-fg-default);
+  --color-fg-muted: var(--consus-fg-muted);
+  --color-fg-subtle: var(--consus-fg-subtle);
+  --color-fg-on-solid: var(--consus-fg-on-solid);
+  --color-fg-disabled: var(--consus-fg-disabled);
+  --color-fg-inverse: var(--consus-fg-inverse);
+
+  /* ── Bordes → border-line, border-line-strong, … ─────────── */
+  /* `line` y no `border` para que la clase no quede `border-border-strong`. */
+  --color-line: var(--consus-border-default);
+  --color-line-muted: var(--consus-border-muted);
+  --color-line-strong: var(--consus-border-strong);
+  --color-line-disabled: var(--consus-border-disabled);
+
+  /* ── Intents ─────────────────────────────────────────────────
+     Las mismas 8 claves por intent. Ese contrato uniforme es lo que permite
+     construir la variante con interpolación de nombre y sin CSS condicional. */
+  --color-brand-solid: var(--consus-bg-brand-solid);
+  --color-brand-solid-hover: var(--consus-bg-brand-solid-hover);
+  --color-brand-solid-active: var(--consus-bg-brand-solid-active);
+  --color-brand-soft: var(--consus-bg-brand-soft);
+  --color-brand-soft-hover: var(--consus-bg-brand-soft-hover);
+  --color-brand-plain-hover: var(--consus-bg-brand-plain-hover);
+  --color-brand-fg: var(--consus-fg-brand);
+  --color-brand-line: var(--consus-border-brand);
+
+  --color-neutral-solid: var(--consus-bg-neutral-solid);
+  --color-neutral-solid-hover: var(--consus-bg-neutral-solid-hover);
+  --color-neutral-solid-active: var(--consus-bg-neutral-solid-active);
+  --color-neutral-soft: var(--consus-bg-neutral-soft);
+  --color-neutral-soft-hover: var(--consus-bg-neutral-soft-hover);
+  --color-neutral-plain-hover: var(--consus-bg-neutral-plain-hover);
+  --color-neutral-fg: var(--consus-fg-neutral);
+  --color-neutral-line: var(--consus-border-neutral);
+
+  --color-success-solid: var(--consus-bg-success-solid);
+  --color-success-solid-hover: var(--consus-bg-success-solid-hover);
+  --color-success-solid-active: var(--consus-bg-success-solid-active);
+  --color-success-soft: var(--consus-bg-success-soft);
+  --color-success-soft-hover: var(--consus-bg-success-soft-hover);
+  --color-success-plain-hover: var(--consus-bg-success-plain-hover);
+  --color-success-fg: var(--consus-fg-success);
+  --color-success-line: var(--consus-border-success);
+
+  --color-warning-solid: var(--consus-bg-warning-solid);
+  --color-warning-solid-hover: var(--consus-bg-warning-solid-hover);
+  --color-warning-solid-active: var(--consus-bg-warning-solid-active);
+  --color-warning-soft: var(--consus-bg-warning-soft);
+  --color-warning-soft-hover: var(--consus-bg-warning-soft-hover);
+  --color-warning-plain-hover: var(--consus-bg-warning-plain-hover);
+  --color-warning-fg: var(--consus-fg-warning);
+  --color-warning-line: var(--consus-border-warning);
+
+  --color-danger-solid: var(--consus-bg-danger-solid);
+  --color-danger-solid-hover: var(--consus-bg-danger-solid-hover);
+  --color-danger-solid-active: var(--consus-bg-danger-solid-active);
+  --color-danger-soft: var(--consus-bg-danger-soft);
+  --color-danger-soft-hover: var(--consus-bg-danger-soft-hover);
+  --color-danger-plain-hover: var(--consus-bg-danger-plain-hover);
+  --color-danger-fg: var(--consus-fg-danger);
+  --color-danger-line: var(--consus-border-danger);
+
+  --color-info-solid: var(--consus-bg-info-solid);
+  --color-info-solid-hover: var(--consus-bg-info-solid-hover);
+  --color-info-solid-active: var(--consus-bg-info-solid-active);
+  --color-info-soft: var(--consus-bg-info-soft);
+  --color-info-soft-hover: var(--consus-bg-info-soft-hover);
+  --color-info-plain-hover: var(--consus-bg-info-plain-hover);
+  --color-info-fg: var(--consus-fg-info);
+  --color-info-line: var(--consus-border-info);
+
+  /* ── Tipografía ──────────────────────────────────────────────
+     Se PISAN los defaults de Tailwind para que `text-sm` sea la escala fluida
+     de Consus y no la estática de Tailwind. Es intencional: no queremos dos
+     escalas tipográficas compitiendo en el mismo CSS. */
+  --font-sans: var(--consus-font-sans);
+
+  --text-xxs: var(--consus-text-xxs);
+  --text-xs: var(--consus-text-xs);
+  --text-sm: var(--consus-text-sm);
+  --text-md: var(--consus-text-md);
+  --text-base: var(--consus-text-md);
+  --text-lg: var(--consus-text-lg);
+  --text-xlg: var(--consus-text-xlg);
+  --text-xxlg: var(--consus-text-xxlg);
+  --text-xxxlg: var(--consus-text-xxxlg);
+
+  --leading-tight: var(--consus-leading-tight);
+  --leading-snug: var(--consus-leading-snug);
+  --leading-normal: var(--consus-leading-normal);
+  --leading-relaxed: var(--consus-leading-relaxed);
+
+  --font-weight-light: var(--consus-weight-light);
+  --font-weight-normal: var(--consus-weight-regular);
+  --font-weight-semibold: var(--consus-weight-semibold);
+  --font-weight-bold: var(--consus-weight-bold);
+
+  /* ── Radios ──────────────────────────────────────────────── */
+  --radius-sm: var(--consus-radius-sm);
+  --radius-md: var(--consus-radius-md);
+  --radius-lg: var(--consus-radius-lg);
+  --radius-xl: var(--consus-radius-xl);
+
+  /* ── Elevación ───────────────────────────────────────────── */
+  --shadow-sm: var(--consus-shadow-1);
+  --shadow-md: var(--consus-shadow-2);
+  --shadow-lg: var(--consus-shadow-3);
+  --shadow-xl: var(--consus-shadow-4);
+
+  /* ── Movimiento ──────────────────────────────────────────── */
+  --ease-standard: var(--consus-ease-standard);
+  --ease-entrance: var(--consus-ease-entrance);
+  --ease-exit: var(--consus-ease-exit);
+  --ease-spring: var(--consus-ease-spring);
+
+  /* ── Breakpoints ─────────────────────────────────────────────
+     `mobile` reproduce el `theme.breakpoints.mobile.max` (768px) del theme
+     actual, para poder portar los usos de `mobileMediaQuery` sin cambiar valores.
+     Lo correcto en componentes nuevos son container queries (`@max-md:`), no esto. */
+  --breakpoint-mobile: 48rem;
+}
+
+/*
+ * NOTA sobre spacing: NO se pisa el namespace `--spacing-*`.
+ * La escala default de Tailwind ya es un sistema de 4pt y es la convención que
+ * cualquiera que lea el código espera (`p-4` = 16px). Redefinirla para que
+ * `p-4` fuera 12px sería una trampa. El mapeo del alias legacy vive en
+ * `theme.facade.ts`:  xxs→0.5  xs→1  sm→2  md→3  lg→4  xlg→6  x1→8  x2→12  x3→16  x4→24
+ */

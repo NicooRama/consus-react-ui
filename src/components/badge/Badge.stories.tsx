@@ -16,6 +16,10 @@ const meta: Meta<typeof Badge> = {
     children: {
       control: 'text',
     },
+    size: {
+      control: 'radio',
+      options: ['sm', 'md'],
+    },
   },
 };
 

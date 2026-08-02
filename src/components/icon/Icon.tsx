@@ -1,52 +1,68 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled, { useTheme } from 'styled-components'
 
-import type { ThemeColorIndex } from '../../styles/theme.interface'
-import { resolveColor } from '../../utils/theme.utils'
+import type { ConsusIntent } from '../../utils/types'
+import { INTENT_FG } from '../../styles/intent'
+import { cx } from '../../utils/cx'
 import type { IconInterface } from './icons'
 
 export type { IconInterface } from './icons'
 
-export interface IconProps extends Omit<ComponentPropsWithoutRef<'svg'>, 'color' | 'width' | 'height'> {
-  /** The icon definition to render (from `icons` or `fontAwesomeToIcon`). */
+export interface IconProps
+  extends Omit<ComponentPropsWithoutRef<'svg'>, 'color' | 'width' | 'height'> {
+  /** Definición del icono (de `icons` o `fontAwesomeToIcon`). */
   icon: IconInterface
   width?: number
   height?: number
   title?: string
-  /** Theme colour token for the icon fill/stroke. */
-  color?: ThemeColorIndex
+  /** Intención semántica. Para un color arbitrario, usar `className`. */
+  intent?: ConsusIntent
 }
 
-const StyledSvg = styled.svg.withConfig({
-  shouldForwardProp: (prop) => prop !== '$color',
-})<{ $color: ThemeColorIndex; fill?: string }>`
-  path {
-    fill: ${({ fill, $color, theme }) => fill ?? resolveColor(theme, $color)};
-  }
-`
-
+/**
+ * Icono SVG.
+ *
+ * ─── Por qué `currentColor` y `style` ────────────────────────────────────────
+ * Desde v5 los colores son `var(--consus-*)`. Un `var()` NO se resuelve dentro
+ * de un atributo de presentación de SVG (`fill="var(--x)"` queda literal), pero
+ * sí dentro de una propiedad CSS. Por eso el color va en `style.color` y el path
+ * lo hereda con `currentColor`.
+ *
+ * Sin título, el icono es decorativo y se marca `aria-hidden`: un SVG sin nombre
+ * accesible que el lector anuncia como "gráfico" es puro ruido.
+ */
 export const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
-  { icon, className = '', width = 20, height = 20, title, color = 'primary.normal', ...props },
+  {
+    icon,
+    className = '',
+    width = 20,
+    height = 20,
+    title,
+    intent = 'brand',
+    fill,
+    style,
+    ...props
+  },
   ref,
 ) {
-  const theme = useTheme()
   return (
-    <StyledSvg
+    <svg
       ref={ref}
-      className={className}
+      className={cx(INTENT_FG[intent], className)}
       width={width}
       height={height}
       viewBox={icon.viewBox}
-      stroke={icon.stroke ?? resolveColor(theme, color)}
+      stroke={icon.stroke ?? 'currentColor'}
       strokeWidth={icon.strokeWidth}
       strokeLinecap={icon.strokeLinecap}
       strokeLinejoin={icon.strokeLinejoin}
       fill={icon.fill}
-      $color={color}
+      role={title ? 'img' : undefined}
+      aria-hidden={title ? undefined : true}
+      style={style}
       {...props}
     >
-      <path d={icon.path} />
       {title ? <title>{title}</title> : null}
-    </StyledSvg>
+      <path d={icon.path} fill={fill ?? 'currentColor'} />
+    </svg>
   )
 })

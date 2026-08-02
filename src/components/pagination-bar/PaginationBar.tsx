@@ -1,76 +1,14 @@
-import { forwardRef } from 'react'
+import { forwardRef, type ComponentRef, type ComponentPropsWithoutRef } from 'react'
 import ReactPaginate, { type ReactPaginateProps } from 'react-paginate'
-import styled from 'styled-components'
+import { cx } from '../../utils/cx'
 
 import { paginationConfig } from './pagination.config'
 
-const Container = styled.div`
-  .pagination {
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    list-style-type: none;
-    gap: ${({ theme }) => theme.spacing.xs}px;
-    margin: 0;
-
-    a {
-      box-sizing: content-box;
-      display: block;
-      padding: ${({ theme }) => theme.spacing.xs}px;
-      min-width: 18px;
-      text-align: center;
-      cursor: pointer;
-      text-decoration: none;
-      color: ${({ theme }) => theme.colors.primary.normal};
-      outline: none;
-      font-weight: ${({ theme }) => theme.font.weight.semiBold};
-
-      -webkit-touch-callout: none;
-      -webkit-user-select: none;
-      -khtml-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-
-      &:hover {
-        color: ${({ theme }) => theme.colors.primary.darkest};
-      }
-    }
-
-    li {
-      &.active {
-        a {
-          color: ${({ theme }) => theme.colors.primary.darkest};
-          background-color: ${({ theme }) => theme.colors.primary.light};
-          border-radius: 50px;
-        }
-      }
-
-      &:active {
-        a {
-          color: ${({ theme }) => theme.colors.primary.darkest};
-          background-color: ${({ theme }) => theme.colors.primary.normal};
-          border-radius: 50px;
-        }
-      }
-
-      &.selected {
-        a {
-          color: ${({ theme }) => theme.colors.primary.darkest};
-          background-color: ${({ theme }) => theme.colors.primary.light};
-          border-radius: 50px;
-        }
-      }
-
-      &:hover {
-        a {
-          color: ${({ theme }) => theme.colors.primary.darkest};
-          background-color: ${({ theme }) => theme.colors.primary.normal};
-          border-radius: 50px;
-        }
-      }
-    }
-  }
-`
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-pagination-bar-container', className)} {...props} />
+  },
+)
 
 export interface PaginationBarProps
   extends Omit<

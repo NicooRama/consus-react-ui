@@ -1,0 +1,101 @@
+/**
+ * Tema de `react-datepicker`.
+ *
+ * El CSS base de la librería se importa aparte en `index.css`; acá van solo los
+ * overrides de Consus. Todos los valores son tokens, así que el calendario
+ * responde al cambio de modo igual que el resto.
+ */
+
+.react-datepicker-popper {
+  z-index: 20;
+}
+
+.react-datepicker {
+  display: inline-flex;
+  border-color: var(--consus-border-default);
+}
+
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+.react-datepicker-wrapper > div > input {
+  max-width: -moz-available;
+  max-width: -webkit-fill-available;
+  width: 100%;
+  padding: var(--consus-space-3);
+  border: 1px solid var(--consus-border-default);
+  border-color: var(--consus-field-border);
+  border-radius: var(--consus-radius-md);
+  line-height: 0;
+}
+
+.react-datepicker__header {
+  border-color: var(--consus-border-default);
+  background-color: var(--consus-bg-disabled);
+}
+
+.react-datepicker__month-container .react-datepicker__header {
+  border-color: var(--consus-border-default);
+}
+
+.react-datepicker__current-month {
+  text-transform: capitalize;
+}
+
+.react-datepicker__day-name {
+  text-transform: capitalize;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background-color: var(--consus-bg-brand-solid);
+  color: var(--consus-fg-on-solid);
+  transition-duration: var(--consus-dur-normal);
+
+  &:hover {
+    background-color: var(--consus-bg-brand-soft-hover);
+  }
+}
+
+.react-datepicker__time-container {
+  border-color: var(--consus-border-default);
+
+  .react-datepicker__time {
+    .react-datepicker__header.react-datepicker__header--time {
+      border-color: var(--consus-border-default);
+    }
+
+    .react-datepicker__time-box {
+      ul.react-datepicker__time-list {
+        li.react-datepicker__time-list-item {
+          height: auto;
+
+          &.react-datepicker__time-list-item--selected {
+            background-color: var(--consus-bg-brand-solid);
+            color: var(--consus-fg-on-solid);
+            transition-duration: 0.2s;
+
+            &:hover {
+              background-color: var(--consus-bg-brand-soft-hover);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.react-datepicker__day--in-selecting-range {
+  background-color: var(--consus-bg-brand-soft);
+  color: var(--consus-fg-brand);
+
+  &:not(.react-datepicker__day--in-range) {
+    background-color: var(--consus-bg-brand-soft-hover);
+  }
+}
+
+.react-datepicker__day--in-range:not(.react-datepicker__day--selected) {
+  background-color: var(--consus-bg-brand-soft);
+  color: var(--consus-fg-brand);
+}

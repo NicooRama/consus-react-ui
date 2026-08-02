@@ -1,5 +1,6 @@
+import { forwardRef, type ComponentRef, type ComponentPropsWithoutRef } from 'react'
 import type { MouseEvent } from 'react'
-import styled from 'styled-components'
+import { cx } from '../../../../utils/cx'
 
 import { Icon } from '../../../icon/Icon'
 import type { IconInterface } from '../../../icon/icons'
@@ -11,10 +12,11 @@ export interface RichInputControlButtonProps {
   onMouseDown: (e: MouseEvent<HTMLSpanElement>) => void
 }
 
-const ControlButton = styled.span`
-  cursor: pointer;
-  display: inline-flex;
-`
+const ControlButton = forwardRef<ComponentRef<'span'>, ComponentPropsWithoutRef<'span'>>(
+  function ControlButton({ className = '', ...props }, ref) {
+    return <span ref={ref} className={cx('consus-rich-input-control-button-control-button', className)} {...props} />
+  },
+)
 
 /** A single toolbar toggle rendered as an `Icon`, highlighted when `active`. */
 export const RichInputControlButton = ({
@@ -24,6 +26,6 @@ export const RichInputControlButton = ({
   onMouseDown,
 }: RichInputControlButtonProps) => (
   <ControlButton onMouseDown={onMouseDown} role="button" aria-label={label} aria-pressed={active}>
-    <Icon icon={icon} color={active ? 'primary.darken' : 'gray.darken'} width={16} height={16} title={label} />
+    <Icon icon={icon} intent={active ? 'brand' : 'neutral'} width={16} height={16} title={label} />
   </ControlButton>
 )

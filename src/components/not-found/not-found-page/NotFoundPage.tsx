@@ -1,20 +1,15 @@
-import styled from 'styled-components'
+import { forwardRef, type ComponentRef, type ComponentProps } from 'react'
+import { cx } from '../../../utils/cx'
 
 import { Container } from '../../container/Container'
-import { mobileMediaQuery } from '../../../styles/common'
 import { NotFound, type NotFoundProps } from '../NotFound'
 
-const StyledContainer = styled(Container)`
-  margin-top: ${({ theme }) => theme.spacing.xlg * 4}px;
-
-  ${mobileMediaQuery} {
-    margin-top: 0;
-  }
-
-  p {
-    margin-bottom: ${({ theme }) => theme.spacing.lg}px;
-  }
-`
+const StyledContainer = forwardRef<
+  ComponentRef<typeof Container>,
+  ComponentProps<typeof Container>
+>(function StyledContainer({ className = '', ...props }, ref) {
+  return <Container ref={ref} className={cx('consus-not-found-page-styled-container', className)} {...props} />
+})
 
 export const NotFoundPage = (props: NotFoundProps) => {
   return (

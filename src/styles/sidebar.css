@@ -1,0 +1,180 @@
+/**
+ * Sidebar de navegación.
+ *
+ * ─── Dos modos, un solo markup ───────────────────────────────────────────────
+ * Debajo de `lg` es un drawer off-canvas con overlay; de `lg` para arriba es
+ * chrome persistente que puede colapsarse a riel de iconos.
+ *
+ * El estado va por atributos (`data-open`, `data-collapsed`) y no por clases
+ * condicionales, por dos razones: el CSS puede leerlos sin que el componente
+ * arme strings de clase, y no compiten con las utilities de Tailwind — que
+ * ganan por capa y harían impredecible cualquier `className` del consumidor.
+ *
+ * Los anchos son tokens de componente, así que un consumidor los ajusta sin
+ * tocar la librería.
+ */
+
+@layer components {
+  :root {
+    --consus-sidebar-w: 248px;
+    --consus-sidebar-rail-w: 68px;
+  }
+
+  .consus-sidebar {
+    /* Ancho efectivo: el riel solo existe en escritorio. */
+    --sidebar-current-w: var(--consus-sidebar-w);
+
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: var(--consus-z-header);
+
+    display: flex;
+    flex-direction: column;
+    width: var(--consus-sidebar-w);
+    max-width: 85vw;
+
+    background-color: var(--consus-nav-bg);
+    color: var(--consus-nav-fg);
+    border-inline-end: 1px solid var(--consus-nav-bg-hover);
+
+    /* Fuera de pantalla por defecto: en mobile el sidebar es un drawer. */
+    translate: -100% 0;
+    transition: translate var(--consus-dur-slow) var(--consus-ease-standard);
+  }
+
+  .consus-sidebar[data-open='true'] {
+    translate: 0 0;
+  }
+
+  .consus-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--consus-z-header) - 1);
+    background-color: var(--consus-bg-overlay);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--consus-dur-slow) var(--consus-ease-standard);
+  }
+
+  .consus-sidebar-overlay[data-open='true'] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ── Escritorio: persistente, con riel opcional ──────────────────────────── */
+  @media (min-width: 64rem) {
+    .consus-sidebar {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      max-width: none;
+      translate: 0 0;
+      width: var(--sidebar-current-w);
+      transition: width var(--consus-dur-slow) var(--consus-ease-standard);
+    }
+
+    .consus-sidebar[data-collapsed='true'] {
+      --sidebar-current-w: var(--consus-sidebar-rail-w);
+    }
+
+    /* El overlay es exclusivo del drawer. */
+    .consus-sidebar-overlay {
+      display: none;
+    }
+  }
+
+  /* ── Enlaces ─────────────────────────────────────────────────────────────── */
+  .consus-sidebar-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--consus-space-3);
+    padding: var(--consus-space-3);
+    border-radius: var(--consus-radius-md);
+    color: var(--consus-nav-fg);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--consus-dur-fast),
+      color var(--consus-dur-fast);
+  }
+
+  .consus-sidebar-link:hover {
+    background-color: var(--consus-nav-bg-hover);
+    color: var(--consus-nav-fg-hover);
+  }
+
+  .consus-sidebar-link:active {
+    background-color: var(--consus-nav-bg-pressed);
+  }
+
+  .consus-sidebar-link[aria-current='page'] {
+    background-color: var(--consus-nav-bg-active);
+    color: var(--consus-nav-fg-active);
+    font-weight: var(--consus-weight-semibold);
+  }
+
+  /*
+   * Marca de sección activa.
+   *
+   * Va además del color de fondo, no en su lugar: el color por sí solo sería el
+   * único medio para comunicar el estado (WCAG 1.4.1). `aria-current` cubre al
+   * lector de pantalla; esta barra cubre a quien no distingue el matiz.
+   */
+  .consus-sidebar-link[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 20%;
+    width: 3px;
+    border-radius: var(--consus-radius-full);
+    background-color: var(--consus-nav-fg-active);
+  }
+
+  .consus-sidebar-link .consus-sidebar-link-icon {
+    flex: none;
+    inline-size: 18px;
+    block-size: 18px;
+  }
+
+  .consus-sidebar-link .consus-sidebar-link-icon path {
+    fill: currentcolor;
+  }
+
+  /* ── Riel: se ocultan textos, el icono queda centrado ────────────────────── */
+  @media (min-width: 64rem) {
+    .consus-sidebar[data-collapsed='true'] .consus-sidebar-link {
+      justify-content: center;
+      padding-inline: 0;
+    }
+
+    /*
+     * El texto se oculta VISUALMENTE, no se quita del DOM: es el nombre
+     * accesible del enlace. Sacarlo dejaría los items del riel sin nombre.
+     */
+    .consus-sidebar[data-collapsed='true'] .consus-sidebar-label,
+    .consus-sidebar[data-collapsed='true'] .consus-sidebar-section-title,
+    .consus-sidebar[data-collapsed='true'] .consus-sidebar-brand-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .consus-sidebar[data-collapsed='true'] .consus-sidebar-link[aria-current='page']::before {
+      inset-block: 15%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .consus-sidebar,
+    .consus-sidebar-overlay {
+      transition: none;
+    }
+  }
+}

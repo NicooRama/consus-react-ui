@@ -10,10 +10,10 @@ const meta = {
     icon: faCheckCircle,
     onCorner: false,
     active: false,
-    color: 'primary.normal',
+    intent: 'brand',
   },
   argTypes: {
-    color: { control: 'text' },
+    intent: { control: 'inline-radio', options: ['brand', 'neutral', 'danger', 'success', 'warning', 'info'] },
     onCorner: { control: 'boolean' },
     active: { control: 'boolean' },
   },

@@ -1,47 +1,40 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import styled from 'styled-components'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faTimes } from '@fortawesome/free-solid-svg-icons'
 
 import { ButtonWrapper } from '../button-wrapper/ButtonWrapper'
 import { Text } from '../text/Text'
+import { cx } from '../../utils/cx'
 
 export interface PopoverHeaderProps extends ComponentPropsWithoutRef<'div'> {
-  /** Called when the close (×) button is clicked. */
+  /** Se llama al hacer click en la × de cerrar. */
   onClose: () => void
+  /** Nombre accesible del botón de cerrar. */
+  closeLabel?: string
   children?: ReactNode
 }
 
-const Container = styled.div`
-  background-color: white;
-  display: flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.borderRadius}px;
-  border-bottom-right-radius: 0;
-  border-bottom-left-radius: 0;
-  padding: ${({ theme }) => theme.spacing.sm}px;
-  padding-bottom: 0;
-  border-bottom: 0;
-`
-
-const StyledButtonWrapper = styled(ButtonWrapper)`
-  margin-left: auto;
-`
-
-/** The title bar of a {@link Popover}, with a close button. */
+/** Barra de título de un {@link Popover}, con botón de cerrar. */
 export const PopoverHeader = forwardRef<HTMLDivElement, PopoverHeaderProps>(
-  function PopoverHeader({ children, onClose, ...props }, ref) {
+  function PopoverHeader({ children, onClose, closeLabel = 'Cerrar', className = '', ...props }, ref) {
     return (
-      <Container ref={ref} {...props}>
+      <div
+        ref={ref}
+        className={cx(
+          'flex items-center gap-1 rounded-t-md border border-b-0 border-line',
+          'bg-surface-raised p-2 pb-0',
+          className,
+        )}
+        {...props}
+      >
         <Text size="xs" weight="semiBold">
           {children}
         </Text>
-        <StyledButtonWrapper onClick={onClose}>
-          <FontAwesomeIcon icon={faTimes} />
-        </StyledButtonWrapper>
-      </Container>
+        {/* Sin texto visible, la × necesita nombre accesible propio. */}
+        <ButtonWrapper onClick={onClose} aria-label={closeLabel} className="ms-auto">
+          <FontAwesomeIcon icon={faTimes} aria-hidden="true" />
+        </ButtonWrapper>
+      </div>
     )
   },
 )

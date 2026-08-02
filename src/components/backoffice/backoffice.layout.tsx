@@ -1,19 +1,20 @@
-import styled from 'styled-components'
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef } from 'react'
+import { cx } from '../../utils/cx'
 
-export const BackofficeFilterPanel = styled.div`
-  display: grid;
-  grid-gap: ${({ theme }) => theme.spacing.sm}px;
-  grid-template-columns: 1fr;
-`
+export const BackofficeFilterPanel = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function BackofficeFilterPanel({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-backoffice-layout-backoffice-filter-panel', className)} {...props} />
+  },
+)
 
-export const BackofficeContainer = styled.div`
-  display: grid;
-  grid-gap: ${({ theme }) => theme.spacing.sm}px;
-  grid-template-columns: 1fr;
-`
+export const BackofficeContainer = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function BackofficeContainer({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-backoffice-layout-backoffice-container', className)} {...props} />
+  },
+)
 
-export const BackofficeFooter = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-`
+export const BackofficeFooter = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function BackofficeFooter({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-backoffice-layout-backoffice-footer', className)} {...props} />
+  },
+)

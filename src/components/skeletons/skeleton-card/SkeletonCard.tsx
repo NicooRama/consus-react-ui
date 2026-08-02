@@ -1,20 +1,27 @@
-import styled from 'styled-components'
-import { skeletonBorderAnimation } from '../skeleton.animations'
+import { forwardRef, type ComponentPropsWithoutRef } from 'react'
+
+import { cx } from '../../../utils/cx'
 import { toDimension } from '../skeleton.utils'
 
-export interface SkeletonCardProps {
-  height?: string
+export interface SkeletonCardProps extends Omit<ComponentPropsWithoutRef<'div'>, 'height'> {
+  height?: string | number
 }
 
-const STYLE_PROPS = new Set(['height'])
-
-export const SkeletonCard = styled.div.withConfig({
-  shouldForwardProp: (prop) => !STYLE_PROPS.has(prop),
-})<SkeletonCardProps>`
-  ${skeletonBorderAnimation};
-  padding: ${({ theme }) => theme.spacing.md}px;
-  border-radius: ${({ theme }) => theme.borderRadius}px;
-  border: 1px solid;
-  box-shadow: 0 0 3px 0 ${({ theme }) => theme.colors.boxShadow};
-  height: ${({ height = 'auto' }) => toDimension(height)};
-`
+export const SkeletonCard = forwardRef<HTMLDivElement, SkeletonCardProps>(function SkeletonCard(
+  { height = 'auto', className = '', style, children, ...props },
+  ref,
+) {
+  return (
+    <div
+      ref={ref}
+      className={cx(
+        'consus-skeleton-border rounded-md border p-3 shadow-[var(--consus-shadow-1)]',
+        className,
+      )}
+      style={{ height: toDimension(height), ...style }}
+      {...props}
+    >
+      {children}
+    </div>
+  )
+})

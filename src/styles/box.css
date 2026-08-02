@@ -1,0 +1,93 @@
+/**
+ * Layout dinámico para `FlexContainer` / `GridContainer` / `NormalContainer`.
+ *
+ * ─── El problema ─────────────────────────────────────────────────────────────
+ * Estos componentes aceptan valores arbitrarios en runtime (`gap={12}`,
+ * `columns="200px 1fr auto"`) MÁS una prop `mobile` con overrides por
+ * breakpoint. Un `style` inline resuelve lo primero pero no puede contener
+ * media queries; una clase de Tailwind no puede tener valores que solo existen
+ * en runtime.
+ *
+ * ─── La solución ─────────────────────────────────────────────────────────────
+ * El componente escribe inline los pares `--cx-*-d` (desktop) y `--cx-*-m`
+ * (mobile). Esta hoja calcula `--cx-*` a partir del par según el breakpoint, y
+ * aplica las propiedades reales.
+ *
+ * El indirecto es necesario: un estilo inline le gana en especificidad a
+ * cualquier regla de clase, así que si el componente escribiera `--cx-gap`
+ * directamente, la media query nunca podría pisarlo.
+ *
+ * ─── Qué NO va por variable ──────────────────────────────────────────────────
+ * Solo los VALORES arbitrarios. Los booleanos (`right`, `center`,
+ * `spanGridColumn`) son clases estáticas (`ms-auto`, `mx-auto`,
+ * `col-span-full`), porque una clase sí se puede escribir en el código fuente y
+ * Tailwind la puede generar.
+ *
+ * Mezclarlos causó un bug real: un `var()` sin definir NO hace que la
+ * declaración se ignore — la vuelve inválida en tiempo de cómputo, y la
+ * propiedad cae a su valor inicial. Con `margin: var(--cx-margin)` seguido de
+ * `margin-left: var(--cx-margin-left)`, un contenedor con `margin` y sin `right`
+ * perdía el margen izquierdo. Lo mismo con `gap` y los longhands.
+ */
+
+@layer components {
+  .consus-box {
+    --cx-padding: var(--cx-padding-d);
+    --cx-margin: var(--cx-margin-d);
+    --cx-gap: var(--cx-gap-d);
+    --cx-align: var(--cx-align-d);
+    --cx-justify: var(--cx-justify-d);
+    --cx-direction: var(--cx-direction-d);
+    --cx-wrap: var(--cx-wrap-d);
+    --cx-grow: var(--cx-grow-d);
+    --cx-shrink: var(--cx-shrink-d);
+    --cx-cols: var(--cx-cols-d);
+    --cx-rows: var(--cx-rows-d);
+    --cx-row-gap: var(--cx-row-gap-d);
+    --cx-col-gap: var(--cx-col-gap-d);
+    --cx-width: var(--cx-width-d);
+
+    padding: var(--cx-padding);
+    margin: var(--cx-margin);
+    align-items: var(--cx-align);
+    justify-content: var(--cx-justify);
+    flex-direction: var(--cx-direction);
+    flex-wrap: var(--cx-wrap);
+    flex-grow: var(--cx-grow);
+    flex-shrink: var(--cx-shrink);
+    grid-template-columns: var(--cx-cols);
+    grid-template-rows: var(--cx-rows);
+    width: var(--cx-width);
+
+    /*
+     * Sin el shorthand `gap`: los longhands van después y lo pisarían cuando
+     * `--cx-row-gap` no está definido (que es siempre en un FlexContainer, donde
+     * `rowGap`/`columnGap` no existen como props).
+     *
+     * Con la cadena de fallback, `rowGap`/`columnGap` solo sobrescriben a `gap`
+     * cuando efectivamente se pasan.
+     */
+    row-gap: var(--cx-row-gap, var(--cx-gap));
+    column-gap: var(--cx-col-gap, var(--cx-gap));
+  }
+
+  /* Mismo breakpoint que el `theme.breakpoints.mobile.max` de v4 (768px). */
+  @media (max-width: 48rem) {
+    .consus-box {
+      --cx-padding: var(--cx-padding-m, var(--cx-padding-d));
+      --cx-margin: var(--cx-margin-m, var(--cx-margin-d));
+      --cx-gap: var(--cx-gap-m, var(--cx-gap-d));
+      --cx-align: var(--cx-align-m, var(--cx-align-d));
+      --cx-justify: var(--cx-justify-m, var(--cx-justify-d));
+      --cx-direction: var(--cx-direction-m, var(--cx-direction-d));
+      --cx-wrap: var(--cx-wrap-m, var(--cx-wrap-d));
+      --cx-grow: var(--cx-grow-m, var(--cx-grow-d));
+      --cx-shrink: var(--cx-shrink-m, var(--cx-shrink-d));
+      --cx-cols: var(--cx-cols-m, var(--cx-cols-d));
+      --cx-rows: var(--cx-rows-m, var(--cx-rows-d));
+      --cx-row-gap: var(--cx-row-gap-m, var(--cx-row-gap-d));
+      --cx-col-gap: var(--cx-col-gap-m, var(--cx-col-gap-d));
+      --cx-width: var(--cx-width-m, var(--cx-width-d));
+    }
+  }
+}

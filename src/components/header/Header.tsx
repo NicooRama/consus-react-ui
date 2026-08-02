@@ -1,73 +1,12 @@
-import { forwardRef, type ComponentPropsWithoutRef } from 'react'
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef } from 'react'
 import { Link } from 'react-router-dom'
-import styled from 'styled-components'
+import { cx } from '../../utils/cx'
 
-const Navbar = styled.div`
-  background-color: #343a40;
-  position: sticky;
-  padding-top: ${({ theme }) => theme.spacing.sm}px;
-  padding-bottom: ${({ theme }) => theme.spacing.sm}px;
-  padding-left: ${({ theme }) => theme.spacing.lg}px;
-  padding-right: ${({ theme }) => theme.spacing.lg}px;
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-row-gap: ${({ theme }) => theme.spacing.md}px;
-  grid-auto-rows: minmax(min-content, max-content);
-
-  @media (min-width: 768px) {
-    grid-template-columns: auto 1fr auto;
-    grid-column-gap: ${({ theme }) => theme.spacing.md}px;
-    align-items: center;
-  }
-
-  .home-button {
-    color: ${({ theme }) => theme.colors.primary.darken};
-    text-decoration: none;
-    font-size: ${({ theme }) => theme.font.size.md}px;
-
-    &:hover {
-      color: white;
-    }
-  }
-
-  .center-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: ${({ theme }) => theme.spacing.sm}px;
-
-    @media (min-width: 768px) {
-      justify-self: center;
-    }
-
-    .link-button {
-      color: hsla(0, 0%, 100%, 0.5);
-      text-decoration: none;
-      font-size: ${({ theme }) => theme.font.size.sm}px;
-
-      &:hover,
-      &.active {
-        color: ${({ theme }) => theme.colors.primary.normal};
-      }
-    }
-  }
-
-  .right-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: ${({ theme }) => theme.spacing.sm}px;
-
-    .link-filled-button {
-      display: inline-flex;
-      color: ${({ theme }) => theme.colors.primary.darken};
-      text-decoration: none;
-      font-size: ${({ theme }) => theme.font.size.sm}px;
-
-      &:hover {
-        color: white;
-      }
-    }
-  }
-`
+const Navbar = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Navbar({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-header-navbar', className)} {...props} />
+  },
+)
 
 export interface HeaderLink {
   id: string

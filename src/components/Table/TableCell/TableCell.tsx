@@ -1,5 +1,6 @@
 import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import styled, { css } from 'styled-components'
+
+import { cx } from '../../../utils/cx'
 
 export type TableCellAlign = 'left' | 'center' | 'right'
 export type TableCellVerticalAlign = 'top' | 'middle' | 'bottom'
@@ -11,27 +12,34 @@ export interface TableCellProps extends Omit<ComponentPropsWithoutRef<'td'>, 'al
   className?: string
 }
 
-const Td = styled.td<{ $align: TableCellAlign; $verticalAlign: TableCellVerticalAlign }>`
-  padding: ${({ theme }) => theme.spacing.sm}px;
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
-  vertical-align: ${({ $verticalAlign }) => $verticalAlign};
-  text-align: ${({ $align }) => $align};
-  ${({ $align }) =>
-    $align === 'center' &&
-    css`
-      * {
-        justify-self: center;
-      }
-    `}
-`
+const ALIGN: Record<TableCellAlign, string> = {
+  left: 'text-left',
+  center: 'text-center [&_*]:justify-self-center',
+  right: 'text-right',
+}
+
+const VERTICAL: Record<TableCellVerticalAlign, string> = {
+  top: 'align-top',
+  middle: 'align-middle',
+  bottom: 'align-bottom',
+}
 
 export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(function TableCell(
   { align = 'left', verticalAlign = 'middle', children, className = '', ...props },
   ref,
 ) {
   return (
-    <Td ref={ref} $align={align} $verticalAlign={verticalAlign} className={className} {...props}>
+    <td
+      ref={ref}
+      className={cx(
+        'border-b border-line-muted p-2',
+        ALIGN[align],
+        VERTICAL[verticalAlign],
+        className,
+      )}
+      {...props}
+    >
       {children}
-    </Td>
+    </td>
   )
 })

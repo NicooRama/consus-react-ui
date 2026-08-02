@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { ThemeProvider } from 'styled-components'
 
 import { InteractiveCheckIcon } from '../InteractiveCheckIcon'
-import { consusTheme } from '../../../../styles/theme.default'
 
-const renderWithTheme = (ui: React.ReactNode) =>
-  render(<ThemeProvider theme={consusTheme}>{ui}</ThemeProvider>)
+/**
+ * Desde v5 el theme son CSS custom properties, no un contexto de React: no hace
+ * falta ningún provider para que un componente se renderice con sus tokens.
+ */
+const renderWithTheme = render
 
 describe('InteractiveCheckIcon', () => {
   it('renders InteractiveCheckIcon successfully', () => {

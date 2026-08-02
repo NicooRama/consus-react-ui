@@ -1,5 +1,5 @@
 import { Menu, MenuItem, type MenuProps } from "react-bootstrap-typeahead";
-import styled from "styled-components";
+import { cx } from "../../../../utils/cx";
 import { Text } from '../../../text/Text';
 import { SmartImage } from '../../../smart-image/SmartImage';
 
@@ -20,28 +20,11 @@ export interface TypeaheadMenuWithImagesProps<T extends TypeaheadImageOption = T
     layout?: 'list' | 'grid';
 }
 
-const TypeaheadItemContent = styled.div`
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: ${({ theme }) => theme.spacing.sm}px;
-    align-items: center;
-`;
 
-const MenuContainer = styled.div<{ layout: 'list' | 'grid' }>`
-    div.rbt-menu {
-        display: ${({ layout }) => layout === 'grid' ? 'grid' : 'block'} !important;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: ${({ theme }) => theme.spacing.sm}px;
-    }
-`
 
-const StyledSmartImage = styled(SmartImage)`
-    border-radius: 4px;
 
-    img {
-        border-radius: 4px;
-    }
-`
+
+
 
 
 export const TypeaheadMenuWithImages = <T extends TypeaheadImageOption = TypeaheadImageOption>({
@@ -54,7 +37,7 @@ export const TypeaheadMenuWithImages = <T extends TypeaheadImageOption = Typeahe
 }: TypeaheadMenuWithImagesProps<T>) => {
 
     return (
-        <MenuContainer layout={layout}>
+        <div className={cx(layout === 'grid' ? 'consus-typeahead-menu-grid' : 'consus-typeahead-menu-list')}>
             <Menu {...props}>
                 {results.map((result, index) => (
                     <MenuItem
@@ -62,16 +45,16 @@ export const TypeaheadMenuWithImages = <T extends TypeaheadImageOption = Typeahe
                         option={result}
                         position={index}
                     >
-                        <TypeaheadItemContent>
-                            <StyledSmartImage src={String(result[imageProp] ?? '')} alt={String(result[textProp] ?? '')} dimensions={{
+                        <div className="grid grid-cols-[auto_1fr] items-center gap-2">
+                            <SmartImage className="rounded-sm [&_img]:rounded-sm" src={String(result[imageProp] ?? '')} alt={String(result[textProp] ?? '')} dimensions={{
                                 width: 40,
                                 height: 40,
                             }} />
                             <Text size='sm'>{String(result[textProp] ?? '')}</Text>
-                        </TypeaheadItemContent>
+                        </div>
                     </MenuItem>
                 ))}
             </Menu>
-        </MenuContainer>
+        </div>
     );
 }

@@ -1,49 +1,38 @@
 import { forwardRef } from 'react'
-import styled, { css } from 'styled-components'
 
 import { Image, type ImageProps } from '../image/Image'
-
-interface CircleImageStyleProps {
-  $clickeable: boolean
-  $size: number
-}
-
-const StyledImage = styled(Image).withConfig({
-  shouldForwardProp: (prop) => prop !== '$clickeable' && prop !== '$size',
-})<CircleImageStyleProps>`
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ $size }) => $size * 2}px;
-  width: ${({ $size }) => $size + 2}px;
-  height: ${({ $size }) => $size + 2}px;
-  min-width: ${({ $size }) => $size + 2}px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  img {
-    max-width: ${({ $size }) => $size}px;
-    max-height: ${({ $size }) => $size}px;
-    border-radius: ${({ $size }) => $size}px;
-  }
-
-  ${({ $clickeable }) =>
-    $clickeable &&
-    css`
-      &:hover {
-        transition-duration: 0.1s;
-        cursor: pointer;
-        filter: opacity(50%);
-      }
-    `}
-`
+import { cx } from '../../utils/cx'
 
 export interface CircleImageProps extends ImageProps {
   size?: number
   clickeable?: boolean
 }
 
-export const CircleImage = forwardRef<HTMLDivElement, CircleImageProps>(
-  function CircleImage({ size = 50, clickeable = false, ...props }, ref) {
-    return <StyledImage ref={ref} $clickeable={clickeable} $size={size} {...props} />
-  },
-)
+export const CircleImage = forwardRef<HTMLDivElement, CircleImageProps>(function CircleImage(
+  { size = 50, clickeable = false, className = '', style, ...props },
+  ref,
+) {
+  return (
+    <Image
+      ref={ref}
+      className={cx(
+        'flex items-center justify-center rounded-full border border-line',
+        '[&_img]:rounded-full',
+        '[&_img]:max-w-[var(--circle-image-size)] [&_img]:max-h-[var(--circle-image-size)]',
+        clickeable && 'cursor-pointer transition-[filter] duration-100 hover:opacity-50',
+        className,
+      )}
+      style={{
+        width: size + 2,
+        height: size + 2,
+        minWidth: size + 2,
+        // Las dimensiones internas dependen de `size`, que es un valor en runtime:
+        // van por custom property para que las lea la regla del `<img>`.
+        ['--circle-image-size' as string]: `${size}px`,
+        maxWidth: undefined,
+        ...style,
+      }}
+      {...props}
+    />
+  )
+})

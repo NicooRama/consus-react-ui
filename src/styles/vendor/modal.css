@@ -1,0 +1,30 @@
+/**
+ * Layout de overlays de `react-modal`.
+ *
+ * `react-modal` no es dependencia de la librería: estas reglas existen para los
+ * consumidores que lo instalan por su cuenta y quieren que sus modales encajen
+ * con el resto del sistema.
+ */
+
+.ReactModal__Overlay {
+  z-index: var(--consus-z-modal);
+  background-color: var(--consus-bg-overlay);
+}
+
+.ReactModal__Content {
+  height: fit-content;
+  max-height: 85vh;
+  width: fit-content;
+  margin: 0 auto;
+  inset: var(--consus-space-4) !important;
+  background-color: var(--consus-bg-surface-raised);
+  color: var(--consus-fg-default);
+  border-radius: var(--consus-radius-lg);
+}
+
+@media (max-width: 48rem) {
+  .ReactModal__Content {
+    width: auto;
+    margin: 0;
+  }
+}

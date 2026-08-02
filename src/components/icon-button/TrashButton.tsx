@@ -8,7 +8,7 @@ export const TrashButton = ({ children, className = '', ...props }: CustomIconBu
     circle
     icon={faTrashAlt}
     variant="secondary"
-    color="error.normal"
+    intent="danger"
     className={className}
     {...props}
   >

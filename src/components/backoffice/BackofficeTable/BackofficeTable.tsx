@@ -1,15 +1,16 @@
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef } from 'react'
 import { getCoreRowModel, useReactTable, type ColumnDef, type Row } from '@tanstack/react-table'
-import styled from 'styled-components'
+import { cx } from '../../../utils/cx'
 
 import { TableContainer } from '../../simple-table/SimpleTable'
 import { BackofficeTableHead } from './BackofficeTableHead/BackofficeTableHead'
 import { BackofficeTableBody } from './BackofficeTableBody/BackofficeTableBody'
 
-const StyledTableContainer = styled(TableContainer)``
-
-const Table = styled.table`
-  background-color: white;
-`
+const Table = forwardRef<ComponentRef<'table'>, ComponentPropsWithoutRef<'table'>>(
+  function Table({ className = '', ...props }, ref) {
+    return <table ref={ref} className={cx('consus-backoffice-table-table', className)} {...props} />
+  },
+)
 
 export interface BackofficeTableProps<TData> {
   data: TData[]
@@ -33,11 +34,11 @@ export const BackofficeTable = <TData,>({
   })
 
   return (
-    <StyledTableContainer data-testid="backoffice-table" className={className} {...props}>
+    <TableContainer data-testid="backoffice-table" className={className} {...props}>
       <Table>
         <BackofficeTableHead headerGroups={table.getHeaderGroups()} />
         <BackofficeTableBody rows={table.getRowModel().rows} onRowClick={onRowClick} />
       </Table>
-    </StyledTableContainer>
+    </TableContainer>
   )
 }

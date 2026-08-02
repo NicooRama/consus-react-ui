@@ -1,6 +1,4 @@
 import { useEffect, useId, useState, type ChangeEvent, type ReactNode } from 'react'
-import styled, { css } from 'styled-components'
-import { opacify } from 'polished'
 import {
   Typeahead as ReactTypeahead,
   AsyncTypeahead,
@@ -9,9 +7,7 @@ import {
 } from 'react-bootstrap-typeahead'
 import 'react-bootstrap-typeahead/css/Typeahead.css'
 
-import type { ConsusTheme } from '../../../styles/theme.interface'
-import { inputStyles } from '../input.styles'
-import { optionsStyles, optionStyles } from '../../select/optionsStyles'
+import { cx } from '../../../utils/cx'
 import { InputFrame } from '../InputFrame'
 import type { InputSize } from '../Input'
 import { typeaheadConfig } from './typeahead.config'
@@ -41,82 +37,6 @@ const sortPrioritizingStart =
   }
 // ----------------------------------------------------------------------------
 
-const styles = (size: InputSize, theme: ConsusTheme) => css`
-  input {
-    ${inputStyles(size, theme)}
-  }
-
-  .rbt-input-multi {
-    ${inputStyles(size, theme)}
-
-    .rbt-input-main {
-      margin: 0;
-      padding-left: ${theme.spacing.xxs}px !important;
-    }
-
-    .rbt-input-hint {
-      width: auto !important;
-    }
-
-    .rbt-close {
-      padding: 0;
-      background-color: transparent;
-      border: 0;
-      padding-right: 7px;
-      cursor: pointer;
-    }
-
-    .rbt-token {
-      background-color: ${opacify(0.5, theme.colors.primary.normal)};
-      color: ${theme.colors.text};
-      font-size: ${theme.font.size.xs}px;
-      padding-top: 2px;
-      padding-bottom: 2px;
-
-      .rbt-token-label {
-        padding: 0;
-      }
-    }
-
-    .rbt-token-active {
-      background-color: ${opacify(0.5, theme.colors.primary.normal)};
-    }
-  }
-
-  .rbt-menu {
-    ${optionsStyles(theme)}
-
-    a {
-      ${optionStyles(theme)};
-      width: auto;
-      background-color: transparent;
-      display: block;
-      text-decoration: none;
-      color: ${theme.colors.typographic.solid};
-      cursor: pointer;
-
-      .rbt-highlight-text {
-        background-color: transparent;
-      }
-
-      &.active {
-        background-color: ${theme.colors.primary.normal};
-      }
-    }
-  }
-
-  span.sr-only.visually-hidden {
-    display: none;
-  }
-
-  div.rbt-aux > button {
-    background-color: transparent;
-    font-size: ${theme.font.size.lg}px;
-    padding: 0;
-    border: none;
-    cursor: pointer;
-  }
-`
 
 export interface TypeaheadProps<T extends TypeaheadOption = TypeaheadOption>
   extends Omit<
@@ -149,13 +69,19 @@ export interface TypeaheadProps<T extends TypeaheadOption = TypeaheadOption>
   id?: string
 }
 
-const StyledReactTypeahead = styled(ReactTypeahead)<{ $size: InputSize }>`
-  ${({ $size, theme }) => styles($size, theme)}
-`
-
-const StyledAsyncTypeahead = styled(AsyncTypeahead)<{ $size: InputSize }>`
-  ${({ $size, theme }) => styles($size, theme)}
-`
+/**
+ * El chrome del input lo aporta `.consus-field` — la misma clase que usan
+ * `BaseInput` y `Select`, definida en `styles/field.css`.
+ *
+ * Se pasa por `inputProps.className` porque el `<input>` real lo renderiza
+ * react-bootstrap-typeahead: no es markup nuestro y no podemos ponerle utilities
+ * directamente. Los ajustes sobre `.rbt-*` viven en `vendor/typeahead-wrapper.css`.
+ */
+const FIELD_SIZE_CLASS: Record<InputSize, string> = {
+  sm: 'consus-field consus-field-sm',
+  md: 'consus-field consus-field-md',
+  lg: 'consus-field consus-field-lg',
+}
 
 export function Typeahead<T extends TypeaheadOption = TypeaheadOption>({
   size = 'md',
@@ -210,11 +136,14 @@ export function Typeahead<T extends TypeaheadOption = TypeaheadOption>({
     'aria-required': required || undefined,
     'aria-invalid': hasError || undefined,
     'aria-describedby': helperContent ? helperId : undefined,
+    className: cx(FIELD_SIZE_CLASS[size], (props.inputProps as { className?: string })?.className),
   }
 
   const sharedProps = {
     id: inputId,
-    $size: size,
+    // El wrapper NO lleva el chrome de campo: eso va en el `<input>` interno vía
+    // `inputProps`. Acá solo el hook para los ajustes sobre el markup `.rbt-*`.
+    className: 'consus-typeahead',
     size: size === 'md' ? undefined : size,
     isLoading: loading,
     disabled,
@@ -236,7 +165,7 @@ export function Typeahead<T extends TypeaheadOption = TypeaheadOption>({
   // which clashes (by variance) with our strongly-typed generic props. Bridge to
   // the library's prop shape at this single, contained boundary.
   const bridgeProps = sharedProps as unknown as TypeaheadComponentProps &
-    UseAsyncProps & { $size: InputSize }
+    UseAsyncProps
 
   return (
     <InputFrame
@@ -251,9 +180,9 @@ export function Typeahead<T extends TypeaheadOption = TypeaheadOption>({
       helperId={helperId}
     >
       {type === 'normal' ? (
-        <StyledReactTypeahead {...bridgeProps} />
+        <ReactTypeahead {...bridgeProps} />
       ) : (
-        <StyledAsyncTypeahead {...bridgeProps} />
+        <AsyncTypeahead {...bridgeProps} />
       )}
     </InputFrame>
   )

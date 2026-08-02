@@ -1,24 +1,16 @@
-import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef } from 'react'
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons'
+import { cx } from '../../utils/cx'
 
 import { IconButton } from '../icon-button/IconButton'
 import { Text } from '../text/Text'
 import notFoundImg from './not-found.jpg'
 
-const Container = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  place-items: center;
-
-  p {
-    text-align: center;
-  }
-
-  img {
-    mix-blend-mode: darken;
-  }
-`
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-not-found-container', className)} {...props} />
+  },
+)
 
 export interface NotFoundProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onClick'> {
   message: string

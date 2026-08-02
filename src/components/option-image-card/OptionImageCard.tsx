@@ -1,23 +1,17 @@
-import styled, { css } from 'styled-components'
+import { forwardRef, type ComponentRef, type ComponentProps } from 'react'
+import { cx } from '../../utils/cx'
 
 import { SelectableCard, type SelectableCardProps } from '../selectable-card/SelectableCard'
 import { GridContainer } from '../CssComponents/GridContainer/GridContainer'
 import { Text } from '../text/Text'
 import { SmartImage } from '../smart-image/SmartImage'
 
-const StyledGridContainer = styled(GridContainer)`
-  place-items: center;
-  grid-template-rows: 1fr auto;
-  height: 100%;
-`
-
-const Name = styled(Text)<{ $withMargin: boolean }>`
-  ${({ $withMargin }) =>
-    $withMargin &&
-    css`
-      margin-top: ${({ theme }) => theme.spacing.sm}px;
-    `}
-`
+const StyledGridContainer = forwardRef<
+  ComponentRef<typeof GridContainer>,
+  ComponentProps<typeof GridContainer>
+>(function StyledGridContainer({ className = '', ...props }, ref) {
+  return <GridContainer ref={ref} className={cx('consus-option-image-card-styled-grid-container', className)} {...props} />
+})
 
 export interface OptionImageCardProps extends Omit<SelectableCardProps, 'active' | 'children'> {
   name: string
@@ -39,9 +33,9 @@ export function OptionImageCard({
     <SelectableCard data-testid={dataTestId} active={active} minWidth={minWidth} {...props}>
       <StyledGridContainer columns={1}>
         {image && <SmartImage src={image} alt={name} />}
-        <Name size="xs" textAlign="center" $withMargin={!image}>
+        <Text size="xs" textAlign="center" className={cx(!image && 'mt-2')}>
           {name}
-        </Name>
+        </Text>
       </StyledGridContainer>
     </SelectableCard>
   )

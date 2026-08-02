@@ -1,42 +1,39 @@
-import { type ReactNode } from 'react'
-import styled, { css } from 'styled-components'
+import { type ComponentPropsWithoutRef, type ReactNode } from 'react'
 
-import type { ConsusTheme } from '../../../styles/theme.interface'
 import type { Spacing } from '../../../utils/types'
+import { parseMeasure } from '../../../styles/css/style.utils'
+import { cx } from '../../../utils/cx'
 
-const listStyles = (theme: ConsusTheme, spacing: Spacing) => css`
-  margin: 0;
-  padding: 0 0 0 24px;
-  display: flex;
-  flex-direction: column;
-  gap: ${theme.spacing[spacing]}px;
-`
-
-const UnorderedList = styled.ul<{ $spacing: Spacing }>`
-  ${({ theme, $spacing }) => listStyles(theme, $spacing)}
-`
-
-const OrderedList = styled.ol<{ $spacing: Spacing }>`
-  ${({ theme, $spacing }) => listStyles(theme, $spacing)}
-`
-
-export interface ListItemsProps {
+export interface ListItemsProps extends Omit<ComponentPropsWithoutRef<'ul'>, 'children'> {
   children: ReactNode
   spacing?: Spacing
   tag?: 'ol' | 'ul'
 }
 
-export function ListItems({ children, tag = 'ul', spacing = 'xxs', ...props }: ListItemsProps) {
-  if (tag === 'ul') {
-    return (
-      <UnorderedList $spacing={spacing} {...props}>
-        {children}
-      </UnorderedList>
-    )
-  }
+/**
+ * Lista con separación uniforme entre items.
+ *
+ * `spacing` acepta cualquier token en runtime, así que el gap va por `style`:
+ * Tailwind genera clases escaneando el código como texto, y no puede anticipar
+ * un valor que recién existe cuando la app corre.
+ */
+export function ListItems({
+  children,
+  tag = 'ul',
+  spacing = 'xxs',
+  className = '',
+  style,
+  ...props
+}: ListItemsProps) {
+  const Component = tag
+
   return (
-    <OrderedList $spacing={spacing} {...props}>
+    <Component
+      className={cx('m-0 flex flex-col p-0 ps-6', className)}
+      style={{ gap: parseMeasure(spacing), ...style }}
+      {...props}
+    >
       {children}
-    </OrderedList>
+    </Component>
   )
 }

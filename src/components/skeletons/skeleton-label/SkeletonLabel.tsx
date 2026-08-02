@@ -1,12 +1,14 @@
-import styled from 'styled-components'
-import { SkeletonText } from '../skeleton-text/SkeletonText'
-import { toDimension } from '../skeleton.utils'
+import { forwardRef } from 'react'
 
-export interface SkeletonLabelProps {
-  width: string
+import { cx } from '../../../utils/cx'
+import { SkeletonText, type SkeletonTextProps } from '../skeleton-text/SkeletonText'
+
+export interface SkeletonLabelProps extends SkeletonTextProps {
+  width?: string | number
 }
 
-export const SkeletonLabel = styled(SkeletonText)<SkeletonLabelProps>`
-  width: ${({ width }) => toDimension(width)};
-  margin-bottom: ${({ theme }) => theme.spacing.xxs}px;
-`
+export const SkeletonLabel = forwardRef<HTMLDivElement, SkeletonLabelProps>(
+  function SkeletonLabel({ width = '100%', className = '', ...props }, ref) {
+    return <SkeletonText ref={ref} width={width} className={cx('mb-0.5', className)} {...props} />
+  },
+)

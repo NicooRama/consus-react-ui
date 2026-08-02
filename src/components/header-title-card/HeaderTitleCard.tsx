@@ -1,41 +1,32 @@
-import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef, type ComponentProps } from 'react'
 import { faEdit } from '@fortawesome/free-regular-svg-icons'
+import { cx } from '../../utils/cx'
 
 import { Badge } from '../badge/Badge'
 import { Text } from '../text/Text'
 import { IconButton } from '../icon-button/IconButton'
 
-const Container = styled.div`
-  display: flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-  margin-bottom: ${({ theme }) => theme.spacing.xxs}px;
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-header-title-card-container', className)} {...props} />
+  },
+)
 
-  .active-badge {
-    margin-left: auto;
-  }
-`
-
-const TitleContainer = styled.div`
-  display: flex;
-  align-items: center;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-`
+const TitleContainer = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function TitleContainer({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-header-title-card-title-container', className)} {...props} />
+  },
+)
 
 // The legacy component used `EditButton`, which is not part of this migration
 // pass; it is inlined here as an `IconButton` with the same fixed icon/colour
 // and the padding tweaks the legacy `EditButton` applied.
-const EditButton = styled(IconButton)`
-  &.circle:not(.with-children):not(.mini) {
-    padding-left: ${({ theme }) => theme.spacing.sm - 2}px;
-    padding-right: ${({ theme }) => theme.spacing.sm - 2}px;
-  }
-
-  &.mini {
-    padding: ${({ theme }) => `${theme.spacing.xxs}px ${theme.spacing.xxs - 0.75}px`};
-  }
-`
+const EditButton = forwardRef<
+  ComponentRef<typeof IconButton>,
+  ComponentProps<typeof IconButton>
+>(function EditButton({ className = '', ...props }, ref) {
+  return <IconButton ref={ref} className={cx('consus-header-title-card-edit-button', className)} {...props} />
+})
 
 export interface HeaderTitleCardProps extends ComponentPropsWithoutRef<'div'> {
   text: string
@@ -59,7 +50,7 @@ export const HeaderTitleCard = forwardRef<HTMLDivElement, HeaderTitleCardProps>(
           {showEditButton && (
             <EditButton
               icon={faEdit}
-              color="warn.normal"
+              intent="warning"
               circle
               mini
               variant="secondary"

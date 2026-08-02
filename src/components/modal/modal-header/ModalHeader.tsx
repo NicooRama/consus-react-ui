@@ -1,6 +1,6 @@
-import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import styled from 'styled-components'
+import { forwardRef, type ComponentPropsWithoutRef, type ReactNode, type ComponentRef } from 'react'
 import { faTimes } from '@fortawesome/free-solid-svg-icons'
+import { cx } from '../../../utils/cx'
 
 import { ButtonWrapper } from '../../button-wrapper/ButtonWrapper'
 import { fontAwesomeToIcon } from '../../icon/icon.utils'
@@ -12,16 +12,11 @@ export interface ModalHeaderProps extends ComponentPropsWithoutRef<'div'> {
   children?: ReactNode
 }
 
-const Container = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 12px;
-  align-items: center;
-`
-
-const StyledButtonWrapper = styled(ButtonWrapper)`
-  margin-left: auto;
-`
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-modal-header-container', className)} {...props} />
+  },
+)
 
 /** A modal title row with a close button. */
 export const ModalHeader = forwardRef<HTMLDivElement, ModalHeaderProps>(function ModalHeader(
@@ -31,9 +26,9 @@ export const ModalHeader = forwardRef<HTMLDivElement, ModalHeaderProps>(function
   return (
     <Container ref={ref} {...props}>
       {children}
-      <StyledButtonWrapper onClick={onClose}>
-        <Icon icon={fontAwesomeToIcon(faTimes)} color="gray.darkest" />
-      </StyledButtonWrapper>
+      <ButtonWrapper onClick={onClose} aria-label="Cerrar" className="ms-auto">
+        <Icon icon={fontAwesomeToIcon(faTimes)} intent="neutral" aria-hidden="true" />
+      </ButtonWrapper>
     </Container>
   )
 })

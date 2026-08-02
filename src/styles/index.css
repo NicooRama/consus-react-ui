@@ -1,0 +1,110 @@
+/**
+ * Entry CSS de `@consus/react-ui`.
+ *
+ * Compila a `dist/consus-ui.css`. El consumidor lo importa una vez:
+ *
+ *     import '@consus/react-ui/styles.css'
+ *
+ * No necesita instalar ni configurar Tailwind: el CSS ya viene compilado.
+ * Los 8 proyectos que hoy consumen la librería no cambian nada de su build.
+ *
+ * Orden (importa, es cascada):
+ *   1. tailwindcss  — preflight + el motor de utilities
+ *   2. primitives   — Tier 1, paleta física
+ *   3. semantic     — Tier 2, roles + inversión light/dark
+ *   4. components   — Tier 3, decisiones locales
+ *   5. theme        — puente `@theme inline` hacia los namespaces de Tailwind
+ */
+
+@import 'tailwindcss';
+
+@import './tokens/primitives.css';
+@import './tokens/semantic.css';
+@import './tokens/components.css';
+@import './tokens/theme.css';
+@import './utilities.css';
+@import './box.css';
+@import './base.css';
+@import './skeleton.css';
+@import './field.css';
+@import './sidebar.css';
+@import './animations.css';
+@import './scroll.css';
+@import './components.css';
+
+/*
+ * Estilos de librerías de terceros. Apuntan a markup que no renderiza Consus
+ * (`.rbt-*`, `.react-datepicker__*`, `.Toastify__*`), así que no pueden
+ * expresarse con utilities: el CSS scopeado es la herramienta correcta.
+ *
+ * Antes vivían en componentes `createGlobalStyle` que el consumidor tenía que
+ * montar. Ahora viajan en el mismo `styles.css`, así que funcionan sin montar
+ * nada — y sin depender de que el theme se interpole en runtime.
+ */
+@import 'react-datepicker/dist/react-datepicker.css';
+@import './vendor/datepicker.css';
+@import './vendor/typeahead.css';
+@import './vendor/typeahead-wrapper.css';
+@import './vendor/toast.css';
+@import './vendor/modal.css';
+
+/**
+ * Dark mode por atributo, no por clase.
+ *
+ * `data-theme` y no `.dark` porque el atributo admite tres estados
+ * (`light` / `dark` / ausente = preferencia del sistema), mientras que una
+ * clase solo admite dos. La preferencia del SO se maneja en `semantic.css`.
+ *
+ * `&:where(...)` mantiene la especificidad en 0, así que `dark:` nunca le gana
+ * por accidente a un override del consumidor.
+ */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/**
+ * El motor de utilities solo escanea `src/`. Cada componente que se migre a
+ * Tailwind aporta sus clases al bundle automáticamente; lo que no se usa, no
+ * se emite. Es el equivalente al tree-shaking del build multi-entry de JS.
+ */
+@source '../';
+
+@layer base {
+  /**
+   * `prefers-reduced-motion` — WCAG 2.3.3.
+   * Hoy no hay ni una sola regla de reduced-motion en la librería.
+   *
+   * Se anulan las duraciones a nivel token, así que TODO lo que las use queda
+   * cubierto sin tocar un componente. `1ms` en vez de `0s` a propósito: mantiene
+   * vivos los eventos `transitionend`/`animationend` de los que depende lógica
+   * de cierre (modales, toasts, collapse).
+   */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --consus-dur-fast: 1ms;
+      --consus-dur-normal: 1ms;
+      --consus-dur-slow: 1ms;
+      --consus-dur-slower: 1ms;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /**
+   * Anillo de foco global. Reemplaza los 12 `&:focus` de la librería, que
+   * mostraban el anillo también al hacer click con el mouse.
+   *
+   * `outline` y no `box-shadow`: el box-shadow se recorta con el `overflow:hidden`
+   * de un contenedor padre y desaparece, y el modo de alto contraste de Windows
+   * lo elimina por completo. El outline sobrevive a ambos.
+   */
+  :focus-visible {
+    outline: var(--consus-focus-ring-width) solid var(--consus-focus-ring-color);
+    outline-offset: var(--consus-focus-ring-offset);
+  }
+}

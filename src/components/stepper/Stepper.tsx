@@ -1,12 +1,14 @@
-import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
+import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef } from 'react'
+import { cx } from '../../utils/cx'
 
 import { Step as StepComponent, type StepAlignment, type StepStatus } from './Step'
 import type { Step } from './step.interface'
 
-const Container = styled.div`
-  display: flex;
-`
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-stepper-container', className)} {...props} />
+  },
+)
 
 export interface StepperProps extends Omit<ComponentPropsWithoutRef<'div'>, 'onClick'> {
   steps: Step[]

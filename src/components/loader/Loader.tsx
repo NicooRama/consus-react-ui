@@ -1,44 +1,39 @@
 import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import styled from 'styled-components'
+
+import { cx } from '../../utils/cx'
 
 export interface LoaderProps extends ComponentPropsWithoutRef<'div'> {
-  /** Diameter of the spinner in pixels. */
+  /** Diámetro del spinner en px. */
   size?: number
-  /** Horizontally centre the spinner within its container. */
+  /** Centra el spinner horizontalmente en su contenedor. */
   center?: boolean
+  /** Texto que anuncia el lector de pantalla. */
+  label?: string
 }
 
-const StyledLoader = styled.div`
-  .loader {
-    border: 4px solid rgba(0, 0, 0, 0.1);
-    border-radius: 50%;
-    border-left-color: ${({ theme }) => theme.colors.primary.normal};
-    animation: spin 1s ease infinite;
-
-    @keyframes spin {
-      0% {
-        transform: rotate(0deg);
-      }
-      100% {
-        transform: rotate(360deg);
-      }
-    }
-  }
-
-  &.center {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-  }
-`
-
+/**
+ * Spinner de carga.
+ *
+ * `role="status"` con texto oculto: un spinner es una señal puramente visual, y
+ * sin región viva quien usa lector de pantalla no percibe que algo esté pasando.
+ */
 export const Loader = forwardRef<HTMLDivElement, LoaderProps>(function Loader(
-  { size = 36, center = true, className = '', ...props },
+  { size = 36, center = true, label = 'Cargando', className = '', ...props },
   ref,
 ) {
   return (
-    <StyledLoader ref={ref} className={`${className} ${center ? 'center' : ''}`.trim()} {...props}>
-      <div className="loader" style={{ width: size, height: size }} />
-    </StyledLoader>
+    <div
+      ref={ref}
+      role="status"
+      className={cx(center && 'center flex w-full justify-center', className)}
+      {...props}
+    >
+      <div
+        aria-hidden="true"
+        className="loader animate-spin rounded-full border-4 border-line-muted border-l-brand-solid"
+        style={{ width: size, height: size }}
+      />
+      <span className="sr-only">{label}</span>
+    </div>
   )
 })

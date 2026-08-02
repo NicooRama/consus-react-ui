@@ -11,23 +11,41 @@
  */
 
 /* ------------------------------------------------------------------ Theme & styles */
-export type {
-  ConsusTheme,
-  ConsusColors,
-  ColorScale,
-  ThemeColorIndex,
-  FontSize,
-} from './styles/theme.interface'
-export { consusTheme } from './styles/theme.default'
 export { ConsusGlobalStyles } from './styles/ConsusGlobalStyles'
-export { GlobalStyles as globalStyles } from './styles/globals.styles'
+
+/* ------------------------------------------------------------------------ Theming v5
+ * Modo de color y lectura de tokens. Ver `docs/ds-2026/03-theming-consumers.md`. */
+export { useColorScheme, colorSchemeBootstrapScript } from './theming/useColorScheme'
+export type { ColorScheme } from './theming/useColorScheme'
+export { resolveToken, useTokenValue } from './theming/resolveToken'
+export { shade, tint, alpha } from './styles/color.utils'
+/**
+ * @deprecated Los estilos base viajan en `@consus/react-ui/styles.css` desde v5.
+ * Se mantiene como no-op para no romper imports existentes; se elimina en v6.
+ */
+export const globalStyles = (): null => null
 export { mobileMediaQuery } from './styles/common'
 export { cssHorizontalScroll, cssScrollBar, discreetScrollBar, swiperScrollBar } from './styles/css.utils'
 export type { ScrollBarOptions } from './styles/css.utils'
 
 /* --------------------------------------------------------------- Shared utilities */
-export type { Spacing as SpacingType, Size, Weight, ConsusRender, ComparatorFn } from './utils/types'
-export { getIn, resolveColor } from './utils/theme.utils'
+export type {
+  ConsusIntent,
+  Spacing as SpacingType,
+  Size,
+  Weight,
+  ConsusRender,
+  ComparatorFn,
+} from './utils/types'
+
+/* Mapas de clase por intent, para componer variantes en código del consumidor. */
+export {
+  INTENT_SOLID,
+  INTENT_SOFT,
+  INTENT_FG,
+  INTENT_BORDER,
+  INTENT_BG,
+} from './styles/intent'
 export type { CommonStyleProps, ContainerStyleProps } from './styles/css/css.interface'
 export { scrollToTop } from './utils/window.utils'
 export { queryParamsObjectToString, getUpdatedQueryParams } from './utils/router.utils'
@@ -51,7 +69,14 @@ export { useQueryParams, useQueryParamValue, useQueryParamArrayValue } from './h
 
 /* -------------------------------------------------------------- Buttons & actions */
 export { Button } from './components/button/Button'
-export type { ButtonProps, ButtonVariant, ButtonSize } from './components/button/Button'
+export type {
+  ButtonProps,
+  ButtonVariant,
+  ButtonVariantModern,
+  LegacyButtonVariant,
+  ButtonIntent,
+  ButtonSize,
+} from './components/button/Button'
 export { ButtonWrapper } from './components/button-wrapper/ButtonWrapper'
 export type { ButtonWrapperProps } from './components/button-wrapper/ButtonWrapper'
 export { ButtonTabs } from './components/button-tabs/ButtonTabs'
@@ -86,6 +111,7 @@ export { FlexContainer } from './components/CssComponents/FlexContainer/FlexCont
 export { GridContainer } from './components/CssComponents/GridContainer/GridContainer'
 export { NormalContainer } from './components/CssComponents/NormalContainer/NormalContainer'
 export { InfoCard } from './components/info-card/InfoCard'
+export type { InfoCardProps } from './components/info-card/InfoCard'
 export { HeaderTitleCard } from './components/header-title-card/HeaderTitleCard'
 export { EntityListCard } from './components/entity-list-card/EntityListCard'
 export { NewEntityCard } from './components/new-entity-card/NewEntityCard'
@@ -102,10 +128,16 @@ export { SearchInput } from './components/input/search-input/SearchInput'
 export { Select } from './components/select/Select'
 export type { SelectProps } from './components/select/Select'
 export { Checkbox } from './components/checkbox/Checkbox'
+export type { CheckboxProps, ControlSize } from './components/checkbox/Checkbox'
+export { Radio } from './components/radio/Radio'
+export type { RadioProps } from './components/radio/Radio'
+export { RadioGroup, useRadioGroup } from './components/radio/RadioGroup'
+export type { RadioGroupProps } from './components/radio/RadioGroup'
 export { CheckOptionsSelector } from './components/check-options-selector/CheckOptionsSelector'
 export { RadioButton } from './components/radio-button/RadioButton'
 export { RadioButtonGroup } from './components/radio-button-group/RadioButtonGroup'
 export { Switch } from './components/switch/Switch'
+export type { SwitchProps } from './components/switch/Switch'
 export { DatePicker } from './components/date-picker/DatePicker'
 export { RangeDatePicker } from './components/date-picker/RangeDatePicker'
 export { Typeahead } from './components/input/typeahead/Typeahead'
@@ -169,7 +201,9 @@ export { ResultMessage } from './components/result-message/ResultMessage'
 export { EmptyMessageCard } from './components/empty-message-card/EmptyMessageCard'
 export { ActiveIndicator } from './components/active-indicator/ActiveIndicator'
 export { Badge } from './components/badge/Badge'
+export type { BadgeProps, BadgeIntent, BadgeEmphasis, BadgeSize } from './components/badge/Badge'
 export { Tag } from './components/tag/Tag'
+export type { TagProps, TagIntent, TagVariant, TagSize } from './components/tag/Tag'
 export { TagList } from './components/tag-list/TagList'
 export { NotFound } from './components/not-found/NotFound'
 export { NotFoundCard } from './components/not-found/not-found-card/NotFoundCard'

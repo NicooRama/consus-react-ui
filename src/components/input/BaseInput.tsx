@@ -1,42 +1,65 @@
 import { forwardRef, type ComponentPropsWithoutRef, type FocusEvent } from 'react'
-import styled from 'styled-components'
 
 import type { Spacing } from '../../utils/types'
-import { inputStyles } from './input.styles'
+import { cx } from '../../utils/cx'
+
+export type FieldSize = 'sm' | 'md' | 'lg'
 
 export interface BaseInputProps
   extends Omit<ComponentPropsWithoutRef<'input'>, 'size' | 'onChange'> {
-  /** Padding scale token. */
+  /**
+   * Tamaño del control. El tipo sigue siendo `Spacing` por compatibilidad, pero
+   * en v4 solo `sm`/`md`/`lg` resolvían: los otros 7 valores caían al fallback
+   * sin avisar. Ahora se normalizan explícitamente a `md`.
+   */
   size?: Spacing
-  /** Render as `input` (default) or `textarea`. */
   tag?: 'input' | 'textarea'
-  /** Select the field contents on focus. Defaults to true. */
+  /**
+   * Selecciona el contenido al enfocar.
+   *
+   * En v4 el default era `true`, lo que es hostil al editar un valor existente:
+   * la primera tecla que se aprieta borra todo lo que había.
+   */
   selectOnFocus?: boolean
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void
-  /** Convenience callback receiving only the new string value. */
   onTextChange?: (value: string) => void
 }
 
-const StyledInput = styled.input.withConfig({
-  shouldForwardProp: (prop) => prop !== '$size',
-})<{ $size: Spacing }>`
-  ${({ theme, $size }) => inputStyles($size, theme)};
-  resize: vertical;
-`
+const SIZES: Record<FieldSize, string> = {
+  sm: 'consus-field-sm',
+  md: 'consus-field-md',
+  lg: 'consus-field-lg',
+}
 
+const normalizeSize = (size: Spacing): FieldSize =>
+  size === 'sm' || size === 'md' || size === 'lg' ? size : 'md'
+
+/**
+ * Chrome base de un control de formulario.
+ *
+ * La altura sale del MISMO token que usa `Button` (`--consus-control-h-*`), así
+ * que un input y un botón del mismo tamaño coinciden por construcción. En v4
+ * coincidían solo porque `theme.input.sizes` y `theme.button.sizes` compartían
+ * el `paddingY` por convención: un consumidor que redefiniera uno de los dos
+ * rompía la alineación en silencio.
+ */
 export const BaseInput = forwardRef<HTMLInputElement, BaseInputProps>(function BaseInput(
   {
     className = '',
     onFocus,
     onChange,
     onTextChange,
-    selectOnFocus = true,
-    size = 'sm',
+    selectOnFocus = false,
+    size = 'md',
     tag = 'input',
     ...props
   },
   ref,
 ) {
+  // `rows` solo existe en textarea; el cast mantiene una sola rama de render sin
+  // duplicar toda la lista de clases.
+  const Component = tag as unknown as React.ElementType
+
   const handleFocus = (e: FocusEvent<HTMLInputElement>) => {
     if (selectOnFocus) e.target.select()
     onFocus?.(e)
@@ -51,14 +74,20 @@ export const BaseInput = forwardRef<HTMLInputElement, BaseInputProps>(function B
   }
 
   return (
-    <StyledInput
-      as={tag}
+    <Component
       ref={ref}
       onFocus={handleFocus}
       onChange={handleChange}
-      className={className}
       rows={tag === 'textarea' ? 5 : undefined}
-      $size={size}
+      className={cx(
+        // El chrome vive en `styles/field.css` como una sola clase, compartida
+        // con el trigger de `Select` y el input de `Typeahead` — cuyo markup lo
+        // renderiza una librería de terceros y no puede llevar utilities.
+        'consus-field',
+        SIZES[normalizeSize(size)],
+        tag === 'textarea' && 'resize-y',
+        className,
+      )}
       {...props}
     />
   )

@@ -1,0 +1,992 @@
+/**
+ * Estilos de componentes convertidos desde styled-components.
+ *
+ * Son CSS estático: no dependen de props ni del theme en runtime, así que no hay
+ * ninguna razón para generarlos durante el render.
+ *
+ * Va en `@layer components` para que una utility de Tailwind pasada por
+ * `className` pueda pisarlos — el orden de capas lo declara `index.css`.
+ */
+
+@layer components {
+  .consus-top-sidebar-buttons-container {
+    margin-left: auto;
+    display: flex;
+    gap: var(--consus-space-3);
+    align-items: center;
+  
+    button {
+      &.with-children {
+        @media (max-width: 48rem) {
+          padding: 6px;
+          width: auto;
+  
+          .children {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+
+}
+
+@layer components {
+  .consus-check-options-selector {
+    display: flex;
+    gap: var(--consus-space-2);
+    flex-wrap: wrap;
+
+    .checkbox {
+      color: black;
+      display: inline-flex;
+      border: 1px solid var(--consus-border-default);
+      border-radius: 6px;
+      padding: 10.5px 16px 10.5px 10px;
+
+      &:focus {
+        border-color: var(--consus-bg-brand-solid);
+      }
+
+      @media (max-width: 48rem) {
+        width: 100%;
+      }
+    }
+  }
+}
+
+@layer components {
+  .consus-actions-panel-container {
+    display: flex;
+    place-content: center;
+    gap: 4px;
+  
+    * {
+      padding: 0 !important;
+    }
+  }
+
+  .consus-backoffice-table-table {
+    background-color: white;
+  }
+
+  .consus-backoffice-layout-backoffice-filter-panel {
+    display: grid;
+    grid-gap: 8px;
+    grid-template-columns: 1fr;
+  }
+
+  .consus-backoffice-layout-backoffice-container {
+    display: grid;
+    grid-gap: 8px;
+    grid-template-columns: 1fr;
+  }
+
+  .consus-backoffice-layout-backoffice-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .consus-card-footer-container {
+    display: flex;
+    gap: 4px;
+    padding: 4px 16px;
+    background-color: var(--consus-bg-surface-sunken);
+    border-top: 1px solid var(--consus-border-default);
+  }
+
+  .consus-card-footer-buttons-container {
+    margin-left: auto;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .consus-range-date-picker-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 12px;
+    width: fit-content;
+  
+    @media (max-width: 48rem) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .consus-entity-list-card-content {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  
+    .confirmation-popover {
+      margin-left: auto;
+  
+      .entity-delete-button {
+        height: fit-content;
+        visibility: hidden;
+        opacity: 0;
+        transition: visibility 0s, opacity 0.4s linear;
+  
+        &.circle {
+          padding-top: 7px;
+          padding-bottom: 7px;
+          padding-left: 8px;
+          padding-right: 8px;
+        }
+  
+        &:focus {
+          visibility: visible;
+          opacity: 1;
+        }
+  
+        @media (max-width: 48rem) {
+          visibility: hidden;
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  .consus-header-title-card-container {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 2px;
+  
+    .active-badge {
+      margin-left: auto;
+    }
+  }
+
+  .consus-header-title-card-title-container {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .consus-header-navbar {
+    background-color: #343a40;
+    position: sticky;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 16px;
+    padding-right: 16px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-row-gap: 12px;
+    grid-auto-rows: minmax(min-content, max-content);
+  
+    @media (min-width: 768px) {
+      grid-template-columns: auto 1fr auto;
+      grid-column-gap: 12px;
+      align-items: center;
+    }
+  
+    .home-button {
+      color: var(--consus-nav-bg);
+      text-decoration: none;
+      font-size: 16px;
+  
+      &:hover {
+        color: white;
+      }
+    }
+  
+    .center-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+  
+      @media (min-width: 768px) {
+        justify-self: center;
+      }
+  
+      .link-button {
+        color: hsla(0, 0%, 100%, 0.5);
+        text-decoration: none;
+        font-size: 14px;
+  
+        &:hover,
+        &.active {
+          color: var(--consus-nav-bg-active);
+        }
+      }
+    }
+  
+    .right-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+  
+      .link-filled-button {
+        display: inline-flex;
+        color: var(--consus-nav-bg);
+        text-decoration: none;
+        font-size: 14px;
+  
+        &:hover {
+          color: white;
+        }
+      }
+    }
+  }
+
+  .consus-rich-input-container {
+    background: var(--consus-bg-surface);
+    border: 1px solid var(--consus-border-default);
+    border-radius: 6px;
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .consus-rich-input-editor-container {
+    position: relative;
+    border-top: 1px solid var(--consus-border-default);
+    cursor: text;
+    font-size: 12px;
+    margin-top: 4px;
+  
+    .ri-content {
+      min-height: 100px;
+      padding-top: 4px;
+      outline: none;
+      overflow-wrap: anywhere;
+    }
+  
+    .ri-placeholder {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      pointer-events: none;
+      user-select: none;
+      color: var(--consus-field-placeholder);
+    }
+  
+    .ri-paragraph {
+      margin: 0 0 4px;
+    }
+  
+    .ri-bold {
+      font-weight: 700;
+    }
+    .ri-italic {
+      font-style: italic;
+    }
+    .ri-underline {
+      text-decoration: underline;
+    }
+  
+    .ri-quote {
+      border-left: 5px solid var(--consus-border-default);
+      color: var(--consus-fg-muted);
+      font-style: italic;
+      margin: 12px 0;
+      padding: 8px 16px;
+    }
+  
+    .ri-ul,
+    .ri-ol {
+      margin: 0 0 4px;
+      padding-left: 24px;
+    }
+    .ri-ul {
+      list-style: disc outside;
+    }
+    .ri-ol {
+      list-style: decimal outside;
+    }
+  
+    .ri-code {
+      display: block;
+      background-color: var(--consus-bg-surface-sunken);
+      font-family: 'Inconsolata', 'Menlo', 'Consolas', monospace;
+      padding: 8px;
+      border-radius: 6px;
+      white-space: pre-wrap;
+    }
+  }
+
+  .consus-rich-input-control-button-control-button {
+    cursor: pointer;
+    display: inline-flex;
+  }
+
+  .consus-rich-input-controls-container {
+    font-size: 12px;
+    user-select: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    flex-direction: row;
+    align-items: baseline;
+  }
+
+  .consus-interactive-buttons-panel-container {
+    opacity: 0;
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .consus-modal-header-container {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .consus-navigation-buttons-container-navigation-buttons-container {
+    display: grid;
+    grid-template-columns: 200px auto 200px;
+    align-items: center;
+  
+    @media (max-width: 48rem) {
+      grid-template-columns: 1fr;
+      grid-gap: 4px;
+    }
+  }
+
+  .consus-navigation-panel-container {
+    margin-bottom: 16px;
+  }
+
+  .consus-new-entity-card-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 4px;
+    text-align: center;
+    justify-items: center;
+  
+    button {
+      width: fit-content;
+    }
+  }
+
+  .consus-not-found-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    place-items: center;
+    /*
+     * El espaciado va por gap, no por márgenes en descendientes.
+     * Text emite la utility m-0, y @layer utilities le gana a @layer components:
+     * una regla p { margin-bottom } acá nunca llegaba a aplicarse.
+     */
+    gap: var(--consus-space-5);
+  
+    p {
+      text-align: center;
+    }
+  
+    img {
+      mix-blend-mode: darken;
+    }
+  }
+
+  .consus-option-selector-container {
+    display: flex;
+    gap: 4px;
+    height: fit-content;
+    flex-direction: row;
+  }
+
+  .consus-pagination-bar-container {
+    .pagination {
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      list-style-type: none;
+      gap: 4px;
+      margin: 0;
+  
+      a {
+        box-sizing: content-box;
+        display: block;
+        padding: 4px;
+        min-width: 18px;
+        text-align: center;
+        cursor: pointer;
+        text-decoration: none;
+        color: var(--consus-bg-brand-solid);
+        outline: none;
+        font-weight: 600;
+  
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -khtml-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+  
+        &:hover {
+          color: var(--consus-fg-brand);
+        }
+      }
+  
+      li {
+        &.active {
+          a {
+            color: var(--consus-fg-brand);
+            background-color: var(--consus-bg-brand-soft-hover);
+            border-radius: 50px;
+          }
+        }
+  
+        &:active {
+          a {
+            color: var(--consus-fg-brand);
+            background-color: var(--consus-bg-brand-solid);
+            border-radius: 50px;
+          }
+        }
+  
+        &.selected {
+          a {
+            color: var(--consus-fg-brand);
+            background-color: var(--consus-bg-brand-soft-hover);
+            border-radius: 50px;
+          }
+        }
+  
+        &:hover {
+          a {
+            color: var(--consus-fg-brand);
+            background-color: var(--consus-bg-brand-solid);
+            border-radius: 50px;
+          }
+        }
+      }
+    }
+  }
+
+  .consus-confirmation-popover-button-popover-content-container {
+    background-color: white;
+    display: grid;
+    grid-gap: 8px;
+  
+    .buttons-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-gap: 4px;
+  
+      button {
+        width: 100%;
+      }
+    }
+  }
+
+  .consus-radio-button-group-container {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  
+    .radio-container {
+      color: black;
+      border: 1px solid var(--consus-border-default);
+      border-radius: 6px;
+      padding-top: 6.5px;
+      padding-bottom: 6.5px;
+      padding-left: 8px;
+      padding-right: 16px;
+  
+      &:focus:not(.disabled) {
+        border-color: var(--consus-bg-brand-solid);
+      }
+  
+      &.disabled {
+        background-color: var(--consus-bg-disabled);
+        cursor: default;
+      }
+  
+      &.disabled:not(.checked) {
+        .box {
+          background-color: var(--consus-bg-disabled);
+        }
+      }
+  
+      @media (max-width: 48rem) {
+        width: 100%;
+      }
+    }
+  }
+
+  .consus-result-message-frame-container {
+    position: relative;
+    padding-top: 40px;
+  }
+
+  .consus-result-message-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 8px;
+    text-align: center;
+  
+    .title,
+    .message,
+    .button-container {
+      text-align: center;
+  
+      button {
+        margin: 0 auto;
+      }
+    }
+  }
+
+
+
+
+
+  .consus-top-sidebar-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--consus-nav-bg);
+    padding: 4px;
+    padding-right: 12px;
+    position: fixed;
+    width: -moz-available;
+    width: -webkit-fill-available;
+    z-index: 20;
+  
+    button {
+      flex-shrink: 0;
+    }
+  }
+
+  .consus-top-sidebar-dummy {
+    height: 60px;
+  }
+
+  .consus-simple-table-table-container {
+    width: 100%;
+    overflow: auto;
+  
+    table {
+      border: 1px solid var(--consus-border-default);
+      border-radius: 6px;
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+  
+      th,
+      td {
+        border-bottom: 1px solid var(--consus-border-default);
+        border-right: 1px solid var(--consus-border-default);
+  
+        &:last-of-type {
+          border-right: 0;
+        }
+      }
+  
+      td.borderless {
+        border: 0;
+      }
+  
+      td.td-left {
+        text-align: left;
+      }
+  
+      td.border-left {
+        border-left: 1px solid var(--consus-border-default);
+      }
+  
+      thead {
+        th {
+          padding: 12px;
+          text-align: center;
+  
+          p {
+            font-weight: 600;
+          }
+        }
+      }
+  
+      tbody {
+        tr {
+          td {
+            text-align: center;
+            padding: 8px 12px;
+  
+            &:first-of-type {
+              text-align: left;
+            }
+          }
+  
+          &:last-of-type {
+            td {
+              border-bottom: 0;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .consus-step-content {
+    display: flex;
+    gap: 2px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .consus-stepper-container {
+    display: flex;
+  }
+}
+
+@layer components {
+  /* Padre de `InteractiveButtonsPanel`: revela el panel al hacer hover o al
+     recibir foco dentro. Era un fragmento `css` de styled-components; como clase
+     sirve con cualquier motor de estilos del consumidor. */
+  .consus-interactive-buttons-panel-parent {
+    position: relative;
+
+    &:hover .interactive-buttons-panel,
+    &:focus-within .interactive-buttons-panel {
+      transition-duration: var(--consus-dur-slow);
+      opacity: 1;
+    }
+  }
+}
+
+@layer components {
+  .consus-api-list-layout-new-link {
+    text-decoration: none;
+    grid-area: new;
+    width: fit-content;
+  }
+
+  .consus-buttons-panel-styled-icon-button {
+    &.circle {
+      padding: 6px 10px;
+    }
+  }
+
+  .consus-entity-list-card-container {
+    cursor: pointer;
+  
+    &:hover {
+      & > div {
+        .confirmation-popover {
+          .entity-delete-button {
+            visibility: visible;
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+
+  .consus-error-page-styled-not-found img {
+    filter: grayscale(100%);
+  }
+
+  .consus-header-title-card-edit-button {
+    &.circle:not(.with-children):not(.mini) {
+      padding-left: 6px;
+      padding-right: 6px;
+    }
+  
+    &.mini {
+      padding: var(--consus-space-1) 1.25px;
+    }
+  }
+
+  .consus-navigation-panel-prev-button {
+    width: fit-content;
+  
+    @media (max-width: 48rem) {
+      width: 100%;
+    }
+  }
+
+  .consus-navigation-panel-steps-text {
+    width: 100%;
+    text-align: center;
+  }
+
+  .consus-navigation-panel-next-button {
+    width: fit-content;
+    justify-self: end;
+  
+    @media (max-width: 48rem) {
+      width: 100%;
+    }
+  }
+
+  .consus-navigation-panel-styled-loader-wrapper {
+    width: fit-content;
+    margin-left: auto;
+  
+    @media (max-width: 48rem) {
+      width: 100%;
+    }
+  }
+
+  .consus-navigation-panel-skeleton-styled-skeleton-text {
+    margin: 0 auto;
+    width: 100px;
+  }
+
+  .consus-navigation-panel-skeleton-button-next-skeleton {
+    margin-left: auto;
+  }
+
+  .consus-not-found-card-styled-card {
+    & > div {
+      height: calc(400px - 24px);
+    }
+  }
+
+  .consus-not-found-page-styled-container {
+    margin-top: 96px;
+  
+    @media (max-width: 48rem) {
+      margin-top: 0;
+    }
+  
+  }
+
+  .consus-option-image-card-styled-grid-container {
+    place-items: center;
+    grid-template-rows: 1fr auto;
+    height: 100%;
+  }
+
+  .consus-radio-button-styled-button-wrapper {
+    gap: var(--consus-space-2);
+  
+    &.radio {
+      font-size: var(--consus-text-sm);
+      display: flex;
+      align-items: center;
+      position: relative;
+  
+      .box {
+        border-radius: 12px;
+        box-shadow: 0 0 0 1px var(--consus-field-border);
+        border: 2px solid white;
+        position: relative;
+        width: 12px;
+        height: 12px;
+        background-color: white;
+        flex-shrink: 0;
+      }
+  
+      &.checked .box {
+        background-color: var(--consus-bg-brand-solid);
+      }
+  
+      .icon {
+        border-radius: 0.5px;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 6px;
+        height: 6px;
+        cursor: pointer;
+  
+        path {
+          fill: var(--consus-bg-brand-solid);
+        }
+      }
+  
+      &.disabled .icon {
+        cursor: default;
+  
+        path {
+          fill: var(--consus-bg-brand-solid);
+        }
+      }
+    }
+  }
+
+  .consus-result-message-frame-card {
+    &.form-frame-card {
+      width: auto;
+      max-width: 425px;
+      display: block;
+      margin: 0 auto;
+      padding-top: calc(30px + var(--consus-space-4));
+    }
+  }
+
+  .consus-select-entity-card-styled-card {
+    &.select-entity-card {
+      display: flex;
+      height: 200px;
+  
+      @media (max-width: 48rem) {
+        height: -moz-available;
+        height: -webkit-fill-available;
+      }
+    }
+  
+    .select-description {
+      margin: auto;
+    }
+  }
+
+
+
+
+
+  .consus-top-sidebar-bar-link {
+    display: flex;
+    gap: var(--consus-space-2);
+    text-decoration: none;
+    flex-shrink: 0;
+    padding: var(--consus-space-3);
+    border: 1px solid var(--consus-fg-muted);
+    border-radius: 6px;
+  
+    .link-label {
+      color: var(--consus-fg-muted);
+  
+      @media (max-width: 48rem) {
+        display: none;
+      }
+    }
+  
+    .link-icon {
+      path {
+        fill: var(--consus-fg-muted);
+      }
+    }
+  
+    &:active {
+      background-color: var(--consus-bg-neutral-soft);
+    }
+  
+    &:hover {
+      background-color: var(--consus-bg-neutral-plain-hover);
+      border-color: var(--consus-bg-neutral-plain-hover);
+  
+      .link-label {
+        color: var(--consus-fg-default);
+      }
+  
+      .link-icon {
+        path {
+          fill: var(--consus-fg-default);
+        }
+      }
+    }
+  }
+
+  .consus-step-title {
+    padding-left: var(--consus-space-2);
+    padding-right: var(--consus-space-2);
+    text-align: center;
+  
+    @media (max-width: 48rem) {
+      display: none;
+    }
+  }
+}
+
+@layer components {
+  /* Grilla de una página de API: lista + detalle, y la acción "nuevo" abajo.
+     En mobile las tres áreas se apilan. */
+  .consus-api-list-layout-api-page-container {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 'list details' 'new new';
+    gap: var(--consus-space-4);
+  }
+
+  @media (max-width: 48rem) {
+    .consus-api-list-layout-api-page-container {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'list' 'details' 'new';
+    }
+  }
+
+  /* Áreas de la grilla. Eran fragmentos `css` exportados como API pública;
+     ahora son clases, así que sirven con cualquier motor de estilos. */
+  .consus-entity-cards-list {
+    overflow: auto;
+    max-width: 100%;
+    grid-area: list;
+  }
+
+  .consus-entity-detail {
+    grid-area: details;
+    height: fit-content;
+  }
+
+  .consus-skeleton-entity-detail {
+    grid-area: details;
+  }
+
+  .consus-entity-cards-list .content,
+  .consus-entity-cards-list ul {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--list-gap, var(--consus-space-3));
+  }
+
+  .consus-entity-cards-list ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .consus-entity-cards-list .button-wrapper {
+    cursor: pointer;
+    width: 100%;
+    text-align: inherit;
+  }
+}
+
+@layer components {
+  /* Enlace del sidebar izquierdo. El estado activo es una clase y no una prop
+     transient: el color depende de `active`, que llega en runtime. */
+
+
+
+}
+
+@layer components {
+  /* Menú de Typeahead con imágenes. Apunta a `.rbt-menu`, markup de
+     react-bootstrap-typeahead, así que va como selector de descendiente. */
+  .consus-typeahead-menu-grid div.rbt-menu {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--consus-space-3);
+  }
+
+  .consus-typeahead-menu-list div.rbt-menu {
+    display: block !important;
+  }
+}
+
+@layer components {
+  /*
+   * Base de `Card`.
+   *
+   * Vive en `@layer components` y no como utilities en el className del propio
+   * componente, porque si no NINGUNA utility que le pase el consumidor puede
+   * pisar estas propiedades: entre dos utilities de la misma propiedad gana la
+   * que Tailwind genera más abajo, no la que está última en el string.
+   *
+   * Con `inline-block` como utility, un `className="grid"` no tenía efecto —
+   * `.inline-block` se emite después de `.grid`. Las capas resuelven eso:
+   * `utilities` siempre gana sobre `components`.
+   */
+  .consus-card {
+    position: relative;
+    display: inline-block;
+    height: fit-content;
+    padding: var(--consus-space-3);
+    border: 1px solid var(--consus-card-border);
+    border-radius: var(--consus-card-radius);
+    background-color: var(--consus-card-bg);
+    color: var(--consus-fg-default);
+  }
+}

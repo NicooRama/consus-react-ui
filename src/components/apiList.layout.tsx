@@ -1,74 +1,67 @@
-import { useEffect, useState, type ComponentPropsWithoutRef, type ReactNode } from 'react'
+import { useEffect, useState, type ComponentPropsWithoutRef, type ReactNode, forwardRef, type ComponentRef, type ComponentProps } from 'react'
 import { Link } from 'react-router-dom'
-import styled, { css } from 'styled-components'
+import { cx } from '../utils/cx'
 
-import { mobileMediaQuery } from '../styles/common'
 import type { ConsusRender, Spacing } from '../utils/types'
+import { parseMeasure } from '../styles/css/style.utils'
 import { LoaderWrapper } from './loader-wrapper/LoaderWrapper'
 import { ListPaginationBar, type ListPaginationBarProps } from './list-pagination-bar/ListPaginationBar'
 
-export const ApiPageContainer = styled.div`
-  display: grid;
-  grid-auto-flow: row;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas: 'list details' 'new new';
-  grid-gap: ${({ theme }) => theme.spacing.md}px;
+export const ApiPageContainer = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'div'>>(
+  function ApiPageContainer({ className = '', ...props }, ref) {
+    return (
+      <div
+        ref={ref}
+        className={cx('consus-api-list-layout-api-page-container', className)}
+        {...props}
+      />
+    )
+  },
+)
 
-  ${mobileMediaQuery} {
-    grid-template-columns: 1fr;
-    grid-template-areas: 'list' 'details' 'new';
-  }
-`
+/**
+ * Área 'list' de la grilla de una página de API.
+ *
+ * @deprecated Era un fragmento `css` de styled-components; ahora es un nombre
+ * de clase, así que se usa con `className` en vez de interpolarse.
+ */
+export const entityCardsListStyles = 'consus-entity-cards-list'
 
-export const entityCardsListStyles = css`
-  overflow: auto;
-  max-width: 100%;
-  grid-area: list;
-`
+/** @deprecated Ahora es un nombre de clase. Ver `entityCardsListStyles`. */
+export const entityDetailStyles = 'consus-entity-detail'
 
-export const entityDetailStyles = css`
-  grid-area: details;
-  height: fit-content;
-`
+/** @deprecated Ahora es un nombre de clase. Ver `entityCardsListStyles`. */
+export const skeletonEntityDetailStyles = 'consus-skeleton-entity-detail'
 
-export const skeletonEntityDetailStyles = css`
-  grid-area: details;
-`
+export const EntityDetails = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'div'>>(
+  function EntityDetails({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx(entityDetailStyles, className)} {...props} />
+  },
+)
 
-export const EntityDetails = styled.div`
-  ${entityDetailStyles}
-`
+export const NewLink = forwardRef<
+  ComponentRef<typeof Link>,
+  ComponentProps<typeof Link>
+>(function NewLink({ className = '', ...props }, ref) {
+  return <Link ref={ref} className={cx('consus-api-list-layout-new-link', className)} {...props} />
+})
 
-export const NewLink = styled(Link)`
-  text-decoration: none;
-  grid-area: new;
-  width: fit-content;
-`
-
-const ListContainer = styled.div<{ $spacing: Spacing }>`
-  ${entityCardsListStyles}
-
-  .content {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-gap: ${({ theme, $spacing }) => theme.spacing[$spacing]}px;
-  }
-
-  ul {
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-gap: ${({ theme, $spacing }) => theme.spacing[$spacing]}px;
-  }
-
-  .button-wrapper {
-    cursor: pointer;
-    width: 100%;
-    text-align: inherit;
-  }
-`
+/**
+ * Contenedor de la lista. El gap sale de `itemSpacing`, un valor de runtime, así
+ * que viaja por custom property y la regla vive en CSS.
+ */
+const ListContainer = ({
+  spacing,
+  className = '',
+  style,
+  ...props
+}: ComponentPropsWithoutRef<'div'> & { spacing: Spacing }) => (
+  <div
+    className={cx(entityCardsListStyles, className)}
+    style={{ ['--list-gap']: parseMeasure(spacing), ...style } as React.CSSProperties}
+    {...props}
+  />
+)
 
 // Inlined from @consus/js-utils `normalizeDisplay`.
 const normalizeDisplay =
@@ -132,7 +125,7 @@ export function EntityCardsList<T>({
   }
 
   return (
-    <ListContainer className={className} $spacing={itemSpacing} {...props}>
+    <ListContainer className={className} spacing={itemSpacing} {...props}>
       <LoaderWrapper loading={loading} center>
         {renderedItems.length > 0 ? (
           <div className="content">

@@ -1,0 +1,70 @@
+/**
+ * Chrome compartido de los controles de formulario.
+ *
+ * Es UNA definición usada por `BaseInput`, el trigger de `Select` y el input de
+ * `Typeahead`. La alternativa —utilities de Tailwind en los dos primeros y CSS
+ * aparte para el tercero— garantiza que con el tiempo diverjan: el markup de
+ * `react-bootstrap-typeahead` no lo renderiza Consus, así que no puede llevar
+ * clases de utility propias.
+ *
+ * La altura sale del mismo token que `Button` (`--consus-control-h-*`), así que
+ * un campo y un botón del mismo tamaño coinciden por construcción.
+ */
+
+@layer components {
+  .consus-field {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--consus-field-border);
+    border-radius: var(--consus-radius-md);
+    background-color: var(--consus-field-bg);
+    color: var(--consus-fg-default);
+    transition-property: border-color;
+    transition-duration: var(--consus-dur-fast);
+  }
+
+  .consus-field::placeholder {
+    color: var(--consus-field-placeholder);
+  }
+
+  .consus-field:enabled:hover {
+    border-color: var(--consus-field-border-hover);
+  }
+
+  .consus-field:focus {
+    border-color: var(--consus-field-border-focus);
+  }
+
+  .consus-field[aria-invalid='true'] {
+    border-color: var(--consus-field-border-invalid);
+  }
+
+  .consus-field:disabled {
+    cursor: not-allowed;
+    background-color: var(--consus-bg-disabled);
+    color: var(--consus-fg-disabled);
+  }
+
+  .consus-field:read-only:not(:disabled) {
+    background-color: var(--consus-bg-surface-sunken);
+    border-color: var(--consus-border-muted);
+  }
+
+  .consus-field-sm {
+    min-height: var(--consus-control-h-sm);
+    padding: var(--consus-space-1) var(--consus-space-2);
+    font-size: var(--consus-text-xs);
+  }
+
+  .consus-field-md {
+    min-height: var(--consus-control-h-md);
+    padding: var(--consus-space-2) var(--consus-space-3);
+    font-size: var(--consus-text-sm);
+  }
+
+  .consus-field-lg {
+    min-height: var(--consus-control-h-lg);
+    padding: var(--consus-space-3) var(--consus-space-4);
+    font-size: var(--consus-text-md);
+  }
+}

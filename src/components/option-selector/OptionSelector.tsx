@@ -1,15 +1,14 @@
-import { useEffect, useState, type ComponentPropsWithoutRef, type ReactNode } from 'react'
-import styled from 'styled-components'
+import { useEffect, useState, type ComponentPropsWithoutRef, type ReactNode, forwardRef, type ComponentRef } from 'react'
+import { cx } from '../../utils/cx'
 
 import type { ConsusRender } from '../../utils/types'
 import { Button } from '../button/Button'
 
-const Container = styled.div`
-  display: flex;
-  gap: ${({ theme }) => theme.spacing.xs}px;
-  height: fit-content;
-  flex-direction: row;
-`
+const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
+  function Container({ className = '', ...props }, ref) {
+    return <div ref={ref} className={cx('consus-option-selector-container', className)} {...props} />
+  },
+)
 
 export interface OptionSelectorProps<T = unknown>
   extends Omit<ComponentPropsWithoutRef<'div'>, 'onChange'> {

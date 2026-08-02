@@ -37,4 +37,4 @@ export const Vertical: Story = {
   ),
 }
 
-export const Colored: Story = { args: { color: 'primary.normal' } }
+export const Colored: Story = { args: { intent: 'brand' } }
