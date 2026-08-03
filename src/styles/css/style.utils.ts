@@ -70,7 +70,7 @@ export const commonStyle = (
   props: CommonStyleProps,
   defaults: Partial<CommonStyleProps> = {},
 ): CSSProperties => {
-  const { padding, margin, right, center, spanGridColumn } = { ...defaults, ...props }
+  const { padding, margin, right, center, spanGridColumn } = mergeDefined(defaults, props)
 
   return {
     padding: parseMeasure(padding),
@@ -87,7 +87,7 @@ export const containerStyle = (
   props: ContainerStyleProps,
   defaults: Partial<ContainerStyleProps> = {},
 ): CSSProperties => {
-  const { gap, align, justify } = { ...defaults, ...props }
+  const { gap, align, justify } = mergeDefined(defaults, props)
 
   return {
     gap: parseMeasure(gap),
@@ -97,17 +97,28 @@ export const containerStyle = (
 }
 
 /**
+ * Spread que ignora las claves `undefined`.
+ *
+ * Un spread normal sí las copia, y eso pisa lo que venía antes: con
+ * `{ ...defaults, columns }` y `columns === undefined`, el default se pierde.
+ * Ese bug hacía que el `columns: 1` por defecto de `GridContainer` no llegara
+ * nunca al DOM.
+ */
+export const mergeDefined = <T extends object>(...sources: Array<T | undefined | false>): T => {
+  const out: Record<string, unknown> = {}
+  for (const source of sources) {
+    if (!source) continue
+    for (const [key, value] of Object.entries(source)) {
+      if (value !== undefined) out[key] = value
+    }
+  }
+  return out as T
+}
+
+/**
  * Descarta las claves `undefined` para que un `style` no pise un valor que venía
  * del `className`. React ignora `undefined`, pero al mergear dos objetos de
  * estilo una clave presente con valor `undefined` sí puede borrar la anterior.
  */
-export const mergeStyles = (...styles: Array<CSSProperties | undefined>): CSSProperties => {
-  const out: Record<string, unknown> = {}
-  for (const style of styles) {
-    if (!style) continue
-    for (const [key, value] of Object.entries(style)) {
-      if (value !== undefined) out[key] = value
-    }
-  }
-  return out as CSSProperties
-}
+export const mergeStyles = (...styles: Array<CSSProperties | undefined | false>): CSSProperties =>
+  mergeDefined<CSSProperties>(...styles)

@@ -156,12 +156,36 @@
      actual, para poder portar los usos de `mobileMediaQuery` sin cambiar valores.
      Lo correcto en componentes nuevos son container queries (`@max-md:`), no esto. */
   --breakpoint-mobile: 48rem;
+
+  /* ── Spacing con NOMBRE ──────────────────────────────────────
+     Alias de la escala de Consus dentro del namespace de Tailwind: habilita
+     `p-sm`, `gap-md`, `m-lg`, `gap-x-xlg`… sin tocar la escala numérica (`p-4`
+     sigue siendo 1rem; ver la nota al pie del archivo).
+
+     Es lo que permite que `<FlexContainer gap="md">` sea una CLASE y no un
+     estilo inline. Un estilo inline le gana en especificidad a cualquier
+     utility, así que un `className="gap-8"` del consumidor no podía pisarlo. */
+  --spacing-xxs: var(--consus-space-1);
+  --spacing-xs: var(--consus-space-2);
+  --spacing-sm: var(--consus-space-3);
+  --spacing-md: var(--consus-space-4);
+  --spacing-lg: var(--consus-space-5);
+  --spacing-xlg: var(--consus-space-6);
+  --spacing-x1: var(--consus-space-7);
+  --spacing-x2: var(--consus-space-8);
+  --spacing-x3: var(--consus-space-9);
+  --spacing-x4: var(--consus-space-10);
 }
 
 /*
- * NOTA sobre spacing: NO se pisa el namespace `--spacing-*`.
- * La escala default de Tailwind ya es un sistema de 4pt y es la convención que
- * cualquiera que lea el código espera (`p-4` = 16px). Redefinirla para que
- * `p-4` fuera 12px sería una trampa. El mapeo del alias legacy vive en
- * `theme.facade.ts`:  xxs→0.5  xs→1  sm→2  md→3  lg→4  xlg→6  x1→8  x2→12  x3→16  x4→24
+ * NOTA sobre spacing: NO se pisa la escala NUMÉRICA de Tailwind.
+ * `--spacing` (el multiplicador de 4pt) queda intacto, así que `p-4` sigue
+ * siendo 1rem — la convención que cualquiera que lea el código espera.
+ * Redefinirla para que `p-4` fuera 12px sería una trampa.
+ *
+ * Lo que sí se agrega arriba son claves con NOMBRE (`--spacing-sm`), que
+ * conviven con la numérica: Tailwind busca primero en el namespace y recién
+ * cae al multiplicador si el valor es un número. Equivalencias:
+ *   xxs 2px · xs 4px · sm 8px · md 12px · lg 16px
+ *   xlg 24px · x1 32px · x2 48px · x3 64px · x4 96px
  */

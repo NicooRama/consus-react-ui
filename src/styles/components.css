@@ -545,6 +545,14 @@
     align-items: center;
     gap: 8px;
     background-color: var(--consus-nav-bg);
+    /*
+     * El par del fondo. Sin esto la barra pintaba `nav-bg` pero dejaba el color
+     * heredado del `body` (`fg-default`), y todo lo que resuelve con
+     * `currentcolor` —el botón de menú, que dibuja sus barras con `bg-current`—
+     * salía casi negro sobre el azul oscuro del chrome. En dark no se notaba:
+     * ahí `fg-default` es claro y quedaba legible de casualidad.
+     */
+    color: var(--consus-nav-fg);
     padding: 4px;
     padding-right: 12px;
     position: fixed;

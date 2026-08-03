@@ -20,6 +20,34 @@
     --consus-sidebar-rail-w: 68px;
   }
 
+  /*
+   * Shell de la app: el sidebar y el contenido son las dos columnas de una fila.
+   *
+   * Es lo que hace que el contenido quede AL LADO del sidebar y no debajo. En
+   * escritorio el sidebar es `sticky`, o sea que sigue en el flujo: como bloque
+   * ocuparía una línea entera y empujaría a cualquier hermano posterior hacia
+   * abajo. Dentro de una fila flex, en cambio, ocupa su columna.
+   *
+   * Debajo de `lg` el sidebar pasa a `fixed` y sale del flujo por su cuenta, así
+   * que la fila queda con un solo item y el contenido toma todo el ancho — sin
+   * necesidad de una media query acá.
+   */
+  .consus-app-shell {
+    display: flex;
+    min-height: 100dvh;
+  }
+
+  .consus-app-main {
+    flex: 1;
+    /*
+     * `min-width: 0` no es opcional: un flex item arranca en `min-width: auto`,
+     * que es el ancho de su contenido más ancho. Sin esto una tabla o un bloque
+     * de código estiran la columna, la fila se pasa del viewport y aparece
+     * scroll horizontal en toda la página.
+     */
+    min-width: 0;
+  }
+
   .consus-sidebar {
     /* Ancho efectivo: el riel solo existe en escritorio. */
     --sidebar-current-w: var(--consus-sidebar-w);
@@ -72,6 +100,16 @@
       translate: 0 0;
       width: var(--sidebar-current-w);
       transition: width var(--consus-dur-slow) var(--consus-ease-standard);
+
+      /*
+       * Dos piezas que la columna necesita dentro de la fila del shell: sin
+       * `flex-shrink: 0` cede ancho apenas el contenido aprieta — el `width` es
+       * solo la base de reparto, no un mínimo — y sin `align-self` el item se
+       * estira a la altura de la fila entera, con lo que nunca le sobra
+       * recorrido y el `sticky` no llega a pegarse.
+       */
+      flex-shrink: 0;
+      align-self: flex-start;
     }
 
     .consus-sidebar[data-collapsed='true'] {
