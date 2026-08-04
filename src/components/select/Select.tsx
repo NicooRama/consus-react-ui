@@ -42,10 +42,16 @@ function normalizeDisplay<T>(render: ConsusRender<T> | undefined): (item: T) => 
 const toSearchText = (node: React.ReactNode): string =>
   typeof node === 'string' || typeof node === 'number' ? String(node).toLowerCase() : ''
 
+/*
+ * El padding sale de los mismos tokens que `.consus-field`, no de utilities con
+ * el valor escrito a mano: el trigger tiene que leerse como un input, y con dos
+ * fuentes de verdad ya se habían separado — el Select traía más aire horizontal
+ * que el Input del mismo tamaño.
+ */
 const TRIGGER_SIZES: Record<InputSize, string> = {
-  sm: 'min-h-[var(--consus-control-h-sm)] px-2 py-1 text-xs',
-  md: 'min-h-[var(--consus-control-h-md)] px-3 py-2 text-sm',
-  lg: 'min-h-[var(--consus-control-h-lg)] px-4 py-3 text-md',
+  sm: 'min-h-[var(--consus-control-h-sm)] px-[var(--consus-field-px-sm)] py-[var(--consus-field-py-sm)] text-xs',
+  md: 'min-h-[var(--consus-control-h-md)] px-[var(--consus-field-px-md)] py-[var(--consus-field-py-md)] text-sm',
+  lg: 'min-h-[var(--consus-control-h-lg)] px-[var(--consus-field-px-lg)] py-[var(--consus-field-py-lg)] text-md',
 }
 
 /**

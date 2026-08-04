@@ -52,19 +52,19 @@
 
   .consus-field-sm {
     min-height: var(--consus-control-h-sm);
-    padding: var(--consus-space-1) var(--consus-space-2);
+    padding: var(--consus-field-py-sm) var(--consus-field-px-sm);
     font-size: var(--consus-text-xs);
   }
 
   .consus-field-md {
     min-height: var(--consus-control-h-md);
-    padding: var(--consus-space-2) var(--consus-space-3);
+    padding: var(--consus-field-py-md) var(--consus-field-px-md);
     font-size: var(--consus-text-sm);
   }
 
   .consus-field-lg {
     min-height: var(--consus-control-h-lg);
-    padding: var(--consus-space-3) var(--consus-space-4);
+    padding: var(--consus-field-py-lg) var(--consus-field-px-lg);
     font-size: var(--consus-text-md);
   }
 }

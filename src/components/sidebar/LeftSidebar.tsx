@@ -45,29 +45,36 @@ const angleRight = fontAwesomeToIcon(faAngleRight)
  *   · `<nav>` con nombre: sin él, un lector anuncia "navegación" y ya — inútil
  *     cuando hay más de un landmark de navegación en la página.
  *   · Las secciones son listas (`<ul>`/`<li>`), así que se anuncia "lista de N".
- *   · Escape cierra el drawer y devuelve el foco al botón de menú.
- *   · Al abrir, el foco entra al drawer; al cerrar, vuelve al disparador. Sin
- *     eso, quien navega por teclado queda al final del documento.
+ *   · Escape cierra el drawer.
+ *   · Al abrir, el foco entra al drawer. Sin eso, quien navega por teclado queda
+ *     al final del documento.
+ *   · PENDIENTE: al cerrar, el foco no vuelve al disparador. El disparador vive
+ *     en `TopSidebar`, que es un componente hermano, así que devolvérselo pide
+ *     una ref compartida por el contexto.
  *   · En riel el texto se oculta VISUALMENTE, no se quita: es el nombre
  *     accesible del enlace.
  */
 export const LeftSidebar = forwardRef<HTMLElement, LeftSidebarProps>(function LeftSidebar(
-  { sections, active, brand, footer, collapsible = true, label = 'Navegación principal', className = '' },
+  {
+    sections,
+    active,
+    brand,
+    footer,
+    collapsible = true,
+    label = 'Navegación principal',
+    className = '',
+  },
   ref,
 ) {
   const { opened, close, collapsed, toggleCollapsed } = useSidebar()
   const sidebarId = useId()
   const panelRef = useRef<HTMLElement>(null)
-  const triggerRef = useRef<HTMLButtonElement>(null)
 
   /** Escape cierra el drawer. No aplica en escritorio, donde no hay drawer. */
   useEffect(() => {
     if (!opened) return
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        close()
-        triggerRef.current?.focus()
-      }
+      if (event.key === 'Escape') close()
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
@@ -96,13 +103,22 @@ export const LeftSidebar = forwardRef<HTMLElement, LeftSidebarProps>(function Le
         className={cx('consus-sidebar', className)}
       >
         <div className="flex items-center gap-2 p-3">
+          {/*
+           * Este botón SOLO cierra (`onClick={close}`), así que su nombre es fijo:
+           * antes decía "Abrir menú" con el drawer cerrado, o sea que prometía lo
+           * contrario de lo que hace.
+           *
+           * Cerrado el drawer está fuera de pantalla, pero seguía en el orden de
+           * tabulación y en el árbol de accesibilidad — y con el mismo nombre que
+           * el botón de la barra superior, así que había dos "Abrir menú".
+           * `invisible` (`visibility: hidden`) lo saca de ambos sin desmontarlo.
+           */}
           <HamburgerButton
-            ref={triggerRef}
             expanded={opened}
             controls={sidebarId}
-            label={opened ? 'Cerrar menú' : 'Abrir menú'}
+            label="Cerrar menú"
             onClick={close}
-            className="lg:hidden"
+            className={cx('lg:hidden', !opened && 'invisible')}
           />
           {brand && <span className="consus-sidebar-brand-text min-w-0 truncate">{brand}</span>}
         </div>

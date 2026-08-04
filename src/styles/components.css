@@ -555,9 +555,23 @@
     color: var(--consus-nav-fg);
     padding: 4px;
     padding-right: 12px;
+
+    /*
+     * El anclaje va explícito. Sin `top`/`inset-inline`, un `position: fixed` cae
+     * en su POSICIÓN ESTÁTICA — donde habría quedado en el flujo. Mientras la
+     * barra era el primer hijo de un `<div>` a ancho completo eso daba x=0 y
+     * parecía correcto; desde que vive en la columna de contenido del shell,
+     * arranca corrida el ancho del sidebar y `-webkit-fill-available` le sigue
+     * dando 100vw, así que se pasaba del viewport y aparecía scroll horizontal.
+     *
+     * `inset-inline: 0` sobre un elemento fijo da el mismo ancho que buscaban
+     * las dos keywords propietarias, pero anclado y sin depender del DOM.
+     * Queda por debajo del sidebar (`--consus-z-header`), que la tapa del lado
+     * de la columna de navegación.
+     */
     position: fixed;
-    width: -moz-available;
-    width: -webkit-fill-available;
+    top: 0;
+    inset-inline: 0;
     z-index: 20;
   
     button {

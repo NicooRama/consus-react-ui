@@ -69,13 +69,21 @@ export const TableCellHeader = forwardRef<HTMLTableCellElement, TableCellHeaderP
   ) {
     const content = (
       <>
-        <span className="text-sm font-semibold">{children}</span>
+        {/* Mayúsculas + tracking: el encabezado tiene que leerse como etiqueta de
+            columna y no competir con el contenido de las celdas, que es el dato
+            que importa. Por eso también va en `fg-muted` y no en `fg`. */}
+        <span className="text-xxs font-semibold uppercase tracking-wider text-fg-muted">
+          {children}
+        </span>
         {enableSorting && (
           <>
             <FontAwesomeIcon
               icon={SORT_ICON[sortType]}
               aria-hidden="true"
-              className={cx('ms-1 size-3', sortType === 'default' ? 'text-fg-subtle' : 'text-brand-fg')}
+              className={cx(
+                'ms-1 size-2.5',
+                sortType === 'default' ? 'text-fg-subtle' : 'text-brand-fg',
+              )}
             />
             <span className="sr-only">({SORT_LABEL[sortType]})</span>
           </>
@@ -92,7 +100,12 @@ export const TableCellHeader = forwardRef<HTMLTableCellElement, TableCellHeaderP
         // haría que el lector anuncie "sin ordenar" en cada encabezado.
         aria-sort={enableSorting && sortType !== 'default' ? ARIA_SORT[sortType] : undefined}
         style={width ? { width } : undefined}
-        className={cx('border-b border-line-muted', className)}
+        /*
+         * El fondo va en el `<th>` y no en el `<thead>`: con
+         * `border-collapse: separate` (lo que permite recortar las esquinas del
+         * contenedor) el `thead` no pinta detrás de las celdas.
+         */
+        className={cx('bg-surface-sunken border-b border-line-muted', className)}
         {...props}
       >
         {enableSorting ? (
@@ -100,7 +113,7 @@ export const TableCellHeader = forwardRef<HTMLTableCellElement, TableCellHeaderP
             type="button"
             onClick={onClick as unknown as React.MouseEventHandler<HTMLButtonElement>}
             className={cx(
-              'flex w-full cursor-pointer items-center gap-0.5 p-2 text-fg',
+              'flex w-full cursor-pointer items-center gap-0.5 px-4 py-3',
               'transition-colors duration-[var(--consus-dur-fast)] hover:bg-neutral-plain-hover',
               ALIGN[align],
             )}
@@ -108,7 +121,7 @@ export const TableCellHeader = forwardRef<HTMLTableCellElement, TableCellHeaderP
             {content}
           </button>
         ) : (
-          <div className={cx('flex items-center gap-0.5 p-2', ALIGN[align])}>{content}</div>
+          <div className={cx('flex items-center gap-0.5 px-4 py-3', ALIGN[align])}>{content}</div>
         )}
       </th>
     )

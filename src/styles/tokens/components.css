@@ -24,7 +24,25 @@
   --consus-button-gap: 8px;
   --consus-button-radius: var(--consus-radius-md);
 
-  --consus-field-px: 12px;
+  /* El padding horizontal repite los valores de `Button`. La altura ya se
+     compartía (`--consus-control-h-*`); esto extiende esa coincidencia al otro
+     eje, así que un campo y un botón del mismo tamaño alinean su contenido y no
+     solo su caja.
+
+     Reemplaza a `--consus-field-px`, que declaraba 12px pero no lo leía nadie:
+     `field.css` traía sus propios valores a mano, más chicos que el token y más
+     chicos que los del `Select`. El token existía y no hacía nada. */
+  --consus-field-px-sm: 12px;
+  --consus-field-px-md: 16px;
+  --consus-field-px-lg: 20px;
+
+  /* El vertical queda por debajo de `--consus-control-h-*` a propósito: la
+     altura la fija el `min-height`, y un padding que la supere haría crecer al
+     campo por encima del botón de su mismo tamaño. */
+  --consus-field-py-sm: var(--consus-space-2);
+  --consus-field-py-md: var(--consus-space-3);
+  --consus-field-py-lg: var(--consus-space-4);
+
   --consus-field-bg: var(--consus-bg-surface);
   --consus-field-border: var(--consus-border-default);
   --consus-field-border-hover: var(--consus-border-strong);

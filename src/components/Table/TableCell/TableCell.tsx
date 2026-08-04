@@ -32,7 +32,7 @@ export const TableCell = forwardRef<HTMLTableCellElement, TableCellProps>(functi
     <td
       ref={ref}
       className={cx(
-        'border-b border-line-muted p-2',
+        'border-b border-line-muted px-4 py-3 text-sm text-fg',
         ALIGN[align],
         VERTICAL[verticalAlign],
         className,

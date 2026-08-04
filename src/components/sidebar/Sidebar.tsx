@@ -71,7 +71,7 @@ export const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(function Sidebar
       />
 
       <div className="consus-app-main">
-        <TopSidebar
+        {topButtons && topButtons.length > 0 && <TopSidebar
           isLoggedIn={isLoggedIn}
           topButtons={topButtons}
           signInLink={signInLink}
@@ -81,7 +81,7 @@ export const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(function Sidebar
           logoutText={logoutText}
           logoutLink={logoutLink}
           loading={loading}
-        />
+        />}
         {children}
       </div>
     </div>

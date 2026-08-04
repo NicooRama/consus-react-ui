@@ -171,10 +171,32 @@ export { List } from './components/list/List'
 export { ListItems } from './components/list/list-items/ListItems'
 export { SimpleTable, TableContainer } from './components/simple-table/SimpleTable'
 export { Table } from './components/Table/Table'
+export type {
+  TableProps,
+  ColumnAlign,
+  ColumnVerticalAlign,
+  TableColumn,
+  TableColumnExtras,
+} from './components/Table/Table'
+export { TableToolbar } from './components/Table/TableToolbar'
+export type { TableToolbarProps } from './components/Table/TableToolbar'
+export { useDataTable } from './components/Table/useDataTable'
+export type { UseDataTableOptions } from './components/Table/useDataTable'
+/* `@tanstack/react-table` es dependencia de la librería, no peer: sin este
+ * re-export el consumidor no tiene cómo tipar sus columnas. */
+export type { ColumnDef } from '@tanstack/react-table'
 export { TableCell } from './components/Table/TableCell/TableCell'
+export type {
+  TableCellProps,
+  TableCellAlign,
+  TableCellVerticalAlign,
+} from './components/Table/TableCell/TableCell'
 export { TableCellHeader } from './components/Table/TableCellHeader/TableCellHeader'
+export type { TableCellHeaderProps } from './components/Table/TableCellHeader/TableCellHeader'
 export { SortOrder } from './components/Table/SortOrder/SortOrder'
+export type { SortOrderType } from './components/Table/SortOrder/SortOrder'
 export { TableLoader } from './components/Table/TableLoader'
+export type { TableLoaderProps } from './components/Table/TableLoader'
 export { BackofficeTable } from './components/backoffice/BackofficeTable/BackofficeTable'
 export { BackofficeTableHead } from './components/backoffice/BackofficeTable/BackofficeTableHead/BackofficeTableHead'
 export { BackofficeTableBody } from './components/backoffice/BackofficeTable/BackofficeTableBody/BackofficeTableBody'

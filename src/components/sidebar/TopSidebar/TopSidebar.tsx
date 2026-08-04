@@ -1,4 +1,11 @@
-import { forwardRef, type MouseEvent, type ReactNode, type ComponentRef, type ComponentPropsWithoutRef, type ComponentProps } from 'react'
+import {
+  forwardRef,
+  type MouseEvent,
+  type ReactNode,
+  type ComponentRef,
+  type ComponentPropsWithoutRef,
+  type ComponentProps,
+} from 'react'
 import { Link } from 'react-router-dom'
 import type { IconProp } from '@fortawesome/fontawesome-svg-core'
 import { cx } from '../../../utils/cx'
@@ -18,11 +25,12 @@ const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'
   },
 )
 
-const Dummy = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
-  function Dummy({ className = '', ...props }, ref) {
-    return <div ref={ref} className={cx('consus-top-sidebar-dummy', className)} {...props} />
-  },
-)
+const Dummy = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(function Dummy(
+  { className = '', ...props },
+  ref,
+) {
+  return <div ref={ref} className={cx('consus-top-sidebar-dummy', className)} {...props} />
+})
 
 export interface TopSidebarProps {
   isLoggedIn?: boolean
@@ -36,16 +44,18 @@ export interface TopSidebarProps {
   loading?: boolean
 }
 
-const BarLink = forwardRef<
-  ComponentRef<typeof Link>,
-  ComponentProps<typeof Link>
->(function BarLink({ className = '', ...props }, ref) {
+const BarLink = forwardRef<ComponentRef<typeof Link>, ComponentProps<typeof Link>>(function BarLink(
+  { className = '', ...props },
+  ref,
+) {
   return <Link ref={ref} className={cx('consus-top-sidebar-bar-link', className)} {...props} />
 })
 
 const ButtonsContainer = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
   function ButtonsContainer({ className = '', ...props }, ref) {
-    return <div ref={ref} className={cx('consus-top-sidebar-buttons-container', className)} {...props} />
+    return (
+      <div ref={ref} className={cx('consus-top-sidebar-buttons-container', className)} {...props} />
+    )
   },
 )
 
@@ -119,12 +129,7 @@ export const TopSidebar = forwardRef<HTMLDivElement, TopSidebarProps>(function T
       'link',
       (button: SidebarButton) => (
         <BarLink to={button.to} key={button.id} title={button.label}>
-          <Icon
-            icon={button.icon as IconInterface}
-            width={16}
-            height={16}
-            className="link-icon"
-          />
+          <Icon icon={button.icon as IconInterface} width={16} height={16} className="link-icon" />
           <Text size="xs" className="link-label">
             {button.label}
           </Text>
@@ -137,8 +142,24 @@ export const TopSidebar = forwardRef<HTMLDivElement, TopSidebarProps>(function T
   return (
     <div ref={ref} {...props}>
       <Container>
-        {/* Solo en mobile: en escritorio el sidebar es persistente. */}
-        <HamburgerButton expanded={opened} onClick={open} label="Abrir menú" className="lg:hidden" />
+        {/*
+         * Solo en mobile: en escritorio el sidebar es persistente.
+         *
+         * Y solo con el drawer cerrado: abierto, el propio drawer trae su botón
+         * de cierre, así que había DOS — este quedaba visible a través del
+         * overlay, que es translúcido (48%), y encima los dos comparten
+         * `expanded`, con lo que ambos dibujaban la misma ×.
+         *
+         * Se oculta con `invisible` (`visibility: hidden`) y no desmontándolo:
+         * sale del orden de tabulación y del árbol de accesibilidad igual, pero
+         * sin cambiar el ancho de la barra al aparecer y desaparecer.
+         */}
+        <HamburgerButton
+          expanded={opened}
+          onClick={open}
+          label="Abrir menú"
+          className={cx('lg:hidden', opened && 'invisible')}
+        />
         <ButtonsContainer>
           {loading ? (
             <TopSidebarLoading quantity={resolvedButtons.length || 0} />
