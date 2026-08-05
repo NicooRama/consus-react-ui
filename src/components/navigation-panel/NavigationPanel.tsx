@@ -16,7 +16,7 @@ const PrevButton = forwardRef<
   ComponentRef<typeof Button>,
   ComponentProps<typeof Button>
 >(function PrevButton({ className = '', ...props }, ref) {
-  return <Button ref={ref} className={cx('consus-navigation-panel-prev-button', className)} {...props} />
+  return <Button ref={ref} className={cx('consus-navigation-panel-prev-button', className)} variant='secondary' {...props} />
 })
 
 const StepsText = forwardRef<
@@ -30,7 +30,11 @@ const NextButton = forwardRef<
   ComponentRef<typeof Button>,
   ComponentProps<typeof Button>
 >(function NextButton({ className = '', ...props }, ref) {
-  return <Button ref={ref} className={cx('consus-navigation-panel-next-button', className)} {...props} />
+  // El botón (inline-flex, `w-auto`) no llena el `StyledLoaderWrapper` que lo
+  // envuelve, así que en mobile no se estira como el PrevButton —que sí es item
+  // directo del grid—. `max-[48rem]:w-full` es una utility y le gana al `w-auto`
+  // del Button, que en `@layer utilities` pisa el `width:100%` del CSS.
+  return <Button ref={ref} className={cx('consus-navigation-panel-next-button', 'max-[48rem]:w-full', className)} {...props} />
 })
 
 const StyledLoaderWrapper = forwardRef<

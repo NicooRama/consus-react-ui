@@ -9,10 +9,7 @@ import { icons } from '../icon/icons'
 
 const sections = [{ buttons: [{ id: 'home', icon: icons.check, label: 'Inicio', to: '/' }] }]
 
-/**
- * La barra superior solo se monta si hay `topButtons`, y el botón que ABRE el
- * drawer vive en ella. Los casos que miran esos controles tienen que pedirla.
- */
+/** Botones propios de la barra superior, para los casos que los miran. */
 const topButtons = [
   { id: 'signIn', label: 'Acceder', to: '/sign-in', icon: icons.user, type: 'link' as const },
 ]
@@ -66,13 +63,35 @@ describe('Sidebar', () => {
     expect(screen.getByRole('link', { name: 'Inicio' })).toBeInTheDocument()
   })
 
-  /* Sin `topButtons` no hay barra superior — y por lo tanto tampoco su spacer. */
-  it('omits the top bar when there are no top buttons', () => {
+  /**
+   * Sin `topButtons` la barra superior SIGUE montada, porque es donde vive el
+   * único control que abre el drawer: omitirla dejaba el menú inalcanzable en
+   * mobile. En escritorio se esconde por CSS, no desmontándola.
+   */
+  it('keeps the top bar on mobile when there are no top buttons', () => {
     const { container } = renderSidebar()
 
-    expect(container.querySelector('.consus-top-sidebar-container')).toBeNull()
-    expect(container.querySelector('.consus-app-main')).toBeInTheDocument()
+    const bar = container.querySelector('.consus-top-sidebar-container')
+    expect(bar).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Abrir menú' })).toBeInTheDocument()
+
+    /* Solo en escritorio sobra: ahí el sidebar es persistente. El `lg:hidden` va
+       en el wrapper, que incluye el spacer. */
+    expect(bar?.parentElement).toHaveClass('lg:hidden')
+
+    /* Y queda vacía: los links de auth por default no se cuelan por el shell. */
+    expect(screen.queryByRole('link', { name: 'Acceder' })).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Inicio' })).toBeInTheDocument()
+  })
+
+  /* Con botones propios la barra se ve en los dos modos. */
+  it('shows the top bar at every width when there are top buttons', () => {
+    const { container } = renderSidebar(undefined, { topButtons })
+
+    expect(container.querySelector('.consus-top-sidebar-container')?.parentElement).not.toHaveClass(
+      'lg:hidden',
+    )
+    expect(screen.getByRole('link', { name: 'Acceder' })).toBeInTheDocument()
   })
 
   /**

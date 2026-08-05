@@ -25,7 +25,7 @@ export const NewEntityCard = forwardRef<HTMLDivElement, NewEntityCardProps>(func
     <Card ref={ref} className={className} {...props}>
       <Content>
         <Text size="sm" color="fade"> {description} </Text>
-        <PlusButton circle type="button" variant="secondary" onClick={onClick} />
+        <PlusButton circle type="button" variant="tertiary" onClick={onClick} />
       </Content>
     </Card>
   )

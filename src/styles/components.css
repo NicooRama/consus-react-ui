@@ -42,7 +42,8 @@
       display: inline-flex;
       border: 1px solid var(--consus-border-default);
       border-radius: 6px;
-      padding: 10.5px 16px 10.5px 10px;
+      /* 10.5px / 10px no están en la escala: sostienen el alto de 40px del campo. */
+      padding: 10.5px var(--consus-space-5) 10.5px 10px;
 
       &:focus {
         border-color: var(--consus-bg-brand-solid);
@@ -59,7 +60,7 @@
   .consus-actions-panel-container {
     display: flex;
     place-content: center;
-    gap: 4px;
+    gap: var(--consus-space-2);
   
     * {
       padding: 0 !important;
@@ -72,13 +73,13 @@
 
   .consus-backoffice-layout-backoffice-filter-panel {
     display: grid;
-    grid-gap: 8px;
+    grid-gap: var(--consus-space-3);
     grid-template-columns: 1fr;
   }
 
   .consus-backoffice-layout-backoffice-container {
     display: grid;
-    grid-gap: 8px;
+    grid-gap: var(--consus-space-3);
     grid-template-columns: 1fr;
   }
 
@@ -90,8 +91,8 @@
 
   .consus-card-footer-container {
     display: flex;
-    gap: 4px;
-    padding: 4px 16px;
+    gap: var(--consus-space-2);
+    padding: var(--consus-space-2) var(--consus-space-5);
     background-color: var(--consus-bg-surface-sunken);
     border-top: 1px solid var(--consus-border-default);
   }
@@ -99,14 +100,14 @@
   .consus-card-footer-buttons-container {
     margin-left: auto;
     display: flex;
-    gap: 4px;
+    gap: var(--consus-space-2);
     align-items: center;
   }
 
   .consus-range-date-picker-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-gap: 12px;
+    grid-gap: var(--consus-space-4);
     width: fit-content;
   
     @media (max-width: 48rem) {
@@ -118,7 +119,7 @@
     min-height: 38px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--consus-space-3);
   
     .confirmation-popover {
       margin-left: auto;
@@ -132,8 +133,8 @@
         &.circle {
           padding-top: 7px;
           padding-bottom: 7px;
-          padding-left: 8px;
-          padding-right: 8px;
+          padding-left: var(--consus-space-3);
+          padding-right: var(--consus-space-3);
         }
   
         &:focus {
@@ -152,8 +153,8 @@
   .consus-header-title-card-container {
     display: flex;
     align-items: center;
-    gap: 4px;
-    margin-bottom: 2px;
+    gap: var(--consus-space-2);
+    margin-bottom: var(--consus-space-1);
   
     .active-badge {
       margin-left: auto;
@@ -163,24 +164,24 @@
   .consus-header-title-card-title-container {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--consus-space-2);
   }
 
   .consus-header-navbar {
     background-color: #343a40;
     position: sticky;
-    padding-top: 8px;
-    padding-bottom: 8px;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-top: var(--consus-space-3);
+    padding-bottom: var(--consus-space-3);
+    padding-left: var(--consus-space-5);
+    padding-right: var(--consus-space-5);
     display: grid;
     grid-template-columns: 1fr;
-    grid-row-gap: 12px;
+    grid-row-gap: var(--consus-space-4);
     grid-auto-rows: minmax(min-content, max-content);
   
     @media (min-width: 768px) {
       grid-template-columns: auto 1fr auto;
-      grid-column-gap: 12px;
+      grid-column-gap: var(--consus-space-4);
       align-items: center;
     }
   
@@ -197,7 +198,7 @@
     .center-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--consus-space-3);
   
       @media (min-width: 768px) {
         justify-self: center;
@@ -218,7 +219,7 @@
     .right-buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--consus-space-3);
   
       .link-filled-button {
         display: inline-flex;
@@ -238,7 +239,7 @@
     border: 1px solid var(--consus-border-default);
     border-radius: 6px;
     font-size: 12px;
-    padding: 8px;
+    padding: var(--consus-space-3);
   }
 
   .consus-rich-input-editor-container {
@@ -246,11 +247,11 @@
     border-top: 1px solid var(--consus-border-default);
     cursor: text;
     font-size: 12px;
-    margin-top: 4px;
+    margin-top: var(--consus-space-2);
   
     .ri-content {
       min-height: 100px;
-      padding-top: 4px;
+      padding-top: var(--consus-space-2);
       outline: none;
       overflow-wrap: anywhere;
     }
@@ -265,7 +266,7 @@
     }
   
     .ri-paragraph {
-      margin: 0 0 4px;
+      margin: 0 0 var(--consus-space-2);
     }
   
     .ri-bold {
@@ -282,14 +283,14 @@
       border-left: 5px solid var(--consus-border-default);
       color: var(--consus-fg-muted);
       font-style: italic;
-      margin: 12px 0;
-      padding: 8px 16px;
+      margin: var(--consus-space-4) 0;
+      padding: var(--consus-space-3) var(--consus-space-5);
     }
   
     .ri-ul,
     .ri-ol {
-      margin: 0 0 4px;
-      padding-left: 24px;
+      margin: 0 0 var(--consus-space-2);
+      padding-left: var(--consus-space-6);
     }
     .ri-ul {
       list-style: disc outside;
@@ -302,7 +303,7 @@
       display: block;
       background-color: var(--consus-bg-surface-sunken);
       font-family: 'Inconsolata', 'Menlo', 'Consolas', monospace;
-      padding: 8px;
+      padding: var(--consus-space-3);
       border-radius: 6px;
       white-space: pre-wrap;
     }
@@ -318,7 +319,7 @@
     user-select: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: var(--consus-space-2);
     flex-direction: row;
     align-items: baseline;
   }
@@ -331,13 +332,13 @@
     z-index: 1;
     display: flex;
     align-items: flex-start;
-    gap: 2px;
+    gap: var(--consus-space-1);
   }
 
   .consus-modal-header-container {
     display: flex;
     flex-direction: row;
-    gap: 12px;
+    gap: var(--consus-space-4);
     align-items: center;
   }
 
@@ -348,18 +349,14 @@
   
     @media (max-width: 48rem) {
       grid-template-columns: 1fr;
-      grid-gap: 4px;
+      grid-gap: var(--consus-space-2);
     }
-  }
-
-  .consus-navigation-panel-container {
-    margin-bottom: 16px;
   }
 
   .consus-new-entity-card-content {
     display: grid;
     grid-template-columns: 1fr;
-    grid-gap: 4px;
+    grid-gap: var(--consus-space-2);
     text-align: center;
     justify-items: center;
   
@@ -390,7 +387,7 @@
 
   .consus-option-selector-container {
     display: flex;
-    gap: 4px;
+    gap: var(--consus-space-2);
     height: fit-content;
     flex-direction: row;
   }
@@ -401,13 +398,13 @@
       display: flex;
       flex-wrap: wrap;
       list-style-type: none;
-      gap: 4px;
+      gap: var(--consus-space-2);
       margin: 0;
   
       a {
         box-sizing: content-box;
         display: block;
-        padding: 4px;
+        padding: var(--consus-space-2);
         min-width: 18px;
         text-align: center;
         cursor: pointer;
@@ -466,12 +463,12 @@
   .consus-confirmation-popover-button-popover-content-container {
     background-color: white;
     display: grid;
-    grid-gap: 8px;
+    grid-gap: var(--consus-space-3);
   
     .buttons-panel {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      grid-gap: 4px;
+      grid-gap: var(--consus-space-2);
   
       button {
         width: 100%;
@@ -481,33 +478,16 @@
 
   .consus-radio-button-group-container {
     display: flex;
-    gap: 4px;
+    gap: var(--consus-space-3);
     flex-wrap: wrap;
   
+    /*
+     * Acá queda solo el layout. El marco de cada opción lo pone la variante
+     * `bordered` del propio `RadioButton` — antes vivía en este contenedor, con
+     * lo que un radio suelto no tenía forma de llevarlo, y el `color: black`
+     * hardcodeado se leía negro sobre negro en dark.
+     */
     .radio-container {
-      color: black;
-      border: 1px solid var(--consus-border-default);
-      border-radius: 6px;
-      padding-top: 6.5px;
-      padding-bottom: 6.5px;
-      padding-left: 8px;
-      padding-right: 16px;
-  
-      &:focus:not(.disabled) {
-        border-color: var(--consus-bg-brand-solid);
-      }
-  
-      &.disabled {
-        background-color: var(--consus-bg-disabled);
-        cursor: default;
-      }
-  
-      &.disabled:not(.checked) {
-        .box {
-          background-color: var(--consus-bg-disabled);
-        }
-      }
-  
       @media (max-width: 48rem) {
         width: 100%;
       }
@@ -522,7 +502,7 @@
   .consus-result-message-content {
     display: grid;
     grid-template-columns: 1fr;
-    grid-gap: 8px;
+    grid-gap: var(--consus-space-3);
     text-align: center;
   
     .title,
@@ -537,13 +517,10 @@
   }
 
 
-
-
-
   .consus-top-sidebar-container {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--consus-space-3);
     background-color: var(--consus-nav-bg);
     /*
      * El par del fondo. Sin esto la barra pintaba `nav-bg` pero dejaba el color
@@ -553,8 +530,8 @@
      * ahí `fg-default` es claro y quedaba legible de casualidad.
      */
     color: var(--consus-nav-fg);
-    padding: 4px;
-    padding-right: 12px;
+    padding: var(--consus-space-2);
+    padding-right: var(--consus-space-4);
 
     /*
      * El anclaje va explícito. Sin `top`/`inset-inline`, un `position: fixed` cae
@@ -618,7 +595,7 @@
   
       thead {
         th {
-          padding: 12px;
+          padding: var(--consus-space-4);
           text-align: center;
   
           p {
@@ -631,7 +608,7 @@
         tr {
           td {
             text-align: center;
-            padding: 8px 12px;
+            padding: var(--consus-space-3) var(--consus-space-4);
   
             &:first-of-type {
               text-align: left;
@@ -650,7 +627,7 @@
 
   .consus-step-content {
     display: flex;
-    gap: 2px;
+    gap: var(--consus-space-1);
     flex-direction: column;
     align-items: center;
   }
@@ -743,9 +720,13 @@
   .consus-navigation-panel-styled-loader-wrapper {
     width: fit-content;
     margin-left: auto;
-  
+
     @media (max-width: 48rem) {
       width: 100%;
+      /* A lo ancho el wrapper ocupa toda la fila: centramos su contenido para que
+       * el spinner quede centrado. El NextButton (w-full) igual llena la fila. */
+      display: flex;
+      justify-content: center;
     }
   }
 
@@ -765,7 +746,7 @@
   }
 
   .consus-not-found-page-styled-container {
-    margin-top: 96px;
+    margin-top: var(--consus-space-10);
   
     @media (max-width: 48rem) {
       margin-top: 0;
@@ -819,7 +800,7 @@
   
       &.disabled .icon {
         cursor: default;
-  
+
         path {
           fill: var(--consus-bg-brand-solid);
         }
@@ -1005,10 +986,72 @@
     position: relative;
     display: inline-block;
     height: fit-content;
-    padding: var(--consus-space-3);
+    padding: var(--consus-card-padding);
     border: 1px solid var(--consus-card-border);
     border-radius: var(--consus-card-radius);
     background-color: var(--consus-card-bg);
     color: var(--consus-fg-default);
+  }
+}
+
+/*
+ * Variante `bordered` de `RadioButton`.
+ *
+ * ─── Por qué esto va en `utilities` y no en `components` ──────────────────────
+ * `RadioButton` se monta sobre `ButtonWrapper`, que emite las utilities
+ * `border-none` y `p-0` para entregar un botón sin chrome. Las capas le ganan a
+ * la especificidad, así que un `border`/`padding` declarado desde `components`
+ * NUNCA llegaba a aplicarse — por eso el marco que el contenedor del grupo
+ * declaraba en `.radio-container` no se veía, aunque el CSS estuviera ahí.
+ *
+ * Dentro de `utilities` la que decide es la especificidad, y estos selectores de
+ * tres clases le ganan a `.border-none` y `.p-0`, que son de una.
+ */
+@layer utilities {
+  /*
+   * El marco convierte a la píldora entera en el target, en vez del punto de
+   * 12px. La selección se marca en el marco ADEMÁS del punto: si el único cambio
+   * fuera el punto, la variante no aportaría nada sobre `plain`.
+   */
+  .consus-radio-button-styled-button-wrapper.radio.bordered {
+    color: var(--consus-fg-default);
+    border: 1px solid var(--consus-border-default);
+    border-radius: var(--consus-radius-md);
+    /* 6.5px queda fuera de la escala a propósito: iguala el alto del radio suelto. */
+    padding: 6.5px var(--consus-space-5) 6.5px var(--consus-space-3);
+    transition:
+      background-color var(--consus-dur-fast),
+      border-color var(--consus-dur-fast),
+      color var(--consus-dur-fast);
+  }
+
+  .consus-radio-button-styled-button-wrapper.radio.bordered:hover:not(.disabled) {
+    background-color: var(--consus-bg-neutral-plain-hover);
+  }
+
+  /*
+   * `focus-visible` y no `focus`: el anillo tiene que aparecer cuando se navega
+   * por teclado, no en cada click del mouse.
+   */
+  .consus-radio-button-styled-button-wrapper.radio.bordered:focus-visible:not(.disabled) {
+    border-color: var(--consus-bg-brand-solid);
+    outline: 2px solid var(--consus-border-brand);
+    outline-offset: 1px;
+  }
+
+  .consus-radio-button-styled-button-wrapper.radio.bordered.checked:not(.disabled) {
+    border-color: var(--consus-bg-brand-solid);
+    background-color: var(--consus-bg-brand-soft);
+    color: var(--consus-fg-brand);
+  }
+
+  .consus-radio-button-styled-button-wrapper.radio.bordered.disabled {
+    background-color: var(--consus-bg-disabled);
+    color: var(--consus-fg-disabled);
+    cursor: default;
+  }
+
+  .consus-radio-button-styled-button-wrapper.radio.bordered.disabled:not(.checked) .box {
+    background-color: var(--consus-bg-disabled);
   }
 }

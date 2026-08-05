@@ -88,4 +88,7 @@
   --consus-card-border: var(--consus-border-muted);
   --consus-card-radius: var(--consus-radius-lg);
   --consus-card-shadow: var(--consus-shadow-1);
+  /* El aire interno es lo que separa el contenido del borde: con menos, el texto
+     queda pegado al marco y la card se lee como un recuadro y no como bloque. */
+  --consus-card-padding: var(--consus-space-5);
 }

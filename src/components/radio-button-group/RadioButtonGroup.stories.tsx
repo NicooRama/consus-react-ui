@@ -11,16 +11,41 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+const selectedControl = {
+  selected: {
+    options,
+    control: { type: 'select' as const },
+  },
+}
+
+/** Default del grupo: cada opción va enmarcada. */
 export const Primary: Story = {
   args: {
     options,
     selected: 'Item 1',
     onCheck: (option) => console.log(`Checked: ${option}`),
   },
-  argTypes: {
-    selected: {
-      options,
-      control: { type: 'select' },
-    },
+  argTypes: selectedControl,
+}
+
+/** Sin marcos: los radios quedan sueltos, como en un formulario denso. */
+export const Plain: Story = {
+  args: {
+    options,
+    variant: 'plain',
+    selected: 'Item 1',
+    onCheck: (option) => console.log(`Checked: ${option}`),
   },
+  argTypes: selectedControl,
+}
+
+export const BorderedDisabled: Story = {
+  args: {
+    options,
+    variant: 'bordered',
+    disabled: true,
+    selected: 'Item 1',
+    onCheck: (option) => console.log(`Checked: ${option}`),
+  },
+  argTypes: selectedControl,
 }

@@ -24,3 +24,32 @@ export const Checked: Story = {
     onCheck: () => console.log('checked'),
   },
 }
+
+/** Con marco: la píldora entera es el target, no solo el punto. */
+export const Bordered: Story = {
+  args: {
+    variant: 'bordered',
+    checked: false,
+    children: 'Option',
+    onCheck: () => console.log('checked'),
+  },
+}
+
+export const BorderedChecked: Story = {
+  args: {
+    variant: 'bordered',
+    checked: true,
+    children: 'Selected option',
+    onCheck: () => console.log('checked'),
+  },
+}
+
+export const BorderedDisabled: Story = {
+  args: {
+    variant: 'bordered',
+    checked: true,
+    disabled: true,
+    children: 'Unavailable option',
+    onCheck: () => console.log('checked'),
+  },
+}

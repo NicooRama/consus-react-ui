@@ -35,8 +35,16 @@ export const FormFrame = forwardRef<HTMLDivElement, FormFrameProps>(function For
   { icon, intent = 'brand', children, className = '', ...props },
   ref,
 ) {
+  /*
+   * `isolate` no es decorativo: el círculo se posiciona con `z-1`, y un
+   * `relative` sin `z-index` NO crea contexto de apilamiento. Sin esto ese `z-1`
+   * se resolvía contra el contexto RAÍZ — o sea contra el chrome de la app:
+   * sidebar, barra superior, overlays — en vez de contra la propia tarjeta. Con
+   * contexto propio, el `z-1` solo ordena el interior del FormFrame y el bloque
+   * entero se apila como una unidad.
+   */
   return (
-    <div ref={ref} className={cx('relative pt-10', className)} {...props}>
+    <div ref={ref} className={cx('relative isolate pt-10', className)} {...props}>
       <div
         aria-hidden="true"
         className={cx(

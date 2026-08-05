@@ -2,7 +2,7 @@ import { type ComponentPropsWithoutRef, type ReactNode, forwardRef, type Compone
 import { cx } from '../../utils/cx'
 
 import type { ConsusRender } from '../../utils/types'
-import { RadioButton } from '../radio-button/RadioButton'
+import { RadioButton, type RadioButtonVariant } from '../radio-button/RadioButton'
 
 const Container = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRef<'div'>>(
   function Container({ className = '', ...props }, ref) {
@@ -25,6 +25,16 @@ export interface RadioButtonGroupProps<T> extends Omit<ComponentPropsWithoutRef<
   comparator?: (option: T) => boolean
   onCheck: (option: T) => void
   disabled?: boolean
+  /**
+   * Chrome de cada opción. Default: `bordered`.
+   *
+   * El default NO coincide con el de `<RadioButton>` suelto (`plain`) a
+   * propósito: el marco de las opciones del grupo ya venía puesto desde el CSS
+   * del contenedor, así que dejarlo en `plain` restilaría todos los grupos que
+   * ya existen. Acá el marco pasó a ser la variante del propio radio, que es lo
+   * que permite que un radio suelto también pueda tenerlo.
+   */
+  variant?: RadioButtonVariant
 }
 
 export function RadioButtonGroup<T>({
@@ -35,6 +45,7 @@ export function RadioButtonGroup<T>({
   comparator,
   className = '',
   disabled,
+  variant = 'bordered',
   ...props
 }: RadioButtonGroupProps<T>) {
   const display = normalizeDisplay(render)
@@ -46,6 +57,7 @@ export function RadioButtonGroup<T>({
         <RadioButton
           onCheck={() => onCheck(option)}
           checked={isChecked(option)}
+          variant={variant}
           className="radio-container"
           key={index}
           disabled={disabled}

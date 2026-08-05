@@ -71,9 +71,24 @@ export const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(function Sidebar
       />
 
       <div className="consus-app-main">
-        {topButtons && topButtons.length > 0 && <TopSidebar
+        {/*
+         * La barra superior SIEMPRE se monta en mobile, tenga botones o no: el
+         * control que ABRE el drawer vive en ella. Omitirla dejaba el menú
+         * inalcanzable en pantallas chicas — el sidebar arranca fuera de
+         * pantalla y no quedaba nada que lo abriera.
+         *
+         * En escritorio sí sobra cuando no hay botones: ahí el sidebar es chrome
+         * persistente y no hay hamburguesa. `lg:hidden` va en el wrapper, que
+         * incluye el spacer, así que el contenido tampoco reserva los 60px.
+         *
+         * `topButtons ?? []` y no `topButtons`: sin la lista, `TopSidebar` cae
+         * en sus links de auth por default, y esos nunca aparecieron a través
+         * del shell — la barra tiene que quedar vacía salvo la hamburguesa.
+         */}
+        <TopSidebar
+          className={cx(!(topButtons && topButtons.length > 0) && 'lg:hidden')}
           isLoggedIn={isLoggedIn}
-          topButtons={topButtons}
+          topButtons={topButtons ?? []}
           signInLink={signInLink}
           signInText={signInText}
           signUpLink={signUpLink}
@@ -81,7 +96,7 @@ export const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(function Sidebar
           logoutText={logoutText}
           logoutLink={logoutLink}
           loading={loading}
-        />}
+        />
         {children}
       </div>
     </div>

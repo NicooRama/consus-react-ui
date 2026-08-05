@@ -42,6 +42,8 @@ export interface TopSidebarProps {
   logoutText?: string
   logoutLink?: string
   loading?: boolean
+  /** Se aplica al wrapper, que envuelve la barra fija y su spacer. */
+  className?: string
 }
 
 const BarLink = forwardRef<ComponentRef<typeof Link>, ComponentProps<typeof Link>>(function BarLink(
@@ -70,6 +72,7 @@ export const TopSidebar = forwardRef<HTMLDivElement, TopSidebarProps>(function T
     signUpLink = '/sign-up',
     logoutLink = '/logout',
     loading = false,
+    className = '',
     ...props
   },
   ref,
@@ -140,7 +143,7 @@ export const TopSidebar = forwardRef<HTMLDivElement, TopSidebarProps>(function T
   ])
 
   return (
-    <div ref={ref} {...props}>
+    <div ref={ref} className={className} {...props}>
       <Container>
         {/*
          * Solo en mobile: en escritorio el sidebar es persistente.
