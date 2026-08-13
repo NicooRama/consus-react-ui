@@ -532,6 +532,9 @@
     color: var(--consus-nav-fg);
     padding: var(--consus-space-2);
     padding-right: var(--consus-space-4);
+    /* Separa la barra del contenido: un tono más oscuro del propio chrome lee
+     * como borde limpio, en vez de la línea clara que daría `border-default`. */
+    border-bottom: 1px solid var(--consus-nav-bg-pressed);
 
     /*
      * El anclaje va explícito. Sin `top`/`inset-inline`, un `position: fixed` cae
@@ -557,7 +560,7 @@
   }
 
   .consus-top-sidebar-dummy {
-    height: 60px;
+    height: 48px;
   }
 
   .consus-simple-table-table-container {
