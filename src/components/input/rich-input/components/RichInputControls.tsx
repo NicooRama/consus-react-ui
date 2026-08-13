@@ -21,7 +21,9 @@ import {
   INSERT_UNORDERED_LIST_COMMAND,
   REMOVE_LIST_COMMAND,
 } from '@lexical/list'
-import { $createCodeNode, $isCodeNode } from '@lexical/code'
+// Ver el comentario en RichInput.tsx: `@lexical/code-core` en lugar del barrel
+// `@lexical/code`, que arrastra prismjs sin que lo usemos.
+import { $createCodeNode, $isCodeNode } from '@lexical/code-core'
 import { cx } from '../../../../utils/cx'
 
 import { icons } from '../../../icon/icons'

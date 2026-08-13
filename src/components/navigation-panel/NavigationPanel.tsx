@@ -31,17 +31,16 @@ const NextButton = forwardRef<
   ComponentProps<typeof Button>
 >(function NextButton({ className = '', ...props }, ref) {
   // El botón (inline-flex, `w-auto`) no llena el `StyledLoaderWrapper` que lo
-  // envuelve, así que en mobile no se estira como el PrevButton —que sí es item
-  // directo del grid—. `max-[48rem]:w-full` es una utility y le gana al `w-auto`
-  // del Button, que en `@layer utilities` pisa el `width:100%` del CSS.
-  return <Button ref={ref} className={cx('consus-navigation-panel-next-button', 'max-[48rem]:w-full', className)} {...props} />
+  // envuelve. `w-full` es una utility y le gana al `w-auto` del Button, que en
+  // `@layer utilities` pisa el `width:100%` del CSS, para que llene el wrapper.
+  return <Button ref={ref} className={cx('consus-navigation-panel-next-button', 'w-full', className)} {...props} />
 })
 
 const StyledLoaderWrapper = forwardRef<
   ComponentRef<typeof LoaderWrapper>,
   ComponentProps<typeof LoaderWrapper>
 >(function StyledLoaderWrapper({ className = '', ...props }, ref) {
-  return <LoaderWrapper ref={ref} className={cx('consus-navigation-panel-styled-loader-wrapper', className)} {...props} />
+  return <LoaderWrapper ref={ref} className={cx('consus-navigation-panel-styled-loader-wrapper', 'w-full', className)} {...props} />
 })
 
 export interface NavigationPanelProps extends ComponentPropsWithoutRef<'div'> {

@@ -11,7 +11,14 @@ import type { EditorState, LexicalEditor } from 'lexical'
 import { $getRoot, $insertNodes } from 'lexical'
 import { HeadingNode, QuoteNode } from '@lexical/rich-text'
 import { ListNode, ListItemNode } from '@lexical/list'
-import { CodeNode } from '@lexical/code'
+// Desde `@lexical/code-core`, no `@lexical/code`: el barrel de `@lexical/code`
+// reexporta `@lexical/code-prism`, que arrastra prismjs entero + 15 gramáticas.
+// RichInput no registra `CodeHighlightNode` ni llama a `registerCodeHighlighting`,
+// así que el resaltado nunca se activa y todo ese peso era muerto. Peor: los
+// `prismjs/components/prism-*.js` dependen del global `window.Prism`, que el
+// wrapper CJS lazy de Rolldown setea recién después de que corren, y el build de
+// producción de los consumidores muere con "Prism is not defined".
+import { CodeNode } from '@lexical/code-core'
 import { $generateHtmlFromNodes, $generateNodesFromDOM } from '@lexical/html'
 import { cx } from '../../../utils/cx'
 
