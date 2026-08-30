@@ -985,10 +985,29 @@
    * `.inline-block` se emite después de `.grid`. Las capas resuelven eso:
    * `utilities` siempre gana sobre `components`.
    */
+  /*
+   * `flex` en columna y sin alto forzado — v5.1.
+   *
+   * Era `inline-block` con `height: fit-content`, y las dos cosas peleaban
+   * contra todos sus usos:
+   *
+   *   - Un `inline-block` no llena la celda de grilla que le toca, así que una
+   *     grilla de tarjetas quedaba con tarjetas de anchos distintos.
+   *   - `height: fit-content` anula el `align-items: stretch` que hace que las
+   *     tarjetas de una misma fila midan lo mismo. Sin eso, un pie con
+   *     `margin-top: auto` no tiene contra qué empujar y los pies quedan a
+   *     distinta altura entre tarjetas vecinas.
+   *
+   * La prueba estaba en los call-sites: prácticamente todos arrancaban con
+   * `className="flex …"`, `"grid h-auto …"` o `"h-full w-full"` para deshacerlo.
+   *
+   * Quien todavía quiera el alto al contenido lo pide explícito con `h-fit`,
+   * que como utility le gana a esta capa.
+   */
   .consus-card {
     position: relative;
-    display: inline-block;
-    height: fit-content;
+    display: flex;
+    flex-direction: column;
     padding: var(--consus-card-padding);
     border: 1px solid var(--consus-card-border);
     border-radius: var(--consus-card-radius);

@@ -98,8 +98,17 @@ export { InteractiveButtonsPanel, interactiveButtonsPanelParentStyles } from './
 
 /* ------------------------------------------------------- Layout, cards & containers */
 export { Container } from './components/container/Container'
-export { Card } from './components/card/Card'
-export type { CardProps } from './components/card/Card'
+export { Card, CardSection } from './components/card/Card'
+export type {
+  CardProps,
+  CardSectionProps,
+  CardElevation,
+  CardPadding,
+  CardRadius,
+  CardDirection,
+  CardSectionTone,
+  CardSectionDivider,
+} from './components/card/Card'
 export { CardFooter } from './components/card-footer/CardFooter'
 export type { CardFooterProps } from './components/card-footer/CardFooter'
 export { Divider, VerticalDivider, HorizontalDivider } from './components/divider/Divider'
@@ -153,6 +162,11 @@ export type { RichInputProps } from './components/input/rich-input/RichInput'
 /* --------------------------------------------------------------- Text & typography */
 export { Text } from './components/text/Text'
 export type { TextProps, TextTag, TextColor } from './components/text/Text'
+export type { TextAlign, TextLeading } from './styles/css/text.classes'
+export { Heading } from './components/heading/Heading'
+export type { HeadingProps, HeadingLevel } from './components/heading/Heading'
+export { VisuallyHidden } from './components/visually-hidden/VisuallyHidden'
+export type { VisuallyHiddenProps } from './components/visually-hidden/VisuallyHidden'
 export { Description } from './components/description/Description'
 
 /* ------------------------------------------------------------------ Media & icons */
@@ -226,7 +240,15 @@ export { ResultMessage } from './components/result-message/ResultMessage'
 export { EmptyMessageCard } from './components/empty-message-card/EmptyMessageCard'
 export { ActiveIndicator } from './components/active-indicator/ActiveIndicator'
 export { Badge } from './components/badge/Badge'
-export type { BadgeProps, BadgeIntent, BadgeEmphasis, BadgeSize } from './components/badge/Badge'
+export type {
+  BadgeProps,
+  BadgeIntent,
+  BadgeEmphasis,
+  BadgeSize,
+  BadgeShape,
+} from './components/badge/Badge'
+export { Dot } from './components/dot/Dot'
+export type { DotProps, DotSize } from './components/dot/Dot'
 export { Tag } from './components/tag/Tag'
 export type { TagProps, TagIntent, TagVariant, TagSize } from './components/tag/Tag'
 export { TagList } from './components/tag-list/TagList'
@@ -310,3 +332,69 @@ export {
   skeletonBackgroundAnimation,
   borderSkeletonLoading,
 } from './components/skeletons'
+
+/* ------------------------------------------------- Patrones de página (2026)
+ * Composiciones de layout extraídas de pantallas reales. A diferencia de los
+ * atómicos de arriba, estos ya toman decisiones: cómo se sale una barra del
+ * gutter, por qué todas las filas de una comparación miden lo mismo, dónde va el
+ * rótulo de un número. Ver `docs/ds-2026/05-patrones.md`. */
+export { PageContainer } from './components/page-container/PageContainer'
+export type { PageContainerProps, PageGutter, PageRhythm } from './components/page-container/PageContainer'
+export {
+  PageHeaderBar,
+  PageHeaderRow,
+  PageHeaderTitle,
+} from './components/page-header/PageHeaderBar'
+export type {
+  PageHeaderBarProps,
+  PageHeaderRowProps,
+  PageHeaderTitleProps,
+  PageHeaderSticky,
+  PageHeaderRowAlign,
+} from './components/page-header/PageHeaderBar'
+export { Overline } from './components/overline/Overline'
+export type { OverlineProps } from './components/overline/Overline'
+export { LabeledControl } from './components/labeled-control/LabeledControl'
+export type { LabeledControlProps } from './components/labeled-control/LabeledControl'
+export { AutoGrid } from './components/auto-grid/AutoGrid'
+export type { AutoGridProps } from './components/auto-grid/AutoGrid'
+export { StickyActionBar } from './components/sticky-action-bar/StickyActionBar'
+export type { StickyActionBarProps } from './components/sticky-action-bar/StickyActionBar'
+export { SegmentedControl } from './components/segmented-control/SegmentedControl'
+export type {
+  SegmentedControlProps,
+  SegmentedOption,
+  SegmentedVariant,
+  SegmentedSize,
+} from './components/segmented-control/SegmentedControl'
+export { ToggleChip, ChipGroup } from './components/toggle-chip/ToggleChip'
+export type { ToggleChipProps, ChipGroupProps, ChipEmphasis } from './components/toggle-chip/ToggleChip'
+export { SearchField } from './components/search-field/SearchField'
+export type { SearchFieldProps } from './components/search-field/SearchField'
+export { EmptyState } from './components/empty-state/EmptyState'
+export type { EmptyStateProps } from './components/empty-state/EmptyState'
+export { Stat } from './components/stat/Stat'
+export type { StatProps } from './components/stat/Stat'
+export { Meter } from './components/meter/Meter'
+export type { MeterProps } from './components/meter/Meter'
+export { QuantityStepper } from './components/quantity-stepper/QuantityStepper'
+export type { QuantityStepperProps } from './components/quantity-stepper/QuantityStepper'
+export { ComparisonCard } from './components/comparison-card/ComparisonCard'
+export type { ComparisonCardProps } from './components/comparison-card/ComparisonCard'
+export {
+  ComparisonOptionRow,
+  COMPARISON_ROW_MIN_HEIGHT,
+  comparisonRowStyle,
+} from './components/comparison-card/ComparisonOptionRow'
+export type {
+  ComparisonOptionRowProps,
+  ComparisonOptionState,
+} from './components/comparison-card/ComparisonOptionRow'
+export {
+  ComparisonCardSkeleton,
+  ComparisonCardSkeletons,
+} from './components/comparison-card/ComparisonCardSkeleton'
+export type {
+  ComparisonCardSkeletonProps,
+  ComparisonCardSkeletonsProps,
+} from './components/comparison-card/ComparisonCardSkeleton'

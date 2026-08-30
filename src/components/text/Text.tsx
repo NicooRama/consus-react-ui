@@ -1,42 +1,25 @@
-import {
-  forwardRef,
-  type ComponentPropsWithoutRef,
-  type CSSProperties,
-  type ElementType,
-  type ReactNode,
-} from 'react'
+import { forwardRef, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react'
 
 import type { ConsusIntent, Size, Weight } from '../../utils/types'
-import { INTENT_FG } from '../../styles/intent'
 import type { CommonStyleProps } from '../../styles/css/css.interface'
+import { layoutParts } from '../../styles/css/box.classes'
+import { mergeStyles } from '../../styles/css/style.utils'
 import {
-  commonStyle,
-  mergeStyles,
-  parseFontSize,
-  parseFontWeight,
-} from '../../styles/css/style.utils'
+  textParts,
+  type TextAlign,
+  type TextColorToken,
+  type TextLeading,
+} from '../../styles/css/text.classes'
 import { cx } from '../../utils/cx'
 
-export type TextTag = 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div' | 'span'
-export type TextColor = 'fade' | 'solid'
+export type TextTag = 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div' | 'span' | 'label'
 
 /**
- * Los dos alias tipográficos, resueltos a sus tokens semánticos.
- *
- * Sin `color` NI `intent` no se emite nada y el texto HEREDA del contenedor.
- * v5 emitía `fg-default` por defecto, y como es un estilo inline le ganaba a
- * cualquier clase: un contenedor con fondo propio (el sidebar, un callout) no
- * podía darle color a su propio texto. En claro eso dejaba texto gris oscuro
- * sobre el azul del sidebar — ilegible; en oscuro pasaba desapercibido porque
- * `fg-default` ya es casi blanco.
- *
- * Heredar da el mismo resultado en el caso normal: `body` ya declara
- * `color: var(--consus-fg-default)`.
+ * `fade` y `solid` son los nombres de v4. Desde v5.1 se aceptan además los
+ * roles del sistema (`muted`, `subtle`, `inverse`, `on-solid`, `disabled`), que
+ * es como se llaman en los tokens y en el resto de los componentes.
  */
-const TEXT_COLORS: Record<TextColor, string> = {
-  solid: 'var(--consus-fg-default)',
-  fade: 'var(--consus-fg-subtle)',
-}
+export type TextColor = TextColorToken
 
 export interface TextProps
   extends Omit<ComponentPropsWithoutRef<'p'>, 'color'>,
@@ -48,10 +31,31 @@ export interface TextProps
   color?: TextColor
   /** Intención semántica. Pisa a `color`. */
   intent?: ConsusIntent
-  textAlign?: string
+  align?: TextAlign
+  /** Interlineado. `tight` para títulos, `snug` para texto que envuelve en una tarjeta. */
+  leading?: TextLeading
+  /**
+   * Recorta a N renglones.
+   *
+   * Reemplaza al `className="line-clamp-2"` escrito a mano, que además de
+   * repetirse obliga a acordarse de que `line-clamp` convierte al elemento en un
+   * `-webkit-box` —y entonces deja de centrar su propio contenido, que es el bug
+   * clásico de los títulos de tarjeta.
+   */
+  lines?: 1 | 2 | 3 | 4 | 5 | 6
+  /** Recorta a un renglón con puntos suspensivos. */
+  truncate?: boolean
   uppercase?: boolean
   underline?: boolean
+  /** `text-wrap: pretty`: evita dejar una palabra sola en el último renglón. */
+  pretty?: boolean
+  /** Ancho máximo cómodo de lectura (~65 caracteres). */
+  prose?: boolean
+  nowrap?: boolean
   children?: ReactNode
+
+  /** @deprecated Usar `align`, que además está tipada. */
+  textAlign?: string
 }
 
 /**
@@ -60,9 +64,20 @@ export interface TextProps
  * Los tamaños salen de `--consus-text-*`, que aplican `clamp()`: el texto escala
  * con el viewport sin media queries y sin romper el zoom del navegador.
  *
- * Las props de estilo se resuelven a un objeto `style` en vez de generar clases:
- * `color` y `size` aceptan valores arbitrarios en runtime, que el escaneo
- * estático de Tailwind no puede anticipar.
+ * ─── Qué cambió en v5.1 ──────────────────────────────────────────────────────
+ * Las props se resuelven a CLASES y no a un objeto `style`. Un estilo inline le
+ * gana en especificidad a cualquier clase, así que antes `className` no podía
+ * pisar el tamaño, el color ni la alineación — y hasta el CSS de un contenedor
+ * padre quedaba sin efecto sobre el texto de adentro.
+ *
+ * La regla es la misma que la de los contenedores (ver `box.classes.ts`): token
+ * conocido → clase, valor arbitrario → estilo inline. Un `size={13}` sigue
+ * funcionando, y sigue siendo inline porque no hay otra forma de expresarlo.
+ *
+ * ─── Sobre el color ──────────────────────────────────────────────────────────
+ * Sin `color` NI `intent` no se emite nada y el texto HEREDA del contenedor.
+ * Emitir `fg-default` por defecto rompía cualquier bloque con fondo propio: en
+ * claro dejaba texto gris oscuro sobre el azul del sidebar.
  */
 export const Text = forwardRef<HTMLElement, TextProps>(function Text(
   {
@@ -71,9 +86,16 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(
     weight = 'regular',
     color,
     intent,
-    textAlign,
+    align,
+    leading,
+    lines,
+    truncate,
     uppercase,
     underline,
+    pretty,
+    prose,
+    nowrap,
+    textAlign,
     padding,
     margin,
     right,
@@ -88,33 +110,32 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(
 ) {
   const Component = tag as ElementType
 
+  const text = textParts({
+    size,
+    weight,
+    color,
+    intent,
+    align: align ?? textAlign,
+    leading,
+    lines,
+    truncate,
+    uppercase,
+    underline,
+    pretty,
+    prose,
+    nowrap,
+  })
+
+  const layout = layoutParts({ padding, margin, right, center, spanGridColumn })
+
   return (
     <Component
       ref={ref}
-      className={cx('m-0', intent && INTENT_FG[intent], className)}
-      style={mergeStyles(
-        {
-          fontSize: parseFontSize(size),
-          fontWeight: parseFontWeight(weight),
-          color: intent || !color ? undefined : TEXT_COLORS[color],
-          /*
-           * Sin `textAlign` explícito NO se emite nada, para que el texto herede
-           * la alineación del contenedor.
-           *
-           * v4 forzaba `left` siempre. Como es un estilo inline, le ganaba a
-           * cualquier clase: un `text-center` en la tarjeta padre no tenía
-           * efecto sobre ningún `<Text>` adentro.
-           *
-           * El cast adapta el `string` de la API pública al union de
-           * `CSSProperties`.
-           */
-          textAlign: textAlign as CSSProperties['textAlign'],
-          textTransform: uppercase ? 'uppercase' : undefined,
-          textDecoration: underline ? 'underline' : undefined,
-        },
-        commonStyle({ padding, margin, right, center, spanGridColumn }),
-        style,
-      )}
+      /* `m-0` primero: es el reset del margen que traen `<p>` y los `<h*>` del
+         preflight. Va antes que `layout.className` para que un `margin` explícito
+         le gane. */
+      className={cx('m-0', text.className, layout.className, className)}
+      style={mergeStyles(text.style, layout.style, style)}
       {...props}
     >
       {children}

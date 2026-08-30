@@ -4,7 +4,8 @@ import { cx } from '../../utils/cx'
 
 export type BadgeIntent = 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info'
 export type BadgeEmphasis = 'soft' | 'solid' | 'outline'
-export type BadgeSize = 'sm' | 'md'
+export type BadgeSize = 'xs' | 'sm' | 'md'
+export type BadgeShape = 'pill' | 'rounded'
 
 /**
  * @deprecated Nombres de v4, donde `variant` expresaba la INTENCIÓN.
@@ -23,10 +24,30 @@ export interface BadgeProps extends Omit<ComponentPropsWithoutRef<'span'>, 'colo
   intent?: BadgeIntent
   /** Énfasis visual. Los nombres de v4 (`success`, `error`, …) se siguen aceptando. */
   variant?: BadgeEmphasis | LegacyBadgeVariant
-  /** `xs` de v4 mapea a `sm`, y `sm` de v4 a `md` — el default de v4 era el grande. */
-  size?: BadgeSize | 'xs'
+  /**
+   * `xs` es la pastilla minúscula que va DENTRO de otro componente: el ahorro en
+   * el encabezado de una tarjeta, una promo al pie de una fila de precio. Estaba
+   * escrita a mano en cada uno de esos lugares.
+   *
+   * En v5.0 `xs` era un alias de `sm`; desde v5.1 es un tamaño real.
+   */
+  size?: BadgeSize
   /** Punto de color a la izquierda. Decorativo: nunca reemplaza al texto. */
   dot?: boolean
+  /**
+   * `pill` (default) es la cápsula redonda de un estado. `rounded` es el
+   * rectángulo de esquinas suaves que se usa cuando la pastilla va embebida en
+   * una línea de texto o pegada a otro dato: una cápsula ahí se lee como un
+   * botón.
+   */
+  shape?: BadgeShape
+  /**
+   * Agrega el borde del intent al énfasis `soft`.
+   *
+   * Un fondo teñido sobre una superficie ya teñida —la pastilla de ahorro dentro
+   * de una fila destacada— pierde el contorno y las dos manchas se leen como una.
+   */
+  bordered?: boolean
   /** v4 forzaba `text-transform: uppercase`, que rompe acrónimos y traducciones. */
   uppercase?: boolean
   children?: ReactNode
@@ -49,8 +70,25 @@ const LEGACY_INTENTS: Record<LegacyBadgeVariant, BadgeIntent> = {
 const isLegacyVariant = (v: string): v is LegacyBadgeVariant => v in LEGACY_INTENTS
 
 const SIZES: Record<BadgeSize, string> = {
-  sm: 'px-2 py-1 text-xs',
-  md: 'px-3 py-1.5 text-sm',
+  /* Sin padding vertical: el alto lo da el interlineado del texto. Una pastilla
+     de este cuerpo con padding arriba y abajo desalinea el renglón donde vive. */
+  xs: 'px-xs py-0 text-xxs',
+  sm: 'px-sm py-xs text-xs',
+  md: 'px-md py-1.5 text-sm',
+}
+
+const SHAPES: Record<BadgeShape, string> = {
+  pill: 'rounded-full',
+  rounded: 'rounded-sm',
+}
+
+const BORDERS: Record<BadgeIntent, string> = {
+  neutral: 'border border-neutral-line',
+  brand: 'border border-brand-line',
+  success: 'border border-success-line',
+  warning: 'border border-warning-line',
+  danger: 'border border-danger-line',
+  info: 'border border-info-line',
 }
 
 /* Clases literales completas: el scanner de Tailwind no resuelve interpolaciones. */
@@ -113,6 +151,8 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     intent,
     variant,
     size = 'md',
+    shape = 'pill',
+    bordered = false,
     dot = false,
     uppercase = false,
     className = '',
@@ -125,16 +165,19 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   const resolvedIntent: BadgeIntent = intent ?? (legacy ? LEGACY_INTENTS[variant] : 'neutral')
   const resolvedEmphasis: BadgeEmphasis =
     legacy || variant === undefined ? 'soft' : (variant as BadgeEmphasis)
-  const resolvedSize: BadgeSize = size === 'xs' ? 'sm' : size
+  const resolvedSize: BadgeSize = size
 
   return (
     <span
       ref={ref}
       className={cx(
         'inline-flex items-center justify-center gap-1.5 text-center align-middle',
-        'rounded-full font-semibold leading-tight',
+        'font-semibold leading-tight',
+        SHAPES[shape],
         SIZES[resolvedSize],
         EMPHASIS[resolvedEmphasis][resolvedIntent],
+        /* El énfasis `outline` ya trae su propio borde; agregarle otro lo duplica. */
+        bordered && resolvedEmphasis !== 'outline' && BORDERS[resolvedIntent],
         uppercase && 'uppercase tracking-wide',
         className,
       )}
