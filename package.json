@@ -35,7 +35,7 @@
     "build-storybook": "storybook build",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
-    "fast:push": "git add . && git commit -m \"chore: fast push\" && git push origin new-lib",
+    "fast:push": "git add . && git commit -m \"chore: fast push \" && git push origin new-lib",
     "publish:fast": "npm run fast:push && npm version patch && npm run build && npm publish --access public"
   },
   "peerDependencies": {
