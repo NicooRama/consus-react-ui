@@ -78,6 +78,8 @@ export type {
   ButtonIntent,
   ButtonSize,
 } from './components/button/Button'
+export { LinkButton } from './components/link-button/LinkButton'
+export type { LinkButtonProps } from './components/link-button/LinkButton'
 export { ButtonWrapper } from './components/button-wrapper/ButtonWrapper'
 export type { ButtonWrapperProps } from './components/button-wrapper/ButtonWrapper'
 export { ButtonTabs } from './components/button-tabs/ButtonTabs'
@@ -264,7 +266,33 @@ export { DetailsHeaderSkeleton } from './components/details-header/details-heade
 export { DetailsTitleHeader } from './components/details-title-header/DetailsTitleHeader'
 export { DetailsTitleHeaderSkeleton } from './components/details-title-header/details-title-header-skeleton/DetailsTitleHeaderSkeleton'
 
-/* ------------------------------------------------------------ Sidebars & navigation */
+/* ------------------------------------------------------------ Sidebars & navigation
+ *
+ * `AppSidebar` es el shell de navegación del sistema desde v5.1. `Sidebar`,
+ * `LeftSidebar` y `TopSidebar` quedan exportados y funcionando para los proyectos
+ * que ya los montan, pero no reciben más trabajo: ver `docs/ds-2026/07-sidebar.md`
+ * para la migración. */
+export { AppSidebar } from './components/app-sidebar/AppSidebar'
+export type { AppSidebarProps } from './components/app-sidebar/AppSidebar'
+export { SidebarNavLink } from './components/app-sidebar/SidebarNavLink'
+export type { SidebarNavLinkProps } from './components/app-sidebar/SidebarNavLink'
+export { SidebarAccountPanel } from './components/app-sidebar/SidebarAccountPanel'
+export type { SidebarAccountPanelProps } from './components/app-sidebar/SidebarAccountPanel'
+export { DEFAULT_SIDEBAR_LABELS } from './components/app-sidebar/appSidebar.interfaces'
+export type {
+  SidebarNavItem,
+  SidebarNavSection,
+  SidebarBrand,
+  SidebarAccount,
+  AppSidebarLabels,
+} from './components/app-sidebar/appSidebar.interfaces'
+export {
+  filterSections,
+  findItem,
+  findSectionOf,
+  getInitials,
+} from './components/app-sidebar/appSidebar.utils'
+
 export {
   LeftSidebar,
   TopSidebar,

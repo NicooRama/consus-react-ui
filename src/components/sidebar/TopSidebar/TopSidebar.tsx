@@ -61,6 +61,10 @@ const ButtonsContainer = forwardRef<ComponentRef<'div'>, ComponentPropsWithoutRe
   },
 )
 
+/**
+ * @deprecated La barra superior de mobile viene incluida en `AppSidebar`, que
+ * ademas muestra en que pantalla esta uno. Ver `docs/ds-2026/07-sidebar.md`.
+ */
 export const TopSidebar = forwardRef<HTMLDivElement, TopSidebarProps>(function TopSidebar(
   {
     topButtons,

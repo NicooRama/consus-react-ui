@@ -30,6 +30,9 @@ export interface SidebarProps
  * misma fila queda con un único item y el contenido toma el ancho completo, sin
  * media queries de este lado.
  */
+/**
+ * @deprecated Usar `AppSidebar`. Ver `docs/ds-2026/07-sidebar.md`.
+ */
 export const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(function Sidebar(
   {
     sections,

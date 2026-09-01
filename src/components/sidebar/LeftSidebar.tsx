@@ -54,6 +54,15 @@ const angleRight = fontAwesomeToIcon(faAngleRight)
  *   · En riel el texto se oculta VISUALMENTE, no se quita: es el nombre
  *     accesible del enlace.
  */
+/**
+ * @deprecated Usar `AppSidebar`, que es el shell completo (navegacion + barra
+ * superior de mobile + contenido) e incluye lo que este no tiene: buscador del
+ * menu, secciones plegables, contadores por item, panel de cuenta y tooltips en
+ * riel. Ver `docs/ds-2026/07-sidebar.md`.
+ *
+ * Se mantiene funcionando para los proyectos que ya lo montan; no recibe mas
+ * trabajo.
+ */
 export const LeftSidebar = forwardRef<HTMLElement, LeftSidebarProps>(function LeftSidebar(
   {
     sections,
