@@ -353,18 +353,6 @@
     }
   }
 
-  .consus-new-entity-card-content {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-gap: var(--consus-space-2);
-    text-align: center;
-    justify-items: center;
-  
-    button {
-      width: fit-content;
-    }
-  }
-
   .consus-not-found-container {
     display: grid;
     grid-template-columns: 1fr;
@@ -397,10 +385,15 @@
       padding: 0;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       list-style-type: none;
       gap: var(--consus-space-2);
       margin: 0;
-  
+
+      li.consus-pagination-nav-hidden {
+        display: none;
+      }
+
       a {
         box-sizing: content-box;
         display: block;
@@ -409,53 +402,46 @@
         text-align: center;
         cursor: pointer;
         text-decoration: none;
-        color: var(--consus-bg-brand-solid);
-        outline: none;
+        color: var(--consus-fg-brand);
+        border-radius: 50px;
         font-weight: 600;
-  
+
         -webkit-touch-callout: none;
         -webkit-user-select: none;
-        -khtml-user-select: none;
         -moz-user-select: none;
-        -ms-user-select: none;
-  
-        &:hover {
-          color: var(--consus-fg-brand);
-        }
+        user-select: none;
       }
-  
-      li {
-        &.active {
-          a {
-            color: var(--consus-fg-brand);
-            background-color: var(--consus-bg-brand-soft-hover);
-            border-radius: 50px;
-          }
-        }
-  
-        &:active {
-          a {
-            color: var(--consus-fg-brand);
-            background-color: var(--consus-bg-brand-solid);
-            border-radius: 50px;
-          }
-        }
-  
-        &.selected {
-          a {
-            color: var(--consus-fg-brand);
-            background-color: var(--consus-bg-brand-soft-hover);
-            border-radius: 50px;
-          }
-        }
-  
-        &:hover {
-          a {
-            color: var(--consus-fg-brand);
-            background-color: var(--consus-bg-brand-solid);
-            border-radius: 50px;
-          }
-        }
+
+      /*
+       * Jerarquia de estados: reposo (solo texto) -> hover (soft) -> actual (solid).
+       * El texto sobre un fondo `*-solid` siempre va con `--consus-fg-on-solid`:
+       * pintarlo con `--consus-fg-brand` daba 1.47:1 de contraste y el numero
+       * desaparecia al pasar el mouse.
+       */
+      li:not(.selected):not(.disabled):not(.break) > a:hover {
+        color: var(--consus-fg-brand);
+        background-color: var(--consus-bg-brand-soft-hover);
+      }
+
+      li:not(.selected):not(.disabled):not(.break) > a:active {
+        color: var(--consus-fg-on-solid);
+        background-color: var(--consus-bg-brand-solid-active);
+      }
+
+      li.selected > a {
+        color: var(--consus-fg-on-solid);
+        background-color: var(--consus-bg-brand-solid);
+      }
+
+      /* El "..." no navega a ningun lado: no es un control. */
+      li.break > a {
+        cursor: default;
+        color: var(--consus-fg-muted);
+      }
+
+      li.disabled > a {
+        cursor: not-allowed;
+        color: var(--consus-fg-disabled);
       }
     }
   }

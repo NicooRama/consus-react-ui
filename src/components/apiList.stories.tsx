@@ -16,8 +16,25 @@ const entities: Entity[] = [
   { id: 3, name: 'Third entity' },
 ]
 
+/*
+ * `component` apunta a `EntityCardsList`: es la única pieza del layout con props
+ * propias — el resto (`ApiPageContainer`, `EntityDetails`, `NewLink`) son
+ * contenedores que solo reciben `className` y children.
+ */
 const meta = {
   title: 'Commons/ApiList',
+  component: EntityCardsList,
+  args: { items: entities, itemSpacing: 'sm', loading: false, paginated: false, emptyMessage: 'No hay elementos en la lista' },
+  argTypes: {
+    itemSpacing: {
+      control: 'inline-radio',
+      options: ['none', 'xxs', 'xs', 'sm', 'md', 'lg', 'xlg'],
+      description: 'Separación entre tarjetas.',
+    },
+    loading: { control: 'boolean', description: 'Reemplaza la lista por su esqueleto.' },
+    paginated: { control: 'boolean', description: 'Agrega la barra de paginación al pie.' },
+    emptyMessage: { control: 'text' },
+  },
   decorators: [
     (Story) => (
       <MemoryRouter>
@@ -25,16 +42,17 @@ const meta = {
       </MemoryRouter>
     ),
   ],
-} satisfies Meta
+} satisfies Meta<typeof EntityCardsList<Entity>>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
+/** La story manipulable: las props de la lista salen del panel. */
 export const Default: Story = {
-  render: () => (
+  render: (args) => (
     <ApiPageContainer>
       <EntityCardsList
-        items={entities}
+        {...args}
         render={(entity) => (
           <Card>
             <Text>{entity.name}</Text>
@@ -51,10 +69,12 @@ export const Default: Story = {
   ),
 }
 
+/** Lista vacía: `emptyMessage` ocupa el lugar de las tarjetas. */
 export const Empty: Story = {
-  render: () => (
+  args: { items: [] },
+  render: (args) => (
     <ApiPageContainer>
-      <EntityCardsList<Entity> items={[]} render={(entity) => <Text>{entity.name}</Text>} />
+      <EntityCardsList<Entity> {...args} render={(entity) => <Text>{entity.name}</Text>} />
       <EntityDetails>
         <Text>No entity selected.</Text>
       </EntityDetails>

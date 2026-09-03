@@ -298,6 +298,37 @@ fondo abajo— el armado es:
 > `Card` pasó a ser `flex` en columna con `padding` configurable, así que las dos
 > se unificaron: `SurfaceCard` = `Card padding="none" clip`.
 
+#### `NewEntityCard`
+El atajo para crear algo, con la forma de un lugar más de la grilla.
+
+| Prop | | |
+| --- | --- | --- |
+| `title` | `string` | qué se crea, en imperativo: "Crear lista de productos" |
+| `description` | `string` | qué se gana creándolo. Con un título claro, sobra |
+| `to` / `onClick` | | con `to` es un `<Link>`; con `onClick`, un `<button>` |
+| `icon` | `ReactNode` | por defecto un `+` |
+| `layout` | `'grid' \| 'row'` | baldosa de grilla, o fila al final de una lista |
+| `minHeight` | `number \| string` | `200` — iguala la baldosa a las tarjetas vecinas |
+
+Va **al final** del listado y no en una barra aparte: el momento en que alguien
+quiere crear otra es justo después de mirar las que ya tiene, y ahí es donde está
+el ojo. Un botón "Nuevo" en el encabezado obliga a volver arriba.
+
+> **Por qué el borde punteado, y por qué no es una `Card`.** Es un HUECO, no
+> contenido: dice "acá podría haber una más" sin competir por atención con las que
+> ya existen. Con el borde sólido de una tarjeta real, a la vista es una tarjeta
+> más y hay que leerla para descubrir que no lo es. Una `Card` es una superficie
+> con contenido; esto es su ausencia.
+
+> **El elemento entero es el control.** Hasta v5.0 el único punto accionable era
+> un `PlusButton` adentro: clickear la tarjeta no hacía nada, y en una grilla de
+> tarjetas que sí son clickeables eso se aprende a los tropezones.
+
+Con descripción, el nombre accesible se declara entero y con separador
+(`"Crear lista. Elegí productos…"`): dejarlo salir de la concatenación de los dos
+textos depende de si el motor inserta un espacio entre nodos inline — Chrome sí,
+jsdom no.
+
 #### `EmptyState`
 El vacío de una grilla entera.
 

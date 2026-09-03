@@ -12,7 +12,31 @@ const meta = {
   title: 'Input/Typeahead',
   component: Typeahead,
   tags: ['autodocs'],
-  args: { options: [] },
+  args: {
+    options: [],
+    label: 'Producto',
+    placeholder: 'Buscá un producto...',
+    helperText: '',
+    errorText: '',
+    size: 'md',
+    disabled: false,
+    required: false,
+    multiple: false,
+    clearButton: false,
+    loading: false,
+  },
+  argTypes: {
+    label: { control: 'text' },
+    placeholder: { control: 'text' },
+    helperText: { control: 'text' },
+    errorText: { control: 'text', description: 'Presente = campo inválido (pinta el borde y anuncia el error).' },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    disabled: { control: 'boolean' },
+    required: { control: 'boolean' },
+    multiple: { control: 'boolean', description: 'Varias selecciones como pastillas dentro del campo.' },
+    clearButton: { control: 'boolean' },
+    loading: { control: 'boolean' },
+  },
 } satisfies Meta<typeof Typeahead>
 
 export default meta
@@ -28,12 +52,17 @@ const objectOptions = [
   { name: 'Item 5' },
 ]
 
+/**
+ * La story manipulable. `selected` vive en el estado del demo porque el
+ * componente es controlado: si viniera del panel, elegir una opción no haría nada.
+ */
 export const Primary: Story = {
-  render: () => {
+  render: (args) => {
     const [selected, setSelected] = useState<TypeaheadOption[]>([])
     return (
       <Typeahead
-        options={['Item 1', 'Item 2', 'Item 3']}
+        {...args}
+        options={fruitOptions}
         selected={selected}
         onChange={setSelected}
       />

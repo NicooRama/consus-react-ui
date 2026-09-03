@@ -127,6 +127,10 @@ export type { InfoCardProps } from './components/info-card/InfoCard'
 export { HeaderTitleCard } from './components/header-title-card/HeaderTitleCard'
 export { EntityListCard } from './components/entity-list-card/EntityListCard'
 export { NewEntityCard } from './components/new-entity-card/NewEntityCard'
+export type {
+  NewEntityCardProps,
+  NewEntityCardLayout,
+} from './components/new-entity-card/NewEntityCard'
 export { SelectEntityCard } from './components/select-entity-card/SelectEntityCard'
 export { ListCard } from './components/list-card/ListCard'
 export { SelectableCard } from './components/selectable-card/SelectableCard'

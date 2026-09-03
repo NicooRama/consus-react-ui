@@ -10,6 +10,24 @@ import { Card, CardSection } from './Card'
 const meta: Meta<typeof Card> = {
   title: 'Layout/Card',
   component: Card,
+  args: {
+    elevation: 1,
+    padding: 'md',
+    direction: 'column',
+    radius: 'md',
+    clip: false,
+    interactive: false,
+    container: false,
+  },
+  argTypes: {
+    elevation: { control: 'inline-radio', options: [0, 1, 2, 3] },
+    padding: { control: 'inline-radio', options: ['none', 'sm', 'md', 'lg'] },
+    direction: { control: 'inline-radio', options: ['column', 'row'] },
+    radius: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    clip: { control: 'boolean' },
+    interactive: { control: 'boolean' },
+    container: { control: 'boolean' },
+  },
   parameters: {
     docs: {
       description: {
@@ -23,9 +41,10 @@ const meta: Meta<typeof Card> = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+/** Todas las props del panel aplican acá. El resto son muestrarios fijos. */
 export const Default: Story = {
-  render: () => (
-    <Card className="gap-sm">
+  render: (args) => (
+    <Card {...args} className="gap-sm">
       <Heading level={3}>Card title</Heading>
       <Text color="fade">Some supporting copy inside the card.</Text>
       <Button className="self-start">Action</Button>

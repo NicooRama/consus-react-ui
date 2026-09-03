@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { MemoryRouter } from 'react-router-dom'
 import { useState } from 'react'
 
-import { LeftSidebar } from './LeftSidebar'
+import { LeftSidebar, type LeftSidebarProps } from './LeftSidebar'
 import { SidebarProvider, useSidebar } from './SidebarContext'
 import { HamburgerButton } from './HamburgerButton'
 import { icons } from '../icon/icons'
@@ -42,14 +42,14 @@ const sections = [
  * Debajo de `lg` el sidebar se saca del flujo (drawer) y el contenido pasa a
  * ocupar todo el ancho.
  */
-const Shell = ({ active }: { active?: string }) => {
+const Shell = (props: Partial<LeftSidebarProps>) => {
   const { opened, toggle } = useSidebar()
 
   return (
     <div className="flex min-h-[520px] bg-canvas">
       <LeftSidebar
+        {...props}
         sections={sections}
-        active={active}
         brand={
           <span className="flex items-center gap-2 font-semibold">
             <span className="grid size-7 place-items-center rounded-md bg-nav-fg-active/15">C</span>
@@ -92,17 +92,28 @@ const meta = {
       </MemoryRouter>
     ),
   ],
-  args: { sections },
+  args: { sections, active: 'dashboard', collapsible: true, label: 'Navegación principal' },
+  argTypes: {
+    active: {
+      control: 'select',
+      options: sections.flatMap((section) => section.buttons.map((button) => button.id)),
+      description: 'Id del botón activo. Se comunica con aria-current="page".',
+    },
+    collapsible: { control: 'boolean', description: 'Habilita el riel de iconos en escritorio.' },
+    label: { control: 'text', description: 'Nombre accesible del landmark de navegación.' },
+  },
 } satisfies Meta<typeof LeftSidebar>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = { render: () => <Shell active="dashboard" /> }
+/** La story manipulable. Las demás fijan su estado a propósito. */
+export const Default: Story = { render: (args) => <Shell {...args} /> }
 
 /** Arranca en modo riel: solo iconos, con el texto oculto pero accesible. */
 export const Colapsado: Story = {
   render: () => <Shell active="products" />,
+  parameters: { controls: { disable: true } },
   decorators: [
     (Story) => (
       <MemoryRouter>

@@ -259,3 +259,4 @@ Ninguna de estas es una API rota; todas son cambios de comportamiento visual.
 | `Badge size="xs"` | igual que `sm` | más chico de verdad |
 | `SurfaceCard` | componente propio | `Card padding="none" clip` |
 | `ComparisonBadge` | componente propio | `Badge intent="success" size="xs" shape="rounded" bordered` |
+| `NewEntityCard` | `Card` sólida + `PlusButton` adentro | hueco punteado, y el elemento entero es el control. `description` + `onClick` siguen compilando: sin `title`, la descripción pasa a ser el título |

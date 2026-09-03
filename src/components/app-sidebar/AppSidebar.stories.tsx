@@ -58,9 +58,31 @@ const SECTIONS: SidebarNavSection[] = [
   },
 ]
 
+/** Los ids navegables, para ofrecerlos como opciones de `active` en el panel. */
+const ITEM_IDS = SECTIONS.flatMap((section) => section.items.map((item) => item.id))
+
 const meta: Meta<typeof AppSidebar> = {
   title: 'Patrones/AppSidebar',
   component: AppSidebar,
+  args: {
+    active: 'compare',
+    searchable: true,
+    loadingAccount: false,
+    desktopBreakpoint: 1024,
+  },
+  argTypes: {
+    active: {
+      control: 'select',
+      options: ITEM_IDS,
+      description: 'Id del item activo. Se comunica con aria-current="page".',
+    },
+    searchable: { control: 'boolean', description: 'Buscador del menú, arriba de las secciones.' },
+    loadingAccount: { control: 'boolean', description: 'El pie muestra el esqueleto de la sesión.' },
+    desktopBreakpoint: {
+      control: { type: 'range', min: 480, max: 1440, step: 32 },
+      description: 'Debajo de este ancho el aside es un drawer y no hay riel. Subilo para ver el modo mobile sin achicar la ventana.',
+    },
+  },
   parameters: {
     layout: 'fullscreen',
     docs: {
@@ -106,13 +128,14 @@ const Contenido = () => (
   </PageContainer>
 )
 
+/** La story manipulable: `active`, buscador, estado de sesión y breakpoint. */
 export const ConSesion: Story = {
   name: 'Con sesión',
-  render: () => (
+  render: (args) => (
     <AppSidebar
+      {...args}
       sections={SECTIONS}
       brand={{ name: 'Consus', logo: <Logo />, to: '/' }}
-      active="compare"
       account={{ name: 'Martín Gómez', email: 'martin@consus.app' }}
       signInTo="/ingresar"
       signOutTo="/salir"

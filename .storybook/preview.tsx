@@ -25,7 +25,25 @@ const ColorSchemeDecorator = ({
 
 const preview: Preview = {
   parameters: {
-    controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
+    controls: {
+      matchers: { color: /(background|color)$/i, date: /Date$/i },
+      /**
+       * Las props obligatorias primero.
+       *
+       * El docgen las devuelve en el orden en que aparecen en la interfaz, que
+       * suele arrancar por lo accesorio. Con esto lo que define al componente
+       * queda arriba del panel.
+       */
+      sort: 'requiredFirst',
+      /**
+       * Fuera del panel lo que no se puede manipular con un control: handlers y
+       * slots de `ReactNode`. Un control de texto sobre `onClick` no hace nada,
+       * y sobre un slot lo reemplaza por un string — rompe la story.
+       *
+       * Cada story puede volver a incluir el suyo con `argTypes` si le sirve.
+       */
+      exclude: /^(on[A-Z].*|children|render|className|style|key|ref|as|asChild|tag|icon|iconStart|iconEnd|action|footer|brand|illustration)$/,
+    },
   },
   /**
    * Toggle de modo en la toolbar. Es la forma más barata de que una regresión de

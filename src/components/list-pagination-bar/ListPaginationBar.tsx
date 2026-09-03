@@ -65,7 +65,7 @@ export function ListPaginationBar<T>({
   }, [items, pageSize])
 
   const navigationClass = (navClass: string) =>
-    areNavigationNecesary(pageCount) || hideNavigators ? 'd-none' : navClass
+    areNavigationNecesary(pageCount) || hideNavigators ? 'consus-pagination-nav-hidden' : navClass
 
   const changePageNormalized = (selectedPageNumber: { selected: number }) =>
     changePage(selectedPageNumber.selected)
@@ -77,7 +77,6 @@ export function ListPaginationBar<T>({
       nextClassName={navigationClass('next')}
       pageNumber={actualPageNumber}
       pageCount={pageCount}
-      pageSize={pageSize}
       onChange={changePageNormalized}
       {...props}
     />

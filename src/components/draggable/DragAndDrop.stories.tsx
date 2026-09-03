@@ -7,6 +7,14 @@ import { DroppablePanel } from './droppable-panel/DroppablePanel'
 const meta = {
   title: 'Draggable/DragAndDrop',
   component: DraggableCard,
+  args: { dragId: 'task-1', children: 'Task 1' },
+  argTypes: {
+    dragId: {
+      control: 'text',
+      description: 'Lo que viaja en el dataTransfer y recibe el onDrop del panel.',
+    },
+    children: { control: 'text' },
+  },
 } satisfies Meta<typeof DraggableCard>
 
 export default meta
@@ -68,7 +76,25 @@ function DragAndDropDemo() {
   )
 }
 
+/**
+ * El tablero completo. Las dos columnas y el movimiento entre ellas son parte
+ * del demo, así que no dependen del panel de controles.
+ */
 export const Default: Story = {
-  args: { dragId: 'task-1', children: 'Task 1' },
   render: () => <DragAndDropDemo />,
+}
+
+/**
+ * La tarjeta sola, para manipular sus props. Arrastrala sobre cualquiera de los
+ * paneles de la story anterior para ver qué `dragId` llega.
+ */
+export const TarjetaSuelta: Story = {
+  render: (args) => (
+    <DroppablePanel
+      onDrop={(_event, id) => window.alert(`onDrop recibió: ${id}`)}
+      style={{ minHeight: 120, padding: 16, border: '1px dashed #ccc', borderRadius: 8 }}
+    >
+      <DraggableCard {...args} />
+    </DroppablePanel>
+  ),
 }

@@ -21,6 +21,15 @@ import { PageHeaderBar, PageHeaderRow, PageHeaderTitle } from './PageHeaderBar'
 const meta: Meta<typeof PageHeaderBar> = {
   title: 'Patrones/PageHeaderBar',
   component: PageHeaderBar,
+  args: { sticky: 'desktop', bleed: false },
+  argTypes: {
+    sticky: {
+      control: 'inline-radio',
+      options: ['desktop', 'always', 'never'],
+      description: 'Dónde la barra queda pegada al hacer scroll.',
+    },
+    bleed: { control: 'boolean', description: 'Contenido a sangre, sin el padding interno.' },
+  },
   parameters: {
     layout: 'fullscreen',
     docs: {
@@ -180,10 +189,11 @@ export const PantallaCompleta: Story = {
   render: () => <ComparadorDemo />,
 }
 
+/** Las props de la barra (`sticky`, `bleed`) se manejan desde el panel. */
 export const SoloElEncabezado: Story = {
-  render: () => (
+  render: (args) => (
     <PageContainer rhythm="none">
-      <PageHeaderBar sticky="never">
+      <PageHeaderBar {...args}>
         <PageHeaderRow align="end">
           <PageHeaderTitle
             eyebrow={<p className="text-xs text-fg-subtle">Mi despensa</p>}

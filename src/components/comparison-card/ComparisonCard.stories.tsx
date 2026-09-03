@@ -9,6 +9,19 @@ import { COMPARISON_ROW_MIN_HEIGHT, ComparisonOptionRow } from './ComparisonOpti
 const meta: Meta<typeof ComparisonCard> = {
   title: 'Patrones/ComparisonCard',
   component: ComparisonCard,
+  args: { titleLines: 2, headingLevel: 3, rowMinHeight: COMPARISON_ROW_MIN_HEIGHT.compact },
+  argTypes: {
+    titleLines: {
+      control: 'inline-radio',
+      options: [1, 2, 3],
+      description: 'Renglones reservados para el título. Es lo que alinea los precios entre tarjetas.',
+    },
+    headingLevel: { control: 'inline-radio', options: [2, 3, 4] },
+    rowMinHeight: {
+      control: { type: 'range', min: 32, max: 96, step: 4 },
+      description: 'Alto mínimo de TODAS las filas de la tarjeta.',
+    },
+  },
   parameters: {
     layout: 'padded',
     docs: {
@@ -35,15 +48,16 @@ const Media = () => (
   </span>
 )
 
+/** Las props de la tarjeta se manejan desde el panel; las filas son fijas. */
 export const Compacta: Story = {
-  render: () => (
+  render: (args) => (
     <div className="max-w-[360px]">
       <ComparisonCard
+        {...args}
         media={<Media />}
         title="Café instantáneo La Virginia clásico 170 g"
         subtitle="170 g"
         badge={<Badge intent="success" size="xs" shape="rounded" bordered>−18%</Badge>}
-        rowMinHeight={COMPARISON_ROW_MIN_HEIGHT.compact}
       >
         <ComparisonOptionRow
           leading={<Logo>COT</Logo>}

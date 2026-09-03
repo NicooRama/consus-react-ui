@@ -7,6 +7,11 @@ import { VisuallyHidden } from './VisuallyHidden'
 const meta: Meta<typeof VisuallyHidden> = {
   title: 'Typography/VisuallyHidden',
   component: VisuallyHidden,
+  args: { children: ' — estado de la factura', as: 'span' },
+  argTypes: {
+    children: { control: 'text', description: 'Texto que solo oye el lector de pantalla.' },
+    as: { control: 'inline-radio', options: ['span', 'div', 'p'] },
+  },
   parameters: {
     docs: {
       description: {
@@ -21,7 +26,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  render: () => (
+  render: (args) => (
     <div className="flex flex-col gap-sm">
       <Text size="xs" color="subtle">
         Visualmente hay un badge que dice solo “Vencido”. El lector anuncia “Vencido — estado de la
@@ -29,7 +34,7 @@ export const Default: Story = {
       </Text>
       <Badge intent="danger">
         Vencido
-        <VisuallyHidden> — estado de la factura</VisuallyHidden>
+        <VisuallyHidden {...args} />
       </Badge>
     </div>
   ),

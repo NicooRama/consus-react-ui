@@ -2,28 +2,45 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 
 import { Radio } from './Radio'
-import { RadioGroup } from './RadioGroup'
+import { RadioGroup, type RadioGroupProps } from './RadioGroup'
 
 // `label` y `children` son obligatorios en las props, así que CSF3 exige
 // defaults acá; cada story los pisa con su propio `render`.
 const meta = {
   title: 'Forms/RadioGroup',
   component: RadioGroup,
-  args: { label: 'Método de envío', children: null },
+  args: {
+    label: 'Método de envío',
+    children: null,
+    orientation: 'vertical',
+    disabled: false,
+    hideLabel: false,
+    errorText: '',
+  },
+  argTypes: {
+    label: { control: 'text', description: 'Se renderiza como <legend> del fieldset.' },
+    orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
+    hideLabel: { control: 'boolean', description: 'Oculta el legend sin sacarlo del árbol de accesibilidad.' },
+    disabled: { control: 'boolean', description: 'Deshabilita el grupo entero.' },
+    errorText: { control: 'text' },
+  },
 } satisfies Meta<typeof RadioGroup>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-const Controlado = ({ orientation }: { orientation?: 'vertical' | 'horizontal' }) => {
+/**
+ * La opción elegida vive en el estado del demo: `RadioGroup` es controlado, así
+ * que si `value` viniera del panel no se podría cambiar haciendo click.
+ */
+const Controlado = (props: Partial<RadioGroupProps>) => {
   const [value, setValue] = useState('normal')
   return (
     <RadioGroup
-      label="Método de envío"
+      {...(props as RadioGroupProps)}
       name="shipping"
       value={value}
       onChange={setValue}
-      orientation={orientation}
     >
       <Radio value="normal">Estándar (3 a 5 días)</Radio>
       <Radio value="express">Express (24 h)</Radio>
@@ -32,8 +49,8 @@ const Controlado = ({ orientation }: { orientation?: 'vertical' | 'horizontal' }
   )
 }
 
-export const Default: Story = { render: () => <Controlado /> }
-export const Horizontal: Story = { render: () => <Controlado orientation="horizontal" /> }
+export const Default: Story = { render: (args) => <Controlado {...args} /> }
+export const Horizontal: Story = { render: (args) => <Controlado {...args} orientation="horizontal" /> }
 
 export const Estados: Story = {
   render: () => (
