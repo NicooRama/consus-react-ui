@@ -123,16 +123,16 @@ const ICON_ONLY_SIZES: Record<ButtonSize, string> = {
 
 const SOLID: Record<ButtonIntent, string> = {
   brand:
-    'bg-brand-solid border-transparent text-fg-on-solid enabled:hover:bg-brand-solid-hover enabled:active:bg-brand-solid-active',
+    'bg-brand-solid border-transparent text-fg-on-brand-solid enabled:hover:bg-brand-solid-hover enabled:active:bg-brand-solid-active',
   neutral:
-    'bg-neutral-solid border-transparent text-fg-on-solid enabled:hover:bg-neutral-solid-hover enabled:active:bg-neutral-solid-active',
+    'bg-neutral-solid border-transparent text-fg-on-neutral-solid enabled:hover:bg-neutral-solid-hover enabled:active:bg-neutral-solid-active',
   danger:
-    'bg-danger-solid border-transparent text-fg-on-solid enabled:hover:bg-danger-solid-hover enabled:active:bg-danger-solid-active',
+    'bg-danger-solid border-transparent text-fg-on-danger-solid enabled:hover:bg-danger-solid-hover enabled:active:bg-danger-solid-active',
   success:
-    'bg-success-solid border-transparent text-fg-on-solid enabled:hover:bg-success-solid-hover enabled:active:bg-success-solid-active',
+    'bg-success-solid border-transparent text-fg-on-success-solid enabled:hover:bg-success-solid-hover enabled:active:bg-success-solid-active',
   warning:
-    'bg-warning-solid border-transparent text-fg-on-solid enabled:hover:bg-warning-solid-hover enabled:active:bg-warning-solid-active',
-  info: 'bg-info-solid border-transparent text-fg-on-solid enabled:hover:bg-info-solid-hover enabled:active:bg-info-solid-active',
+    'bg-warning-solid border-transparent text-fg-on-warning-solid enabled:hover:bg-warning-solid-hover enabled:active:bg-warning-solid-active',
+  info: 'bg-info-solid border-transparent text-fg-on-info-solid enabled:hover:bg-info-solid-hover enabled:active:bg-info-solid-active',
 }
 
 const OUTLINE: Record<ButtonIntent, string> = {

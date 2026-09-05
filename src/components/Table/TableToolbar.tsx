@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import type { Table as ReactTable } from '@tanstack/react-table'
 
 import { cx } from '../../utils/cx'
-import { SearchInput } from '../input/search-input/SearchInput'
+import { SearchField } from '../search-field/SearchField'
 import { Text } from '../text/Text'
 
 export interface TableToolbarProps<TData> {
@@ -39,7 +39,15 @@ export function TableToolbar<TData>({
   hideResultCount = false,
   className,
 }: TableToolbarProps<TData>) {
-  const initialValue = (table.getState().globalFilter as string | undefined) ?? ''
+  /*
+   * El valor sale del estado de la tabla, no de un `useState` local.
+   *
+   * `SearchField` es controlado, así que hay que darle un `value`. Duplicarlo en
+   * el toolbar crearía dos fuentes de verdad: quien llame a `setGlobalFilter`
+   * desde afuera (un chip de filtro, restaurar una vista guardada) movería la
+   * tabla y dejaría el input mostrando lo viejo.
+   */
+  const query = (table.getState().globalFilter as string | undefined) ?? ''
   const filtered = table.getFilteredRowModel().rows.length
   const total = table.getCoreRowModel().rows.length
 
@@ -48,14 +56,13 @@ export function TableToolbar<TData>({
       data-testid="tableToolbar"
       className={cx('flex flex-wrap items-center justify-between gap-2', className)}
     >
-      {/* El ancho va en un wrapper: el `className` de `<Input>` viaja al `<input>`,
-          no al frame que lo envuelve. */}
+      {/* El ancho va en un wrapper: el `className` de `<SearchField>` viaja al
+          `<input>`, no al frame que lo envuelve. */}
       <div className="min-w-56 max-w-80 flex-1">
-        <SearchInput
-          initialValue={initialValue}
-          onValueChange={(value) => table.setGlobalFilter(value)}
+        <SearchField
+          value={query}
+          onChange={(value) => table.setGlobalFilter(value)}
           placeholder={placeholder}
-          aria-label={placeholder}
         />
       </div>
       <div className="flex items-center gap-2">

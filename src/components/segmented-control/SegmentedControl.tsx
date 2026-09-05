@@ -100,7 +100,7 @@ export const SegmentedControl = <T extends string>({
             variant === 'pill' && 'rounded-full border-none',
             variant === 'pill' &&
               (isSelected
-                ? 'bg-brand-solid font-bold text-fg-on-solid'
+                ? 'bg-brand-solid font-bold text-fg-on-brand-solid'
                 : 'bg-transparent font-semibold text-fg-muted hover:text-fg'),
           )}
         >

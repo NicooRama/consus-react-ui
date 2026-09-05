@@ -114,7 +114,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
         aria-hidden="true"
         className={cx(
           'relative grid shrink-0 place-items-center rounded-sm border-[1.5px]',
-          'border-line-strong bg-surface text-fg-on-solid',
+          'border-line-strong bg-surface text-fg-on-brand-solid',
           'transition-[background-color,border-color] duration-[var(--consus-dur-fast)]',
           BOX_SIZES[size],
           // El check se revela escalando un `::after` recortado con clip-path:

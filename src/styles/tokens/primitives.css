@@ -13,14 +13,36 @@
  * vieja sobrevive como alias derivado en `theme.facade.ts`:
  *   lightest→100  lighten→200  light→400  normal→600  dark→700  darken→800  darkest→900
  *
- * Calibración: los pasos están elegidos para que se cumplan dos invariantes,
- * que son las que hacen seguras a las variantes `soft` y `solid`:
+ * Calibración: en las rampas FRÍAS (azul, verde, rojo, cian, slate) se cumplen
+ * dos invariantes, que son las que hacen seguras a `soft` y `solid`:
  *   · texto {700} sobre fondo {100}  ≥ 4.5:1
  *   · texto blanco  sobre fondo {600} ≥ 4.5:1
+ *
+ * El naranja NO las cumple, y no puede: a igual paso es mucho más luminoso, así
+ * que blanco sobre {600} da 3.28:1. Por eso el rol `brand` corre sus escalones
+ * un paso hacia abajo en `semantic.css` en vez de deformar la rampa. Es
+ * exactamente el trabajo de la capa rol→rampa: absorber que dos pinturas
+ * distintas no se comporten igual. `styles/contrast.test.ts` lo verifica.
  */
 
 :root {
-  /* ── Marca / primary ─────────────────────────────────────── */
+  /* ── Naranja — la marca ──────────────────────────────────── */
+  /* Calibrada distinto que las rampas frías: un naranja saturado es MUCHO más
+     claro que un azul del mismo paso, así que el escalón que aguanta texto
+     blanco cae dos posiciones más abajo. Ver `bg-brand-solid` en semantic.css. */
+  --consus-orange-50: #fff8e9;
+  --consus-orange-100: #ffedcd;
+  --consus-orange-200: #ffd9a0;
+  --consus-orange-300: #ffc370;
+  --consus-orange-400: #ffa838;
+  --consus-orange-500: #f78f00;
+  --consus-orange-600: #dc7100;
+  --consus-orange-700: #bc5a00;
+  --consus-orange-800: #9d4000;
+  --consus-orange-900: #782c07;
+  --consus-orange-950: #501a08;
+
+  /* ── Azul — sigue disponible, ya no es la marca ──────────── */
   --consus-blue-50: #eff6ff;
   --consus-blue-100: #d6e5f8;
   --consus-blue-200: #8fb8ec;
@@ -109,17 +131,17 @@
      De acá para arriba nadie vuelve a nombrar un color físico: `semantic.css`
      habla de `brand`/`danger`/`neutral`, nunca de `blue`/`red`/`slate`. */
 
-  --consus-brand-50: var(--consus-blue-50);
-  --consus-brand-100: var(--consus-blue-100);
-  --consus-brand-200: var(--consus-blue-200);
-  --consus-brand-300: var(--consus-blue-300);
-  --consus-brand-400: var(--consus-blue-400);
-  --consus-brand-500: var(--consus-blue-500);
-  --consus-brand-600: var(--consus-blue-600);
-  --consus-brand-700: var(--consus-blue-700);
-  --consus-brand-800: var(--consus-blue-800);
-  --consus-brand-900: var(--consus-blue-900);
-  --consus-brand-950: var(--consus-blue-950);
+  --consus-brand-50: var(--consus-orange-50);
+  --consus-brand-100: var(--consus-orange-100);
+  --consus-brand-200: var(--consus-orange-200);
+  --consus-brand-300: var(--consus-orange-300);
+  --consus-brand-400: var(--consus-orange-400);
+  --consus-brand-500: var(--consus-orange-500);
+  --consus-brand-600: var(--consus-orange-600);
+  --consus-brand-700: var(--consus-orange-700);
+  --consus-brand-800: var(--consus-orange-800);
+  --consus-brand-900: var(--consus-orange-900);
+  --consus-brand-950: var(--consus-orange-950);
 
   --consus-neutral-0: var(--consus-slate-0);
   --consus-neutral-50: var(--consus-slate-50);

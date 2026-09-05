@@ -90,16 +90,10 @@ export { EditButton } from './components/icon-button/EditButton'
 export { TrashButton } from './components/icon-button/TrashButton'
 export { PlusButton } from './components/icon-button/PlusButton'
 export { MinusButton } from './components/icon-button/MinusButton'
-export { SubstractButton } from './components/icon-button/SubstractButton'
-export { InteractiveButton } from './components/interactive-button/InteractiveButton'
-export { InteractiveRemoveButton } from './components/interactive-remove-button/InteractiveRemoveButton'
-export { ActionsPanel } from './components/actions-panel/ActionsPanel'
 export { ButtonsPanel } from './components/buttons-panel/ButtonsPanel'
 export { ButtonsPanelSkeleton } from './components/buttons-panel/buttons-panel-skeleton/ButtonsPanelSkeleton'
-export { InteractiveButtonsPanel, interactiveButtonsPanelParentStyles } from './components/interactive-buttons-panel/InteractiveButtonsPanel'
 
 /* ------------------------------------------------------- Layout, cards & containers */
-export { Container } from './components/container/Container'
 export { Card, CardSection } from './components/card/Card'
 export type {
   CardProps,
@@ -111,36 +105,27 @@ export type {
   CardSectionTone,
   CardSectionDivider,
 } from './components/card/Card'
-export { CardFooter } from './components/card-footer/CardFooter'
-export type { CardFooterProps } from './components/card-footer/CardFooter'
 export { Divider, VerticalDivider, HorizontalDivider } from './components/divider/Divider'
 export type { DividerOrientation } from './components/divider/Divider'
 export { Spacing } from './components/spacing/Spacing'
 export type { SpacingProps } from './components/spacing/Spacing'
 export { FormFrame } from './components/form-frame/FormFrame'
 export { VideoFrame } from './components/video-frame/VideoFrame'
-export { FlexContainer } from './components/CssComponents/FlexContainer/FlexContainer'
-export { GridContainer } from './components/CssComponents/GridContainer/GridContainer'
-export { NormalContainer } from './components/CssComponents/NormalContainer/NormalContainer'
 export { InfoCard } from './components/info-card/InfoCard'
 export type { InfoCardProps } from './components/info-card/InfoCard'
-export { HeaderTitleCard } from './components/header-title-card/HeaderTitleCard'
 export { EntityListCard } from './components/entity-list-card/EntityListCard'
 export { NewEntityCard } from './components/new-entity-card/NewEntityCard'
 export type {
   NewEntityCardProps,
   NewEntityCardLayout,
 } from './components/new-entity-card/NewEntityCard'
-export { SelectEntityCard } from './components/select-entity-card/SelectEntityCard'
 export { ListCard } from './components/list-card/ListCard'
 export { SelectableCard } from './components/selectable-card/SelectableCard'
-export { OptionImageCard } from './components/option-image-card/OptionImageCard'
 export { Breadcrumb } from './components/Breadcrumb/Breadcrumb'
 
 /* --------------------------------------------------------------- Inputs & controls */
 export { Input, InputRightIconContainer } from './components/input/Input'
 export type { InputProps, InputSize, MaskFn } from './components/input/Input'
-export { SearchInput } from './components/input/search-input/SearchInput'
 export { Select } from './components/select/Select'
 export type { SelectProps } from './components/select/Select'
 export { Checkbox } from './components/checkbox/Checkbox'
@@ -149,11 +134,6 @@ export { Radio } from './components/radio/Radio'
 export type { RadioProps } from './components/radio/Radio'
 export { RadioGroup, useRadioGroup } from './components/radio/RadioGroup'
 export type { RadioGroupProps } from './components/radio/RadioGroup'
-export { CheckOptionsSelector } from './components/check-options-selector/CheckOptionsSelector'
-export { RadioButton } from './components/radio-button/RadioButton'
-export type { RadioButtonProps, RadioButtonVariant } from './components/radio-button/RadioButton'
-export { RadioButtonGroup } from './components/radio-button-group/RadioButtonGroup'
-export type { RadioButtonGroupProps } from './components/radio-button-group/RadioButtonGroup'
 export { Switch } from './components/switch/Switch'
 export type { SwitchProps } from './components/switch/Switch'
 export { DatePicker } from './components/date-picker/DatePicker'
@@ -191,7 +171,6 @@ export { InteractiveCheckIcon } from './components/selectable-card/InteractiveCh
 /* ------------------------------------------------------------------ Lists & tables */
 export { List } from './components/list/List'
 export { ListItems } from './components/list/list-items/ListItems'
-export { SimpleTable, TableContainer } from './components/simple-table/SimpleTable'
 export { Table } from './components/Table/Table'
 export type {
   TableProps,
@@ -234,7 +213,6 @@ export { Popover } from './components/popover/Popover'
 export { PopoverContent } from './components/popover/PopoverContent'
 export { ConfirmationPopoverButton } from './components/popover/ConfirmationPopoverButton'
 export { PlusPopoverButtonForm } from './components/popover/PlusPopoverButtonForm'
-export { InteractiveRemovePopover } from './components/interactive-remove-popover/InteractiveRemovePopover'
 export { WithTooltip } from './components/with-tooltip/WithTooltip'
 export { ModalHeader } from './components/modal/modal-header/ModalHeader'
 
@@ -265,10 +243,6 @@ export { ErrorPage } from './components/error-page/ErrorPage'
 export { toastContainerConfig } from './components/toast/toastContainerConfig'
 
 /* ----------------------------------------------------------------- Headers/details */
-export { DetailsHeader } from './components/details-header/DetailsHeader'
-export { DetailsHeaderSkeleton } from './components/details-header/details-header-skeleton/DetailsHeaderSkeleton'
-export { DetailsTitleHeader } from './components/details-title-header/DetailsTitleHeader'
-export { DetailsTitleHeaderSkeleton } from './components/details-title-header/details-title-header-skeleton/DetailsTitleHeaderSkeleton'
 
 /* ------------------------------------------------------------ Sidebars & navigation
  *
@@ -298,16 +272,11 @@ export {
 } from './components/app-sidebar/appSidebar.utils'
 
 export {
-  LeftSidebar,
-  TopSidebar,
-  Sidebar,
   SidebarProvider,
   useSidebar,
   HamburgerButton,
   useActiveSidebarButton,
 } from './components/sidebar'
-export { Header } from './components/header/Header'
-export { useActiveHeaderButton } from './components/header/header.hooks'
 export { NavigationPanel } from './components/navigation-panel/NavigationPanel'
 export { NavigationPanelSkeleton } from './components/navigation-panel/NavigationPanelSkeleton'
 export { Stepper } from './components/stepper/Stepper'
@@ -324,11 +293,6 @@ export { DraggableCard } from './components/draggable/draggable-card/DraggableCa
 export { DroppablePanel } from './components/draggable/droppable-panel/DroppablePanel'
 
 /* ------------------------------------------------------------------- Option sliders */
-export { OptionsSliderContainer } from './components/options-slider/OptionsSliderContainer'
-export { CheckOptionsSlider } from './components/options-slider/CheckOptionsSlider/CheckOptionsSlider'
-export { RadioOptionsSlider } from './components/options-slider/RadioOptionsSlider/RadioOptionsSlider'
-export type { OptionsSliderRender } from './components/options-slider/optionsSlider.types'
-export { OptionSelector } from './components/option-selector/OptionSelector'
 
 /* -------------------------------------------------------------------- API layouts */
 export {
@@ -430,3 +394,78 @@ export type {
   ComparisonCardSkeletonProps,
   ComparisonCardSkeletonsProps,
 } from './components/comparison-card/ComparisonCardSkeleton'
+
+/* ======================================================================
+ * v5 — piezas incorporadas desde la librería de diseño
+ * ====================================================================== */
+
+/* ------------------------------------------------------------ Formularios */
+/* `Field` es el andamiaje que `Input` y `Textarea` ya usan por dentro. Se
+   exporta para envolver cualquier control — `Select`, un grupo de botones —
+   con el mismo label, la misma ayuda y el mismo ARIA. */
+export { Field } from './components/field/Field'
+export type { FieldProps, FieldControlProps } from './components/field/Field'
+export { Textarea } from './components/textarea/Textarea'
+export type { TextareaProps } from './components/textarea/Textarea'
+
+/* --------------------------------------------------------------- Átomos */
+export { Avatar, AvatarGroup } from './components/avatar/Avatar'
+export type {
+  AvatarProps,
+  AvatarGroupProps,
+  AvatarSize,
+  AvatarStatus,
+} from './components/avatar/Avatar'
+export { Kbd } from './components/kbd/Kbd'
+export type { KbdProps } from './components/kbd/Kbd'
+
+/* ------------------------------------------------------------ Moléculas */
+export { Tabs } from './components/tabs/Tabs'
+export type { TabsProps, TabItem } from './components/tabs/Tabs'
+export { Alert } from './components/alert/Alert'
+export type { AlertProps, AlertIntent } from './components/alert/Alert'
+export { Menu } from './components/menu/Menu'
+export type { MenuProps, MenuItem } from './components/menu/Menu'
+export { GroupHeader } from './components/group-header/GroupHeader'
+export type { GroupHeaderProps } from './components/group-header/GroupHeader'
+export { StatusChip } from './components/status-chip/StatusChip'
+export type { StatusChipProps } from './components/status-chip/StatusChip'
+export { ProgressRing } from './components/progress-ring/ProgressRing'
+export type { ProgressRingProps, ProgressRingSize } from './components/progress-ring/ProgressRing'
+export { ContextSwitcher } from './components/context-switcher/ContextSwitcher'
+export type { ContextSwitcherProps } from './components/context-switcher/ContextSwitcher'
+export { FacetProgressItem } from './components/facet-progress-item/FacetProgressItem'
+export type { FacetProgressItemProps } from './components/facet-progress-item/FacetProgressItem'
+export { SelectableRow } from './components/selectable-row/SelectableRow'
+export type { SelectableRowProps, SelectableRowSize } from './components/selectable-row/SelectableRow'
+
+/* ----------------------------------------------------------- Organismos */
+export { EntryCard } from './components/entry-card/EntryCard'
+export type { EntryCardProps, EntryDetailRow } from './components/entry-card/EntryCard'
+export { Timeline } from './components/timeline/Timeline'
+export type { TimelineProps, TimelineEvent } from './components/timeline/Timeline'
+export { CommandPalette } from './components/command-palette/CommandPalette'
+export type { CommandPaletteProps, Command } from './components/command-palette/CommandPalette'
+
+/* ------------------------------------------------------------- Overlays */
+/* Los tres son un `<dialog>` + `showModal()`. Ver `overlay/useModalDialog`. */
+export { Modal } from './components/modal/Modal'
+export type { ModalProps, ModalSize } from './components/modal/Modal'
+export { Drawer } from './components/drawer/Drawer'
+export type { DrawerProps, DrawerSide } from './components/drawer/Drawer'
+export { BottomSheet } from './components/bottom-sheet/BottomSheet'
+export type { BottomSheetProps } from './components/bottom-sheet/BottomSheet'
+export { CloseButton } from './components/overlay/CloseButton'
+export type { CloseButtonProps } from './components/overlay/CloseButton'
+export { useModalDialog } from './components/overlay/useModalDialog'
+export type { UseModalDialogOptions } from './components/overlay/useModalDialog'
+
+/* ----------------------------------------------------------------- Móvil */
+export { MobileNavBar } from './components/mobile-nav-bar/MobileNavBar'
+export type { MobileNavBarProps, MobileNavItem } from './components/mobile-nav-bar/MobileNavBar'
+export { Fab } from './components/fab/Fab'
+export type { FabProps } from './components/fab/Fab'
+export { SwipeAction } from './components/swipe-action/SwipeAction'
+export type { SwipeActionProps } from './components/swipe-action/SwipeAction'
+export { PullToRefresh } from './components/pull-to-refresh/PullToRefresh'
+export type { PullToRefreshProps, PullState } from './components/pull-to-refresh/PullToRefresh'

@@ -107,7 +107,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 const Logo = () => (
-  <span className="flex size-[28px] flex-none items-center justify-center rounded-md bg-brand-solid text-xs font-bold text-fg-on-solid">
+  <span className="flex size-[28px] flex-none items-center justify-center rounded-md bg-brand-solid text-xs font-bold text-fg-on-brand-solid">
     C
   </span>
 )

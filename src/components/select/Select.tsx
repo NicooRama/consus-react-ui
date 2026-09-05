@@ -23,6 +23,13 @@ export interface SelectProps<T = unknown> {
   /** Nombre accesible. Obligatorio si no hay un `<label>` asociado. */
   'aria-label'?: string
   'aria-labelledby'?: string
+  /**
+   * Ayuda o error asociados, normalmente puestos por `Field`.
+   *
+   * Sin esto, un `Select` dentro de un `Field` mostraba el mensaje pero no lo
+   * anunciaba: el nodo existía y nadie lo apuntaba.
+   */
+  'aria-describedby'?: string
   disabled?: boolean
   invalid?: boolean
 
@@ -232,6 +239,7 @@ export function Select<T = unknown>({
         aria-controls={open ? listId : undefined}
         aria-activedescendant={open && activeIndex >= 0 ? optionId(activeIndex) : undefined}
         aria-invalid={invalid || undefined}
+        aria-describedby={aria['aria-describedby']}
         disabled={disabled}
         onClick={() => (open ? close(false) : openList(selectedIndex >= 0 ? selectedIndex : 0))}
         onKeyDown={handleKeyDown}

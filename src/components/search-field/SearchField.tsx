@@ -41,6 +41,15 @@ export interface SearchFieldProps {
   /** Ancho del campo arriba del corte mobile; abajo ocupa todo el renglón. */
   width?: number | string
   icon?: ReactNode
+  /**
+   * Nombre accesible del campo.
+   *
+   * Por defecto toma el `placeholder`. No alcanza con dejar solo el placeholder:
+   * desaparece apenas se escribe, y varias combinaciones de lector no lo anuncian
+   * como nombre. Se declara explícito cuando el placeholder es un ejemplo
+   * ("Buscar «leche entera»…") y no describe el campo.
+   */
+  'aria-label'?: string
   className?: string
   'data-testid'?: string
 }
@@ -61,6 +70,7 @@ export const SearchField = ({
   disabled = false,
   width = 280,
   icon,
+  'aria-label': ariaLabel,
   className = '',
   ...props
 }: SearchFieldProps): ReactNode => {
@@ -75,6 +85,7 @@ export const SearchField = ({
     >
       <Input
         placeholder={placeholder}
+        aria-label={ariaLabel ?? placeholder}
         value={value}
         onTextChange={onChange}
         disabled={disabled}

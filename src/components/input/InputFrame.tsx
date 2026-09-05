@@ -1,6 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 
 import { cx } from '../../utils/cx'
+import { Field } from '../field/Field'
 
 export interface InputFrameProps {
   label?: string
@@ -39,7 +40,13 @@ export const InputRightIconContainer = ({
 )
 
 /**
- * Andamiaje de un campo: label, slots de icono, helper y error.
+ * Andamiaje de un `Input`: los slots de icono, sobre `Field`.
+ *
+ * ─── Por qué ya no tiene label ni mensaje propios ────────────────────────────
+ * Los tenía duplicados con `Field`. Dos copias de la misma región `aria-live`
+ * son dos lugares donde arreglar el mismo bug, y el de esta región es sutil: si
+ * el nodo del mensaje se monta junto con el error, varios lectores no lo
+ * anuncian. Ahora esa lógica vive en un solo lado.
  *
  * ─── Container query ─────────────────────────────────────────────────────────
  * El layout responde al ANCHO DEL CONTENEDOR, no al del viewport. Un `Input`
@@ -59,34 +66,19 @@ export const InputFrame = ({
   helperId,
   className = '',
   children,
-}: InputFrameProps) => {
-  const hasError = !!errorText
-  const helperContent = errorText ?? helperText
-
-  return (
-    <div className={cx('@container/field flex w-full flex-col', className)}>
-      {label && (
-        <label
-          htmlFor={htmlFor}
-          className={cx(
-            'mb-0.5 text-xs',
-            hideLabel && 'sr-only',
-            disabled ? 'text-fg-disabled' : 'text-fg',
-          )}
-        >
-          {label}
-          {required && (
-            <>
-              <span aria-hidden="true" className="ms-0.5 text-danger-fg">
-                *
-              </span>
-              {/* Un asterisco no se lee. El requisito tiene que estar en texto. */}
-              <span className="sr-only"> (obligatorio)</span>
-            </>
-          )}
-        </label>
-      )}
-
+}: InputFrameProps) => (
+  <Field
+    label={label}
+    hideLabel={hideLabel}
+    helperText={helperText}
+    errorText={errorText}
+    required={required}
+    disabled={disabled}
+    id={htmlFor}
+    messageId={helperId}
+    className={className}
+  >
+    {() => (
       <div
         className={cx(
           'relative',
@@ -107,25 +99,6 @@ export const InputFrame = ({
         {children}
         {rightIcon && <InputRightIconContainer>{rightIcon}</InputRightIconContainer>}
       </div>
-
-      {/*
-       * El contenedor del mensaje existe SIEMPRE en el DOM, aunque esté vacío.
-       * Si se montara recién al aparecer el error, muchos lectores de pantalla
-       * no anuncian nada: necesitan que la región viva ya esté presente para
-       * detectar el cambio de contenido.
-       */}
-      <span
-        id={helperId}
-        role={hasError ? 'alert' : undefined}
-        aria-live={hasError ? 'polite' : undefined}
-        className={cx(
-          'mt-0.5 min-h-[1em] text-xxs',
-          hasError ? 'text-danger-fg' : 'text-fg-muted',
-          !helperContent && 'sr-only',
-        )}
-      >
-        {helperContent}
-      </span>
-    </div>
-  )
-}
+    )}
+  </Field>
+)

@@ -11,14 +11,22 @@ import type { ConsusIntent } from '../utils/types'
  * y que se desincronicen cuando se agrega un intent.
  */
 
-/** Fondo saturado + texto sobre él. */
+/**
+ * Fondo saturado + texto sobre él.
+ *
+ * El texto sale de `text-fg-on-{intent}-solid` y no del `text-fg-on-solid`
+ * único: no todas las pinturas tienen la misma luminosidad. En dark los solids
+ * son el paso {500} y ahí el blanco cae a 2.4:1 sobre naranja o ámbar, así que
+ * el token de cada intent resuelve a blanco o a tinta según su propio fondo.
+ * Los pares están verificados en `styles/tokens/contrast.test.ts`.
+ */
 export const INTENT_SOLID: Record<ConsusIntent, string> = {
-  brand: 'bg-brand-solid text-fg-on-solid',
-  neutral: 'bg-neutral-solid text-fg-on-solid',
-  danger: 'bg-danger-solid text-fg-on-solid',
-  success: 'bg-success-solid text-fg-on-solid',
-  warning: 'bg-warning-solid text-fg-on-solid',
-  info: 'bg-info-solid text-fg-on-solid',
+  brand: 'bg-brand-solid text-fg-on-brand-solid',
+  neutral: 'bg-neutral-solid text-fg-on-neutral-solid',
+  danger: 'bg-danger-solid text-fg-on-danger-solid',
+  success: 'bg-success-solid text-fg-on-success-solid',
+  warning: 'bg-warning-solid text-fg-on-warning-solid',
+  info: 'bg-info-solid text-fg-on-info-solid',
 }
 
 /** Fondo teñido + texto del intent. Par validado ≥4.5:1 en ambos modos. */

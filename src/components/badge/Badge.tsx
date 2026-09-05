@@ -102,12 +102,12 @@ const SOFT: Record<BadgeIntent, string> = {
 }
 
 const SOLID: Record<BadgeIntent, string> = {
-  neutral: 'bg-neutral-solid text-fg-on-solid',
-  brand: 'bg-brand-solid text-fg-on-solid',
-  success: 'bg-success-solid text-fg-on-solid',
-  warning: 'bg-warning-solid text-fg-on-solid',
-  danger: 'bg-danger-solid text-fg-on-solid',
-  info: 'bg-info-solid text-fg-on-solid',
+  neutral: 'bg-neutral-solid text-fg-on-neutral-solid',
+  brand: 'bg-brand-solid text-fg-on-brand-solid',
+  success: 'bg-success-solid text-fg-on-success-solid',
+  warning: 'bg-warning-solid text-fg-on-warning-solid',
+  danger: 'bg-danger-solid text-fg-on-danger-solid',
+  info: 'bg-info-solid text-fg-on-info-solid',
 }
 
 const OUTLINE: Record<BadgeIntent, string> = {

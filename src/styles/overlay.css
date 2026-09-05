@@ -1,0 +1,146 @@
+/**
+ * OVERLAYS — Modal, Drawer, BottomSheet.
+ *
+ * Los tres son un `<dialog>` abierto con `showModal()`. Lo que hay acá es lo
+ * único que no se puede escribir como utility de Tailwind:
+ *
+ *   · `::backdrop` — es un pseudo-elemento del navegador, no un hermano;
+ *   · el reset del `<dialog>`, que trae margen automático, borde y ancho
+ *     `max-content` propios del user-agent;
+ *   · `@starting-style`, que es lo que permite animar la ENTRADA de un
+ *     elemento que aparece en la top layer.
+ *
+ * Va en `@layer components` para que una utility pasada por `className` —
+ * un ancho, un padding — le gane.
+ */
+
+@layer components {
+  .consus-dialog {
+    /* El user-agent le pone `margin: auto`, `border: solid` y un ancho
+       `max-content`. Sin resetear, un drawer de 380px queda centrado y con
+       borde de sistema. */
+    margin: 0;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: none;
+    background: var(--consus-bg-surface);
+    color: var(--consus-fg-default);
+    overflow: visible;
+  }
+
+  .consus-dialog::backdrop {
+    background: var(--consus-bg-overlay);
+    animation: consus-overlay-in var(--consus-dur-fast) var(--consus-ease-standard);
+  }
+
+  /* ── Modal: centrado ──────────────────────────────────────── */
+  .consus-dialog-center {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-height: calc(100dvh - 2 * var(--consus-space-6));
+    overflow-y: auto;
+    border-radius: var(--consus-radius-xl);
+    box-shadow: var(--consus-shadow-4);
+    animation: consus-dialog-in var(--consus-dur-normal) var(--consus-ease-standard);
+  }
+
+  /* ── Drawer: pegado a un borde, alto completo ─────────────── */
+  .consus-dialog-right,
+  .consus-dialog-left {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    height: 100dvh;
+    /* Abajo del corte mobile ocupa todo: un panel de 380px en una pantalla de
+       360 se sale, y recortarlo esconde justo el borde donde está la X. */
+    width: min(var(--consus-drawer-w, 380px), 100vw);
+    box-shadow: var(--consus-shadow-4);
+  }
+
+  .consus-dialog-right {
+    left: auto;
+    right: 0;
+    animation: consus-sheet-in-right var(--consus-dur-slow) var(--consus-ease-standard);
+  }
+
+  .consus-dialog-left {
+    right: auto;
+    left: 0;
+    animation: consus-sheet-in-left var(--consus-dur-slow) var(--consus-ease-standard);
+  }
+
+  /* ── BottomSheet: pegado abajo ────────────────────────────── */
+  .consus-dialog-bottom {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 85dvh;
+    overflow-y: auto;
+    border-radius: var(--consus-radius-xl) var(--consus-radius-xl) 0 0;
+    box-shadow: var(--consus-shadow-4);
+    animation: consus-bottom-in var(--consus-dur-slow) var(--consus-ease-standard);
+  }
+
+  /* ── Paleta de comandos: arriba, no centrada ──────────────── */
+  .consus-dialog-palette {
+    position: fixed;
+    /* Se ancla al 12% del alto y no al centro: la lista crece hacia abajo, y
+       centrada verticalmente el input saltaría a medida que se filtra. */
+    inset: 12dvh auto auto 50%;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 2 * var(--consus-space-6)));
+    border-radius: var(--consus-radius-xl);
+    box-shadow: var(--consus-shadow-4);
+    animation: consus-dialog-in var(--consus-dur-normal) var(--consus-ease-standard);
+  }
+
+  /*
+   * Sin movimiento: se sigue viendo la aparición, pero sin desplazamiento.
+   *
+   * Se anula el `animation` en vez de bajarlo a `0.01ms`: acá el motivo del
+   * pedido es el desplazamiento en sí, no la duración.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .consus-dialog-center,
+    .consus-dialog-right,
+    .consus-dialog-left,
+    .consus-dialog-bottom,
+    .consus-dialog-palette,
+    .consus-dialog::backdrop {
+      animation: none;
+    }
+  }
+}
+
+@keyframes consus-overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes consus-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@keyframes consus-sheet-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes consus-sheet-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes consus-bottom-in {
+  from {
+    transform: translateY(100%);
+  }
+}

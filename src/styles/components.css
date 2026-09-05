@@ -9,63 +9,6 @@
  */
 
 @layer components {
-  .consus-top-sidebar-buttons-container {
-    margin-left: auto;
-    display: flex;
-    gap: var(--consus-space-3);
-    align-items: center;
-  
-    button {
-      &.with-children {
-        @media (max-width: 48rem) {
-          padding: 6px;
-          width: auto;
-  
-          .children {
-            display: none;
-          }
-        }
-      }
-    }
-  }
-
-}
-
-@layer components {
-  .consus-check-options-selector {
-    display: flex;
-    gap: var(--consus-space-2);
-    flex-wrap: wrap;
-
-    .checkbox {
-      color: black;
-      display: inline-flex;
-      border: 1px solid var(--consus-border-default);
-      border-radius: 6px;
-      /* 10.5px / 10px no están en la escala: sostienen el alto de 40px del campo. */
-      padding: 10.5px var(--consus-space-5) 10.5px 10px;
-
-      &:focus {
-        border-color: var(--consus-bg-brand-solid);
-      }
-
-      @media (max-width: 48rem) {
-        width: 100%;
-      }
-    }
-  }
-}
-
-@layer components {
-  .consus-actions-panel-container {
-    display: flex;
-    place-content: center;
-    gap: var(--consus-space-2);
-  
-    * {
-      padding: 0 !important;
-    }
-  }
 
   .consus-backoffice-table-table {
     background-color: white;
@@ -88,22 +31,6 @@
     justify-content: space-between;
     align-items: center;
   }
-
-  .consus-card-footer-container {
-    display: flex;
-    gap: var(--consus-space-2);
-    padding: var(--consus-space-2) var(--consus-space-5);
-    background-color: var(--consus-bg-surface-sunken);
-    border-top: 1px solid var(--consus-border-default);
-  }
-
-  .consus-card-footer-buttons-container {
-    margin-left: auto;
-    display: flex;
-    gap: var(--consus-space-2);
-    align-items: center;
-  }
-
   .consus-range-date-picker-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -149,91 +76,6 @@
       }
     }
   }
-
-  .consus-header-title-card-container {
-    display: flex;
-    align-items: center;
-    gap: var(--consus-space-2);
-    margin-bottom: var(--consus-space-1);
-  
-    .active-badge {
-      margin-left: auto;
-    }
-  }
-
-  .consus-header-title-card-title-container {
-    display: flex;
-    align-items: center;
-    gap: var(--consus-space-2);
-  }
-
-  .consus-header-navbar {
-    background-color: #343a40;
-    position: sticky;
-    padding-top: var(--consus-space-3);
-    padding-bottom: var(--consus-space-3);
-    padding-left: var(--consus-space-5);
-    padding-right: var(--consus-space-5);
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-row-gap: var(--consus-space-4);
-    grid-auto-rows: minmax(min-content, max-content);
-  
-    @media (min-width: 768px) {
-      grid-template-columns: auto 1fr auto;
-      grid-column-gap: var(--consus-space-4);
-      align-items: center;
-    }
-  
-    .home-button {
-      color: var(--consus-nav-bg);
-      text-decoration: none;
-      font-size: 16px;
-  
-      &:hover {
-        color: white;
-      }
-    }
-  
-    .center-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--consus-space-3);
-  
-      @media (min-width: 768px) {
-        justify-self: center;
-      }
-  
-      .link-button {
-        color: hsla(0, 0%, 100%, 0.5);
-        text-decoration: none;
-        font-size: 14px;
-  
-        &:hover,
-        &.active {
-          color: var(--consus-nav-bg-active);
-        }
-      }
-    }
-  
-    .right-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--consus-space-3);
-  
-      .link-filled-button {
-        display: inline-flex;
-        color: var(--consus-nav-bg);
-        text-decoration: none;
-        font-size: 14px;
-  
-        &:hover {
-          color: white;
-        }
-      }
-    }
-  }
-
   .consus-rich-input-container {
     background: var(--consus-bg-surface);
     border: 1px solid var(--consus-border-default);
@@ -323,18 +165,6 @@
     flex-direction: row;
     align-items: baseline;
   }
-
-  .consus-interactive-buttons-panel-container {
-    opacity: 0;
-    position: absolute;
-    right: -10px;
-    top: -10px;
-    z-index: 1;
-    display: flex;
-    align-items: flex-start;
-    gap: var(--consus-space-1);
-  }
-
   .consus-modal-header-container {
     display: flex;
     flex-direction: row;
@@ -372,14 +202,6 @@
       mix-blend-mode: darken;
     }
   }
-
-  .consus-option-selector-container {
-    display: flex;
-    gap: var(--consus-space-2);
-    height: fit-content;
-    flex-direction: row;
-  }
-
   .consus-pagination-bar-container {
     .pagination {
       padding: 0;
@@ -461,25 +283,6 @@
       }
     }
   }
-
-  .consus-radio-button-group-container {
-    display: flex;
-    gap: var(--consus-space-3);
-    flex-wrap: wrap;
-  
-    /*
-     * Acá queda solo el layout. El marco de cada opción lo pone la variante
-     * `bordered` del propio `RadioButton` — antes vivía en este contenedor, con
-     * lo que un radio suelto no tenía forma de llevarlo, y el `color: black`
-     * hardcodeado se leía negro sobre negro en dark.
-     */
-    .radio-container {
-      @media (max-width: 48rem) {
-        width: 100%;
-      }
-    }
-  }
-
   .consus-result-message-frame-container {
     position: relative;
     padding-top: 40px;
@@ -501,54 +304,6 @@
       }
     }
   }
-
-
-  .consus-top-sidebar-container {
-    display: flex;
-    align-items: center;
-    gap: var(--consus-space-3);
-    background-color: var(--consus-nav-bg);
-    /*
-     * El par del fondo. Sin esto la barra pintaba `nav-bg` pero dejaba el color
-     * heredado del `body` (`fg-default`), y todo lo que resuelve con
-     * `currentcolor` —el botón de menú, que dibuja sus barras con `bg-current`—
-     * salía casi negro sobre el azul oscuro del chrome. En dark no se notaba:
-     * ahí `fg-default` es claro y quedaba legible de casualidad.
-     */
-    color: var(--consus-nav-fg);
-    padding: var(--consus-space-2);
-    padding-right: var(--consus-space-4);
-    /* Separa la barra del contenido: un tono más oscuro del propio chrome lee
-     * como borde limpio, en vez de la línea clara que daría `border-default`. */
-    border-bottom: 1px solid var(--consus-nav-bg-pressed);
-
-    /*
-     * El anclaje va explícito. Sin `top`/`inset-inline`, un `position: fixed` cae
-     * en su POSICIÓN ESTÁTICA — donde habría quedado en el flujo. Mientras la
-     * barra era el primer hijo de un `<div>` a ancho completo eso daba x=0 y
-     * parecía correcto; desde que vive en la columna de contenido del shell,
-     * arranca corrida el ancho del sidebar y `-webkit-fill-available` le sigue
-     * dando 100vw, así que se pasaba del viewport y aparecía scroll horizontal.
-     *
-     * `inset-inline: 0` sobre un elemento fijo da el mismo ancho que buscaban
-     * las dos keywords propietarias, pero anclado y sin depender del DOM.
-     * Queda por debajo del sidebar (`--consus-z-header`), que la tapa del lado
-     * de la columna de navegación.
-     */
-    position: fixed;
-    top: 0;
-    inset-inline: 0;
-    z-index: 20;
-  
-    button {
-      flex-shrink: 0;
-    }
-  }
-
-  .consus-top-sidebar-dummy {
-    height: 48px;
-  }
-
   .consus-simple-table-table-container {
     width: 100%;
     overflow: auto;
@@ -627,21 +382,6 @@
 }
 
 @layer components {
-  /* Padre de `InteractiveButtonsPanel`: revela el panel al hacer hover o al
-     recibir foco dentro. Era un fragmento `css` de styled-components; como clase
-     sirve con cualquier motor de estilos del consumidor. */
-  .consus-interactive-buttons-panel-parent {
-    position: relative;
-
-    &:hover .interactive-buttons-panel,
-    &:focus-within .interactive-buttons-panel {
-      transition-duration: var(--consus-dur-slow);
-      opacity: 1;
-    }
-  }
-}
-
-@layer components {
   .consus-api-list-layout-new-link {
     text-decoration: none;
     grid-area: new;
@@ -672,18 +412,6 @@
   .consus-error-page-styled-not-found img {
     filter: grayscale(100%);
   }
-
-  .consus-header-title-card-edit-button {
-    &.circle:not(.with-children):not(.mini) {
-      padding-left: 6px;
-      padding-right: 6px;
-    }
-  
-    &.mini {
-      padding: var(--consus-space-1) 1.25px;
-    }
-  }
-
   .consus-navigation-panel-prev-button {
     width: fit-content;
   
@@ -742,61 +470,6 @@
     }
   
   }
-
-  .consus-option-image-card-styled-grid-container {
-    place-items: center;
-    grid-template-rows: 1fr auto;
-    height: 100%;
-  }
-
-  .consus-radio-button-styled-button-wrapper {
-    gap: var(--consus-space-2);
-  
-    &.radio {
-      font-size: var(--consus-text-sm);
-      display: flex;
-      align-items: center;
-      position: relative;
-  
-      .box {
-        border-radius: 12px;
-        box-shadow: 0 0 0 1px var(--consus-field-border);
-        border: 2px solid white;
-        position: relative;
-        width: 12px;
-        height: 12px;
-        background-color: white;
-        flex-shrink: 0;
-      }
-  
-      &.checked .box {
-        background-color: var(--consus-bg-brand-solid);
-      }
-  
-      .icon {
-        border-radius: 0.5px;
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 6px;
-        height: 6px;
-        cursor: pointer;
-  
-        path {
-          fill: var(--consus-bg-brand-solid);
-        }
-      }
-  
-      &.disabled .icon {
-        cursor: default;
-
-        path {
-          fill: var(--consus-bg-brand-solid);
-        }
-      }
-    }
-  }
-
   .consus-result-message-frame-card {
     &.form-frame-card {
       width: auto;
@@ -806,70 +479,6 @@
       padding-top: calc(30px + var(--consus-space-4));
     }
   }
-
-  .consus-select-entity-card-styled-card {
-    &.select-entity-card {
-      display: flex;
-      height: 200px;
-  
-      @media (max-width: 48rem) {
-        height: -moz-available;
-        height: -webkit-fill-available;
-      }
-    }
-  
-    .select-description {
-      margin: auto;
-    }
-  }
-
-
-
-
-
-  .consus-top-sidebar-bar-link {
-    display: flex;
-    gap: var(--consus-space-2);
-    text-decoration: none;
-    flex-shrink: 0;
-    padding: var(--consus-space-3);
-    border: 1px solid var(--consus-fg-muted);
-    border-radius: 6px;
-  
-    .link-label {
-      color: var(--consus-fg-muted);
-  
-      @media (max-width: 48rem) {
-        display: none;
-      }
-    }
-  
-    .link-icon {
-      path {
-        fill: var(--consus-fg-muted);
-      }
-    }
-  
-    &:active {
-      background-color: var(--consus-bg-neutral-soft);
-    }
-  
-    &:hover {
-      background-color: var(--consus-bg-neutral-plain-hover);
-      border-color: var(--consus-bg-neutral-plain-hover);
-  
-      .link-label {
-        color: var(--consus-fg-default);
-      }
-  
-      .link-icon {
-        path {
-          fill: var(--consus-fg-default);
-        }
-      }
-    }
-  }
-
   .consus-step-title {
     padding-left: var(--consus-space-2);
     padding-right: var(--consus-space-2);
@@ -939,8 +548,6 @@
 @layer components {
   /* Enlace del sidebar izquierdo. El estado activo es una clase y no una prop
      transient: el color depende de `active`, que llega en runtime. */
-
-
 
 }
 
@@ -1015,51 +622,3 @@
  * Dentro de `utilities` la que decide es la especificidad, y estos selectores de
  * tres clases le ganan a `.border-none` y `.p-0`, que son de una.
  */
-@layer utilities {
-  /*
-   * El marco convierte a la píldora entera en el target, en vez del punto de
-   * 12px. La selección se marca en el marco ADEMÁS del punto: si el único cambio
-   * fuera el punto, la variante no aportaría nada sobre `plain`.
-   */
-  .consus-radio-button-styled-button-wrapper.radio.bordered {
-    color: var(--consus-fg-default);
-    border: 1px solid var(--consus-border-default);
-    border-radius: var(--consus-radius-md);
-    /* 6.5px queda fuera de la escala a propósito: iguala el alto del radio suelto. */
-    padding: 6.5px var(--consus-space-5) 6.5px var(--consus-space-3);
-    transition:
-      background-color var(--consus-dur-fast),
-      border-color var(--consus-dur-fast),
-      color var(--consus-dur-fast);
-  }
-
-  .consus-radio-button-styled-button-wrapper.radio.bordered:hover:not(.disabled) {
-    background-color: var(--consus-bg-neutral-plain-hover);
-  }
-
-  /*
-   * `focus-visible` y no `focus`: el anillo tiene que aparecer cuando se navega
-   * por teclado, no en cada click del mouse.
-   */
-  .consus-radio-button-styled-button-wrapper.radio.bordered:focus-visible:not(.disabled) {
-    border-color: var(--consus-bg-brand-solid);
-    outline: 2px solid var(--consus-border-brand);
-    outline-offset: 1px;
-  }
-
-  .consus-radio-button-styled-button-wrapper.radio.bordered.checked:not(.disabled) {
-    border-color: var(--consus-bg-brand-solid);
-    background-color: var(--consus-bg-brand-soft);
-    color: var(--consus-fg-brand);
-  }
-
-  .consus-radio-button-styled-button-wrapper.radio.bordered.disabled {
-    background-color: var(--consus-bg-disabled);
-    color: var(--consus-fg-disabled);
-    cursor: default;
-  }
-
-  .consus-radio-button-styled-button-wrapper.radio.bordered.disabled:not(.checked) .box {
-    background-color: var(--consus-bg-disabled);
-  }
-}

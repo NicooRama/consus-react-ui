@@ -56,7 +56,7 @@ export const FilaDeEstados: Story = {
 }
 
 const Logo = ({ children }: { children: string }) => (
-  <span className="flex h-[18px] w-[34px] flex-none items-center justify-center rounded-sm bg-neutral-solid text-[8px] font-bold text-fg-on-solid">
+  <span className="flex h-[18px] w-[34px] flex-none items-center justify-center rounded-sm bg-neutral-solid text-[8px] font-bold text-fg-on-neutral-solid">
     {children}
   </span>
 )

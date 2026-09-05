@@ -40,6 +40,14 @@
   --color-fg-muted: var(--consus-fg-muted);
   --color-fg-subtle: var(--consus-fg-subtle);
   --color-fg-on-solid: var(--consus-fg-on-solid);
+  /* Uno por intent: en dark los solids son claros y el blanco no alcanza.
+     Se usan como `text-fg-on-brand-solid`, `text-fg-on-warning-solid`, … */
+  --color-fg-on-brand-solid: var(--consus-fg-on-brand-solid);
+  --color-fg-on-neutral-solid: var(--consus-fg-on-neutral-solid);
+  --color-fg-on-success-solid: var(--consus-fg-on-success-solid);
+  --color-fg-on-warning-solid: var(--consus-fg-on-warning-solid);
+  --color-fg-on-danger-solid: var(--consus-fg-on-danger-solid);
+  --color-fg-on-info-solid: var(--consus-fg-on-info-solid);
   --color-fg-disabled: var(--consus-fg-disabled);
   --color-fg-inverse: var(--consus-fg-inverse);
 

@@ -31,9 +31,26 @@
 
   /* ── Contenido ───────────────────────────────────────────── */
   --consus-fg-default: var(--consus-neutral-800);
-  --consus-fg-muted: var(--consus-neutral-600);
-  --consus-fg-subtle: var(--consus-neutral-500);
+  /* La jerarquía baja 800 → 700 → 600 y no 800 → 600 → 500.
+     `subtle` en {500} daba 3.13:1 sobre una superficie blanca, y en el diseño
+     no es decoración: lleva las fechas, los contadores y los pies de tarjeta.
+     Para texto que de verdad está apagado porque no aplica está `fg-disabled`,
+     que es lo único exento del umbral por no ser contenido. */
+  --consus-fg-muted: var(--consus-neutral-700);
+  --consus-fg-subtle: var(--consus-neutral-600);
   --consus-fg-on-solid: var(--consus-neutral-0);
+
+  /* ── Texto sobre un fondo solid ───────────────────────────────
+     Uno por intent y no uno solo, porque la luminosidad de las rampas no es
+     comparable: en dark los solids son {500} y ahí el blanco cae a 2.4:1
+     sobre naranja. La tinta se calcula contra el fondo real de cada uno.
+     Verificado en `styles/contrast.test.ts`. */
+  --consus-fg-on-brand-solid: var(--consus-fg-on-solid);
+  --consus-fg-on-neutral-solid: var(--consus-fg-on-solid);
+  --consus-fg-on-success-solid: var(--consus-fg-on-solid);
+  --consus-fg-on-warning-solid: var(--consus-fg-on-solid);
+  --consus-fg-on-danger-solid: var(--consus-fg-on-solid);
+  --consus-fg-on-info-solid: var(--consus-fg-on-solid);
   --consus-fg-disabled: var(--consus-neutral-400);
   --consus-fg-inverse: var(--consus-neutral-50);
 
@@ -51,16 +68,18 @@
      Solo el COLOR es semántico. El grosor y el offset no cambian entre modos,
      así que viven en Tier 1 (`primitives.css`): un valor que no se invierte no
      pertenece a esta capa. */
-  --consus-focus-ring-color: var(--consus-brand-600);
+  --consus-focus-ring-color: var(--consus-brand-700);
 
   /* ── Intent: brand ───────────────────────────────────────── */
-  --consus-bg-brand-solid: var(--consus-brand-600);
-  --consus-bg-brand-solid-hover: var(--consus-brand-700);
-  --consus-bg-brand-solid-active: var(--consus-brand-800);
-  --consus-bg-brand-soft: var(--consus-brand-100);
-  --consus-bg-brand-soft-hover: var(--consus-brand-200);
+  --consus-bg-brand-solid: var(--consus-brand-700);
+  --consus-bg-brand-solid-hover: var(--consus-brand-800);
+  --consus-bg-brand-solid-active: var(--consus-brand-900);
+  --consus-bg-brand-soft: var(--consus-brand-50);
+  --consus-bg-brand-soft-hover: var(--consus-brand-100);
+  /* Mismo valor que `soft`, y es deliberado: el hover de un botón plain lo
+     convierte visualmente en uno soft. No hay escalón por debajo de {50}. */
   --consus-bg-brand-plain-hover: var(--consus-brand-50);
-  --consus-fg-brand: var(--consus-brand-700);
+  --consus-fg-brand: var(--consus-brand-800);
   --consus-border-brand: var(--consus-brand-300);
 
   /* ── Intent: neutral ─────────────────────────────────────── */
@@ -74,19 +93,21 @@
   --consus-border-neutral: var(--consus-neutral-300);
 
   /* ── Intent: success ─────────────────────────────────────── */
-  --consus-bg-success-solid: var(--consus-success-600);
-  --consus-bg-success-solid-hover: var(--consus-success-700);
-  --consus-bg-success-solid-active: var(--consus-success-800);
+  --consus-bg-success-solid: var(--consus-success-700);
+  --consus-bg-success-solid-hover: var(--consus-success-800);
+  --consus-bg-success-solid-active: var(--consus-success-900);
   --consus-bg-success-soft: var(--consus-success-100);
   --consus-bg-success-soft-hover: var(--consus-success-200);
   --consus-bg-success-plain-hover: var(--consus-success-50);
-  --consus-fg-success: var(--consus-success-700);
+  --consus-fg-success: var(--consus-success-800);
   --consus-border-success: var(--consus-success-300);
 
   /* ── Intent: warning ─────────────────────────────────────── */
-  --consus-bg-warning-solid: var(--consus-warning-600);
-  --consus-bg-warning-solid-hover: var(--consus-warning-700);
-  --consus-bg-warning-solid-active: var(--consus-warning-800);
+  /* El ámbar arranca en {800}, un paso más que el resto: es la segunda rampa
+     más luminosa después del naranja y en {700} se queda en 4.32:1. */
+  --consus-bg-warning-solid: var(--consus-warning-800);
+  --consus-bg-warning-solid-hover: var(--consus-warning-900);
+  --consus-bg-warning-solid-active: var(--consus-warning-950);
   --consus-bg-warning-soft: var(--consus-warning-100);
   --consus-bg-warning-soft-hover: var(--consus-warning-200);
   --consus-bg-warning-plain-hover: var(--consus-warning-50);
@@ -94,9 +115,9 @@
   --consus-border-warning: var(--consus-warning-300);
 
   /* ── Intent: danger ──────────────────────────────────────── */
-  --consus-bg-danger-solid: var(--consus-danger-600);
-  --consus-bg-danger-solid-hover: var(--consus-danger-700);
-  --consus-bg-danger-solid-active: var(--consus-danger-800);
+  --consus-bg-danger-solid: var(--consus-danger-700);
+  --consus-bg-danger-solid-hover: var(--consus-danger-800);
+  --consus-bg-danger-solid-active: var(--consus-danger-900);
   --consus-bg-danger-soft: var(--consus-danger-100);
   --consus-bg-danger-soft-hover: var(--consus-danger-200);
   --consus-bg-danger-plain-hover: var(--consus-danger-50);
@@ -104,9 +125,9 @@
   --consus-border-danger: var(--consus-danger-300);
 
   /* ── Intent: info ────────────────────────────────────────── */
-  --consus-bg-info-solid: var(--consus-info-600);
-  --consus-bg-info-solid-hover: var(--consus-info-700);
-  --consus-bg-info-solid-active: var(--consus-info-800);
+  --consus-bg-info-solid: var(--consus-info-700);
+  --consus-bg-info-solid-hover: var(--consus-info-800);
+  --consus-bg-info-solid-active: var(--consus-info-900);
   --consus-bg-info-soft: var(--consus-info-100);
   --consus-bg-info-soft-hover: var(--consus-info-200);
   --consus-bg-info-plain-hover: var(--consus-info-50);
@@ -161,6 +182,16 @@
   --consus-fg-muted: var(--consus-neutral-400);
   --consus-fg-subtle: var(--consus-neutral-500);
   --consus-fg-on-solid: var(--consus-neutral-0);
+
+  /* Los solids de dark son {500}: brillantes. El blanco falla en cinco de los
+     seis, así que arriba va tinta. `neutral` queda en blanco porque su solid
+     sigue en {600} y es el único oscuro del grupo. */
+  --consus-fg-on-brand-solid: var(--consus-neutral-950);
+  --consus-fg-on-neutral-solid: var(--consus-fg-on-solid);
+  --consus-fg-on-success-solid: var(--consus-neutral-950);
+  --consus-fg-on-warning-solid: var(--consus-neutral-950);
+  --consus-fg-on-danger-solid: var(--consus-neutral-950);
+  --consus-fg-on-info-solid: var(--consus-neutral-950);
   --consus-fg-disabled: var(--consus-neutral-600);
   --consus-fg-inverse: var(--consus-neutral-900);
 
@@ -266,6 +297,16 @@
     --consus-fg-muted: var(--consus-neutral-400);
     --consus-fg-subtle: var(--consus-neutral-500);
     --consus-fg-on-solid: var(--consus-neutral-0);
+
+    /* Los solids de dark son {500}: brillantes. El blanco falla en cinco de los
+       seis, así que arriba va tinta. `neutral` queda en blanco porque su solid
+       sigue en {600} y es el único oscuro del grupo. */
+    --consus-fg-on-brand-solid: var(--consus-neutral-950);
+    --consus-fg-on-neutral-solid: var(--consus-fg-on-solid);
+    --consus-fg-on-success-solid: var(--consus-neutral-950);
+    --consus-fg-on-warning-solid: var(--consus-neutral-950);
+    --consus-fg-on-danger-solid: var(--consus-neutral-950);
+    --consus-fg-on-info-solid: var(--consus-neutral-950);
     --consus-fg-disabled: var(--consus-neutral-600);
     --consus-fg-inverse: var(--consus-neutral-900);
 

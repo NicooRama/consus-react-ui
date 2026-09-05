@@ -107,7 +107,7 @@ export const Step = forwardRef<HTMLDivElement, StepProps>(function Step(
           onClick={onClick}
           className={cx(
             'flex size-10 place-content-center place-items-center rounded-full',
-            done ? 'bg-brand-solid text-fg-on-solid' : 'bg-disabled text-fg-muted',
+            done ? 'bg-brand-solid text-fg-on-brand-solid' : 'bg-disabled text-fg-muted',
             onClick && 'cursor-pointer',
           )}
         >
