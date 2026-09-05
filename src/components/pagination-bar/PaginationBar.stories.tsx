@@ -69,7 +69,7 @@ export const AtFirstPage: Story = {
   args: { pageNumber: 0 },
 }
 
-export const AtLastPage: Story = {
+export const AtLastPage: Story = { 
   args: { pageCount: 10, pageNumber: 9 },
 }
 
