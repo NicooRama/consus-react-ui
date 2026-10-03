@@ -11,7 +11,17 @@ export interface RadioProps
   invalid?: boolean
   onChange?: (value: string, event: ChangeEvent<HTMLInputElement>) => void
   children?: ReactNode
+  /**
+   * `card` envuelve la opción en una tarjeta que se tiñe al elegirla: para
+   * opciones con una línea de explicación, que en una lista de radios sueltos
+   * quedan apretadas. Lo usa `RadioCard`; el indicador y el input son los mismos.
+   */
+  variant?: RadioVariant
+  /** Solo para `card`: `center` alinea el radio al medio, para filas de un renglón con logo. */
+  align?: 'start' | 'center'
 }
+
+export type RadioVariant = 'plain' | 'card'
 
 const BOX_SIZES: Record<ControlSize, string> = {
   sm: 'size-[var(--consus-control-sm)]',
@@ -41,6 +51,8 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
     className = '',
     id,
     name,
+    variant = 'plain',
+    align = 'start',
     ...props
   },
   ref,
@@ -62,9 +74,22 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
     <label
       htmlFor={inputId}
       className={cx(
-        'relative inline-flex items-start gap-2 touch-target',
+        variant === 'plain' && 'relative inline-flex items-start gap-2 touch-target',
+        variant === 'card' && [
+          'relative flex min-h-[52px] w-full gap-md rounded-md border px-md py-sm',
+          align === 'center' ? 'items-center' : 'items-start',
+          'transition-[border-color,background-color,box-shadow] duration-[var(--consus-dur-fast)]',
+          'border-line bg-surface',
+          /* el estado vive en el input nativo: la tarjeta lo lee con :has() en vez
+             de duplicarlo en una prop */
+          'has-[:checked]:border-brand-solid has-[:checked]:bg-brand-soft',
+          'has-[:checked]:shadow-[0_0_0_1px_var(--color-brand-solid)]',
+          'has-[:enabled:hover]:border-line-strong has-[:checked:hover]:border-brand-solid',
+          'has-[:focus-visible]:focus-ring',
+        ].join(' '),
         TEXT_SIZES[size],
         resolvedDisabled ? 'cursor-not-allowed text-fg-disabled' : 'cursor-pointer text-fg',
+        variant === 'card' && resolvedDisabled && 'opacity-60',
         className,
       )}
     >
@@ -99,7 +124,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
           invalid && 'border-danger-solid',
         )}
       />
-      {children && <span className="text-left">{children}</span>}
+      {children && <span className={cx('text-left', variant === 'card' && 'flex min-w-0 flex-1 items-center gap-md')}>{children}</span>}
     </label>
   )
 })

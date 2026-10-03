@@ -23,6 +23,13 @@ export interface RadioGroupProps {
   value?: string
   onChange?: (value: string) => void
   orientation?: 'vertical' | 'horizontal'
+  /**
+   * Reparte las opciones en una grilla con columnas de al menos este ancho (px),
+   * que pasa a una columna cuando no entran. Es para `RadioCard`: tres tarjetas
+   * con descripción en vertical ocupan media pantalla, y en una fila que envuelve
+   * quedan de anchos distintos. Reemplaza a `orientation`.
+   */
+  minItemWidth?: number
   disabled?: boolean
   errorText?: string
   className?: string
@@ -49,6 +56,7 @@ export const RadioGroup = ({
   value,
   onChange,
   orientation = 'vertical',
+  minItemWidth,
   disabled,
   errorText,
   className = '',
@@ -69,7 +77,13 @@ export const RadioGroup = ({
       <legend className={cx('mb-2 text-sm font-semibold text-fg', hideLabel && 'sr-only')}>
         {label}
       </legend>
-      <div className={cx('flex gap-3', orientation === 'vertical' ? 'flex-col' : 'flex-row flex-wrap')}>
+      <div
+        className={cx(
+          minItemWidth ? 'grid gap-sm' : 'flex gap-3',
+          !minItemWidth && (orientation === 'vertical' ? 'flex-col' : 'flex-row flex-wrap'),
+        )}
+        style={minItemWidth ? { gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${minItemWidth}px), 1fr))` } : undefined}
+      >
         <RadioGroupContext.Provider value={{ name: groupName, value, onChange, disabled }}>
           {children}
         </RadioGroupContext.Provider>
