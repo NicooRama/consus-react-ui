@@ -39,6 +39,18 @@ export const Tamanos: Story = {
       <ProgressRing value={3} max={12} size="sm" label="Avance" />
       <ProgressRing value={7} max={12} size="md" label="Avance" />
       <ProgressRing value={11} max={12} size="lg" label="Avance" />
+      <ProgressRing value={64} size="xl" label="Avance" />
+    </div>
+  ),
+}
+
+/** Terminado, el arco pasa a verde: lleno en color de marca se lee igual que uno a medio camino. */
+export const Terminado: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex items-center gap-md">
+      <ProgressRing value={97} size="xl" label="Abriendo el checkout" />
+      <ProgressRing value={100} size="xl" intent="success" label="Abriendo el checkout" />
     </div>
   ),
 }

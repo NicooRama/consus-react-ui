@@ -42,6 +42,11 @@ describe('ProgressRing', () => {
     expect(ring()).toHaveAttribute('aria-valuetext', '100%')
   })
 
+  it('pinta el arco con la intención pedida', () => {
+    render(<ProgressRing value={100} label="X" intent="success" size="xl" />)
+    expect(gradient()).toContain('--consus-bg-success-solid')
+  })
+
   it('el valor se puede ocultar sin perder el ARIA', () => {
     render(<ProgressRing value={40} max={100} label="X" hideValue />)
     expect(ring()).toHaveTextContent('')

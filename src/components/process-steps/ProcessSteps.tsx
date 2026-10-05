@@ -14,6 +14,12 @@ export interface ProcessStep {
 
 export interface ProcessStepsProps extends ComponentPropsWithoutRef<'ol'> {
   steps: ProcessStep[]
+  /**
+   * `below` en una columna angosta, donde el detalle es una línea más ("2 de 4
+   * productos"). `end` cuando hay ancho y el detalle es un estado corto ("Listo",
+   * "En curso"): alineados a la derecha se recorren como una columna.
+   */
+  detailPlacement?: 'below' | 'end'
   /** Nombre accesible de la lista: "Avance del pedido". */
   label?: string
 }
@@ -40,7 +46,7 @@ const STATUS_TEXT: Record<ProcessStepStatus, string> = {
  * el color y la tilde no le llegan.
  */
 export const ProcessSteps = forwardRef<HTMLOListElement, ProcessStepsProps>(function ProcessSteps(
-  { steps, label = 'Avance', className = '', ...props },
+  { steps, label = 'Avance', detailPlacement = 'below', className = '', ...props },
   ref,
 ) {
   return (
@@ -76,7 +82,13 @@ export const ProcessSteps = forwardRef<HTMLOListElement, ProcessStepsProps>(func
                 />
               )}
             </span>
-            <span className={cx('flex min-w-0 flex-col gap-px pt-px', !last && 'pb-3.5')}>
+            <span
+              className={cx(
+                'flex min-w-0 flex-1 gap-px pt-px',
+                detailPlacement === 'end' ? 'flex-wrap items-baseline justify-between gap-x-sm' : 'flex-col',
+                !last && 'pb-3.5',
+              )}
+            >
               <span
                 className={cx(
                   'text-sm leading-snug',
@@ -89,7 +101,13 @@ export const ProcessSteps = forwardRef<HTMLOListElement, ProcessStepsProps>(func
                 <span className="sr-only"> ({STATUS_TEXT[step.status]})</span>
               </span>
               {step.status !== 'upcoming' && step.detail !== undefined && (
-                <span className={cx('text-xs', step.status === 'current' ? 'text-info-fg' : 'text-fg-subtle')}>
+                <span
+                  className={cx(
+                    'text-xs',
+                    step.status === 'current' && cx('text-info-fg', detailPlacement === 'end' && 'font-semibold'),
+                    step.status === 'done' && (detailPlacement === 'end' ? 'font-semibold text-success-fg' : 'text-fg-subtle'),
+                  )}
+                >
                   {step.detail}
                 </span>
               )}

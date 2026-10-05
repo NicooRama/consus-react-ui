@@ -38,6 +38,26 @@ type Story = StoryObj<typeof meta>
 
 export const EnCurso: Story = {}
 
+/** Con ancho y estados cortos, el detalle va a la derecha. */
+export const DetalleAlFinal: Story = {
+  args: {
+    detailPlacement: 'end',
+    steps: [
+      { id: 'connect', label: 'Conectando con Carrefour', status: 'done', detail: 'Listo' },
+      { id: 'session', label: 'Verificando tu sesión', status: 'done', detail: 'Listo' },
+      { id: 'prices', label: 'Confirmando precios y stock', status: 'current', detail: 'En curso' },
+      { id: 'prepare', label: 'Preparando el checkout', status: 'upcoming' },
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <Card className="max-w-[560px]">
+        <Story />
+      </Card>
+    ),
+  ],
+}
+
 export const Terminado: Story = {
   args: {
     steps: ['En la cola', 'Entrando a tu cuenta', 'Vaciando el carrito', 'Cargando productos', 'Guardando el carrito'].map(

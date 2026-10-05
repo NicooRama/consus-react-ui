@@ -2,7 +2,10 @@ import { forwardRef, type ComponentPropsWithoutRef, type CSSProperties } from 'r
 
 import { cx } from '../../utils/cx'
 
-export type ProgressRingSize = 'sm' | 'md' | 'lg'
+export type ProgressRingSize = 'sm' | 'md' | 'lg' | 'xl'
+
+/** De qué color va el arco. `success` para cuando terminó: el anillo lleno en marca se lee igual que uno a medio camino. */
+export type ProgressRingIntent = 'brand' | 'success' | 'info' | 'warning' | 'danger'
 
 export interface ProgressRingProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
   value: number
@@ -17,12 +20,23 @@ export interface ProgressRingProps extends Omit<ComponentPropsWithoutRef<'div'>,
   label: string
   /** Oculta el porcentaje del centro. El valor sigue en el ARIA. */
   hideValue?: boolean
+  intent?: ProgressRingIntent
 }
 
 const SIZES: Record<ProgressRingSize, { outer: string; inner: string; text: string }> = {
   sm: { outer: 'size-8', inner: 'size-6', text: 'text-[9px]' },
   md: { outer: 'size-[42px]', inner: 'size-8', text: 'text-[11px]' },
   lg: { outer: 'size-14', inner: 'size-11', text: 'text-xs' },
+  /* El protagonista de una pantalla de espera: el número se lee de lejos. */
+  xl: { outer: 'size-24', inner: 'size-20', text: 'text-lg' },
+}
+
+const ARC: Record<ProgressRingIntent, string> = {
+  brand: 'var(--consus-bg-brand-solid)',
+  success: 'var(--consus-bg-success-solid)',
+  info: 'var(--consus-bg-info-solid)',
+  warning: 'var(--consus-bg-warning-solid)',
+  danger: 'var(--consus-bg-danger-solid)',
 }
 
 /**
@@ -43,7 +57,7 @@ const SIZES: Record<ProgressRingSize, { outer: string; inner: string; text: stri
  * sigue anunciándose como `progressbar` con su valor.
  */
 export const ProgressRing = forwardRef<HTMLDivElement, ProgressRingProps>(function ProgressRing(
-  { value, max = 100, size = 'md', label, hideValue = false, className = '', ...props },
+  { value, max = 100, size = 'md', label, hideValue = false, intent = 'brand', className = '', ...props },
   ref,
 ) {
   const safeMax = max > 0 ? max : 1
@@ -64,7 +78,7 @@ export const ProgressRing = forwardRef<HTMLDivElement, ProgressRingProps>(functi
       className={cx('inline-flex flex-none items-center justify-center rounded-full', dims.outer, className)}
       style={
         {
-          background: `conic-gradient(var(--consus-bg-brand-solid) ${drawn}%, var(--consus-border-muted) 0)`,
+          background: `conic-gradient(${ARC[intent]} ${drawn}%, var(--consus-border-muted) 0)`,
         } as CSSProperties
       }
       {...props}

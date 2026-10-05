@@ -40,6 +40,12 @@ describe('ProcessSteps', () => {
     expect(items[2]).toHaveTextContent('Guardando (pendiente)')
   })
 
+  it('con el detalle al final, lo hecho se marca en verde', () => {
+    render(<ProcessSteps steps={steps} detailPlacement="end" />)
+    expect(screen.getByText('Listo')).toHaveClass('text-success-fg')
+    expect(screen.getByText('2 de 4')).toHaveClass('text-info-fg')
+  })
+
   it('no muestra el detalle de los pasos que todavía no empezaron', () => {
     render(<ProcessSteps steps={steps} />)
     expect(screen.getByText('2 de 4')).toBeInTheDocument()
