@@ -36,3 +36,12 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 .npmrc
+
+# design-sync (claude.ai/design)
+.design-sync/sb-reference/
+.design-sync/learnings/
+.design-sync/.cache/
+.design-sync/node_modules
+.design-sync/*.log
+.ds-sync/
+ds-bundle/
