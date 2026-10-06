@@ -1,0 +1,53 @@
+{
+  "projectId": "6bb35ec6-905a-4595-a64b-5d485c68f386",
+  "pkg": "@consus/react-ui",
+  "globalName": "ConsusUI",
+  "shape": "storybook",
+  "storybookStatic": ".design-sync/sb-reference",
+  "buildCmd": "npm run build",
+  "cssEntry": "dist/consus-ui.css",
+  "guidelinesGlob": [
+    "docs/ds-2026/*.md"
+  ],
+  "titleMap": {
+    "DragAndDrop": "DraggableCard",
+    "Skeletons": "SkeletonText",
+    "ApiList": null,
+    "Cuáluso": null,
+    "ErrorImage": null,
+    "SimpleTable": null
+  },
+  "libOverrides": {
+    "source-storybook.mjs": "regroups components onto one ASCII Spanish group set (storybook sections mix languages and the stock slugger drops accents)"
+  },
+  "extraEntries": [
+    "react-router-dom"
+  ],
+  "overrides": {
+    "SkeletonText": {
+      "cardMode": "column"
+    },
+    "DraggableCard": {
+      "cardMode": "column"
+    },
+    "SearchField": {
+      "cardMode": "column"
+    },
+    "Table": {
+      "cardMode": "column"
+    },
+    "Popover": {
+      "cardMode": "single",
+      "primaryStory": "Primary"
+    },
+    "AppSidebar": {
+      "cardMode": "column"
+    },
+    "If": {
+      "skip": [
+        "commons-if--primary"
+      ]
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}
