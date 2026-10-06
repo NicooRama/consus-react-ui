@@ -65,3 +65,34 @@ export const Terminado: Story = {
     ),
   },
 }
+
+/** Se cortó en un paso: ese queda en rojo y lo que sigue, pendiente. */
+export const ConError: Story = {
+  args: {
+    steps: [
+      { id: 'queue', label: 'En la cola', status: 'done', detail: 'Listo' },
+      { id: 'login', label: 'Entrando a tu cuenta', status: 'failed', detail: 'Credenciales rechazadas' },
+      { id: 'items', label: 'Cargando productos', status: 'upcoming' },
+    ],
+  },
+}
+
+/** El resumen compacto dentro de una fila que se despliega. */
+export const Grilla: Story = {
+  args: {
+    layout: 'grid',
+    steps: [
+      { id: 'queue', label: 'En la cola', status: 'done' },
+      { id: 'login', label: 'Entrando a tu cuenta', status: 'done' },
+      { id: 'items', label: 'Cargando productos', status: 'current' },
+      { id: 'save', label: 'Guardando el carrito', status: 'upcoming' },
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <Card className="max-w-[720px]">
+        <Story />
+      </Card>
+    ),
+  ],
+}

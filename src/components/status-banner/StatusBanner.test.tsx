@@ -5,6 +5,7 @@ import { StatusBanner } from './StatusBanner'
 import { ProcessSteps } from '../process-steps/ProcessSteps'
 import { ItemRow } from '../item-row/ItemRow'
 import { CopyButton } from '../copy-button/CopyButton'
+import { StatusProgress } from '../status-progress/StatusProgress'
 
 describe('StatusBanner', () => {
   it('anuncia los cambios de estado sin interrumpir, y los errores con urgencia', () => {
@@ -96,5 +97,42 @@ describe('CopyButton', () => {
       fireEvent.click(screen.getByRole('button'))
     })
     expect(screen.getByRole('status')).toHaveTextContent('Copiar')
+  })
+})
+
+describe('ProcessSteps (estados y grilla)', () => {
+  const steps = [
+    { id: 'a', label: 'Conectando', status: 'done' as const },
+    { id: 'b', label: 'Verificando sesión', status: 'failed' as const, detail: 'Credenciales rechazadas' },
+    { id: 'c', label: 'Cargando productos', status: 'upcoming' as const },
+  ]
+
+  it('marca el paso donde se cortó el proceso', () => {
+    render(<ProcessSteps steps={steps} />)
+    expect(screen.getByText('Verificando sesión').closest('li')).toHaveTextContent('Verificando sesión (con error)')
+    expect(screen.getByText('Credenciales rechazadas')).toHaveClass('text-danger-fg')
+  })
+
+  it('en grilla muestra solo marca y nombre de cada paso', () => {
+    render(<ProcessSteps steps={steps} layout="grid" label="Pasos" />)
+    const list = screen.getByRole('list', { name: 'Pasos' })
+    expect(list).toHaveClass('grid')
+    expect(list.querySelectorAll('li')).toHaveLength(3)
+    expect(screen.queryByText('Credenciales rechazadas')).toBeNull()
+  })
+})
+
+describe('StatusProgress', () => {
+  it('dice en qué anda y cuánto lleva', () => {
+    render(<StatusProgress label="Cargando productos…" value={46.4} busy progressLabel="Avance de Coto" />)
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando productos…')
+    expect(screen.getByText('46%')).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: 'Avance de Coto' })).toHaveAttribute('aria-valuenow', '46')
+  })
+
+  it('en un error esconde el porcentaje y pinta el texto en rojo', () => {
+    render(<StatusProgress label="No pudimos armarlo" value={32} intent="danger" hideValue />)
+    expect(screen.queryByText('32%')).toBeNull()
+    expect(screen.getByRole('status')).toHaveClass('text-danger-fg')
   })
 })
