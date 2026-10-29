@@ -251,6 +251,14 @@ export const Table = <TData,>({
 
   const rows = table.getRowModel().rows
   const headers = table.getFlatHeaders()
+  /*
+   * `getPageCount()` no alcanza para decidir si hay paginado: sin
+   * `getPaginationRowModel` TanStack igual cuenta páginas con su `pageSize` por
+   * defecto (10), así que una tabla sin paginar de 11 filas mostraba "Página 1
+   * de 2" con todas las filas a la vista. Solo pagina la instancia que lo pidió.
+   */
+  const isPaginated =
+    !!table.options.getPaginationRowModel || !!table.options.manualPagination
   const { ref, height: tbodyHeight } = useTableDimensions(rows)
 
   const clickable = !!onRowClick
@@ -351,7 +359,7 @@ export const Table = <TData,>({
         </table>
       </div>
 
-      {table.getPageCount() > 1 && <TablePagination table={table} />}
+      {isPaginated && table.getPageCount() > 1 && <TablePagination table={table} />}
     </div>
   )
 }

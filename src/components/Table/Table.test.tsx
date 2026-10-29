@@ -89,6 +89,29 @@ describe('Table', () => {
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
   })
 
+  // Más filas que el `pageSize` por defecto de TanStack (10).
+  const crowd: Person[] = Array.from({ length: 12 }, (_, i) => ({
+    id: String(i),
+    name: `Persona ${String(i).padStart(2, '0')}`,
+    age: 20 + i,
+  }))
+
+  it('does not show pagination controls when the table is not paginated', () => {
+    render(<Table data={crowd} columns={columns} />)
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+    expect(renderedNames()).toHaveLength(12)
+  })
+
+  it('does not show pagination controls for a shared instance without pagination', () => {
+    const Unpaginated = () => {
+      const table = useDataTable({ data: crowd, columns, paginated: false })
+      return <Table table={table} />
+    }
+    render(<Unpaginated />)
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+    expect(renderedNames()).toHaveLength(12)
+  })
+
   it('paginates client-side', async () => {
     render(<Table data={people} columns={columns} paginated pageSize={2} />)
     expect(renderedNames()).toEqual(['Ana', 'Bruno'])
