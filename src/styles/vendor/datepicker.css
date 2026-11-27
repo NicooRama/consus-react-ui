@@ -19,15 +19,14 @@
   width: 100%;
 }
 
+/*
+ * El campo lleva `consus-field` (ver DatePicker.tsx): alto, padding y bordes
+ * salen de ahí, como en `Input`. Acá solo el ancho. Antes este selector le daba
+ * otro padding y `line-height: 0`, y como este CSS no está en un `@layer` le
+ * ganaba a `consus-field`: el campo quedaba más bajo que un `Input` al lado.
+ */
 .react-datepicker-wrapper > div > input {
-  max-width: -moz-available;
-  max-width: -webkit-fill-available;
   width: 100%;
-  padding: var(--consus-space-3);
-  border: 1px solid var(--consus-border-default);
-  border-color: var(--consus-field-border);
-  border-radius: var(--consus-radius-md);
-  line-height: 0;
 }
 
 .react-datepicker__header {

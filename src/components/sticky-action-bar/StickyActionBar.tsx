@@ -35,6 +35,14 @@ export interface StickyActionBarProps extends ComponentPropsWithoutRef<'div'> {
  * contenedor de la página, así que respeta el ancho que ya tiene, y ocupa su
  * lugar al final del contenido.
  *
+ * ─── Siempre al pie ──────────────────────────────────────────────────────────
+ * `sticky` solo se pega cuando el contenido desborda: con poco contenido la
+ * barra quedaba pegada al último elemento, flotando a mitad de pantalla. Por eso
+ * lleva `mt-auto` y se marca con `data-consus-sticky-action-bar`: el
+ * `PageContainer` que la tiene como hija directa pasa a ser una columna flex que
+ * llena el alto disponible, y el `mt-auto` la empuja al fondo. Con contenido
+ * largo no cambia nada (el margen automático vale 0 y el sticky hace lo suyo).
+ *
  * ─── El gutter ───────────────────────────────────────────────────────────────
  * Igual que `PageHeaderBar`: cancela `--consus-page-gutter` con margen negativo
  * y lo repone como padding, para que la barra llegue a los bordes y su contenido
@@ -45,11 +53,12 @@ export const StickyActionBar = forwardRef<HTMLDivElement, StickyActionBarProps>(
     return (
       <div
         ref={ref}
+        data-consus-sticky-action-bar=""
         className={cx(
           'border-t border-line-muted bg-surface shadow-[var(--consus-shadow-3)]',
           'mx-[calc(var(--consus-page-gutter,0px)*-1)] px-[var(--consus-page-gutter,0px)]',
           position === 'sticky'
-            ? 'sticky bottom-0 z-[var(--consus-z-sticky)]'
+            ? 'sticky bottom-0 mt-auto z-[var(--consus-z-sticky)]'
             : 'fixed inset-x-0 bottom-0 left-[var(--consus-app-inset-left,0px)] z-[var(--consus-z-sticky)]',
           className,
         )}

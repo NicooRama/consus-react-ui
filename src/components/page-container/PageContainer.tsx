@@ -54,6 +54,13 @@ export interface PageContainerProps extends ComponentPropsWithoutRef<'div'> {
  * Antes ese número se repetía a mano en cada barra (`-mx-4` / `-mx-8`), y bastaba
  * cambiar el gutter de la página para que todas las barras quedaran corridas.
  *
+ * ─── El pie de página ───────────────────────────────────────────────────────
+ * Crece para llenar el alto del área de contenido (`flex-1`: el contenido de
+ * `AppSidebar` es una columna flex de alto mínimo 100dvh). Si tiene un
+ * `StickyActionBar` como hija directa se vuelve columna flex, así la barra queda
+ * al fondo aunque el contenido sea corto. Solo en ese caso: una columna flex no
+ * colapsa márgenes verticales, y no hace falta cambiarle eso a las demás páginas.
+ *
  * ─── Por qué no centra por defecto ───────────────────────────────────────────
  * Una página dentro de un layout con sidebar ya tiene su ancho acotado por el
  * área de contenido; centrarla otra vez le agrega un margen que nadie pidió.
@@ -70,7 +77,8 @@ export const PageContainer = forwardRef<HTMLDivElement, PageContainerProps>(
       <Component
         ref={ref}
         className={cx(
-          'px-[var(--consus-page-gutter)]',
+          'flex-1 px-[var(--consus-page-gutter)]',
+          'has-[>[data-consus-sticky-action-bar]]:flex has-[>[data-consus-sticky-action-bar]]:flex-col',
           RHYTHMS[rhythm],
           maxWidth !== undefined && 'mx-auto w-full',
           className,
