@@ -142,8 +142,8 @@ export function Typeahead<T extends TypeaheadOption = TypeaheadOption>({
   const sharedProps = {
     id: inputId,
     // El wrapper NO lleva el chrome de campo: eso va en el `<input>` interno vía
-    // `inputProps`. Acá solo el hook para los ajustes sobre el markup `.rbt-*`.
-    className: 'consus-typeahead',
+    // `inputProps`. El wrapper solo lleva `consus-typeahead` (más abajo), el hook
+    // para los ajustes sobre el markup `.rbt-*`.
     size: size === 'md' ? undefined : size,
     isLoading: loading,
     disabled,
@@ -158,6 +158,10 @@ export function Typeahead<T extends TypeaheadOption = TypeaheadOption>({
     paginate: true,
     useCache: false,
     ...props,
+    // Después del spread: un `className` del caller (FormTypeahead pasa
+    // `form-input-control`) pisaba `consus-typeahead` y el menú quedaba sin
+    // fondo, borde ni z-index, encimado sobre lo que hubiera debajo.
+    className: cx('consus-typeahead', props.className),
     inputProps,
   }
 
