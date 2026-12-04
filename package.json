@@ -1,6 +1,6 @@
 {
   "name": "@consus/react-ui",
-  "version": "5.0.14",
+  "version": "5.0.15",
   "private": false,
   "type": "module",
   "description": "Modern rebuild of the Consus React component library — TypeScript, Tailwind v4, design tokens as CSS custom properties, first-class IDE autocomplete.",
